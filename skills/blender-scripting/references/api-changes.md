@@ -1,6 +1,6 @@
 # API changes 4.x to 5.3 that break old scripts
 
-The single list of 5.x script traps: other skills link here instead of repeating them. "checked" = reproduced in headless 5.3.1. "Notes" = release notes (developer.blender.org/docs/release_notes, 5.0 to 5.3 python_api; 4.x pages) or one writer's run, not re-run. Render-only changes: `blender-render/references/changes-4x-to-53.md`. Geometry Nodes only: `blender-geometry-nodes/references/changes-5x.md`.
+The single list of 5.x script traps: other skills link here instead of repeating them. "checked" = reproduced in headless 5.3.1. "Notes" = release notes (developer.blender.org/docs/release_notes, 5.0 to 5.3 python_api; 4.x pages) or a single run, not re-run. Render-only changes: `blender-render/references/changes-4x-to-53.md`. Geometry Nodes only: `blender-geometry-nodes/references/changes-5x.md`.
 
 ## Traps that look fine and are not
 
@@ -8,11 +8,11 @@ The single list of 5.x script traps: other skills link here instead of repeating
 - `matrix_world` and bounds stay stale after moving an object until `bpy.context.view_layer.update()`. (checked)
 - `bm.faces[i]` raises "outdated internal index table" until `bm.faces.ensure_lookup_table()`. (checked)
 - `bpy.ops.object.transform_apply` defaults to location, rotation and scale all True. (checked)
-- `img.pixels = [...]` then `colorspace_settings.name = ...` on a generated image reads back 0.0 (blank): set the colour space first. Pixels written in a script reach the EEVEE render only after the image is saved and reloaded (one writer). (checked / Notes)
-- A driven material value reads stale on the original datablock: read `material.evaluated_get(depsgraph)`. (one writer)
+- `img.pixels = [...]` then `colorspace_settings.name = ...` on a generated image reads back 0.0 (blank): set the colour space first. Pixels written in a script reach the EEVEE render only after the image is saved and reloaded (single run). (checked / Notes)
+- A driven material value reads stale on the original datablock: read `material.evaluated_get(depsgraph)`. (single run)
 - `ShaderNodeMix` has two sockets named Factor (`Factor_Float`, `Factor_Vector`, one enabled): look up by identifier. (checked)
-- `bpy.ops.object.modifier_add_node_group(asset_library_type=...)` returns CANCELLED headless ("asset loading unfinished"). Append the group from its .blend instead. (checked by 4 writers)
-- `bpy.ops.wm.read_factory_settings` disables installed extensions: re-enable them after it, and never call it after enabling Rigify (one writer, not re-run). `BLENDER_USER_RESOURCE...` does not redirect extension installs; they go to `%APPDATA%\Blender Foundation\Blender\5.3\extensions\user_default` (one writer).
+- `bpy.ops.object.modifier_add_node_group(asset_library_type=...)` returns CANCELLED headless ("asset loading unfinished"). Append the group from its .blend instead. (checked in 4 separate runs)
+- `bpy.ops.wm.read_factory_settings` disables installed extensions: re-enable them after it, and never call it after enabling Rigify (single run, not re-run). `BLENDER_USER_RESOURCE...` does not redirect extension installs; they go to `%APPDATA%\Blender Foundation\Blender\5.3\extensions\user_default` (single run).
 - Two headless Blenders started together with PowerShell `Start-Job` both hung at startup (cause unknown, once). Start each with `Start-Process` and its own log files (3 ran cleanly), or run one at a time.
 - The first headless EEVEE render crashed once in the NVIDIA Vulkan driver; the re-run worked. Retry once before debugging.
 - `--python-exit-code N` must come before `-P` / `--python-expr`; without it a failing script exits 0. (checked)
@@ -62,7 +62,7 @@ The single list of 5.x script traps: other skills link here instead of repeating
 
 - Python 3.13 (5.1+; 5.3.1 reports 3.13.13). `pip install bpy==5.3.1` needs CPython 3.13 exactly.
 - `gpu.init()` (5.2) before GPU queries with `-b`. New built-ins in 5.3: `OpenEXR`, `opentimelineio` (Notes). `constraints.new(type, name)` takes a `name` (Notes).
-- `cycles.denoising_use_gpu` defaults to False; GPU denoise added 2.6 s to a 1.5 s frame once (checked by a render writer).
+- `cycles.denoising_use_gpu` defaults to False; GPU denoise added 2.6 s to a 1.5 s frame once (checked once in a render test).
 
 ## Migrate an old script
 

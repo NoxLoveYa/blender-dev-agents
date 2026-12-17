@@ -8,7 +8,7 @@
   hidden body regions collapse in `vertex()` by reading the region id from `UV2.x`. Instance uniforms keep meshes and
   materials shared, so 16 players cost no extra materials.
 - The face surface binds the face strip and its skin mask with `tint_1` = skin; expressions swap the face texture.
-- A character look (part id per slot + colours) is a small dictionary (≤ 1 KB) sent once on join; every client
+- A character look (part id per slot + colours) is a small dictionary (<= 1 KB) sent once on join; every client
   sanitises it against the catalogue and falls back to the slot default for unknown ids. Never let a remote look
   crash or allocate per frame.
 - Keep material caches keyed by texture, not just by name (two exports can share a material name with different

@@ -4,8 +4,8 @@
 
 1. Rebuild from code, then render: front, side, 3/4, back (flat texture colours and shaded); front and side wireframes (black on white); head close-ups (front, 3/4, side, back, with and without hat); the face at 128 px tall with nearest downscaling.
 2. Make a **compare sheet** with the references, every figure scaled to the same height (full body) or the same chin-to-crown height (heads). Draw guide lines at the landmarks across all figures (red for the ref, a tick for ours). Add rows for the owner's own reference images whenever they send some.
-3. **List the three biggest differences** in order: silhouette / proportions → density / edge flow → joints / transitions → texture. Fix only those, then re-render. At least 2–3 rounds per step.
-4. **Print numbers measured from the mesh**, not from the picture: tris per object and per material slot, the landmark heights, widths, the target ratios for this step, crossing counts (self, hair × body, prop × body, per shape-key state), clearances.
+3. **List the three biggest differences** in order: silhouette / proportions -> density / edge flow -> joints / transitions -> texture. Fix only those, then re-render. At least 2-3 rounds per step.
+4. **Print numbers measured from the mesh**, not from the picture: tris per object and per material slot, the landmark heights, widths, the target ratios for this step, crossing counts (self, hair x body, prop x body, per shape-key state), clearances.
 5. Save a numbered copy of the work file per step, and commit after each step the owner approves.
 
 ## Sheets that paid off
@@ -17,18 +17,18 @@
 | `body_compare` | ref and ours full body front / side at the same height with landmark lines |
 | `shoulder_compare` | neck to elbow, front / 3/4 / back, with and without hair |
 | `outfit_sheet` | with props, without props, flat-colour "mud check", wires, close-ups of each piece |
-| `pose_sheet` + `joint_closeups` | each test pose × 3 views; shoulder, armpit, elbow, hip / knee, neck, hem / boot |
+| `pose_sheet` + `joint_closeups` | each test pose x 3 views; shoulder, armpit, elbow, hip / knee, neck, hem / boot |
 | `atlas_sheet` | every texture enlarged with nearest filtering, UV layout drawn over it, strips labelled |
 | `face_128` | the face at nameplate size |
 
-## Owner-feedback patterns (what they said → what it meant)
+## Owner-feedback patterns (what they said -> what it meant)
 
 | They said | Measurable fix |
 |---|---|
-| "head shape is wrong", "alien" | lower face too long (L/W 0.74 → 0.60), wedge side profile, skull too small behind |
+| "head shape is wrong", "alien" | lower face too long (L/W 0.74 -> 0.60), wedge side profile, skull too small behind |
 | "face looks rough" | eyes about half size and too high, mouth too low, hexagonal jaw outline |
-| "chin too wide", "no visible neck" | chin width 0.47 W → 0.32 W; chin-to-collar 1.5 cm → 5.5 cm |
-| "chin at the height of the neck–head joint" (side sketch) | nape joint lowered to chin height (Δ ≤ 1 cm) |
+| "chin too wide", "no visible neck" | chin width 0.47 W -> 0.32 W; chin-to-collar 1.5 cm -> 5.5 cm |
+| "chin at the height of the neck-head joint" (side sketch) | nape joint lowered to chin height (delta <= 1 cm) |
 | "hair flat / strands look weird" | replace cards with a shaped shell of broad clumps |
 | "hair should be full, not like a sheet" | thick rounded clumps with depth, layered over an inner mass, full back and sides |
 | "the rod doesn't sit in the hand" | rod orientation from the hand socket bone, gameplay motion as an offset; grip centre at the socket |
@@ -39,4 +39,4 @@ When the owner sends an image, save it under `refs/owner_note_<topic>.png` and p
 
 ## Known limits to report, not hide
 
-Plain linear skinning cannot clear hair through raised arms (about 150°) or a full head turn against a backpack; the fixes are spring bones on the hair or corrective shape keys. Report crossing counts per pose and let the owner decide.
+Plain linear skinning cannot clear hair through raised arms (about 150 deg) or a full head turn against a backpack; the fixes are spring bones on the hair or corrective shape keys. Report crossing counts per pose and let the owner decide.

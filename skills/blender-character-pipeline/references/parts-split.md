@@ -4,7 +4,7 @@ The build side of `lowpoly-character/references/modular-parts.md`.
 
 ## Pipeline
 
-`rebuild_all()` → `build_rig()` → owner delta table (if any) → `split_parts()` → `export_parts()` → checks. Keep it a
+`rebuild_all()` -> `build_rig()` -> owner delta table (if any) -> `split_parts()` -> `export_parts()` -> checks. Keep it a
 script step (`parts_split.py`) so two full reruns give byte-identical glbs, textures, thumbs and reference JSON (the
 .blend itself differs between runs; ignore it). Save the parts work file separately (`<char>_parts.blend`); never edit
 the owner's working file, and keep the original single-mesh export (`mira.glb`) exporting unchanged until the game
@@ -16,7 +16,7 @@ switches to the parts.
    second UV map (`regions`, exports as `TEXCOORD_1`), splitting vertices at region borders; simplify always-covered
    faces; move covered vertices inward where a garment needs clearance.
 2. **Garments:** separate the clothing faces per slot (top, bottoms, shoes; layered pieces like a vest stay their own
-   mesh inside the slot glb); push out to ≥ 3 mm clearance and extend borders to ≥ 15 mm overlap; copy weights from the
+   mesh inside the slot glb); push out to >= 3 mm clearance and extend borders to >= 15 mm overlap; copy weights from the
    body (Data Transfer, nearest face interpolated), normalise, limit to 4.
 3. **Colour:** repaint each part's albedo as a shade map with a per-channel neutral (the largest no-clip value for that channel's default paint, recorded in the reference JSON and the catalogue) in masked areas from the same
    strokes as before (layered painter), and paint the R/G/B mask; masks for the face strip, the scalp channel on the
@@ -28,9 +28,9 @@ switches to the parts.
 
 ## Checks (headless engine check, e.g. `check_parts_glb.gd`)
 
-Same bones in the same order with rests within 0.1 mm; bind = rest; ≤ 4 normalised weights, none on sockets; tris and
+Same bones in the same order with rests within 0.1 mm; bind = rest; <= 4 normalised weights, none on sockets; tris and
 materials equal the reference (a gap to the style's target range is reported, not a failure); body UV2 present with every value `k + 0.5` and all region ids used;
-UV2 absent on garments; hair keys present; masks same size as albedo, only 0 / 255, one channel per texel; default-colour texels decode to the channel's neutral ± 1 level, zero clipped texels, catalogue neutral = reference value; every catalogue `ready` row's files exist and load.
+UV2 absent on garments; hair keys present; masks same size as albedo, only 0 / 255, one channel per texel; default-colour texels decode to the channel's neutral +/- 1 level, zero clipped texels, catalogue neutral = reference value; every catalogue `ready` row's files exist and load.
 
 ## Review renders
 

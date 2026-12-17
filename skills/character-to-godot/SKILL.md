@@ -5,7 +5,7 @@ metadata:
   blender-dev-agents: true
 ---
 
-# Character → Godot 4
+# Character -> Godot 4
 
 ## Files
 
@@ -13,7 +13,7 @@ metadata:
 
 ## Orientation and scale
 
-Blender −Y front, Z up → glTF Y up, **+Z front** = Godot's `Vector3.MODEL_FRONT`. Use `look_at(target, Vector3.UP, true)` to face a target with a model that fronts +Z. Feet at y = 0; height as the capsule (1.6 m). The whole skinned set is taller than the body when the hair rises above the skull with the tuck key at 0; check the body mesh alone.
+Blender -Y front, Z up -> glTF Y up, **+Z front** = Godot's `Vector3.MODEL_FRONT`. Use `look_at(target, Vector3.UP, true)` to face a target with a model that fronts +Z. Feet at y = 0; height as the capsule (1.6 m). The whole skinned set is taller than the body when the hair rises above the skull with the tuck key at 0; check the body mesh alone.
 
 ## Verify headless, never against the open editor
 
@@ -29,9 +29,9 @@ var root := doc.generate_scene(state)
 Run `godot --headless --path <project> -s res://<path>/check_<char>_glb.gd` (a `-s` script loads even from a `.gdignore`d folder), queued on the machine's job queue, with a time cap. Print PASS / FAIL lines and `quit(1 if fails > 0 else 0)`. Check:
 
 - loads with error 0; one Skeleton3D; every expected bone by name; parents match Blender;
-- global rest heads and axes = Blender values converted to Y-up (x, z, −y) within 1 mm (read them from the exporter's reference JSON);
+- global rest heads and axes = Blender values converted to Y-up (x, z, -y) within 1 mm (read them from the exporter's reference JSON);
 - socket bones present and placed; each prop on its socket with its mount lands where Blender has it (8 bound corners);
-- each MeshInstance3D skinned, rest = bind pose, ≤ 4 weights normalised, tris per mesh = Blender;
+- each MeshInstance3D skinned, rest = bind pose, <= 4 weights normalised, tris per mesh = Blender;
 - material names and albedo texture sizes; `texture_filter` (runtime glTF loads give NEAREST_WITH_MIPMAPS from the sampler);
 - blend shapes present with data (vertices that move, max offset) and default weight;
 - animations present, each pose's bone heads = Blender within 2 mm;
@@ -41,7 +41,7 @@ The editor imports new `.glb` files when its window regains focus. Its first imp
 
 ## Socket mounts (BoneAttachment3D child `rotation_degrees`, Godot YXZ)
 
-Measure them in Godot, not from Blender Euler numbers: Blender's `to_euler("YXZ")` is Rz·Rx·Ry while Godot's YXZ is Ry·Rx·Rz, so the same letters give different angles. Mira's: HatSocket (0, 0, 0); FaceSocket (−90, 180, 0); BackSocket (90, 0, 0); RodSocket (0, 0, 0); NameplateAnchor (0, 0, 0).
+Measure them in Godot, not from Blender Euler numbers: Blender's `to_euler("YXZ")` is Rz*Rx*Ry while Godot's YXZ is Ry*Rx*Rz, so the same letters give different angles. Mira's: HatSocket (0, 0, 0); FaceSocket (-90, 180, 0); BackSocket (90, 0, 0); RodSocket (0, 0, 0); NameplateAnchor (0, 0, 0).
 
 ## Import and materials
 

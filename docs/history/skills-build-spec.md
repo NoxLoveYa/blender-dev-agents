@@ -1,7 +1,8 @@
 # Skill taxonomy (build spec)
 
-Part of [DESIGN.md](DESIGN.md). Once the skills are written, their SKILL.md files are the truth and this file moves to
-`docs/history/`.
+History: the spec the skills were written from. The skills are written; their SKILL.md files are the truth and this file
+is kept only as a record. Current design: [DESIGN.md](../DESIGN.md). The `research/` notes it cites are local and not
+published.
 
 ## Common shape
 
@@ -11,7 +12,7 @@ Every new SKILL.md (under about 5 KB):
 - `# Title`, one line of scope and where neighbouring topics live.
 - `## Rules`: 5 to 10 rules with numbers, the ones that cost a redo when broken.
 - `## Routing`: task -> `references/<file>.md`. The stubs list the planned files with what each holds; a file is
-  written by the skill's writing brief.
+  written by the skill's author.
 - `## Teach`: the three concepts to explain first, one line each.
 - `## Do`: the build and check steps through the MCP or headless.
 - `## Learn more`: the one to three best videos or courses (title, creator, URL, level); every URL is in `SOURCES.md`.
@@ -42,7 +43,7 @@ What each art style means in Blender, for every object type. One definition per 
 - References (written): `styles-retro-flat` and `styles-cel-painted-real` (the full definition per style id, added; the
   SKILL.md table is a summary), `character`, `prop`, `building`, `vegetation`, `rock`, `terrain`, `water`, `sky` (one
   matrix each, 17 rows); `defaults` (cross-style Blender defaults); `mistakes` (what breaks each style).
-- Research: R1 Parts 1 to 4; R2 §3; R3 §3; R4 §3; R5 §3; R8 §1 (water, styles) and §4.
+- Research: R1 Parts 1 to 4; R2 sec. 3; R3 sec. 3; R4 sec. 3; R5 sec. 3; R8 sec. 1 (water, styles) and sec. 4.
 
 ## Style families
 
@@ -53,7 +54,7 @@ Retro console looks in Blender 5.3: PS1 (PSX), N64, PS2, Dreamcast / GameCube an
 - SKILL.md: shared rules; era table; render presets and textures pointers. Characters route to `lowpoly-character`.
 - References (written): `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`, `render-presets`, `psx-effects` (split from
   `render-presets`: vertex-snap and affine Geometry Nodes script), `textures`.
-- Research: R2; R1 §1 to 4 and 6; R7 §1 (Pixel / PSX preset).
+- Research: R2; R1 sec. 1 to 4 and 6; R7 sec. 1 (Pixel / PSX preset).
 
 ### `blender-style-lowpoly`
 
@@ -61,7 +62,7 @@ Modern flat low-poly, voxel and pixel-art 3D looks: faceted flat shading, palett
 
 - References (written): `lowpoly-flat`, `palette-texturing`, `voxel`, `pixel-3d`, `hd-2d` (split from `pixel-3d`),
   `render-presets`.
-- Research: R1 §5, 11, 15; R2 (flat low-poly rows). Voxel import and remesh steps came from web sources and Blender 5.3 tests.
+- Research: R1 sec. 5, 11, 15; R2 (flat low-poly rows). Voxel import and remesh steps came from web sources and Blender 5.3 tests.
 
 ### `blender-style-toon`
 
@@ -69,7 +70,7 @@ Anime, toon and NPR looks in Blender 5.3: cel shading (Shader to RGB, colour ram
 
 - References (written, all eight as planned): `cel-shading`, `outlines`, `anime-face`, `anime-hair-eyes`,
   `ghibli-painterly`, `spiderverse`, `environment-npr`, `render-presets`.
-- Research: R3 (all); R1 §7, 8, 10, 16; R7 §1 (Toon / NPR preset); transcripts (GG Xrd GDC talk, 5.3 light-node
+- Research: R3 (all); R1 sec. 7, 8, 10, 16; R7 sec. 1 (Toon / NPR preset); transcripts (GG Xrd GDC talk, 5.3 light-node
   videos, face and normal videos); node chains built and rendered in headless 5.3.1.
 
 ### `blender-style-stylized`
@@ -77,7 +78,7 @@ Anime, toon and NPR looks in Blender 5.3: cel shading (Shader to RGB, colour ram
 Stylized 3D looks: hand-painted (WoW, Sea of Thieves or League of Legends-like: painted diffuse with light baked in, chunky shapes), Pixar or DreamWorks-like cartoon (shape language, exaggerated sculpted forms, stylized PBR) and claymation (clay surface, fingerprints, stop-motion timing). Use when the owner asks for stylized, hand-painted, cartoon, Pixar-like or clay looks.
 
 - References (written, all five as planned): `handpainted`, `cartoon-3d`, `clay`, `shape-language`, `render-presets`.
-- Research: R1 §8, 9, 12; R3 §3.4, 3.5; Blender Studio sculpting blog; WoW texturing devlog. Clay has no
+- Research: R1 sec. 8, 9, 12; R3 sec. 3.4, 3.5; Blender Studio sculpting blog; WoW texturing devlog. Clay has no
   authoritative source: the recipe was built and rendered headless and is marked as starting values.
 
 ### `blender-style-realistic`
@@ -87,7 +88,7 @@ Realistic and photoreal work in Blender 5.3: realistic game assets (AAA-style PB
 - References (written): `pbr-game-assets`, `photoreal-scenes`, `character-sculpt`, `retopo-bake`, `skin-shading`,
   `hair-curves`, `eyes`, `lookdev`, `render-presets`, `budgets`. `clothing` merged into
   `blender-characters/references/clothing.md`.
-- Research: R4; R1 §13, 14 (unverified); R7 §1 (Cycles final).
+- Research: R4; R1 sec. 13, 14 (unverified); R7 sec. 1 (Cycles final).
 
 ## Object skills
 
@@ -97,7 +98,7 @@ Characters and creatures in any style: proportions and heads-tall per style, blo
 
 - References (written): `proportions`, `blockout-base-mesh`, `head-face`, `hands-feet`, `clothing`, `hair`,
   `eyes-mouth`, `creatures` (`creatures` and `hands-feet` are thin: general practice plus one article).
-- Research: R4 §3; R3 §2.13 to 2.21; R2 §3; `lowpoly-character` (link, not copy). Gap: hands, creatures.
+- Research: R4 sec. 3; R3 sec. 2.13 to 2.21; R2 sec. 3; `lowpoly-character` (link, not copy). Gap: hands, creatures.
 
 ### `blender-props`
 
@@ -122,7 +123,7 @@ Trees, bushes, grass and flowers: the Sapling Tree Gen add-on, geometry-nodes tr
 
 - References (written, all five as planned): `trunks-branches`, `leaves-canopy`, `grass-groundcover`,
   `procedural-trees-gn`, `game-ready`.
-- Research: R5; R3 §2.17, 2.18, 3.7; R1 matrix (vegetation column); transcripts 3F5qaLC8TRY, 6hyztL8btlY. Gap filled
+- Research: R5; R3 sec. 2.17, 2.18, 3.7; R1 matrix (vegetation column); transcripts 3F5qaLC8TRY, 6hyztL8btlY. Gap filled
   by headless tests (Sapling 1.3.0, GN tree, Scatter on Surface, glTF export). Status: written, verified in 5.3.1.
 
 ### `blender-terrain`
@@ -131,7 +132,7 @@ Terrain in Blender 5.3: A.N.T. Landscape, geometry-nodes terrain and erosion app
 
 - References (written, all seven as planned): `ant-landscape`, `gn-terrain-erosion`, `displacement-heightmaps`,
   `sculpted`, `external-generators`, `texturing`, `game-export`.
-- Research: R8 §1; Roblox, Unity, Unreal, Gaea, World Machine and Terrain3D docs fetched for the gaps. Status:
+- Research: R8 sec. 1; Roblox, Unity, Unreal, Gaea, World Machine and Terrain3D docs fetched for the gaps. Status:
   written, verified in 5.3.1 (engine imports not run).
 
 ### `blender-environment`
@@ -139,7 +140,7 @@ Terrain in Blender 5.3: A.N.T. Landscape, geometry-nodes terrain and erosion app
 Rocks, cliffs, water and sky, and dressing a scene: rock and cliff modelling (sculpt, displace, remesh, decimate), rivers, lakes and ocean (Ocean modifier, stylized water), sky (Sky Texture, HDRI world, volumetric clouds), fog and atmosphere, scatter and set dressing, and composing an environment shot. Use for natural environment pieces other than terrain and plants, and for assembling a whole scene.
 
 - References (written): `rocks-cliffs`, `water`, `sky-atmosphere`, `set-dressing`, `environment-shots`.
-- Research: R8 §1 (water) and §4; R5 (rocks); R1 matrix (rock, water, sky rows); web sources for clouds and toon
+- Research: R8 sec. 1 (water) and sec. 4; R5 (rocks); R1 matrix (rock, water, sky rows); web sources for clouds and toon
   water. Sky Texture 5.3 enums and Ocean modifier verified.
 
 ## Task skills
@@ -150,7 +151,7 @@ Teach Blender 5.3 from zero: interface, editors and workspaces, navigation, sele
 
 - References (written): `ui-and-navigation`, `hotkeys`, `preferences`, `files-and-data`, `version-changes`,
   `donut-course` (added: Blender Guru 5.0 donut as the first course), `learning-paths`, `teaching`.
-- Research: R7 §2; the YouTube sections of every file (learning paths). Hotkeys come from the 5.3.1 default keymap
+- Research: R7 sec. 2; the YouTube sections of every file (learning paths). Hotkeys come from the 5.3.1 default keymap
   read headless; menu paths from the 5.3 UI scripts.
 
 ### `blender-modeling`
@@ -159,7 +160,7 @@ Polygon modelling, sculpting and topology in Blender 5.3: edit-mode tools, the m
 
 - References (written): `workflows` (added), `edit-tools`, `modifiers`, `topology`, `shading-and-normals`,
   `sculpting`, `retopology`, `mesh-checks`.
-- Research: R6 §3; R4 §3; R5 §3, 4; operator and modifier facts verified headless in 5.3.1.
+- Research: R6 sec. 3; R4 sec. 3; R5 sec. 3, 4; operator and modifier facts verified headless in 5.3.1.
 
 ### `blender-uv-texturing`
 
@@ -167,7 +168,7 @@ UVs, materials and textures in Blender 5.3: seams and unwrap methods, packing an
 
 - References (written): `uv-unwrap`, `packing-texel-density`, `shader-nodes-pbr`, `procedural-materials`,
   `texture-painting`, `baking`, `trims-atlases-vertex-colour`, `pixel-textures` (added), `external-painters`.
-- Research: R6 §3 and digest 11; R5; R4; R7 §3; R2 §4. Unwrap, pack, bake and node facts verified headless in 5.3.1.
+- Research: R6 sec. 3 and digest 11; R5; R4; R7 sec. 3; R2 sec. 4. Unwrap, pack, bake and node facts verified headless in 5.3.1.
 
 ### `blender-rigging`
 
@@ -176,7 +177,7 @@ Rigging in Blender 5.3: armatures and bone roles, deform versus control bones, R
 - References (written): `armature-basics`, `rigify`, `constraints-ik`, `weights`, `shape-keys-drivers`,
   `deform-rig-method` (new: CGDive control rig to deform-only game rig, as code), `game-rig-checklist` (with the
   `check_rig` script), `rig-routes`; links `blender-character-pipeline/references/rig-as-code.md`.
-- Research: R6 §1 to 3 (digests 1 to 5, 12, 13; game-ready rig checklist). Status: written, verified in 5.3.1.
+- Research: R6 sec. 1 to 3 (digests 1 to 5, 12, 13; game-ready rig checklist). Status: written, verified in 5.3.1.
 
 ### `blender-animation`
 
@@ -187,8 +188,8 @@ Animation in Blender 5.3: keyframes, the Graph Editor, actions with slots, the N
   (blocking to splining, motion paths, 12 principles, IK/FK snap, lip sync), `props-on-characters` (Child Of without a
   pop, two-handed props, sockets), `animation-per-style` (anime on twos, PS1 and PS2, cartoon, in-place clips),
   `motion-libraries` (clips and licences) and `motion-tools` (video mocap, Cascadeur, pose references).
-- Research: R6 digests 6 to 10 and the walk-cycle checklist; R7 §2 (actions with slots); `research/animation-camera-props-physics.md`
-  §1 to 3, 6 and 8. Gap: NLA, mocap (filled by headless tests and web search; see the files). Status: written,
+- Research: R6 digests 6 to 10 and the walk-cycle checklist; R7 sec. 2 (actions with slots); `research/animation-camera-props-physics.md`
+  sec. 1 to 3, 6 and 8. Gap: NLA, mocap (filled by headless tests and web search; see the files). Status: written,
   verified in 5.3.1 (camera, Child Of, IK/FK, motion paths, Stepped, glTF camera and prop checks).
 
 ### `blender-simulation`
@@ -198,7 +199,7 @@ Secondary motion and physics in Blender 5.3 for characters and scenes: spring an
 - References (written): `spring-bones`, `cloth-softbody-hair`, `rigid-body`, `bake-for-export`,
   `interactive-procedural`, `engine-side`; links `blender-geometry-nodes/references/zones-and-sim.md` (zones),
   `blender-animation` and `blender-rigging` (no copy).
-- Research: `research/animation-camera-props-physics.md` §4, 5 and 9.7; Godot, Unreal, Unity and VRM pages read for
+- Research: `research/animation-camera-props-physics.md` sec. 4, 5 and 9.7; Godot, Unreal, Unity and VRM pages read for
   the engine side. Status: written, verified in 5.3.1 (spring baker, Wiggle Bones, cloth, soft body, rigid body,
   Alembic, VAT, glTF export); engine behaviour read from docs, not run.
 
@@ -208,7 +209,7 @@ Rendering in Blender 5.3: Eevee, Cycles and Workbench settings with preview and 
 
 - References (written): `eevee`, `cycles`, `workbench-and-review`, `colour-management`, `lighting`, `camera`,
   `compositor`, `presets`, `output-and-batch`, plus `changes-4x-to-53` (new: 4.2 to 5.3 render and API breakers).
-- Research: R7 §1, 2; R8 §4 (HDRI chain); every `(?)` path of R7 re-checked in 5.3.1 (several were wrong: Eevee
+- Research: R7 sec. 1, 2; R8 sec. 4 (HDRI chain); every `(?)` path of R7 re-checked in 5.3.1 (several were wrong: Eevee
   `ray_tracing_method` sits on `scene.eevee`, `cycles.use_auto_tile` still exists, Sky `NISHITA` is gone). Status:
   written, verified in 5.3.1.
 
@@ -218,7 +219,7 @@ Geometry nodes in Blender 5.3: fields and attributes, instancing and Realize Ins
 
 - References: `fundamentals`, `scatter`, `curves`, `recipes`, `zones-and-sim`, `bake-and-export`, `node-assets`, plus
   `script-api` (build and evaluate trees by script, 5.2 modifier-input API) and `changes-5x` (4.x to 5.3 traps).
-- Research: R5; R8 §1 (geometry-nodes terrain); R3 §2.18; 5.0 to 5.3 release notes; transcript 3F5qaLC8TRY. Status:
+- Research: R5; R8 sec. 1 (geometry-nodes terrain); R3 sec. 2.18; 5.0 to 5.3 release notes; transcript 3F5qaLC8TRY. Status:
   written, node ids, recipes and counts verified in 5.3.1 headless.
 
 ### `blender-scripting`
@@ -227,7 +228,7 @@ Driving Blender from an agent: the Blender MCP in Code Mode (tools.blender execu
 
 - References (written): `mcp`, `headless`, `bpy-patterns`, `builder-scripts`, `measure-and-check`, `safety`,
   `api-changes`.
-- Research: R7 §2, 4, 5; `blender-character-pipeline/references/scene-and-mcp.md` (link); the MCP tool signatures
+- Research: R7 sec. 2, 4, 5; `blender-character-pipeline/references/scene-and-mcp.md` (link); the MCP tool signatures
   (catalog search, no call). Status: written, verified in 5.3.1 (MCP behaviour beyond the signatures unverified).
 
 ### `blender-export`
@@ -236,7 +237,7 @@ Export from Blender 5.3 to game engines and the web: glTF 2.0 and FBX settings, 
 
 - References (written): `gltf`, `fbx`, `godot`, `roblox`, `unity`, `unreal`, `web`, `lods-collision`, `verify`, plus
   `render-vs-game` (render asset vs game asset: differences table and the 15-step conversion checklist).
-- Research: R7 §3; R6 digests 1 to 5; R8 §1 (terrain export); `research/animation-camera-props-physics.md` §9; the 2
+- Research: R7 sec. 3; R6 digests 1 to 5; R8 sec. 1 (terrain export); `research/animation-camera-props-physics.md` sec. 9; the 2
   character-to skills (link). Gap: Unreal, web
   (filled from Epic and Unity docs and exporter tests; engine-side claims marked). Status: written, verified in 5.3.1.
 
@@ -247,7 +248,7 @@ Which Blender add-ons and extensions to use per task, free and paid, with Blende
 - References: `catalogue` split in three by task: `catalogue-modelling-uv`, `catalogue-world-assets`,
   `catalogue-rig-texture-pipeline` (name, cost, 5.x status with date, built-in alternative, link), and `install`
   (GUI, CLI, bpy, compatibility check, permissions).
-- Research: R8 §2; extensions index and Superhive product pages read 2026-12-17. Status: written; platform versions and
+- Research: R8 sec. 2; extensions index and Superhive product pages read 2026-12-17. Status: written; platform versions and
   the CLI verified in 5.3.1.
 
 ### `blender-asset-libraries`
@@ -255,7 +256,7 @@ Which Blender add-ons and extensions to use per task, free and paid, with Blende
 Asset sources for Blender work and their licences: HDRIs, textures and models (Poly Haven, ambientCG, Sketchfab CC, Poly Pizza, Kenney, Quaternius, BlenderKit, Blender Studio and others), what each licence allows, credits, the Asset Browser setup, the MCP's search_assets, import_asset and generate_3d, sizing imported models, and HDRI lighting setups per style (realistic, toon, low-poly). Use before downloading, importing or generating any asset, and when lighting a scene with an HDRI.
 
 - References: `libraries`, `licences-and-credits`, `asset-browser`, `hdri-lighting`, `mcp-assets` (all written).
-- Research: R8 §3, 4; licence pages and the Poly Haven API read 2026-12-17. Status: written; HDRI orientation, sky-hiding
+- Research: R8 sec. 3, 4; licence pages and the Poly Haven API read 2026-12-17. Status: written; HDRI orientation, sky-hiding
   methods, Asset Browser scripting and import fitting verified in 5.3.1 (the MCP itself was not called).
 
 ## Existing skills (done, copied in full)

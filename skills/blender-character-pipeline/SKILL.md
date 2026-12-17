@@ -12,7 +12,7 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 ## Rules
 
 1. **Builder scripts own the meshes.** Numbers live in named tables at the top (rings, offsets, palette hexes); every rebuild replaces the objects. Never hand-edit a generated mesh, or the next rebuild erases it.
-2. **Pipeline order:** `build(body+head)` → `build_hair()` → `build_props()` (pack, settle hair, hat, settle again) → `uv_paint()` → `build_rig()`. One entry point (`rebuild_all()`, `rebuild_rigged()`) runs it. Rig and weights are code too, because a rebuild drops weights.
+2. **Pipeline order:** `build(body+head)` -> `build_hair()` -> `build_props()` (pack, settle hair, hat, settle again) -> `uv_paint()` -> `build_rig()`. One entry point (`rebuild_all()`, `rebuild_rigged()`) runs it. Rig and weights are code too, because a rebuild drops weights.
 3. **Deterministic:** sort faces, fix seeds, no time stamps in data; two rebuilds give identical mesh hashes and PNG bytes. Check it each step.
 4. **Check numbers every round:** tris per object and slot, crossing counts (self, between objects, per shape-key state, per pose), landmark measurements. A visual check alone misses hidden crossings and drift.
 5. **Study refs never enter the work file.** Measure reference models in a headless Blender run or a separate `study.blend`.

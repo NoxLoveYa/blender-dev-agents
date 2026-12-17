@@ -1,7 +1,7 @@
 # blender-dev-agents
 
-An OpenCode / OpenChamber agent and skills for Blender 5.3. Pick `blender` in the agent list and ask in French or
-English. Ask a question and it teaches: the idea, why it works, the menu paths and hotkeys, the usual trap, a small
+An OpenCode / OpenChamber agent and skills for Blender 5.3. Pick `blender` in the agent list and ask in your own
+language. Ask a question and it teaches: the idea, why it works, the menu paths and hotkeys, the usual trap, a small
 exercise and the best course for the topic. Give it an order and it builds: in your open Blender through the Blender
 MCP, or in a headless Blender for batch work, renders and exports, and it checks every step with a look and with
 numbers. Any style: low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel.

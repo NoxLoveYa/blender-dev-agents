@@ -113,7 +113,7 @@ needs it (ikamu64, WUSHIN; recommendation, it drifts toward a modern stylised lo
 ## Sources
 
 Game numbers: polycount thread, Froyok SotC breakdown, Team Ico making-of PDF, Copetti. Workflow: phatboislumped and
-Thomas Potter PS2 character videos (descriptions, chapters). Creator material (`research/ps2-retro-transcript-digests.md`):
+Thomas Potter PS2 character videos (descriptions, chapters). Creator material:
 - *How To Make PS2 Graphics*, WUSHIN, https://www.youtube.com/watch?v=L5K6BovdOsc
 - *Okay, Fine... I'll Fix Your Furry Models* (KH / FFX look), https://www.youtube.com/watch?v=jQfVoXErHa0
 - *How I Learned to Create Retro Game Characters*, KeyframeChef, https://www.youtube.com/watch?v=1FteWqBSg4c

@@ -15,8 +15,8 @@ def add_light(kind, energy, loc, rot=(0, 0, 0), **props):
     return o
 ```
 
-- **API trap:** `lights.new()` sets `energy = 10` for every type. A Sun at 10 W/m² is blown out (the UI default is 1). Always set energy.
-- Units: Sun in W/m² (start 3), Point / Spot / Area in watts (area 500 W at 6 m is a good key).
+- **API trap:** `lights.new()` sets `energy = 10` for every type. A Sun at 10 W/m^2 is blown out (the UI default is 1). Always set energy.
+- Units: Sun in W/m^2 (start 3), Point / Spot / Area in watts (area 500 W at 6 m is a good key).
 - Softness: Point and Spot `shadow_soft_size` (radius, m); Sun `angle` (rad, real sun 0.53 deg = 0.0093); Area `size` / `size_y`. Bigger = softer shadows.
 - Area: `shape` = `SQUARE RECTANGLE DISK ELLIPSE`, `size`, `size_y`, `spread` (rad, 180 deg = wide). Spot: `spot_size` (rad), `spot_blend` (0.3 soft edge).
 - Per light: `use_shadow`, `exposure` (stops), `normalize`, `color`, `use_custom_distance` + `cutoff_distance` (Eevee only reads far lights up to it). Cycles-only: `light.cycles.max_bounces`, `is_portal`, `is_caustics_light`, `use_multiple_importance_sampling`.

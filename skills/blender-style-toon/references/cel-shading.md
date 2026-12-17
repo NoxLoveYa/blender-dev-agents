@@ -1,6 +1,6 @@
 # Cel shading in Eevee: two routes
 
-Verified in Blender 5.3.1 headless (scripts in the session temp folder, `t3.py`, `t10.py`, `t12.py`). Eevee only: in Cycles the Shader to RGB chain renders flat colour, the light nodes render black, only Toon BSDF (Cycles, `ShaderNodeBsdfToon`, inputs Color, Size, Smooth, component DIFFUSE or GLOSSY) gives bands.
+Verified in Blender 5.3.1 headless. Eevee only: in Cycles the Shader to RGB chain renders flat colour, the light nodes render black, only Toon BSDF (Cycles, `ShaderNodeBsdfToon`, inputs Color, Size, Smooth, component DIFFUSE or GLOSSY) gives bands.
 
 ## Route A: Shader to RGB (classic)
 

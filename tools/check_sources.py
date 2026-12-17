@@ -21,7 +21,7 @@ def clean(url):
     url = url.rstrip('.,;:!?*_\\')
     if url.count('(') < url.count(')'):
         url = re.sub(r'[)\]}]+$', '', url)
-    return url.rstrip('…')
+    return url.rstrip('\u2026')
 
 
 def norm(url):

@@ -15,7 +15,7 @@ Numbers are recommended ranges from the style research and polycount guides (man
 | Realistic game (PBR) | 5 to 20k, normal-mapped metal | 10 to 50k | 100k+ hero |
 | Photoreal / film | high-poly, PBR | scanned or sculpted | high-poly |
 
-General guides for a modern game: small props (bottles, small furniture) 100 to 1,000; medium (sofas, sculptures) 1,000 to 5,000; architecture and large objects 5,000 to 50,000; hero vehicle 15 to 30k (forum). Curved shapes need about double the count of a boxy design. Budget the scene, not each asset: aim under about 100,000 viewed triangles per frame, and remember draw calls and overdraw often cost more than triangles. (Sources in `research/assets-trees-hardsurface.md` §3; vendor figures differ widely.)
+General guides for a modern game: small props (bottles, small furniture) 100 to 1,000; medium (sofas, sculptures) 1,000 to 5,000; architecture and large objects 5,000 to 50,000; hero vehicle 15 to 30k (forum). Curved shapes need about double the count of a boxy design. Budget the scene, not each asset: aim under about 100,000 viewed triangles per frame, and remember draw calls and overdraw often cost more than triangles. Vendor figures differ widely.
 
 Texture density: about 512 px per metre for general props and environment, 1,024 px per metre for hero and close-up (secondary quotes; consistency matters more than the exact number). Size = density x object length: a 2 m prop at 512 px/m needs 1,024 px.
 

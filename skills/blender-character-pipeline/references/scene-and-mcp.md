@@ -13,7 +13,7 @@
 
 - Save the working file first (`<pack>/blender/<char>.blend`), so `//..` resolves to the pack folder.
 - Reference image planes in a `REFS` collection (image empties, alpha about 0.55, scaled from measured pixel boxes so the figure is the target height); blockout guides in a `GUIDE` collection, wire / in-front display, `hide_select`, `hide_render`, never reused as mesh data.
-- Metric units, scale 1.0, faces −Y, feet at Z = 0.
+- Metric units, scale 1.0, faces -Y, feet at Z = 0.
 
 ## Review renders
 

@@ -7,7 +7,7 @@ metadata:
 
 # Blender hub (router)
 
-Routes only (French or English). Load skills by ID, four at most at a time, `references/` files only when needed.
+Routes only. Load skills by ID, four at most at a time, `references/` files only when needed.
 
 ## Target: render or game (ask when unclear)
 
@@ -27,12 +27,12 @@ skills; `blender-scripting` before any build; `blender-export` last (game only).
 
 | Words | id | Family |
 |---|---|---|
-| PS1, PSX, Silent Hill, Crash, FF7, "rétro 90s" | psx | `blender-style-retro` |
+| PS1, PSX, Silent Hill, Crash, FF7, "retro 90s" | psx | `blender-style-retro` |
 | N64, Mario 64, Ocarina | n64 | retro |
 | PS2, MGS3, Shadow of the Colossus | ps2 | retro: `blender-style-retro/references/ps2.md` |
 | Dreamcast, GameCube, Jet Set Radio | dc-gc | retro |
 | Mega Man Legends, anime low poly | lowpoly-anime | retro |
-| "rétro" alone | ask: psx, n64 or ps2? | retro |
+| "retro" alone | ask: psx, n64 or ps2? | retro |
 | low poly, Kenney, Synty, flat shaded | lowpoly | `blender-style-lowpoly` |
 | voxel, Minecraft, blocky | voxel | lowpoly |
 | pixel art 3D, HD-2D, Octopath | pixel-3d | lowpoly: `blender-style-lowpoly/references/pixel-3d.md`, `hd-2d.md` |
@@ -41,25 +41,26 @@ skills; `blender-scripting` before any build; `blender-export` last (game only).
 | Ghibli, Ni no Kuni, painterly | ghibli | toon |
 | Spider-Verse, halftone, 2D look | spiderverse | toon |
 | hand-painted, WoW, Sea of Thieves | handpainted | `blender-style-stylized` |
-| Pixar, cartoon, stylisé | cartoon | stylized |
-| clay, claymation, pâte à modeler | clay | stylized |
-| réaliste, realistic, AAA, PBR | realistic-game | `blender-style-realistic` |
-| photoreal, photoréaliste, archviz | photoreal | realistic |
+| Pixar, cartoon, stylized | cartoon | stylized |
+| clay, claymation | clay | stylized |
+| realistic, AAA, PBR | realistic-game | `blender-style-realistic` |
+| photoreal, archviz | photoreal | realistic |
 
 ## Object words -> object skill (+ matrix `blender-style-lexicon/references/<id>.md`)
 
 | Words | id | Skill |
 |---|---|---|
-| personnage, character, NPC, creature, clothing | character | `blender-characters` |
-| arme, sword, crate, meuble, voiture, vehicle | prop | `blender-props` |
-| maison, house, castle, dungeon, interior | building | `blender-architecture` |
-| arbre, tree, bush, grass, herbe, flower | vegetation | `blender-vegetation` |
-| rocher, rock, cliff, falaise | rock | `blender-environment` |
-| montagne, island, canyon, landscape, sol | terrain | `blender-terrain` |
-| rivière, lake, ocean, eau, water | water | `blender-environment` |
-| ciel, sky, cloud, fog, HDRI | sky | `blender-environment`, `blender-asset-libraries` |
+| character, NPC, creature, clothing | character | `blender-characters` |
+| weapon, sword, crate, furniture, car, vehicle | prop | `blender-props` |
+| house, castle, dungeon, interior | building | `blender-architecture` |
+| tree, bush, grass, flower | vegetation | `blender-vegetation` |
+| rock, cliff | rock | `blender-environment` |
+| mountain, island, canyon, landscape, ground | terrain | `blender-terrain` |
+| river, lake, ocean, water | water | `blender-environment` |
+| sky, cloud, fog, HDRI | sky | `blender-environment`, `blender-asset-libraries` |
 
 Whole scene: `blender-environment`.
+
 ## Task words -> skill
 
 | Task | Skill |
@@ -82,7 +83,7 @@ Engines (Godot, Roblox, Unity, Unreal, web): `blender-export`. A project's own a
 contracts. A PS1 / Y2K-anime low-poly character: `lowpoly-character`, `blender-character-pipeline`, then
 `character-to-godot` or `character-to-roblox`; they win over the general skills.
 
-Example, "un arbre PS1 pour Godot": game, psx, vegetation -> lexicon, `blender-style-retro`, `blender-vegetation`,
+Example, "a PS1 tree for Godot": game, psx, vegetation -> lexicon, `blender-style-retro`, `blender-vegetation`,
 `blender-scripting`, `blender-export`.
 
 Sources: `SOURCES.md`. Transcripts: `~/.config/opencode/blender-transcripts/` (`index.md`).

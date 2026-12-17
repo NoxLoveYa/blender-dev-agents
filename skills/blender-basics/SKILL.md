@@ -33,7 +33,7 @@ Teaching, interface and file habits for Blender 5.3. Technique lives in `blender
 | Files: versions, recover, pack, append and link, overrides, units, headless | `references/files-and-data.md` |
 | What changed 2.8 to 5.3, for old tutorials | `references/version-changes.md` |
 | First course: Blender Guru donut 5.0, parts and what to say at each | `references/donut-course.md` |
-| Course order by level (EN, FR), free references | `references/learning-paths.md` |
+| Course order by level (English and French), free references | `references/learning-paths.md` |
 | How to explain: answer shape, level check, exercises, common mistakes | `references/teaching.md` |
 
 ## Teach
@@ -53,4 +53,4 @@ Teaching, interface and file habits for Blender 5.3. Technique lives in `blender
 
 - Blender Donut Tutorial (2025), Blender Guru, 8 parts, 5.0, free: `https://www.youtube.com/playlist?list=PLjEaoINr3zgGUwGwXlj9kBe7TrVWNjkyv` (beginner)
 - Blender Fundamentals 4.5 LTS, Blender Studio, text and short videos, many lessons free: `https://studio.blender.org/training/blender-fundamentals-45-lts/` (beginner)
-- Les bases de Blender, Bertrand . Tech, 3 h, free, French: `https://www.youtube.com/watch?v=_5Js5pbvFSw` (beginner)
+- "Les bases de Blender" (French-language course), Bertrand . Tech, 3 h, free: `https://www.youtube.com/watch?v=_5Js5pbvFSw` (beginner)

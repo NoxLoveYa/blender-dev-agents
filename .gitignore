@@ -3,7 +3,7 @@
 transcripts/
 __pycache__/
 
-# local notes (owner decides before publishing)
+# local research notes, not published
 research/
 
 # secrets and temp files: never commit

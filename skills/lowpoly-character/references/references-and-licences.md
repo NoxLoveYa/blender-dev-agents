@@ -12,13 +12,13 @@ Measuring (ratios, landmark heights, face-feature boxes, lock counts, edge-flow 
 
 ## Where free study models come from (2026 experience)
 
-- **itch.io:** many "free" models only link out to **Gumroad**, which needs a checkout with an email: not automatable, and do not enter the user's email without asking. Free itch-hosted files can be fetched: game page → `csrf_token` → POST `<page>/download_url` → download page → `data-upload_id` → POST `<page>/file/<id>?source=view_game&as_props=1&after_download_lightbox=true` → JSON `url` (skip `external: true`). Use 40 s timeouts and retries; itch's CDN times out often (504 / 522 / 525).
+- **itch.io:** many "free" models only link out to **Gumroad**, which needs a checkout with an email: not automatable, and do not enter the user's email without asking. Free itch-hosted files can be fetched: game page -> `csrf_token` -> POST `<page>/download_url` -> download page -> `data-upload_id` -> POST `<page>/file/<id>?source=view_game&as_props=1&after_download_lightbox=true` -> JSON `url` (skip `external: true`). Use 40 s timeouts and retries; itch's CDN times out often (504 / 522 / 525).
 - **Sketchfab:** CC-licensed downloads need a logged-in account (the download endpoint returns 401 without one), so the user downloads. The public API (`api.sketchfab.com/v3/models/<uid>`) gives thumbnails and face counts for screening.
 - **Screen before downloading:** pull the preview images and look at them yourself. Agents that cannot see images score candidates from text and get it wrong. Reject: realistic or photo faces, helmet hair, flat-colour faces without painted eyes, fan art (flag it), AI-generated meshes for edge flow (Tripo-style shells have no skull and no real topology, though their proportions and face layouts can still be measured).
 - **Social posts:** `api.fxtwitter.com/<user>/status/<id>` returns a tweet's text and full-size image URLs; `/2/conversation/<id>` returns the replies (filter by the author for their own follow-ups).
 
 ## Licence notes
 
-- "All rights reserved — use in projects with credit, no redistribution": fine to view and measure; never ship or commit the files.
+- "All rights reserved - use in projects with credit, no redistribution": fine to view and measure; never ship or commit the files.
 - CC BY / CC BY 4.0: attribution only if you ship the asset itself; measuring creates no obligation, but keep the page record anyway.
 - Unknown licence or "AI-assisted, no licence": look only.
