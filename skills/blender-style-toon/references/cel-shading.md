@@ -36,6 +36,7 @@ Measured: two hard tones, lit colour follows the light colour. Node idnames and 
 | Shadow Raycast | `ShaderNodeShadowRaycast` | Position, Softness | Color (RGBA) |
 | Light Accumulation | `ShaderNodeLightAccumulation` | Diffuse Light, Diffuse Color, Glossy Light, Glossy Color, Transmission Light, Transmission Color | Shader |
 | Attribute | `ShaderNodeAttribute`, `attribute_type = "LIGHT"` | | Color, Vector, Fac, Alpha |
+| Vector Transform (Light Space) | `ShaderNodeVectorTransform`, `convert_from` / `convert_to` accept `'LIGHT'` besides WORLD, OBJECT, CAMERA | Vector (and a `LightIndex` socket that stayed disabled in a LIGHT to WORLD test) | Vector |
 
 - Direction is a unit vector from the surface **to** the light, in world space (measured).
 - Factor is a smooth N.L-like gradient. To make the band edge independent of light size and distance, use `Vector Math(Dot Product)(Direction, Geometry.Normal) -> Math(Greater Than, 0.3)`, then multiply by Mask for spot cones.
@@ -43,6 +44,9 @@ Measured: two hard tones, lit colour follows the light colour. Node idnames and 
 - Brightness: multiply Light Info.Color by Power if lamp wattage should change brightness; skip it for locked anime colours.
 - Specular or rim: a second Light Evaluation in Glossy mode -> Ramp(Constant) -> Light Accumulation.Glossy Light.
 - Per-light looks: a custom property on a light object, read by Attribute (Light mode) (single source).
+- Vector Transform (Light Space) converts coordinates to or from the local space of the light being evaluated (5.3 release notes). Untested idea: it could replace the hand-built World to Object maths in the SDF face chain (`anime-face.md`), because the light's own axes would be the frame. An 80.lv write-up of a 5.3 anime shader (per-light softness, mixed hard and soft shadows, halftone and brush strokes inside the lighting) shows the route is used in practice: https://80.lv/articles/how-to-build-an-anime-toon-shader-with-blender-5-3-s-lighting-nodes (tutorial summary, not a Blender source).
+- Shader to RGB evaluates connected BSDFs the way a Blended material does and inherits that material's limits; Transparent BSDF works through it and returns the radiance behind the object (5.3 manual, Supported Nodes). Toon BSDF is listed as unsupported in EEVEE (5.1 manual); use ramps or the light nodes.
+- 5.2: lights can be hidden from camera rays in EEVEE with `object.visible_camera` (property verified on objects; the 5.2 notes describe it for lights).
 - **Outside Light Accumulation nothing is lit**: Light Evaluation straight into an Emission renders flat white (measured). 5.3 docs and one video say black; check your build.
 - **No world light**: world-only illumination renders black (measured). Add ambient yourself: Mix(Add) a constant colour into Diffuse Light.
 - Several lights: each light is hard-stepped, then summed (measured two-suns difference against route A). This is the fix for gradients appearing when a second light is added.

@@ -17,7 +17,7 @@ UV = a 2D copy of the mesh surface (U right, V up, 0 to 1 square). Each material
 - Cut a closed shape (cylinder, sphere) with at least one seam, plus caps cut from the tube: a cylinder = one lengthwise seam plus each cap's rim.
 - Seams from existing islands: UV > Seams from Islands (`uv.seams_from_islands`, `mark_seams`, `mark_sharp`).
 - Tools: 5.1 loop and ring select delimiters stop at seams (redo panel); `Ctrl+LMB` shortest path then mark.
-- Fewer seams = less texture distortion hiding but more stretch; more seams = more padding waste and visible seams. A good first try is 1 seam per limb and 1 per cap.
+- Fewer seams means more stretch; more seams means less stretch but more padding waste and more visible joins. A good first try is 1 seam per limb and 1 per cap, then add seams where the Stretch overlay shows distortion.
 
 ## Unwrap methods
 
@@ -27,7 +27,7 @@ UV menu (in the UV Editor or `U` in the 3D Viewport) > Unwrap (`uv.unwrap`, para
 |---|---|
 | `ANGLE_BASED` | default choice in the UI; keeps angles; good on organic and mixed shapes |
 | `CONFORMAL` | keeps local shape; simple developable shapes, can distort area |
-| `MINIMUM_STRETCH` (4.3+, SLIM algorithm) | less distortion on hard cases; iterative; also with Live Unwrap; operator `uv.minimize_stretch` (`iterations`, `blend`, `fill_holes`) relaxes an already unwrapped selection |
+| `MINIMUM_STRETCH` (4.3+, SLIM algorithm) | less distortion on hard cases; iterative; also with Live Unwrap; `no_flip=True` forbids flips; flags and `uv.minimize_stretch`: `uv-stretch-and-quads.md` |
 
 Always pass `method=` in scripts: in 5.3.1 the operator's RNA default reads `CONFORMAL`, while the UI shows Angle Based.
 
@@ -40,7 +40,7 @@ Pins: select vertices, `P` pin, `Alt+P` unpin; pinned vertices stay while the re
 | Smart UV Project | `uv.smart_project` | `angle_limit` default 66 degrees, `island_margin` 0, `area_weight` 0, `rotate_method` AXIS_ALIGNED / _X / _Y, `scale_to_bounds` off. Fast for hard-surface props; island count is high |
 | Cube / Cylinder / Sphere Project | `uv.cube_project`, `uv.cylinder_project` (`direction`, `align`, `pole`, `radius`), `uv.sphere_project` | quick for symmetrical shapes; seams where the projections meet |
 | Project from View | `uv.project_from_view` | UV equals the camera view; for decals and face photos |
-| Follow Active Quads | `uv.follow_active_quads` (`mode` EVEN / LENGTH / LENGTH_AVERAGE) | needs an **active face** ("No active face" error otherwise). Unrolls a quad strip into a straight rectangle: sleeves, tubes, trims, planks |
+| Follow Active Quads | `uv.follow_active_quads` (`mode` EVEN / LENGTH / LENGTH_AVERAGE) | needs an **active face** ("No active face" error otherwise). Unrolls a quad strip into a straight rectangle (template rule: `uv-stretch-and-quads.md`) |
 | Lightmap Pack | `uv.lightmap_pack` | non-overlapping, for baked lightmaps; `PREF_PACK_IN_ONE`, `PREF_BOX_DIV` 12, `PREF_MARGIN_DIV` 0.1 |
 | Reset | `uv.reset` | each face fills 0 to 1: for tiling and texture atlases |
 | Mirrored copy | `uv.copy_mirrored_faces` (`mesh_axis`, `uv_axis`, `precision`); `Mirror` modifier `use_mirror_u` / `use_mirror_v` (+ `mirror_offset_u`) | symmetric halves share the texture: halves the texture cost, but baked or painted details would repeat |

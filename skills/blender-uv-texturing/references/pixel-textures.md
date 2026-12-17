@@ -57,7 +57,7 @@ Checks: `SpaceUVEditor.pixel_round_mode` (`DISABLED`, `CORNER`, `CENTER`; verifi
 
 ## Painting pixels
 
-- Blender: Texture Paint with **Paint Pixel Art** / **Erase Pixel Art** brushes (5.0), image 64 to 128 px, Closest interpolation, size 1 to 3 px, no soft brushes (`texture-painting.md`).
+- Blender: Image Editor Paint mode with the **Paint Pixel Art** / **Erase Pixel Art** brushes (5.0; they work only in the Image Editor, not the 3D view), image 64 to 128 px, Closest interpolation, size 1 to 3 px, no soft brushes (`texture-painting.md`).
 - Aseprite (pixel art editor, paid / source-available; price unverified), Krita (free, has a pixel brush), GIMP: paint, export **PNG** (RGBA, no colour profile, no dithering unless wanted), then in Blender: Image > Reload (`image.reload`) after each save. Point the image at the file with a relative path so the reload sees updates.
 - Palette: pick a small palette (LOSPEC palettes such as bubblegum16 are used in the Wintermute tutorial, single source). Keep palette strips as the texture in a palette workflow.
 - Dithering: bake a Bayer or checker dither into the texture if needed; a render-time dither is the style skill's job.

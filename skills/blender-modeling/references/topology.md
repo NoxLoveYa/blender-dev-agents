@@ -53,13 +53,13 @@ Source: VLGE asset guide and low-poly style notes (weak, vendor and forum figure
 |---|---|---|
 | Stray poles | Select > Select All by Trait > Poles by Count (`mesh.select_by_pole_count`, default `pole_count` 4, `type` NOTEQUAL to see all non-4) | move the pole with a slide, dissolve an edge (`Ctrl+X`), or add a loop to push it away |
 | Triangles and ngons | Select > Select All by Trait > Faces by Sides (`mesh.select_face_by_sides`, `number` 4, `type` GREATER for ngons, LESS for tris) | Tris to Quads (`Alt+J`, Topology Influence on); Grid Fill (`mesh.fill_grid`); or Poke then Dissolve |
-| Uneven density | Select Similar > Face > Area (`Shift+G`), or compare face areas in a script (`mesh-checks.md`) | Relax Edge Loops / Space Edge Loops Evenly (5.3, Mesh > Transform) |
+| Uneven density | Select Similar > Face > Area (`Shift+G`), or compare face areas in a script (`mesh-checks.md`) | Space Edge Loops Evenly (5.2) / Relax Edge Loops (5.3), Mesh > Transform |
 | Triangle where a quad grid turns | Select Similar > Face > Sides | Knife an edge across to make a quad, or move the triangle onto a flat region |
 | Non-planar quads | Mesh > Clean Up > Make Planar Faces (`mesh.face_make_planar`, `factor`, `repeat`) | needed for flat shading to look flat |
 
 ## Tools that help build clean topology
 
-Loop cut (`Ctrl+R`), Offset Edge Slide, Bridge Edge Loops, Poly Build, Grid Fill, Shrinkwrap with Project for retopo, Loop Tools (5.3 native: To Circle, Space, Flatten, Relax, Curve, Fit To Annotation), Symmetrize. See `edit-tools.md`, `retopology.md`.
+Loop cut (`Ctrl+R`), Offset Edge Slide, Bridge Edge Loops, Poly Build, Grid Fill, Shrinkwrap with Project for retopo, Loop Tools (native: To Circle, Space, Flatten since 5.2; Relax, Curve, Fit To Annotation since 5.3), Symmetrize. See `edit-tools.md`, `retopology.md`.
 
 ## Traps
 

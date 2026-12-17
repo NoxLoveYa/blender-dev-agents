@@ -14,6 +14,8 @@ Properties > Render > Color Management. Python: `scene.view_settings`, `scene.di
 | `'False Color'` | exposure check | heat map of intensity; switch back before the final |
 | `'Raw'` | inspect only | no conversion |
 
+Khronos PBR Neutral (Khronos ToneMapping repository, https://github.com/KhronosGroup/ToneMapping/tree/main/PBR_Neutral): input is non-negative linear Rec. 709. Three constants set its behaviour: F90 = 0.04 (Fresnel reflection at normal incidence for IOR 1.5), Ks = 0.8 - F90 (where highlight compression starts) and Kd = 0.15 (how fast colour desaturates). Only highlights are compressed, so most base colours come out close to unchanged, which is why product colours survive; it does not map out-of-gamut colours. The enum name `'Khronos PBR Neutral'` was verified in 5.3.1 (listed next to AgX, Filmic, ACES and Standard).
+
 Switching view changes every colour in the render: compare two renders only under the same view. Rule of thumb: a style that paints its colours (toon, hand-painted, low-poly, PSX) renders with `Standard`; light-driven realism renders with AgX.
 
 ## Looks

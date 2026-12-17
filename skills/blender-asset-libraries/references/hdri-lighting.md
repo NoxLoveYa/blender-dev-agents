@@ -1,6 +1,6 @@
 # HDRI lighting per style (Blender 5.3)
 
-Node names, orientation rules and every pixel result below were measured in Blender 5.3.1 headless (Cycles, 8 samples, 16 to 32 px test renders, view transform Standard). Look and exposure of a final render: `blender-render`; style looks: the `blender-style-*` skills.
+Node names, orientation rules and every pixel result below were measured in Blender 5.3.1 headless (Cycles, 8 samples, 16 to 32 px test renders, view transform Standard). Look and exposure of a final render: `blender-render`; style looks: the `blender-style-*` skills. Licence: Poly Haven HDRIs are CC0, so commercial use needs no credit (`licences-and-credits.md`).
 
 ## The world chain
 

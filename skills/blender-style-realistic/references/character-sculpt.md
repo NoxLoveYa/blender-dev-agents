@@ -28,6 +28,8 @@ UV_SEAMS, CREASES, BEVEL_WEIGHT, SHARP_EDGES, FACE_SET_BOUNDARIES`; `sculpt.face
 4. Asymmetry sells realism in the face. Study references for eye, teeth and ear size and for natural quirks.
 5. Approve the design before retopology. A design change afterwards redoes retopology, rigging, shading and grooming.
 6. Clothes: sculpt a detailed base shape rather than simulating (reasons in `blender-characters/references/clothing.md`).
+7. Present the sculpt for approval like Studio did on Sprite Fright (https://studio.blender.org/blog/sprite-fright-sculpting-advice-for-production): avoid a straight A- or T-pose, a neutral face, orthographic turnarounds and a high-contrast matcap. Show arms down, a subtle expression, soft studio or EEVEE light with subtle AO and shadows. Test poses with the Pose brush and transform tools in Sculpt Mode; make the production T-pose only at handover.
+8. Brush behaviour (Clay Strips, Clay Thumb, Snake Hook, Crease, Scrape/Fill, Smear Multires Displacement): `blender-modeling/references/sculpting.md`.
 
 ## 3. Multires set-up (verified in 5.3)
 
@@ -41,8 +43,9 @@ UV_SEAMS, CREASES, BEVEL_WEIGHT, SHARP_EDGES, FACE_SET_BOUNDARIES`; `sculpt.face
   maps to which operator is `(unverified)`; operator `multires_base_apply` has the boolean `apply_heuristic`.
 - Never press Subdivide or Unsubdivide in the modifier panel when the Sculpt Layers add-on drives the object.
 - 5.3: Multires textures and colour attributes now show in Sculpt Mode (5.2 showed them black).
-- Hotkeys, standard keymap `(unverified)`: F brush size, Shift+F strength, Ctrl+R voxel remesh (Sculpt Mode), Ctrl+1 to
-  Ctrl+5 add a Subdivision or Multires level in Object Mode.
+- Hotkeys, default keymap (read from the 5.3.1 keymap file): Ctrl+R voxel remesh in Sculpt Mode; Ctrl+0 to Ctrl+5 set
+  the subdivision level (`object.subdivision_set`); Alt+1 and Alt+2 step it down and up in Sculpt Mode. F brush size and
+  Shift+F strength: `(unverified)`.
 
 ## 4. Sculpt layers for tertiary detail
 
@@ -64,7 +67,7 @@ Pores, wrinkles, complexion, age: keep them on separate layers so changes stay c
 - Voxel remesh: `bpy.ops.object.voxel_remesh()`, size in `Mesh.remesh_voxel_size`. The default is 0.1 m, far too coarse
   for a head at real scale: start near 0.005 m and halve it only where needed (our starting value).
 - Quad remesh: `bpy.ops.object.quadriflow_remesh(target_faces=..., use_mesh_symmetry=True, use_preserve_sharp=True)`.
-- Start shape: Add > Mesh > Quad Sphere (new in 5.3; `bpy.ops.mesh.primitive_quad_sphere_add(segments, radius)`).
+- Start shape: Add > Mesh > Quad Sphere (new in 5.3; `bpy.ops.mesh.primitive_quad_sphere_add(segments=4, method='EVEN_AREA' or 'EVEN_ANGLE', radius)`, verified; no pole pinch).
 
 ## Traps
 

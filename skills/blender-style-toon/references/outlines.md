@@ -32,7 +32,7 @@ Measured on a sphere (9,216 px render, dark pixels):
 Traps:
 - Solidify offsets along **geometric** vertex normals. Edited custom normals (face proxy transfer) do **not** move the hull (measured), so face normal editing does not break the outline. Guilty Gear Xrd stores a separate normal set for its hull for the same reason.
 - Several materials: put an outline slot after each surface slot and use Material Offset to point at it, or join a ready "solidify outline" object (Lightning Boy shader 2.0 uses offset -1 so each outline reads the slot above it) (single source). A forgotten slot makes the hull take the next surface material.
-- Thin parts (glasses, hair tips) and eyes: add them to a vertex group and assign it to Solidify's Vertex Group (`vertex_group`, `invert_vertex_group`, `thickness_vertex_group` for the minimum factor). `thickness_clamp` limits the width on sharp corners; try `use_quality_normals` if the hull has gaps (unverified).
+- Thin parts (glasses, hair tips) and eyes: add them to a vertex group and assign it to Solidify's Vertex Group (`vertex_group`, `invert_vertex_group`, `thickness_vertex_group` for the minimum factor). `thickness_clamp` limits the width on sharp corners; try `use_quality_normals` (High Quality Normals: more even thickness, slower; property verified) if the hull has gaps.
 - Interior overlaps (helmet on head) cause hull lines through the mesh: fix geometry or exclude with the vertex group.
 - Thickness is in object space: apply scale (`Ctrl+A > Scale`) or the width differs per part.
 - Width by distance: a world-unit hull gets thinner on screen as the camera moves away. That is correct for close-ups; for constant screen width use Freestyle or a compositor edge.
@@ -52,6 +52,11 @@ lam.radius = 0.03                                        # default 0.0025 vanish
 - Measured: default radius 0.0025 gave no visible line at 96 px; radius 0.03 at 384 px gave 1,472 dark px. Scale the radius with resolution and camera distance.
 - Silhouette-only plus interior: one Line Art with contour only (silhouette layer, black), a second with crease and material edges (interior layer). XippoArt adds a Simplify modifier, 2 iterations (`GREASE_PENCIL_SIMPLIFY`), to smooth strokes (single source).
 - Other props: `use_intersection`, `use_material`, `use_edge_mark`, `use_loose`, `use_light_contour`, `silhouette_filtering` (NONE, GROUP, INDIVIDUAL), `fill_strokes`, `target_layer`, `target_material`, `opacity`, `use_back_face_culling`.
+- Options added or worth knowing (property names verified in 5.3.1; behaviour from the 5.3 manual):
+  - Cost: every Line Art modifier runs its own full occlusion pass, so several modifiers slow a scene a lot. Turn on `use_cache` on the second and later ones; they then reuse the first one's data and some settings become unavailable.
+  - Shadows and lit regions: `light_contour_object` (the light), `use_light_contour` (light/shadow border lines), `use_shadow` (cast shadow lines), `shadow_camera_size` / `shadow_camera_near` / `shadow_camera_far` (the light's shadow camera), `shadow_region_filtering` = `NONE`, `ILLUMINATED`, `SHADED` or `ILLUMINATED_ENCLOSED` (Illuminated (Enclosed Shapes): lit regions closed into shapes, for filled toon shadows with `fill_strokes`).
+  - Overlap: `use_overlap_edge_type_support` gives each matching edge type its own stroke; `use_edge_overlap` (Overlapping Edges as Contour) draws coincident edges such as Edge Split seams, at a speed cost.
+  - Crease angle priority: object Line Art crease override, then the mesh auto smooth angle, then the modifier's `crease_threshold`.
 - Per object: Object Properties > Line Art, `object.lineart.usage` (INHERIT, INCLUDE, OCCLUSION_ONLY, EXCLUDE, INTERSECTION_ONLY, NO_INTERSECTION, FORCE_INTERSECTION). Per material: `material.lineart`.
 - Variation: Noise (`GREASE_PENCIL_NOISE`), Thickness, Offset, Length, Tint modifiers for wobble and tapered strokes.
 - 5.0 rewrote Grease Pencil (v3); old GP2 tutorials and scripts break. 5.2 added Fill Strokes on Line Art.

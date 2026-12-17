@@ -37,6 +37,14 @@ def gpu_setup(kind="OPTIX", with_cpu=False):
 | `use_preview_denoising`, `preview_denoiser` | False, `AUTO` | True, `AUTO` (`DLSS` on RTX, viewport only) |
 | `sampling_pattern` | `AUTOMATIC` | keep (`BLUE_NOISE`, `TABULATED_SOBOL` exist) |
 
+What the 5.3 manual adds (enum names verified in 5.3.1):
+
+- Noise Threshold (`adaptive_threshold`): typical values run from 0.1 down to 0.001; 0 lets Cycles pick one from the sample count. Min Samples (`adaptive_min_samples`) 0 also picks automatically. Time Limit leaves out pre-render processing time, so a capped frame can take longer than the cap.
+- Denoiser: `OPENIMAGEDENOISE` (OIDN) is typically the best quality; `OPTIX` covers some older NVIDIA GPUs where OIDN is not available on the GPU. Viewport `preview_denoiser` `AUTO` prefers OIDN over OptiX and does not pick DLSS by itself; `DLSS` (viewport only, NVIDIA) has `preview_denoising_upscale_quality` `NONE`, `QUALITY`, `BALANCED`, `PERFORMANCE`, `ULTRA_PERFORMANCE`.
+- Input passes (`denoising_input_passes`): `RGB` (none), `RGB_ALBEDO`, `RGB_ALBEDO_NORMAL`. The manual recommends at least Albedo, because none can blur detail. OIDN prefilter: `NONE` is fastest and assumes noise-free passes, `FAST` is blurrier, `ACCURATE` is the default choice.
+- Light paths: a Transparent BSDF lets rays pass straight through; other transmission shaders count as opaque for alpha-over (Film Transparent). With minimum bounces below maximum, paths are stopped at random: still unbiased, but noisier.
+- 5.3: viewport renders pause while a final render runs; baking improved on thin triangles and near margins; Principled BSDF gains Dispersion (inputs `Transmission Dispersion Scale` and `Transmission Dispersion Abbe Number`, verified) and glass roughness anisotropy.
+
 Measured, 1080p, 256 samples, a simple scene (Suzanne, plane, sun): no denoise 1.4 to 1.6 s; OIDN on CPU 4.0 to 4.1 s; OIDN on GPU 1.6 s; OptiX denoiser 1.5 s. Same scene on CPU at 64 samples with OIDN: 13.3 s. The denoiser matters as much as the sample count. Check that `denoising_use_gpu` took effect by timing, not by trusting the checkbox.
 
 Animation: keep `RGB_ALBEDO_NORMAL` input passes; `use_animated_seed` changes the noise pattern per frame, a fixed `seed` keeps it static (pick one, check a few frames side by side).

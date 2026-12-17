@@ -17,6 +17,8 @@ General guidance, not legal advice. Site terms read on 2026-12-17 (Poly Haven, a
 | Poly Pizza | per model: CC0 or CC BY | per model | | | The model's licence at download time binds you |
 | Sketchfab | per model, any CC variant | all except CC0 | per variant | per variant | Filter to CC0 and CC BY; check the model's own page |
 
+Poly Haven's licence page states that all of its assets (HDRIs, textures, models) are CC0, which it describes as effectively public domain: any use, commercial included, no attribution required (https://polyhaven.com/license, read 2026-12-17).
+
 CC0 does not clear what the asset shows: brand logos, faces of real people, and trademarked designs still need their own check.
 
 ## The rules

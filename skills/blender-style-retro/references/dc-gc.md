@@ -9,11 +9,13 @@ reach for cel shading and outlines because the hardware could do it cleanly. Cel
 | Fact | Consequence | Source kind |
 |---|---|---|
 | Dreamcast: bilinear, trilinear, mipmaps, environment and bump mapping, order-independent transparency | soft alpha works, reflective metal is cheap, sharp textures at distance | Copetti |
-| Dreamcast texture formats RGB565, ARGB1555, ARGB4444, plus VQ compression (about 8:1) | textures 128-256 px with some colour banding; VQ adds blocky noise | Sega Retro hardware table, Dreamcastify |
+| Dreamcast texture formats RGB565, ARGB1555 (on/off alpha), ARGB4444 (gradient alpha), 4- or 8-bit palettes, plus VQ compression (lossy, decoded by the chip; one example shrinks 1024x1024 RGB565 from 2 MB to 344 KB, about 6:1, and the ratio depends on the image) | textures 128-256 px with some colour banding; VQ adds blocky noise | dreamcast.wiki, KallistiOS, Sega Retro, Dreamcastify |
 | GameCube formats RGB5A3 and DXT1 (S3TC, about 6:1) | slight block artefacts, little alpha precision | same |
 | GameCube TEV combiner | cel steps, water ripples and reflections done in hardware | Sonic Retro |
 | Sonic Adventure (DC) Sonic 1,001 tris; Saturn's Sonic R about 286 | tenfold polygon jump over the generation before | Copetti |
 | Sonic Adventure DX (GC) rebuilt characters with more polygons but rougher textures | resolution of the texture matters more than triangles for charm | Dreamcastify |
+
+More PVR texture facts (https://dreamcast.wiki/Texture_Formats , https://kos-docs.dreamcast.wiki/group__pvr__txr__fmts.html): textures are normally twiddled (stored in a Z pattern so neighbours sit close, which makes filtering cheaper) and twiddled sizes must be powers of two; palette textures are always twiddled; the 4-bit and 8-bit palettes (1024 bytes in total) are shared by the whole chip, not per texture; mip-maps add about one third to a texture's size; non-power-of-two sizes need "strided" textures. None of this restricts Blender; it explains why Dreamcast art uses power-of-two images and few palette colours.
 
 ## Numbers
 
@@ -24,6 +26,12 @@ reach for cel shading and outlines because the hardware could do it cleanly. Cel
 | Texture | 128-256 px; 512 rare |
 | Output | 640x480 typical (not sourced in detail) |
 | Colours | saturated, flat fields; painted highlights |
+
+## Wind Waker facts worth copying (each single source)
+
+- Miyamoto said the toon look was less a goal than a result of liking Link's proportions, which also let the in-game art match the box art (https://www.gamecubicle.com/interview-legend_of_zelda_wind_waker_miyamoto.htm).
+- A 2014 Japanese analysis of the textures reports that Link's shadow comes from one direction only (the nearest light when there are two), that ground shadows are decals independent of terrain bumps, and that the telescope's stars are polygons, not a texture (https://gigazine.net/news/20140617-legend-of-zelda-analysis-texture).
+- Two-band cel lighting: the hard edge slides across the surface as the light moves (https://soyouwannagame.dev/watch/cel-lighting). Triangle and texture counts for the game were not found.
 
 ## Blender recipe
 
