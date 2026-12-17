@@ -1,0 +1,7 @@
+
+.venv/
+transcripts/
+__pycache__/
+
+# local notes (owner decides before publishing)
+research/

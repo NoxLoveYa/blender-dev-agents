@@ -1,0 +1,61 @@
+# Head, face and hair
+
+## Head shape
+
+- **Round skull, full behind the ears**; a flat-ish face plane, gently sloped back below the nose; a small soft pointed chin; a jaw made of 3–4 big polygons; one-wedge ears. No modelled eyes or mouth. The nose may be a ~1 cm bump on one face-plane vertex, or painted.
+- **Front-view outline:** wide, near-vertical cheeks down to about mouth level, then a short turn into a small chin. A V that starts tapering at eye level reads as a long "mask"; one straight jaw facet per side reads as a hexagon.
+- **Side view:** the chin bottom sits at about the same height as the point where the back of the neck meets the skull (within 1 cm), so the underside of the head runs nearly level from chin to neck. A high nape plus a low chin reads as a wedge or "alien".
+- **Visible neck:** 5–7 cm of skin between chin and collar from the front, thinner than the jaw, with the under-jaw plane readable in 3/4. Get it by lowering the collar / neck-base rings and dropping the shoulder top, not by growing the character.
+- **Join the head to the body at the neck** (one mesh, no seam for the collar or rig to hide), with the face faces on their own material slot so the face texture still swaps.
+
+## Face layout (ratios that read as anime; W = face width at the cheeks, L = eye line to chin)
+
+| Measure | Target |
+|---|---|
+| Lower face L ÷ W | about 0.60 |
+| Eye line, share of head height from chin | about 0.46–0.47 |
+| Eye width with lashes | about 0.34 W (each); opening about 0.29 W |
+| Nose mark | about 0.72 L above the chin |
+| Mouth | about 0.42 L above the chin, close under the nose |
+| Width near the chin / at 1/3 / at 2/3 up | about 0.25–0.45 / 0.7–0.8 / 0.95 W |
+| Chin behind the brow (side) | 0.25–0.35 L |
+
+Typical first-build errors: eyes half the size and too high, the mouth too low (a big empty skin area under the eyes), the chin too wide. Read feature boxes off a fine grid by hand on refs; automatic feature finders confuse baked shading, sunglasses and hair creases with eyes and brows.
+
+**Face texture:** full width (not mirrored) at about 2.7 mm per texel, for example 128×64 for a 0.23–0.29 m head. Paint lashes on straight pixel rows and tilt the eye with UVs. Keep shadow on the face plane light (tones 0..+1); a dark band under the chin turns a soft V into a "muzzle" at full-body distance. Check the face at 128 px tall with nearest downscaling every round.
+
+## Hair: a full volume, not a sheet
+
+The owner's final rule (after four hair rounds): **hair must read as a full volume from every view, never as a
+sheet or curtain**. A single outer shell, however well shaped, shows its thin edge in side and 3/4 views and looks
+like a cape. Build:
+
+- **Thick rounded clumps with real depth front-to-back** (several cm, not a skin of one face), rounded cross-sections
+  rather than flat blades.
+- **An inner mass under the outer clumps** (a second layer or a closed core) so no gap, edge or underside reads as
+  paper-thin; the back and sides are full and round, not a flat panel.
+- Clumps layered (inner under outer), tips kicking out a little for an irregular outline.
+- Budget up to about 600 tris for long hair; it is the character's main charm point.
+
+Earlier stages that each failed, in order: skull-hugging cap with spikes ("flat"), flat single-polygon strand cards
+("each strand looks weird"), 13 narrow locks with stripy paint ("dreadlocks"), one smooth outer shell of 7 broad
+clumps (accepted for a while, then "a sheet, not a full thing").
+
+### Hair: the shaped-mass details that still apply
+
+What failed, in order: thin skull-hugging cap + short spikes ("flat"); 26 flat single-polygon strand cards ("each strand looks weird"); 13 narrow locks with stripy paint ("dreadlocks"). What the owner accepted:
+
+- **One closed outer shell** with a round dome that rises above and behind the skull (side view full and round), falling in one smooth straight curtain down the back.
+- **6–9 broad clumps** (1.5–2.5× a "lock" width) that overlap their neighbours so no gaps or scalp show, with flat facets and a slight crest; pointed tips that kick out a little for an irregular outline.
+- **A blunt fringe** of 3–6 chunky blocks standing 1.5–2.5 cm off the forehead with visible thickness, ending at about the eye top, with 1–2 small skin gaps; 2–3 locks across the face that leave both irises readable at 128 px; an optional ahoge.
+- **Side curtains** hang straight in front of the ears over the cheek edges.
+- **Volume** about 1.3× the head width at the temples.
+- **Single-sided, backface-culled where closed.** An inner skirt whose top ring sits 3 mm off the scalp (the mesh's only open edge) avoids the dozens of hidden crossings a closed shell makes inside the skull.
+- **Paint flat:** base on the spec colour, soft AO between clumps and at the roots, a side gradient per clump, one clean sheen band across the dome, a few highlight crests, only a few strand lines. A dark line down every crest or a stripe on every column reads as dreadlocks.
+- **The hair's shadow on the skin** (forehead under the fringe) is painted into the face and head textures, 2–3 tones dark and a few pixels wide.
+
+## Hats, packs and hair
+
+- **Fit by shape keys, not by moving hair:** `hair_tuck` flattens what pokes through the hat; `hair_pack` lifts and drapes the back over a backpack. Both default to 0 in the export; the engine drives them when the hat or pack socket holds an item. Build each key with a settle loop (move crossing vertices until the crossing count is 0, inner vertices paired with their outer partners) and check hair × prop and hair × body with each key at 0 and 1.
+- **Without the pack** the hair must lie close to the back (3–12 mm), not hang where the pack would be.
+- A new hat needs its own `hair_tuck`; the key is fitted to one hat shape.
