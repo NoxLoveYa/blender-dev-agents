@@ -23,12 +23,14 @@ fc = cb.fcurves.new('pose.bones["thigh.L"].rotation_euler', index=0, group_name=
 fc.keyframe_points.insert(1, 0.5, options={'FAST'}); fc.update()
 
 ad = rig.animation_data_create()
-ad.action = act; ad.action_slot = slot                     # both lines; the slot is not picked for you when set by script
+ad.action = act; ad.action_slot = slot                     # set both: see "Slot auto-assign" below
 [s.identifier for s in ad.action_suitable_slots]           # slots that fit this object
 cb = anim_utils.action_get_channelbag_for_slot(act, slot)  # read curves back
 ```
 
-`anim_utils` also has `action_get_first_suitable_slot`, `animdata_get_channelbag_for_assigned_slot`, `bake_action`, `BakeOptions`. `fcurves.new` takes `group_name`, not `action_group`.
+`anim_utils` also has `action_get_first_suitable_slot(action, target_id_type)` (call it as `(act, 'OBJECT')`), `animdata_get_channelbag_for_assigned_slot(animation_data)`, `bake_action`, `BakeOptions`. `fcurves.new` takes `group_name`, not `action_group`.
+
+**Slot auto-assign (checked, 5.3.1).** Setting `ad.action` alone picks a slot only when a slot identifier equals `'OB' + object name` (a fresh object `Hero` and a slot `OBHero`: assigned; the same action on `Villain`: `action_slot` stayed `None`, though `action_suitable_slots` listed it). An action with two slots and a non-matching object: `None`. Script-made NLA strips differ: `tracks.strips.new(name, start, act)` took the first slot of a fitting type even when the name did not match. A rig with `action_slot = None` does not move, so set the slot every time.
 
 Action properties: `use_cyclic`, `use_frame_range`, `frame_start`, `frame_end` (manual range), `frame_range` (read-only effective range), `curve_frame_range`, `use_fake_user`. Set the range for every clip:
 
@@ -59,7 +61,7 @@ ad.action = None                                           # leave the active ac
 | `blend_in`, `blend_out`, `influence`, `mute`, `use_reverse` | crossfades and layering |
 | Track: `mute`, `is_solo`, `lock` | solo one clip to preview it |
 
-UI: Action Editor > Push Down button (or NLA > Push Down) turns the active action into a strip (`bpy.ops.nla.action_pushdown`; the data API above does the same headless). Stash (`action.stash`) parks an action on a muted track. Tab edits a strip's action (tweak mode, `nla.tweakmode_enter` / `exit`). Operators `nla.tracks_add`, `nla.actionclip_add`, `nla.strips_add`, `nla.make_single_user`, `nla.action_sync_length` exist.
+UI: Action Editor > Push Down button (or NLA > Push Down) turns the active action into a strip (`bpy.ops.nla.action_pushdown`; the data API above does the same headless). Stash (`action.stash`) parks an action on a muted track; New Action on an object that has an active action stashes the old one (`action.stash_and_create`; manual, 5.3). Push Down and Stash both leave the Action Editor empty. Tab edits a strip's action (tweak mode). Operators `nla.tracks_add`, `nla.actionclip_add`, `nla.make_single_user`, `nla.action_sync_length`, `nla.transition_add`, `nla.apply_scale`, `nla.clear_scale` exist. Tweak mode, layering a one-bone action over a clip, crossfades and track controls: `nla-layering.md`.
 
 ## Baking
 
@@ -89,6 +91,6 @@ After a bake the control constraints are gone from the target rig; bake into a *
 ## Traps
 
 - Old tutorials key then press the Push Down button; scripts that call `action.fcurves` crash (`AttributeError`).
-- Assigning `ad.action` without `ad.action_slot` leaves the rig static `(slot auto-assignment on a script assign was not tested; always set both)`.
+- Assigning `ad.action` without `ad.action_slot` leaves the rig static unless the slot name matches the object (see above).
 - A strip with the wrong slot plays nothing; check `st.action_slot.identifier` matches the object.
 - Pre-4.4 files open fine: their actions get one slot named after the object on load `(unverified)`.

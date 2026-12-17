@@ -60,3 +60,7 @@ New action `idle-loop`. Reset the pose (Alt+G, Alt+R, Alt+S), set a neutral stan
 ## Clips an engine imports
 
 Keep a T-pose action next to the loops when the engine wants a rest pose (some Unity humanoid imports do): `game-export.md` for names and ranges.
+
+## Learn more
+
+- *Create a Walk Cycle animation in Blender*, Pierrick Picaut, https://www.youtube.com/watch?v=SLh3hUIxv1s, beginner to intermediate, free.

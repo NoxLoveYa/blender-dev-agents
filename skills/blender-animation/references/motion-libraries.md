@@ -15,9 +15,9 @@ Licence facts from each site's own pages, read for this repo; terms change, so r
 
 ## Per source: import and retarget
 
-- **Mixamo**: import the FBX with `automatic_bone_orientation=True` (UI: tick Automatic Bone Orientation). Humanoid only. Tick "In Place" when downloading locomotion you will drive from the engine. Only your last character is stored. Upload your own character so the auto-rig matches the proportions, or retarget onto your rig. Bones are `mixamorig:Hips` and the like (`mocap-retarget.md`).
+- **Mixamo**: import with `bpy.ops.wm.fbx_import`, or the legacy `import_scene.fbx(automatic_bone_orientation=True)` when the bone rolls look wrong (only the legacy operator has that option in 5.3; `mixamo-fbx-import.md`). Humanoid only. Tick "In Place" when downloading locomotion you will drive from the engine. Only your last character is stored. Upload your own character so the auto-rig matches the proportions, or retarget onto your rig. Bones are `mixamorig:Hips` and the like (`mocap-retarget.md`).
 - **ActorCore**: plain FBX import. An ActorCore Auto Setup add-on exists for Windows (Reallusion). Retarget with the constraint method or Auto-Rig Pro's remap.
-- **Rokoko**: import the FBX with Automatic Bone Orientation, then the Rokoko Blender plugin: Retarget panel, Build Bone List, fix wrong rows, Auto Scale, Use Pose (same rest pose on both rigs), Retarget. Floating feet: turn Auto Scale off or use "Current" pose.
+- **Rokoko**: import the FBX (`mixamo-fbx-import.md`), then the Rokoko Blender plugin (1.4.4, tested up to Blender 5.2): Retarget panel, Build Bone List, fix wrong rows, Auto Scale, Use Pose (same rest pose on both rigs), Retarget. Floating feet: turn Auto Scale off or use "Current" pose.
 - **CMU**: native files are ASF/AMC. Use a BVH conversion, or scale ASF/AMC by 0.056444 for metres `(derived from the CMU FAQ, single source)`. `bpy.ops.import_anim.bvh(...)` (parameters in `mocap-retarget.md`).
 - **Bandai Namco**: BVH import, then retarget. It is research data under CC BY-NC 4.0: do not put it in a commercial game.
 - **Truebones**: check the skeleton after import (animals have unusual hierarchies), then retarget or keep the native rig.

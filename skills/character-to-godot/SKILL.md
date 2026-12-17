@@ -54,6 +54,8 @@ Measure them in Godot, not from Blender Euler numbers: Blender's `to_euler("YXZ"
 One `Skeleton3D` from the body glb, other skinned parts re-parented and bound by bone name, one shared tint shader,
 a look dictionary sent once on join: `character-to-godot/references/modular-characters.md`.
 
+Humanoid retargeting (BoneMap, Rest Fixer) and spring bones: `character-to-godot/references/retarget-and-springs.md`.
+
 ## Runtime hooks
 
 - Face expressions: duplicate the face material per player and set its albedo (and emission, if kept) to `face_<char>_<expr>.png`.

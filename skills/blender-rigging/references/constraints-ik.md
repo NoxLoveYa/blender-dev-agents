@@ -31,7 +31,9 @@ UI: Pose Mode > Properties > Bone Constraints tab > Add Bone Constraint; Pose > 
 | `COPY_TRANSFORMS` | `target`, `subtarget`, `mix_mode` (`REPLACE`), `owner_space`, `target_space` | Flat-hierarchy game bone follows its control bone, scale included |
 | `COPY_LOCATION` + `COPY_ROTATION` | `use_offset`, `target_space`, `owner_space` (`WORLD` or `LOCAL`) | Game bone keeps its own hierarchy; no scale copied |
 | `COPY_ROTATION` | `mix_mode` in `REPLACE ADD BEFORE AFTER OFFSET`, `euler_order` | Retarget (`mocap-retarget` in blender-animation) |
-| `DAMPED_TRACK`, `STRETCH_TO`, `TRACK_TO` | `head_tail`, `target` | Stretchy limbs, look-at |
+| `DAMPED_TRACK`, `STRETCH_TO`, `TRACK_TO` | `head_tail`, `target`; Stretch To also `rest_length`, `volume`, `bulge` | Stretchy limbs, look-at; Stretch To `rest_length` is 0 until the first evaluation, so set it (`blender-animation/references/squash-stretch.md`) |
+| `MAINTAIN_VOLUME` | `mode`, `free_axis`, `volume` | Keeps volume under keyed bone scale |
+| `ARMATURE` | `targets`, `use_deform_preserve_volume` | Weighted blend of several bone parents for a prop or helper (`blender-animation/references/props-on-characters.md`) |
 | `LIMIT_ROTATION` | `use_limit_x/y/z`, `min_x`, `max_x`, `euler_order` | Stop a joint bending the wrong way |
 
 `WORLD` to `WORLD` rotation copy reproduces the target's orientation even when the two bones have different rolls (retarget test, difference 0.0).

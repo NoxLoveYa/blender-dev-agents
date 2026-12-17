@@ -35,6 +35,8 @@ Furniture, tools, weapons, containers, machines, vehicles. Style numbers: `blend
 | Triangle and texture target ranges and LODs per style | `references/budgets-lods.md` |
 | Game-ready: bake, trim sheet use, origin, sockets, collision | `references/game-ready.md` |
 | Vehicles: wheels, pivots, moving parts | `references/vehicles.md` |
+| Sword and shield: Curve-modifier blade, NURBS shield, emblem | `references/weapons-and-shields.md` |
+| Transparent item icons, one render per prop | `references/icon-renders.md` |
 
 ## Teach
 

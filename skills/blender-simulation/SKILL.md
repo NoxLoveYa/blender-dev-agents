@@ -29,7 +29,9 @@ Rigs and weights: `blender-rigging`. Keys, clips and props: `blender-animation`.
 | Task | Load |
 |---|---|
 | Spring and jiggle bones, body parts, tails, Wiggle Bones, spring baker | `references/spring-bones.md` |
+| Wiggle Bones solvers and pinning, other spring add-ons | `references/spring-addon-compare.md` |
 | Cloth cape or skirt, soft body, hair dynamics, which to use | `references/cloth-softbody-hair.md` |
+| Cloth on a rigged character: order, pins, sewing, cache rules | `references/cloth-on-characters.md` |
 | Rigid body, constraints, bake to keys | `references/rigid-body.md` |
 | Bake for export: shape keys, Alembic, VAT, flipbook, order of work | `references/bake-for-export.md` |
 | Drivers, simulation zones, reactive effects, Blender versus engine | `references/interactive-procedural.md` |

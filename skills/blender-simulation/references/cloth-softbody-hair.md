@@ -26,6 +26,7 @@ with bpy.context.temp_override(scene=sc, active_object=cape, object=cape, point_
 - Result: after the bake, jumping 24 -> 1 -> 24 replays the same vertices (difference 0.000000 m); the cape bottom swung from y 0.30 to 0.50 behind the turning body.
 - Unbaked, the cloth only simulates when you step the frames in order from the start frame. A script must loop `frame_set(f)` for every frame, never jump.
 - Cloth setting names (checked): `quality, mass, air_damping, tension_stiffness, compression_stiffness, shear_stiffness, bending_stiffness, vertex_group_mass, pin_stiffness, time_scale, use_pressure, use_internal_springs, use_sewing_springs, shrink_min`. Collision: `collision_settings.use_collision, distance_min, use_self_collision`.
+- Cloth on a rigged body, shape settings, sewing and cache rules: `cloth-on-characters.md`.
 - Body and cape must not start intersecting. Self-collision and fine meshes cost a lot: start at 100 to 300 vertices for a cape.
 - For games a cape is better as 3 to 5 bone chains (`spring-bones.md`) or a baked clip; cloth is for hero cutscenes and renders.
 

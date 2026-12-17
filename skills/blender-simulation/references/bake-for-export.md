@@ -43,7 +43,7 @@ bpy.ops.wm.alembic_export(filepath=abc, start=1, end=24, selected=True, flatten=
 bpy.ops.wm.alembic_import(filepath=abc, set_frame_range=False)    # adds a mesh with a MESH_SEQUENCE_CACHE modifier
 ```
 
-The re-imported frame 12 matched the cloth (world difference 0.00000 m). Select only the simulated object and keep its topology fixed. Unreal reads it as a Geometry Cache `(Epic and a third-party tutorial, not run here)`. The `MeshCacheModifier` formats are `MDD` and `PC2`, but 5.3 has no MDD or PC2 export operator (`bpy.ops.export_shape` is empty): use Alembic.
+The re-imported frame 12 matched the cloth (world difference 0.00000 m). Select only the simulated object and keep its topology fixed. Keep `global_scale` at 1.0 on export; on import `always_add_cache_reader=True` also adds the cache modifier to static objects so a later reload updates them (manual 5.3; both parameters checked). Caches written with the pre-5.0 LZO or LZMA compression need a re-bake (`cloth-on-characters.md`). Unreal reads it as a Geometry Cache `(Epic and a third-party tutorial, not run here)`. The `MeshCacheModifier` formats are `MDD` and `PC2`, but 5.3 has no MDD or PC2 export operator (`bpy.ops.export_shape` is empty): use Alembic.
 
 ## Vertex animation texture (own writer, checked)
 

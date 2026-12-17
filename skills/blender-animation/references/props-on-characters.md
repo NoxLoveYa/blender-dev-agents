@@ -11,7 +11,7 @@ Checked headless on 5.3.1 unless marked. Prop modelling and origins: `blender-pr
 | Move animation between objects or bones in world space | Sidebar > Animation, copy and paste world-space transform (Copy Global Transform, built in since 5.0; 5.3 notes) |
 | One-click pickup and drop | Dynamic Parent (free, 2.1.0, Blender 5.0+), Parent & Drop (paid) `(not run)` |
 
-**Parent to bone puts the child's origin at the bone's tail**, not its head (bone head z 1.0, tail z 1.3: the prop sat at z 1.3). Use a socket bone whose tail is the grip, or offset `location`.
+**Parent to bone puts the child's origin at the bone's tail** by default, not its head (bone head z 1.0, tail z 2.0: the prop sat at z 2.0). 5.2 added a slider: `ob.parent_bone_head_tail_factor` (0 head, 1 tail, default 1.0; checked 0.0 gave z 1.0, 0.5 gave 1.5, 1.0 gave 2.0). Set it to 0 for a prop on a hold bone, or use a socket bone whose tail is the grip, or offset `location`. Held weapons, shields and the hand-hold bone: `weapon-grips.md`.
 
 ## Child Of without a pop (checked)
 
@@ -37,6 +37,14 @@ def let_go(prop, c, frame):                   # old constraint off, basis keyed 
 Hand-over = `let_go(prop, cA, 20)` then `grab(prop, 20, "hand.B", "Grab B")`. Result at each switch frame: position error 0.000000 m, rotation 0.000000 rad, no drift after the drop. Set Inverse alone at the hand-over (basis left at its old value) would have thrown the prop 0.46 m.
 
 UI route for the same job: at frame F, Object > Apply > Visual Transform (`object.visual_transform_apply`, bakes the constraint result into the basis), key the old influence 1 at F-1 and 0 at F, key Location, Rotation, Scale at F-1 and F, add the second Child Of, pick the bone, press Set Inverse, key its influence 0 at F-1 and 1 at F. Set the new keys CONSTANT or the prop slides. `constraint.childof_set_inverse(constraint=name, owner='OBJECT')` and `childof_clear_inverse` ran headless under `temp_override(object=..., constraint=...)`. Menu path from memory `(unverified)`. Set Inverse and Clear Inverse affect the stored matrix only; do them before moving the target.
+
+## Child Of details (checked)
+
+- A Child Of made by script starts with `set_inverse_pending = True`: the first evaluation stores an inverse so the prop stays where it is. Assigning `c.inverse_matrix` (as `grab()` does) clears the flag (False after the assignment), so your matrix is not overwritten.
+- Per-channel following: `use_location_x/y/z`, `use_rotation_x/y/z`, `use_scale_x/y/z`. With rotation off on all three axes the prop stayed at rotation 0 while the bone twisted 90 degrees; with `use_location_y` off the prop ignored the bone's Y. Use it to keep a hat level or a shoulder bag upright.
+- Child Of cannot follow a connected bone chain (head to tail). For a weighted blend of several bones use the Armature constraint (`ARMATURE`, `targets`, `use_deform_preserve_volume`).
+- Copy a constraint stack to other objects: Ctrl+L > Copy Constraints, `bpy.ops.object.make_links_data(type='CONSTRAINTS')` (5.2 notes; `CONSTRAINTS` is in the checked enum, test copied `COPY_LOCATION` and `TRACK_TO`); on bones `pose.constraints_copy`.
+- Geometry Attribute constraint (5.0, `GEOMETRY_ATTRIBUTE`; `target`, `attribute_name`, `domain`, `data_type`, `sample_index`, `mix_loc`, `mix_rot`, `mix_scl`): reads a vector, quaternion or matrix attribute from geometry onto a transform, a route from a geometry-nodes simulation to a bone `(properties checked, evaluation not run)`.
 
 ## Two-handed prop (checked)
 

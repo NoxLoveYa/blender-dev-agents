@@ -68,6 +68,8 @@ Blender's Cloth modifier (`CLOTH`), defaults verified: `quality` 5, `mass` 0.3, 
 
 ## 6. Layering for games
 
+Gear that is swapped at run time (clothes cut from the body, armour, shape keys that hide the body under it): `gear-swap.md`.
+
 - Order inner to outer: body, underlayer, shirt, jacket. Each outer layer is offset by the clearance above.
 - Share one skeleton and one UV space per slot; one material per slot; vendor outfit ranges in
   `blender-style-realistic/references/budgets.md` (35k to 75k per outfit, 4 to 7 draw calls).
