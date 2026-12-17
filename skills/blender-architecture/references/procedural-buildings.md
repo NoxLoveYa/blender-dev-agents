@@ -70,8 +70,7 @@ The module's origin decides placement: a module with its origin at its floor cen
 
 ## 5.3 API traps (verified)
 
-- `modifier["Socket_1"]` no longer works: `TypeError ... doesn't support IDProperties`. Inputs live at `mod.properties.inputs[identifier]`, and each value is a group (keys `value`, `type`, `attribute_name`). Set `...[identifier]["value"] = x`.
-- Do not write `mod.properties.inputs[identifier] = x` directly. It replaced the group with a plain value the modifier ignored (the mesh did not change); a second such assignment raised `Cannot assign a 'int' value to the existing 'Socket_1' Group IDProperty`; assigning an Object this way hung a headless run when the object sat in a child collection.
+- Modifier inputs: set `mod.properties.inputs[identifier]["value"] = x`, never `mod["Socket_1"]` or a bare `inputs[identifier] = x` (`blender-scripting/references/api-changes.md`).
 - Re-evaluation needs a tag: `obj.update_tag()` after changing values, then fetch a fresh `evaluated_depsgraph_get()`.
 - Look sockets up by name, not number: build `ids = {name: identifier}` from `tree.interface.items_tree` after creating the sockets.
 - Objects and collections can also be set in the node itself (`ci.inputs["Collection"].default_value = col`); that worked in headless runs too.

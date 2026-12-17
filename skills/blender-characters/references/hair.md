@@ -9,7 +9,7 @@ tutorial outlines (Techno V, blendera); low-poly rules are from `lowpoly-charact
 |---|---|---|---|
 | Low-poly / PSX | thick rounded clumps layered over an inner mass; a full volume, never a sheet or card strands | 200 to 600 tris | `lowpoly-character/references/head-face-hair.md` |
 | PS2-era | alpha-card strips, 256 px face | game budget | `blender-style-retro` |
-| Anime / cel | modelled clump shells (path or subsurf-cube extrusions) or curve clumps, flat shading, shine mask | shell budget | below and `blender-style-toon` |
+| Anime / cel | modelled clump shells (path or subsurf-cube extrusions) or curve clumps, flat shading, shine mask | shell budget | below and `blender-style-toon/references/anime-hair-eyes.md` |
 | Stylised, cartoon | sculpted or modelled shapes with a painted gradient; few big locks | style budget | below |
 | Realistic game | alpha hair cards on a skull cap, sometimes strands in cinematic cuts | engine budget | below |
 | Realistic film | Hair Curves (strands) with the Principled Hair BSDF | strand count per shot | `blender-style-realistic/references/hair-curves.md` |
@@ -19,10 +19,11 @@ tutorial outlines (Techno V, blendera); low-poly rules are from `lowpoly-charact
 1. Curve (Add > Curve > Path), scale, move up in front and side views; Edit Mode, extrude (E) down to follow the skull;
    Mirror modifier with the body as the mirror object.
 2. Bangs and buns: a Cube with Subdivision Surface level 2, Shade Smooth, X-ray (Alt+Z), delete half, mirror with clipping
-   (the video used a Round Cube primitive, which is not in core 5.3: use Cube plus Subdivision).
+   (the video used a Round Cube primitive: not in core 5.3, only in the Extra Mesh Objects extension; Cube plus
+   Subdivision does the same).
 3. Shift+N recalculates normals if faces look wrong `(standard keymap, unverified)`.
 4. Layer the clumps over an inner mass so it reads as a volume from every angle (`lowpoly-character` rule 5).
-5. Shine mask and shading: `blender-style-toon`.
+5. Shine mask and shading: `blender-style-toon/references/anime-hair-eyes.md`.
 
 Curve-clump alternative: Add > Curves > Empty Hair, sculpt, drop Clump Hair Curves; untick `Existing Guide Map` if the clump
 settings wreck the hair, tune the guide mask. Convert to mesh when the engine needs triangles (section 4).

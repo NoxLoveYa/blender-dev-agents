@@ -46,7 +46,7 @@ UI: select keys, T in the Dope Sheet or Graph Editor sets interpolation; V sets 
 
 ## F-curve modifiers
 
-`fc.modifiers.new('CYCLES')` repeats the curve forever for preview (properties `mode_before`, `mode_after`, `cycles_before`, `cycles_after`). Type list: `NULL GENERATOR FNGENERATOR ENVELOPE CYCLES NOISE LIMITS STEPPED SMOOTH`. `STEPPED` gives a "on twos" stepped look without changing the keys. Modifiers are Blender-side; bake before export if an engine must see the result `(not tested through each exporter)`.
+Motion on twos (Stepped modifier, `frame_step`, `frame_offset = 1` holds frames 1-2, 3-4): `blender-style-toon/references/spiderverse.md`. `fc.modifiers.new('CYCLES')` repeats the curve forever for preview (properties `mode_before`, `mode_after`, `cycles_before`, `cycles_after`). Type list: `NULL GENERATOR FNGENERATOR ENVELOPE CYCLES NOISE LIMITS STEPPED SMOOTH`. `STEPPED` gives a "on twos" stepped look without changing the keys. Modifiers are Blender-side; bake before export if an engine must see the result `(not tested through each exporter)`.
 
 ## Timing and spacing rules of thumb
 

@@ -60,6 +60,8 @@ Face loop rules (Blender Studio stylized course, via research):
 
 ## 5. Normal bake, selected to active (Cycles, verified)
 
+General bake steps, settings and troubleshooting: `blender-uv-texturing/references/baking.md`; this section keeps the character numbers.
+
 1. Select the high object first, the low object last (active). Low object has UVs and a material.
 2. Low material: Image Texture node with a new image set to Non-Color, selected AND active
    (`nodes.active = node`). In 5.3 only the active image node receives the bake: with A active, B selected and C idle,

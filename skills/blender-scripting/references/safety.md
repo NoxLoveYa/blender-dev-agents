@@ -45,7 +45,7 @@ def backup_copy():
 ## Live-session habits
 
 - Put what you create into your own collection (`GEN_<asset>`); delete only that.
-- Do not change the owner's units, render engine, view layer or world without saying so; if a render needs other settings, snapshot and restore them (`blender-render` `references/workbench-and-review.md`) or render headless from a copy.
+- Do not change the owner's units, render engine, view layer or world without saying so; if a render needs other settings, snapshot and restore them (`blender-render/references/workbench-and-review.md`) or render headless from a copy.
 - A tool or add-on step that changes preferences (`compute_device_type`, enabling an add-on) changes the owner's preferences: prefer a headless run, or say so.
 - Write non-ASCII text only with the write and edit tools, never PowerShell `Set-Content`, `Out-File` or `>`.
 

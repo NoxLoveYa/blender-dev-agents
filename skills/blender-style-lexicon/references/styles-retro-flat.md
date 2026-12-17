@@ -9,7 +9,7 @@ skills `blender-style-retro` and `blender-style-lowpoly`.
   mips, dither, Gouraud vertex colour or flat polygons, per-polygon depth pop, no real-time shadows, cutout alpha.
   Output 256x240, 320x240 or 512x240.
 - **Refs:** Crash Bandicoot, Spyro, Final Fantasy VII, Metal Gear Solid, Wipeout, Silent Hill, Resident Evil.
-- **Budget:** hero 300-1,000 tris (MGS1 Snake ~690, single source); prop 50-300; texture 64-128 px common, 256 max.
+- **Budget:** hero 300-800 tris (Spyro 411, Leon RE2 732, MGS1 Snake ~690; `blender-style-retro/references/psx.md`); prop 50-300; texture 64-128 px common, 256 max.
 - **Shading:** flat shade, vertex colour (baked AO), unlit or nearly; no specular, no outline.
 - **Preset:** Pixel / PSX (320x240, `Standard`, Closest, upscale nearest). Dither, snap and affine have no native
   Blender setting: add-on or node setup (unverified).
@@ -28,8 +28,9 @@ skills `blender-style-retro` and `blender-style-lowpoly`.
   metal, bloom and fog, baked-feel light, specular highlights, no full PBR. "Mid-poly, vertex-based modelling,
   geometry balanced against painted texture detail."
 - **Refs:** Silent Hill 3, Shadow of the Colossus, Metal Gear Solid 2 and 3, Devil May Cry 3, God of War, Jak II.
-- **Budget:** hero 2,000-8,000 (GTA San Andreas ~2,000 with one 256x256 texture; MGS2 ~3,800; MGS3 Snake ~4,000-4,800;
-  Jak II ~10,000); car 2,000-5,000 (Gran Turismo 3 and 4); texture 128-512 (256 for a face, 128 for boots and hands).
+- **Budget:** hero 2,000-5,000 working budget (GTA San Andreas ~2,000 with one 256x256 texture; MGS2 ~3,800; MGS3 Snake
+  ~4,000-4,800; measured games reach ~8,800, Jak II ~10,000); car 2,000-5,000 (Gran Turismo 3 and 4); texture 128-256
+  (256 for a face, 128 for boots and hands). Measured table: `blender-style-retro/references/ps2.md`.
 - **Shading:** baked or vertex light, Principled with high roughness, soft normals hide bad topology.
 - **Preset:** EEVEE final, `Standard` or AgX, Glare node Bloom, Linear filter.
 
@@ -46,8 +47,9 @@ skills `blender-style-retro` and `blender-style-lowpoly`.
 - **Markers:** chunky faceted forms with some smoothing, cel ramp, small painted textures, bright palette, thin or no
   outline; hand-built environments with 3D characters (Mega Man Legends; Crashsune courses teach it).
 - **Refs:** Mega Man Legends, late-90s Capcom and Namco character design.
-- **Budget:** hero 3,000-10,000 (?); texture 256-512 (?). For code-built PS1 / Y2K anime characters (500-1,000 tris)
-  the deep skill `lowpoly-character` wins.
+- **Budget:** hero 500-1,500 (Legends hero ~486, single source); texture 128-256 for the PS1 look, 512-1,024 for the
+  course look (`blender-style-retro/references/lowpoly-anime.md`). For code-built PS1 / Y2K anime characters
+  (500-1,000 tris) the deep skill `lowpoly-character` wins.
 - **Shading:** cel ramp on the body, painted texture; vertex colour on props.
 - **Preset:** EEVEE final, `Standard`, thin outline optional.
 

@@ -7,6 +7,8 @@ metadata:
 
 # Architecture and modular kits
 
+Target: render may build one-off geometry; game builds a modular kit with trim sheets and a tris budget.
+
 Buildings, rooms, kits of wall, floor and roof pieces. Props that fill rooms: `blender-props`. Terrain around buildings: `blender-terrain`. Style budgets: `blender-style-lexicon` (building row). UV, bake: `blender-uv-texturing`. Export: `blender-export`. Verified in Blender 5.3.1 unless marked `(unverified)`.
 
 ## Rules

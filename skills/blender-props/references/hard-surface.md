@@ -12,7 +12,7 @@ Boolean modelling suits weapons and machines with simple shapes and many cuts; s
 
 ## Stack order
 
-Mirror -> Boolean cutters -> Bevel -> Weighted Normal -> (Smooth by Angle pinned last) -> Triangulate only on the export copy.
+Mirror -> Boolean cutters -> Bevel -> Weighted Normal -> (Smooth by Angle pinned last; it adds no sharp edges Weighted Normal can see, so mark sharp edges first: `blender-modeling/references/shading-and-normals.md`) -> Triangulate only on the export copy.
 
 Each modifier reads the one above. A Bevel before a Boolean leaves the cut edges razor sharp (right for panel gaps and screws); a Bevel after it chamfers the cut edges too (right when the cut defines the silhouette). With Subdivision on top: Boolean, Bevel, then Subdivision (QuickPoly).
 

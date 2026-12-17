@@ -7,6 +7,8 @@ metadata:
 
 # Style lexicon
 
+Target: budgets and looks here are for a game. A render target (film, still) has no tri budget: keep the look, subdivide and use SSS or volumes freely.
+
 Meaning of every style id the hub and the style skills use. The how-to is in the family skill (`blender-style-retro`,
 `-lowpoly`, `-toon`, `-stylized`, `-realistic`) and the object skills. `?` = unverified estimate.
 
@@ -14,11 +16,11 @@ Meaning of every style id the hub and the style skills use. The how-to is in the
 
 | id | Family | Look markers | Tris | Tex |
 |---|---|---|---|---|
-| psx | retro | vertex jitter, affine warp, 320x240, dither, nearest | 300-1,000 | 64-128 |
+| psx | retro | vertex jitter, affine warp, 320x240, dither, nearest | 300-800 | 64-128 |
 | n64 | retro | soft bilinear mush, fog, Gouraud | 500-1,500 | 32-128 |
-| ps2 | retro | alpha-card hair, env-map metal, baked light, bloom | 2-8k | 128-512 |
+| ps2 | retro | alpha-card hair, env-map metal, baked light, bloom | 2-5k | 128-256 |
 | dc-gc | retro | 480p; cel + thick line, or sharp bilinear | 2-5k | 128-256 |
-| lowpoly-anime | retro | chunky, cel ramp, small painted tex | 3-10k ? | 256-512 |
+| lowpoly-anime | retro | chunky, cel ramp, small painted tex | 500-1.5k | 128-1,024 |
 | lowpoly | lowpoly | faceted, flat shade, shared palette | 1-10k | palette |
 | voxel | lowpoly | cubes, 12 tris each, flat | 1-3k ? | 16 |
 | pixel-3d | lowpoly | sprite billboards in 3D, tilt-shift | sprite | 16-64 |

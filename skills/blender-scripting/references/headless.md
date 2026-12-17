@@ -14,7 +14,7 @@ All commands below ran on Windows with `C:\Program Files\Blender Foundation\Blen
 - Everything after a bare `--` is yours: `sys.argv[sys.argv.index("--") + 1:]`. Arguments with spaces survive the `&` call operator (`"a b"` arrived as one argument).
 - Put the .blend before `-P` if the script needs its data: `blender -b file.blend -P script.py`. With `--factory-startup` and no file you get the default Camera, Cube and Light; `bpy.ops.wm.read_factory_settings(use_empty=True)` gives an empty scene.
 - A downloaded or unknown .blend: add `--disable-autoexec` (`-Y`). Autoexec is already off in these runs (`preferences.filepaths.use_scripts_auto_execute` False); the flag is for safety on machines where it is on.
-- `-t N` limits threads; `--gpu-backend opengl|vulkan` picks the Eevee/Workbench backend; `-- --cycles-device OPTIX` picks the Cycles device (more in `blender-render`, `references/cycles.md`).
+- `-t N` limits threads; `--gpu-backend opengl|vulkan` picks the Eevee/Workbench backend; `-- --cycles-device OPTIX` picks the Cycles device (more in `blender-render/references/cycles.md`).
 - A script that asks for the GPU module in `-b` must call `gpu.init()` first (5.2+).
 
 Skeleton:
@@ -43,7 +43,7 @@ if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; "timeout" } else { "exit
 ```
 
 - `Start-Process -ArgumentList` splits an array element at spaces (`'a b'` became `a` and `b`). Avoid spaces in arguments there, or use `&`.
-- Parallel jobs: start each with its own log files, collect the PIDs, wait on each with a timeout. 3 parallel headless jobs finished cleanly here. Cap at CPU cores - 2; never two GPU renders at once.
+- Parallel jobs: start each with its own log files, collect the PIDs, wait on each with a timeout. 3 parallel jobs started with `Start-Process` finished cleanly here; two started with `Start-Job` hung once (see `api-changes.md`). Cap at CPU cores - 2; never two GPU renders at once.
 - Stop only processes you started, by PID. Never stop by name: the owner's Blender has the same name.
 - Output: the log is long (shader and add-on messages). Send it to a file and grep `RESULT`, `Error`, `Traceback`.
 - A job that needs a render result in another process: write a file, read the file. Do not share a `.blend` between a live session and a headless writer.

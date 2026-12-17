@@ -26,9 +26,10 @@ R8 `terrain-addons-hdri.md` (all in `research/`). "Gap" marks a topic no researc
 
 ### `blender-hub` (the only advertised skill)
 
-Start here for any Blender question or task: teaching, modelling, sculpting, UVs, texturing, materials, rigging, animation, Eevee / Cycles rendering, geometry nodes, terrain, trees, props, buildings, bpy scripting, the Blender MCP and headless runs, and export to Godot, Roblox, Unity or Unreal, in any style (low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel). Maps the request to a style, an object type and a task, and names the few Blender skills to load next; those are hidden from the skill list and load by ID.
+Start here for any Blender question or task: teaching, modelling, sculpting, UVs, texturing, materials, rigging, animation, Eevee / Cycles rendering, geometry nodes, terrain, trees, props, buildings, bpy scripting, the Blender MCP and headless runs, and export to Godot, Roblox, Unity or Unreal, in any style (low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel). Maps the request to a target (render or game), style, object and task, and names the skills to load next; they load by ID. (The installed description in `SKILL.md` is shorter.)
 
-- SKILL.md: load order; style words -> style id -> family skill; object words -> object id -> object skill and matrix
+- SKILL.md: target axis (render: film, short, trailer, still; game: which engine; TODO pointer to
+  `blender-export/references/render-vs-game.md`, not written yet); load order; style words -> style id -> family skill; object words -> object id -> object skill and matrix
   file; task words -> task skill; engines -> export skills; when the 4 deep skills win; 3 to 5 worked examples;
   sources and transcripts. No references: the hub is one file.
 - Research: R1 (style words and ids), every file (skill IDs).
@@ -241,6 +242,9 @@ Asset sources for Blender work and their licences: HDRIs, textures and models (P
 
 ## Existing skills (done, copied in full)
 
-`lowpoly-character`, `blender-character-pipeline`, `character-to-godot`, `character-to-roblox`: bodies unchanged,
-frontmatter gains `metadata: {opencode/autoinvoke: false}`. Their descriptions are their existing ones. Roles in
+`lowpoly-character`, `blender-character-pipeline`, `character-to-godot`, `character-to-roblox`: bodies unchanged except
+that the two engine skills moved their long sections into `character-to-godot/references/modular-characters.md` and
+`character-to-roblox/references/r15-avatar.md` (to fit 5 KB), and `blender-character-pipeline/references/export.md`
+gained the shape-key note; frontmatter gains `metadata: {opencode/autoinvoke: false}`. Their descriptions are their
+existing ones. Roles in
 [DESIGN.md](DESIGN.md#the-existing-skills).

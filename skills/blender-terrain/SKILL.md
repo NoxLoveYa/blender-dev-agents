@@ -7,6 +7,8 @@ metadata:
 
 # Terrain
 
+Target: render may displace a dense mesh; game exports heightmaps and masks (`references/game-export.md`).
+
 What a style changes on terrain is in `blender-style-lexicon/references/terrain.md`; rocks, water and sky are in `blender-environment`; plants in `blender-vegetation`. Everything here was run in Blender 5.3.1 headless unless marked `(unverified)`.
 
 ## Rules

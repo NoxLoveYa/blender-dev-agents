@@ -44,7 +44,7 @@ with bpy.context.temp_override(active_object=objs[0], selected_editable_objects=
 
 ## Nodes and materials
 
-- New materials, worlds and lights already have a node tree: `mat.node_tree`. `mat.use_nodes = True` still works but warns (removal in 6.0): drop it.
+- New materials, worlds and lights already have a node tree: `mat.node_tree`. Drop `mat.use_nodes = True` (deprecated, see `api-changes.md`).
 - Look nodes up **by type**, never by name (names are localised): `next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")`, `"OUTPUT_MATERIAL"`, `"BACKGROUND"`, `"OUTPUT_WORLD"`.
 - Principled BSDF inputs in 5.3: `Base Color, Metallic, Roughness, IOR, Alpha, Thin Wall, Normal, Weight, Diffuse Roughness, Subsurface Weight/Radius/Scale/IOR/Anisotropy, Specular IOR Level, Specular Tint, Anisotropic, Anisotropic Rotation, Tangent, Transmission Weight, Transmission Dispersion Scale/Abbe Number, Coat Weight/Roughness/IOR/Tint/Normal, Sheen Weight/Roughness/Tint, Emission Color, Emission Strength, Thin Film Thickness, Thin Film IOR`. Properties: `distribution` (`GGX`, `MULTI_GGX`), `subsurface_method` (`BURLEY`, `RANDOM_WALK`, `RANDOM_WALK_SKIN`, `RANDOM_WALK_LEGACY`). Old names (`Specular`, `Emission`, `Subsurface`) are gone.
 - Mix and math nodes are `ShaderNodeMix` (data_type FLOAT / VECTOR / RGBA), `ShaderNodeMath`, `ShaderNodeValToRGB`. `ShaderNodeMixRGB` still exists; `ShaderNodeSeparateRGB` is gone (use `ShaderNodeSeparateColor` / `CombineColor`; the Combine side was not tested).
@@ -60,7 +60,7 @@ with bpy.context.temp_override(active_object=objs[0], selected_editable_objects=
 ## Custom properties and add-on settings
 
 - `scene["cycles"]` raises KeyError since 5.0: settings of registered `bpy.props` are not stored as IDProperties. Use `scene.cycles.samples`. Your own ID props (`ob["tag"] = "x"`) still work.
-- Geometry Nodes modifier inputs (5.2+): use attribute access: `getattr(mod.properties.inputs, ident).value = 2.5` (it also has `.type` and `.attribute_name`); subscript access gave a bare `IDPropertyGroup` without `.value`, and `mod["Socket_2"]` raises "this type doesn't support IDProperties". Identifiers come from `group.interface.items_tree[i].identifier` (e.g. `Socket_2`).
+- Geometry Nodes modifier inputs (5.2+): `getattr(mod.properties.inputs, ident).value = 2.5` (also `.type`, `.attribute_name`); `mod["Socket_2"]` raises TypeError (`api-changes.md`). Identifiers come from `group.interface.items_tree[i].identifier` (e.g. `Socket_2`).
 
 ## Units and scale
 
@@ -71,4 +71,4 @@ with bpy.context.temp_override(active_object=objs[0], selected_editable_objects=
 - Append from another .blend: `with bpy.data.libraries.load(path, link=False, assets_only=False) as (src, dst): dst.materials = ["m"]`; names collide as `m.001`. Link (`link=True`) for read-only references.
 - Save a copy without changing the open file's path: `bpy.ops.wm.save_as_mainfile(filepath=p, copy=True)`.
 - `bpy.ops.wm.open_mainfile(filepath=p, load_ui=False)` replaces the whole session: headless only.
-- Add-ons and extensions: `addon_utils.check("io_scene_gltf2")` returns `(enabled, loaded)`. Install and enable steps belong to `blender-addons`.
+- Add-ons and extensions: `addon_utils.check("io_scene_gltf2")` returns `(enabled, loaded)`. Install and enable steps belong to `blender-addons`. 5.3 also ships asset libraries as extensions (`poly_haven`, `ambientCG`, `rileyb3d`): `blender-asset-libraries/references/libraries.md`.

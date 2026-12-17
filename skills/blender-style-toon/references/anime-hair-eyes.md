@@ -10,7 +10,7 @@ Anime hair is a few large, layered clumps with a clear silhouette, not strands.
 |---|---|---|
 | Clump meshes (hand-modelled) | Game characters, strong silhouette | Block out each clump as a plane or tube following the skull, then give it thickness. Curves flow root to tip with one curvature and one thickness profile; layers step above or below each other and split at the tips (Kreuter). Expect hours, not minutes. |
 | Bezier or poly curves with a bevel | Fast spiky or ribbon hair | Path curve, scale and grab to the shape, extrude to follow the skull, Mirror modifier with the body as mirror object, convert to mesh (blendera, single source) |
-| Round-cube blobs | Bangs, buns, ponytail ends | Round Cube primitive, Subdivision (Ctrl+2), Shade Smooth, delete half and Mirror with clipping; Shift+N if faces shade wrongly |
+| Round-cube blobs | Bangs, buns, ponytail ends | Cube (the Round Cube primitive is not in core 5.3), Subdivision (Ctrl+2), Shade Smooth, delete half and Mirror with clipping; Shift+N if faces shade wrongly |
 | Hair Curves (Blender curves system) | Film-like or soft-clump anime hair | Object > Add > Curves > Empty Hair (`bpy.ops.object.curves_empty_hair_add()`), Sculpt Mode for curves, add Clump Hair Curves. If clumps explode, uncheck Existing Guide Map and tweak the guide mask (Techno V, single source). Convert or bevel before export. |
 
 Rules:

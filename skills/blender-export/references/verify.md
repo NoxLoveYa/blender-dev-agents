@@ -5,7 +5,7 @@ Re-import the exported file in a fresh headless Blender and compare numbers with
 ## Run
 
 ```powershell
-& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python verify_export.py --python-exit-code 1 -- path\to\asset.glb
+& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 --python verify_export.py -- path\to\asset.glb
 ```
 
 The script lives in your own temp or tools folder, never in the repo. For FBX swap the import operator (`bpy.ops.import_scene.fbx`).

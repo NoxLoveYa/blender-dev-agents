@@ -8,7 +8,7 @@ Numbers are starting points from the style research (`research/style-lexicon.md`
 |---|---|---|---|
 | PS1 | under 200, flat shading, 64 px, vertex colour | 20 to 80 blob, vertex colour | 300 to 800, 128 to 256 px |
 | N64 | 200 to 800, Gouraud | 100 to 400 smooth | about 500 |
-| PS2 | 1 to 3k, env-mapped metal | 500 to 2k | 3 to 6k |
+| PS2 | 1 to 3k, env-mapped metal | 500 to 2k | 2 to 5k (Gran Turismo 3 and 4) |
 | Dreamcast / GameCube | 200 to 800, cel ramp, outline | 100 to 400 | cel, outline |
 | Flat low-poly | faceted, flat colour; props 300 to 1500, hero 2000 to 5000 | low faceted | faceted |
 | Hand-painted | painted, low specular | painted, saturated | painted, clean edges |

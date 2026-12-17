@@ -126,16 +126,14 @@ def pixelate_output(scene, k):
 
 ## Blender 5.3 traps (all hit while testing)
 
-- **Compositor:** there is no Composite node; the node group's `NodeGroupOutput` with an `Image` socket is the output.
-  `scene.compositing_node_group` works but prints a deprecation notice (removal planned in 6.0); `scene.use_nodes` is
-  deprecated too; `scene.compositor_effects` is the newer route (rendering with it not tested).
+- **Compositor:** there is no Composite node; the node group's `NodeGroupOutput` with an `Image` socket is the output
+  (`scene.compositing_node_group`, deprecated; the other routes are in `blender-scripting/references/api-changes.md`).
 - Compositor **menu sockets** take strings: Scale `inputs['Interpolation'].default_value = 'Nearest'` (not
   `'Closest'`; `'Closest'` is the Image Texture node's word). The compositor cannot enlarge the frame: it scales
   inside the render size, so upscale outside or use Pixelate.
-- Materials and worlds always have a node tree now (`use_nodes` is deprecated); drop `mat.use_nodes = True`.
+- Materials and worlds already have a node tree: drop `mat.use_nodes = True` (`blender-scripting/references/api-changes.md`).
 - `scene.view_settings.view_transform` accepts `'Standard'`, `'AgX'`, `'Khronos PBR Neutral'`, `'Filmic'`, `'Raw'`;
   its enum list is empty in the RNA of a fresh scene, so test by assigning inside `try`.
 - Byte images: `image.pixels = floats` writes plain bytes; switching `colorspace_settings.name` on a generated image
   **resets it to black**. Set the colour space first, then the pixels (as above).
-- The Vulkan backend crashed once inside the NVIDIA driver on the first headless EEVEE render (`vkGetInstanceProcAddr`);
-  re-running worked. Retry once before suspecting your script.
+- The Vulkan driver crashed once on the first headless EEVEE render: retry once (`blender-scripting/references/api-changes.md`).

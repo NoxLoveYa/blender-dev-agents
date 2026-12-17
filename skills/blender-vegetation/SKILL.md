@@ -7,7 +7,9 @@ metadata:
 
 # Vegetation
 
-What a style changes on a tree is in `blender-style-lexicon/references/vegetation.md`; scatter basics are in `blender-geometry-nodes`; export is in `blender-export`. All facts below were run in Blender 5.3.1 unless marked `(unverified)`.
+Target: render may use real geometry and live scatter; game uses cards, LODs and baked instances (`references/game-ready.md`).
+
+What a style changes on a tree is in `blender-style-lexicon/references/vegetation.md`; scatter basics are in `blender-geometry-nodes`; export is in `blender-export`. Sapling Tree Gen is no longer bundled with 5.3: it is a platform extension (min 5.2). All facts below were run in Blender 5.3.1 unless marked `(unverified)`.
 
 ## Rules
 

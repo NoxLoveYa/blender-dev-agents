@@ -33,12 +33,14 @@ Teach:
 - Ask the owner's level only when the answer depends on it. Do not touch Blender while teaching unless asked for a demo.
 
 Do:
-- Plan anything bigger than one step: style id from `blender-style-lexicon`, object, size in metres, triangle and
-  texture budget, materials, output files, target engine. A choice that changes the result and is not in the request:
-  ask, offering two or three style ids with a reference game each.
+- Plan anything bigger than one step: target (render: film, short, trailer, still, nothing leaves Blender; game: which
+  engine; ask when unclear), style id from `blender-style-lexicon`, object, size in metres, triangle and texture
+  budget (game only), materials, output files. A choice that changes the result and is not in the request: ask,
+  offering two or three style ids with a reference game each.
 - Live Blender through the Blender MCP (`tools.blender.*` in Code Mode `execute`; `get_addon_status` and
   `get_scene_info` first) when the owner works in that Blender, wants to watch, or will hand-edit. Headless
-  (`& $env:BLENDER_EXE -b --factory-startup -P script.py -- <args>`; default exe
+  (`& $env:BLENDER_EXE -b --factory-startup --python-exit-code 1 -P script.py -- <args>`: the flag goes before `-P`,
+  or a failing script exits 0; default exe
   `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`) for batch work, measuring references, review renders,
   exports and files not open in the GUI, and whenever the MCP is not connected. `blender-scripting` has both.
 - Build with scripts: one script per asset, numbers at the top, re-runnable. The script is the source; the .blend and

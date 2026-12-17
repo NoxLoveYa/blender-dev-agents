@@ -52,15 +52,7 @@ Denoiser enums in 5.3: `denoiser` OPTIX / OPENIMAGEDENOISE; `preview_denoiser` A
 - Motion blur: `render.use_motion_blur`, `render.motion_blur_shutter`, `render.motion_blur_position`; Eevee adds `eevee.motion_blur_steps`, `motion_blur_max`.
 - Cycles caustics default to **True**; `preview_denoiser` value is `'AUTO'`, not "Automatic"; `render.filter_size` accepts 0.0; `render.use_persistent_data` and `render.use_freestyle` are on `render`.
 - Pixelate node: `CompositorNodePixelate`, inputs `Color`, `Size`. Bloom is a Glare menu value plus a built-in asset, not a node type.
-- `ShaderNodeTexSky` has no `NISHITA` type in 5.3.
 
 ## Python API breakers that hit render scripts
 
-- `scene["cycles"]` (dict access to add-on settings) raises KeyError since 5.0: use `scene.cycles.<prop>` (checked).
-- `ImageFormatSettings.media_type` first, then `file_format` (checked).
-- `Action.fcurves` removed: use a channelbag (`bpy_extras.anim_utils.action_get_channelbag_for_slot`, checked).
-- `Sky Texture`: type `NISHITA` gone (`SINGLE_SCATTERING`, `MULTIPLE_SCATTERING`); `sun_direction`, `turbidity`, `ground_albedo` inputs removed (checked: only `Vector` input).
-- `material.use_nodes`, `world.use_nodes`, `light.use_nodes`, `scene.use_nodes` print DeprecationWarnings (6.0 removal). New materials, worlds and lights already have a node tree and `use_nodes` is True: drop the `use_nodes = True` line (checked).
-- `gpu.init()` (5.2) is needed in `-b` before querying the GPU backend.
-- `bgl` module removed; `Image.bindcode` removed (5.0).
-- Python is 3.13 (5.1+); `bpy` 5.3.1 on PyPI is cp313-only.
+Script-level breakers (`scene["cycles"]`, `media_type` before `file_format`, `Action.fcurves`, Sky `NISHITA`, `use_nodes`, `gpu.init()`, `bgl`, Python 3.13) are listed once in `blender-scripting/references/api-changes.md`.

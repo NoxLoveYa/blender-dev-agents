@@ -72,7 +72,7 @@ Two traps seen while testing: (1) after scripted moves `matrix_world` stays at i
 
 ## Renders as checks
 
-- Review sheet (front, back, left, right, top, three-quarter, wire) with `review_render()` from `blender-render` `references/workbench-and-review.md`; in the live Blender `look(mode="angles", ...)`.
+- Review sheet (front, back, left, right, top, three-quarter, wire) with `review_render()` from `blender-render/references/workbench-and-review.md`; in the live Blender `look(mode="angles", ...)`.
 - Compare two renders by pixels, never by bytes (PNG metadata differs per run):
 
 ```python

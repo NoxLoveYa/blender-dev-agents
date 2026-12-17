@@ -7,6 +7,8 @@ metadata:
 
 # Retro styles (PS1, N64, PS2, Dreamcast / GameCube, low-poly anime)
 
+Target: render fakes snap, affine warp and dither in Blender; game keeps clean assets and does them in an engine shader.
+
 Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these looks: `lowpoly-character` (art rules) and
 `blender-character-pipeline` (build as code). Flat modern low-poly is `blender-style-lowpoly`.
 
@@ -35,7 +37,7 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 |---|---|---|---|---|
 | PS1 (`psx`) | 300-800 | 64-128, max 256 | nearest | warp, jitter, dither, vertex-colour Gouraud |
 | N64 (`n64`) | 500-1,500 | 32-64 | 3-point bilinear | soft, smeared textures, vertex colour, fog |
-| PS2 (`ps2`) | 2,000-6,000 | 128-256 (8-bit palettes) | bilinear + mips | mid-poly, painted-in light, bloom |
+| PS2 (`ps2`) | 2,000-5,000 | 128-256 (8-bit palettes) | bilinear + mips | mid-poly, painted-in light, bloom |
 | DC / GC (`dc-gc`) | 1,000-5,000 | 128-256 | bilinear / trilinear | sharp textures, cel and effects, outlines |
 | Anime (`lowpoly-anime`) | 500-1,500 | 256-1024 | nearest or bilinear | Mega Man Legends: chunky, painted face |
 
@@ -51,6 +53,7 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 | Render preset script, unlit PSX material with fog, nearest upscale, Pixelate route | `references/render-presets.md` |
 | Vertex snapping and affine warp as Geometry Nodes (script) | `references/psx-effects.md` |
 | Painting at low resolution, palettes, PS1 dither script, vertex colours, atlases | `references/textures.md` |
+| Filter and pixel-snapped UV mechanics (shared, not retro-only) | `blender-uv-texturing/references/pixel-textures.md` |
 
 ## Do
 

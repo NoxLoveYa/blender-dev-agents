@@ -14,8 +14,9 @@ The Godot and Roblox packs use the same skills: `gd-modeller` and `rbx-modeller`
 
 ## Skills
 
-The agent loads one small skill first, `blender-hub`, which maps the request to a style, an object type and a task and
-names the few skills to load next. The others are hidden from the skill list, so they cost no context until loaded.
+28 skills. The agent loads one small skill first, `blender-hub`, which maps the request to a target (render or game), a
+style, an object type and a task and names the few skills to load next. Only `blender-hub` appears in the skill list;
+the other 27 set `metadata: opencode/autoinvoke: false` and load by ID, so they cost no context until loaded.
 
 | Skill | What it holds |
 |---|---|
@@ -53,13 +54,18 @@ names the few skills to load next. The others are hidden from the skill list, so
 ```powershell
 git clone https://github.com/NoxLoveYa/blender-dev-agents.git
 cd blender-dev-agents
-./install.ps1            # the agent and the skills, for every project
-./install.ps1 -Link      # the same, but the skills follow this checkout (junctions)
-./install.ps1 -Check     # only check the agent and skill files
+./install.ps1                    # check, then copy the agent and the 28 skills, for every project
+./install.ps1 -WhatIf            # list every copy and removal, change nothing
+./install.ps1 -Link              # the same, but each skill is a junction to this checkout (a git pull updates it)
+./install.ps1 -Check             # only check the agent and skill files (sizes, links, frontmatter), install nothing
+./install.ps1 -Uninstall         # remove the agent, the 28 skills and the transcripts copy
+./install.ps1 -Target <folder>   # install into another OpenCode config folder (default ~/.config/opencode)
 ```
 
-Everything goes into `~/.config/opencode/` (`agents/blender.md`, `skills/<name>/`), because Blender work is not tied to
-one project. Run it again after a `git pull`. Then pick `blender` in the agent list.
+Everything goes into `~/.config/opencode/` (`agents/blender.md`, `skills/<name>/`, `blender-transcripts/`), because
+Blender work is not tied to one project. Run it again after a `git pull` (not needed with `-Link`). An older copy of
+`lowpoly-character`, `character-to-godot` and the like is saved under `backups/` before it is replaced. Then pick
+`blender` in the agent list.
 
 ## Blender and the MCP
 
@@ -76,7 +82,7 @@ and never committed. To give the agent the full text for private study:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install youtube-transcript-api yt-dlp
+.venv\Scripts\python.exe -m pip install -r tools\requirements.txt
 .venv\Scripts\python.exe tools\fetch_transcripts.py
 ./install.ps1
 ```

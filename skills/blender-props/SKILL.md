@@ -7,7 +7,9 @@ metadata:
 
 # Props and hard surface
 
-Furniture, tools, weapons, containers, machines, vehicles. Style numbers: `blender-style-lexicon`. UVs and bake setup: `blender-uv-texturing`. Engine export: `blender-export`. Modifier basics: `blender-modeling`. Everything below was run in Blender 5.3.1 unless marked `(unverified)`.
+Target: render needs no LODs or collision; game needs the budget, LODs and collision (`references/budgets-lods.md`).
+
+Furniture, tools, weapons, containers, machines, vehicles. Style numbers: `blender-style-lexicon`. UVs and bake setup: `blender-uv-texturing`. Engine export: `blender-export`. Modifier basics: `blender-modeling/references/modifiers.md`, `blender-modeling/references/edit-tools.md`; bake: `blender-uv-texturing/references/baking.md`. Everything below was run in Blender 5.3.1 unless marked `(unverified)`.
 
 ## Rules
 

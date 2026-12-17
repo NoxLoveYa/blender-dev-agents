@@ -22,7 +22,11 @@
 8. Write only inside your own skill folders (plus your rows in `docs/skills.md`). A change another skill or the hub
    needs goes in your final answer. Write non-ASCII text only with the write and edit tools, never PowerShell
    `Set-Content`, `Out-File` or `>`.
-9. Final answer: files written with sizes; what you verified in Blender (count, and the script path); what stays
+9. One source of truth: 5.x Python API traps live only in `skills/blender-scripting/references/api-changes.md`; link to
+   it instead of repeating them. Budgets: the better-sourced number wins, and the lexicon follows the family and object
+   skills. Target axis: say where a rule differs between a render target (nothing leaves Blender) and a game target
+   (an engine), in one line (hub, "Target: render or game").
+10. Final answer: files written with sizes; what you verified in Blender (count, and the script path); what stays
    `(unverified)`; changes other skills or the hub need; and a source table, one row per source you actually used:
    `URL | creator | type (video, doc, article, course, add-on page, forum) | what we took | file(s) that use it`.
    That table feeds `SOURCES.md`, which the repo publishes: leave nothing out.

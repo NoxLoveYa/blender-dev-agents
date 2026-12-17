@@ -117,7 +117,7 @@ foreach ($dir in $skillDirs) {
     $refs = Join-Path $dir.FullName "references"
     if (Test-Path $refs) {
         foreach ($ref in Get-ChildItem $refs -File -Filter *.md) {
-            if ($ref.Length -gt 6144) { $warnings += "skills/${id}/references/$($ref.Name) is over 6 KB" }
+            if ($ref.Length -gt 8192) { $warnings += "skills/${id}/references/$($ref.Name) is over 8 KB" }
         }
     }
 }

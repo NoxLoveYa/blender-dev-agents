@@ -7,6 +7,8 @@ metadata:
 
 # Geometry nodes (Blender 5.3)
 
+Target: render keeps the modifier live; game realizes and applies it, or exports modules (`references/bake-and-export.md`).
+
 Terrain and erosion networks are in `blender-terrain`; tree generators in `blender-vegetation`; export settings per engine in `blender-export`; the general bpy habits in `blender-scripting`.
 
 ## Rules

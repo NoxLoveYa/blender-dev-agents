@@ -34,12 +34,12 @@ General drawing canon, not from our research (check against the owner's referenc
 | Style | Face approach | Where |
 |---|---|---|
 | Low-poly / PSX | flat face plane, painted eyes and mouth, 3 to 4 jaw polys, wedge ears | `lowpoly-character/references/head-face-hair.md` |
-| Anime / cel | few loops, face block-out 2 x 7 plus a 3 x 2 chin layout, face shadows from normals or shadow maps | `blender-style-toon` |
+| Anime / cel | few loops, face block-out 2 x 7 plus a 3 x 2 chin layout, face shadows from normals or shadow maps | `blender-style-toon/references/anime-face.md` |
 | Stylised / cartoon | sculpt big shapes, retopo with the fewest quads, keep creases in the cage | Blender Studio Stylized Character Workflow |
 | Realistic | even quad base, the loops above, then maps for wrinkles | `blender-style-realistic/references/retopo-bake.md` |
 
 - Anime 2 x 7 plus 3 x 2 layout: a video block-out with no subdivision, cube merged to one vertex, Mirror on Y, sculpt
-  by snapping to a guide sphere (Face Nearest). Source: 2AM face video (single source), details in `blender-style-toon`.
+  by snapping to a guide sphere (Face Nearest). Source: 2AM face video (single source), details in `blender-style-toon/references/anime-face.md`.
 - Face mouth interior: a closed "mouth bag" (inside the lips) with teeth and tongue as separate meshes. In a Blender 5
   retopo video the eye and mouth bags are built right after the face and tested in sculpt mode (chapter list).
 - Teeth and tongue: keep as separate objects (hidden for closed-mouth styles) so the owner can swap them.

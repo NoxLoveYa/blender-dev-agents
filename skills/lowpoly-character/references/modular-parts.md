@@ -1,7 +1,7 @@
 # Modular characters: swappable slots on one skeleton
 
 How a finished character becomes customisable parts (Rhythm Fishing's Mira, WP-A of `docs/CHARACTERS.md`). The engine
-side is in `character-to-godot`; the build side in `blender-character-pipeline` (`references/parts-split.md`).
+side is in `character-to-godot`; the build side in `blender-character-pipeline` (`blender-character-pipeline/references/parts-split.md`).
 
 ## Slots
 

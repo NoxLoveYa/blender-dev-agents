@@ -36,8 +36,9 @@ Blender 5.3. Style-neutral routes from nothing to a base mesh. Properties and op
   `object.skin_root_mark`, `skin_radii_equalize`, `skin_loose_mark_clear`, and `object.skin_armature_create` builds
   an armature from it. A 3-vertex test evaluated to 482 vertices with Subsurf level 2. Modifier properties:
   `branch_smoothing, use_smooth_shade, use_x_symmetry`.
-- Primitive helper: the Round Cube primitive from some videos is not in core 5.3 (operator not found); use a Cube plus
-  Subdivision Surface level 2.
+- Primitive helper: the Round Cube primitive from some videos is not in core 5.3 (operator not found). It comes from the
+  Extra Mesh Objects extension (id `extra_mesh_objects`, min 4.2; source read, not run in 5.3). Without it use a Cube
+  plus Subdivision Surface level 2.
 
 ## 4. Base meshes
 

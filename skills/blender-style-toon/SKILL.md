@@ -7,6 +7,8 @@ metadata:
 
 # Anime, toon and NPR
 
+Target: render uses Shader to RGB, light nodes, hull and Line Art outlines as they are; none of them exports, so a game bakes the look or rebuilds it in the engine.
+
 Lexicon ids: `anime`, `toon`, `ghibli`, `spiderverse`. Late-90s low-poly anime is `blender-style-retro`; building the character mesh is `blender-characters`. All facts are for Blender 5.3 and checked headless unless a reference marks them (unverified).
 
 ## Rules

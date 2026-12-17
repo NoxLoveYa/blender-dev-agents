@@ -7,6 +7,8 @@ metadata:
 
 # Animation
 
+Target: render may keep constraints, drivers, live physics and any fps; game bakes onto deform bones and keys, loops each clip and fixes the fps.
+
 Rigs and weights: `blender-rigging`. File formats and engine settings: `blender-export`. Verified in Blender 5.3.1 headless unless marked `(unverified)`.
 
 ## Rules
@@ -14,7 +16,7 @@ Rigs and weights: `blender-rigging`. File formats and engine settings: `blender-
 1. **Set the frame rate first** (`scene.render.fps`, `fps_base`): 24 for film feel, 30 or 60 for most games. Changing it after keying shifts timing in seconds.
 2. **One action per clip**, named for the engine (`walk-loop`, `idle-loop`, `jump`); give each a fake user (shield icon, `use_fake_user = True`) or it is lost on save.
 3. **A loop's last key equals its first** (key 25 = key 1 for a 24-frame cycle). Check with `loop_seam` (`references/game-export.md`); a seam hitch is the commonest rework.
-4. **5.x actions are slotted.** `action.fcurves` is gone (5.0): F-curves live in `action.layers[0].strips[0].channelbags`. Use `bpy_extras.anim_utils`, never the old API.
+4. **5.x actions are slotted.** `action.fcurves` is gone (5.0): F-curves live in `action.layers[0].strips[0].channelbags`. Use `bpy_extras.anim_utils`, never the old API (`blender-scripting/references/api-changes.md`).
 5. **Decide root motion before keying:** in place (the engine moves the body) or the root bone carries travel. Do not mix within one rig.
 6. **Bake constraints, IK and drivers onto the deform bones** before an FBX export; glTF samples them. Keep rotation modes consistent per bone.
 7. **Stepped looks:** set keys to `CONSTANT`. glTF keeps the steps because the exporter samples every frame (13 samples for a 13-frame clip, tested).

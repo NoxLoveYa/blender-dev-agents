@@ -7,6 +7,8 @@ metadata:
 
 # Realistic and photoreal
 
+Target: render is Cycles lookdev with SSS and volumes; game is PBR maps baked from high poly inside the budget.
+
 Lexicon ids: `realistic-game`, `photoreal`. Neighbours: character topology, proportions, clothing and hair
 approaches in `blender-characters`; bake, UV and PBR node detail in `blender-uv-texturing`; render engines in
 `blender-render`; low-poly and toon looks in their own style skills.

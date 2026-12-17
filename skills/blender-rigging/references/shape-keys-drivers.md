@@ -25,7 +25,7 @@ k.vertex_group = "face"    # limits the key to a vertex group
 ## Where engines read them
 
 - glTF: `export_morph=True` (default), `export_morph_normal=True`, `export_morph_tangent=False`; keys become morph targets with their names (`extras.targetNames`). Sparse accessors are on by default (`export_try_sparse_sk`).
-- Godot needs `export_def_bones=True` when a mesh has blend shapes, otherwise shading is wrong (Godot docs).
+- Godot needs `export_def_bones=True` when a mesh has blend shapes, otherwise shading is wrong (Godot docs). It drops socket bones: the character pipeline keeps `False` and checks in Godot (`blender-character-pipeline/references/export.md`).
 - FBX exports them as blend shapes; Unity needs Import BlendShapes on.
 - Roblox has no generic blend-shape import (see `character-to-roblox`).
 
@@ -59,6 +59,14 @@ Fix pinched joints (elbow, shoulder, knee) with a key that turns on as the bone 
 4. Check the 50 percent pose too. A second, intermediate key (a blink key at 50 percent) handles a joint whose fix is not linear.
 
 Cheaper options first: more edge loops, better weights, a Corrective Smooth modifier after the Armature modifier `(not run here)`.
+
+## Face rig basics (eyes, jaw, face keys)
+
+Verified headless: an `eye.L` bone with a `DAMPED_TRACK` constraint (`target` = an empty, `track_axis = 'TRACK_Y'`) points its Y axis at the target (dot product 1.0 after `view_layer.update()`).
+
+- **Eye aim:** one `look` empty (or bone) in front of the face, a `DAMPED_TRACK` on each eye bone (bone Y along the pupil direction), eye bones parented to the head. A rigid eyeball is parented to its bone; a skinned eye is weighted 1.0 to it. New bones deform by default: untick `use_deform` on bones that only aim (the look target).
+- **Jaw:** a `jaw` bone parented to the head, tail toward the chin; it weights the lower teeth, tongue and chin. Rotate X only, with a limit-rotation constraint (about 0 to 25 degrees, a starting value). Drive a `mouth_open` key from the same angle (driver above) so lips follow.
+- **Face keys:** blink (L and R apart), smile, frown, brow up, mouth open, vowel shapes; each key moves only its region (`vertex_group`) and starts at 0. Keys export as morph targets: see `blender-export/references/godot.md` when the mesh also has socket bones. Painted-face characters swap a face texture instead (`blender-character-pipeline`).
 
 ## Fit keys for wearables
 

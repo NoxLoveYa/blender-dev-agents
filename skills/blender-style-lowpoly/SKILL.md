@@ -7,6 +7,8 @@ metadata:
 
 # Flat low-poly, voxel and pixel-art 3D
 
+Target: pixel-3d and HD-2D are rendered in Blender (render); flat low-poly and voxel are usually game assets.
+
 Lexicon ids: `lowpoly`, `voxel`, `pixel-3d`. Retro console looks (PS1, N64, PS2) are `blender-style-retro`; PSX-anime
 characters are `lowpoly-character`.
 

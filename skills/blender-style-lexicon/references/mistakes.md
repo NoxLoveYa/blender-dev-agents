@@ -14,6 +14,7 @@ skill; the object-specific mistake is in the matrix file (`references/<object>.m
 - Bevels on voxel, and on lowpoly (they kill the facets).
 - AgX on flat-colour styles: washed colours and hue shifts. Fix: `Standard` (checked in a Shader to RGB toon video).
 - Continuous 24 fps motion on spiderverse and clay. Fix: Stepped Interpolation F-curve modifier, step 2.
+- Inverted-hull outlines in Cycles: the whole body renders dark (checked). Use EEVEE, Freestyle or Line Art (`blender-style-toon/references/outlines.md`).
 - Mixing styles in one scene (a realistic tree beside a PS1 house): one scene keeps one style id.
 
 ## Per style
@@ -34,7 +35,7 @@ skill; the object-specific mistake is in the matrix file (`references/<object>.m
 | spiderverse | smooth 24 fps motion; no lines; too clean | scrub frames: pairs repeat |
 | handpainted | photo-noise grunge; normal map everywhere; realistic roughness variation | disable the normal map |
 | cartoon | realistic proportions; scanned noise | silhouette |
-| clay | crisp specular; high-frequency noise reads as dirt (?) | specular pass |
+| clay | crisp specular; high-frequency noise reads as dirt (?) | specular pass; recipe `blender-style-stylized/references/clay.md` |
 | realistic-game | wrong colour space on data maps; no AO; uniform roughness; no LODs | image node colour-space list |
 | photoreal | low samples (noise); wrong unit scale; stylized shader in a real scene | 100% zoom crop |
 

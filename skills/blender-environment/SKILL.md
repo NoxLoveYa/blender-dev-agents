@@ -7,7 +7,9 @@ metadata:
 
 # Environment: rocks, water, sky, set dressing
 
-Terrain is `blender-terrain`; plants are `blender-vegetation`; HDRI recipes per style are in `blender-asset-libraries`; render presets in `blender-render`; per-style looks in `blender-style-lexicon`. Verified in Blender 5.3.1 unless marked `(unverified)`.
+Target: render keeps ocean, volumes and sky nodes live; game bakes them or rebuilds water and sky in the engine.
+
+Terrain is `blender-terrain` (rock and scatter texturing: `blender-terrain/references/texturing.md`); plants are `blender-vegetation`; HDRI recipes per style are in `blender-asset-libraries`; render presets in `blender-render`; per-style looks in `blender-style-lexicon`. Verified in Blender 5.3.1 unless marked `(unverified)`.
 
 ## Rules
 

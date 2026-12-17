@@ -18,12 +18,9 @@ All facts below are from create.roblox.com/docs pages unless marked; re-check th
 
 ## R15 avatar body
 
-- **15 meshes** named with `_Geo` in Blender: Head, UpperTorso, LowerTorso, Left/RightUpperArm, Left/RightLowerArm, Left/RightHand, Left/RightUpperLeg, Left/RightLowerLeg, Left/RightFoot. Limbs capped and watertight; no n-gons or zero-area faces. Our one-mesh body has to be cut at these joints and capped.
-- **Bones:** Root → HumanoidRootNode → LowerTorso → UpperTorso → Head, with the arms and legs per the part names; LowerTorso and Root at 0, 0, 0; export in I / A / T-pose.
-- **Attachments** (Blender `_Att` suffix): Head: FaceCenter, FaceFront, Hat, Hair; UpperTorso: LeftCollar, RightCollar, Neck, BodyBack, BodyFront; LowerTorso: Root, WaistFront, WaistBack, WaistCenter; shoulders on the upper arms; RightGrip / LeftGrip on the hands; foot attachments. Map our sockets: HatSocket → Hat, FaceSocket → FaceFront, BackSocket → BodyBack, RodSocket → RightGrip.
-- **Cages:** one `<PartName>_OuterCage` per part, from the Roblox template, vertex count and UVs unchanged.
-- **Budgets per asset:** Head (DynamicHead) 4,000 tris; torso (upper + lower) 1,750; each arm 1,248; each leg 1,248; total 10,742. Any single mesh ≤ 20,000. A low-poly character is far under these.
-- Studio's Avatar Setup can add rig, skinning, cages and attachments to a body; it still has to pass validation.
+15 `_Geo` meshes, the R15 bone hierarchy, `_Att` attachments (HatSocket → Hat, FaceSocket → FaceFront, BackSocket →
+BodyBack, RodSocket → RightGrip), 15 outer cages, budgets (head 4,000, torso 1,750, arms and legs 1,248 each, total
+10,742, any mesh ≤ 20,000): `character-to-roblox/references/r15-avatar.md`.
 
 ## Export from Blender
 
@@ -51,13 +48,8 @@ All facts below are from create.roblox.com/docs pages unless marked; re-check th
 
 ## Modular parts on Roblox
 
-A character split into slots on one skeleton (see `lowpoly-character/references/modular-parts.md`) maps to Roblox as:
-the body as the 15 R15 parts; tops / bottoms as **layered clothing** (each needs its own inner and outer cage, not our
-"≥ 3 mm out, ≥ 15 mm overlap" rule alone); hair, hats and back items as **rigid accessories** on HairAttachment /
-HatAttachment / BodyBackAttachment; the rod as a Tool. Our shader tinting (shade map + mask + per-instance tints) has
-no direct equivalent: Roblox colours come from `SurfaceAppearance.Color` (multiplies the whole map) or separate meshes
-per colour region, so split masked regions into separate MeshParts or bake one texture per colourway. Body region
-hiding is done by layered clothing's cage deformation, not a hide mask.
+Slots on one skeleton map to the 15 R15 parts, layered clothing, rigid accessories and a Tool; our tint shader has no
+Roblox equivalent (split by colour region or bake per colourway): `character-to-roblox/references/r15-avatar.md`.
 
 ## Pitfalls
 

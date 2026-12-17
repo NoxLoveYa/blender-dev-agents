@@ -166,8 +166,8 @@ Where each fact lives (one owner per fact):
 | `character-to-roblox` | keep | rigged characters into Roblox; routed from `blender-export` and the hub |
 
 Renaming them to the `blender-` prefix would break the owner's project notes and briefs that name them, for no gain:
-with hidden skills, IDs only matter in routing tables. `character-to-roblox` (6.6 KB) and `character-to-godot`
-(5.8 KB) pass the 5 KB target; splitting them is optional, later.
+with hidden skills, IDs only matter in routing tables. `character-to-roblox` (was 6.6 KB) and `character-to-godot`
+(was 5.8 KB) were split into a `references/` file each and now fit the 5 KB target.
 
 ## Sources, transcripts and licence
 

@@ -1,7 +1,7 @@
 # Eyes and mouths ready for animation
 
 Blender 5.3. Property and operator names verified in headless 5.3.1. Realistic eye shading is in
-`blender-style-realistic/references/eyes.md`; anime eye looks in `blender-style-toon`.
+`blender-style-realistic/references/eyes.md`; anime eye looks in `blender-style-toon/references/anime-hair-eyes.md`.
 
 ## 1. Eyes by style
 
@@ -25,7 +25,7 @@ deeper from 3/4 views.
    ORIGIN_CURSOR, ORIGIN_CENTER_OF_MASS, ORIGIN_CENTER_OF_VOLUME`). A wrong origin makes the eye orbit.
 2. Aim: Track To constraint (`TRACK_TO`, properties `target, track_axis, up_axis`; set `track_axis = "TRACK_NEGATIVE_Y"`
    and `up_axis = "UP_Z"` for a Blender-forward eye) or a rig aim bone with Damped Track. Verified constraint types:
-   `TRACK_TO, DAMPED_TRACK, LOCKED_TRACK, COPY_ROTATION`. Details: `blender-rigging`.
+   `TRACK_TO, DAMPED_TRACK, LOCKED_TRACK, COPY_ROTATION`. Details: `blender-rigging/references/shape-keys-drivers.md` (face rig basics).
 3. Parent each eye to the head bone (or to the head mesh with Armature deform) so they follow head motion.
 4. Pupil size: a shape key on the iris texture UV scale, or a driver on a texture Mapping node.
 5. Eyes slightly diverge at rest in real faces (Blender Studio); do not cross them in the rest pose.

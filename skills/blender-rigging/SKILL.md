@@ -7,7 +7,9 @@ metadata:
 
 # Rigging, weights and shape keys
 
-Rigs built as code for low-poly characters: `blender-character-pipeline/references/rig-as-code.md`. Keyframing and clips: `blender-animation`. Engine hand-off: `blender-export`, `character-to-godot`, `character-to-roblox`. Verified in Blender 5.3.1 headless unless marked `(unverified)`.
+Target: render keeps the control rig (IK, drivers, custom shapes); game exports a deform-only rig (`references/deform-rig-method.md`).
+
+Rigs built as code for low-poly characters: `blender-character-pipeline/references/rig-as-code.md`. Keyframing and clips: `blender-animation`. Check the mesh before rigging: `blender-modeling/references/mesh-checks.md`. Engine hand-off: `blender-export`, `character-to-godot`, `character-to-roblox`. Verified in Blender 5.3.1 headless unless marked `(unverified)`.
 
 ## Rules
 

@@ -7,6 +7,8 @@ metadata:
 
 # Export to engines
 
+Target: game only; a render target never leaves Blender.
+
 The Blender side of every engine. The engine's import side lives with the engine (`godot-asset-pipeline`, `blender-model-brief`, `character-to-godot`, `character-to-roblox`). Rigs: `blender-rigging`; clips: `blender-animation`. Parameter names were read from the 5.3.1 operator RNA; run one exporter call to confirm after a Blender update (`bpy.ops.export_scene.gltf.get_rna_type()`).
 
 ## Rules
@@ -16,7 +18,7 @@ The Blender side of every engine. The engine's import side lives with the engine
 3. **Origin is the engine pivot:** props at their grip or base, kit pieces at a snapping corner, characters at the root bone (0, 0, 0), feet on z = 0.
 4. **glTF for Godot and the web, FBX for Unity, Unreal and Roblox.** FBX: `apply_scale_options='FBX_SCALE_UNITS'`, `global_scale=1.0`, `add_leaf_bones=False`; the default `FBX_SCALE_NONE` writes node scale 100 (measured).
 5. **At most 4 influences, deform bones only** (`export_def_bones=True`, FBX `use_armature_deform_only=True`).
-6. **Bake procedural materials to images;** Principled BSDF with image textures only. Backface culling on for solid meshes (default off exports `doubleSided: true`).
+6. **Bake procedural materials to images;** Principled BSDF with image textures only (Shader to RGB, light nodes and SDF face shaders never export). Backface culling on for solid meshes (default off exports `doubleSided: true`).
 7. **Name for the engine:** Godot `-col` / `-colonly` / `loop`, Unreal `UCX_` / `SOCKET_`, Unity `_LOD0`, glTF clip names from NLA tracks. No `.001`, no spaces.
 8. **Clips: one action per clip, fake user, set frame range;** glTF `NLA_TRACKS` or FBX `bake_anim_use_all_actions=True` (details in `blender-animation`).
 9. **Verify by re-import** headless every time (`references/verify.md`): triangles, bounds, bones, influences, clip names.
@@ -34,6 +36,8 @@ The Blender side of every engine. The engine's import side lives with the engine
 | Web: Draco, meshopt, gltfpack, KTX2, budgets | `references/web.md` |
 | LOD chain script, collision hulls, pivots, per-engine naming | `references/lods-collision.md` |
 | Verify after export: re-import script and what to compare | `references/verify.md` |
+| Geometry-nodes output (unrealized instances vanish silently), attributes, vertex colours | `blender-geometry-nodes/references/bake-and-export.md` |
+| OBJ, STL, PLY (`wm.obj_export`, `wm.stl_export`, `wm.ply_export`) | `blender-scripting/references/api-changes.md` |
 | Rigged low-poly characters to Godot or Roblox | `blender-character-pipeline/references/export.md`, `character-to-godot`, `character-to-roblox` |
 
 ## Do
@@ -49,7 +53,6 @@ The Blender side of every engine. The engine's import side lives with the engine
 
 - Each engine has a native axis and unit; the exporter converts, the file declares its unit, the importer converts back.
 - Anything procedural, constraint-driven or driver-driven must be baked to images and keys before it leaves Blender.
-- A format moves what it understands: glTF = PBR, skins, morphs, clips; FBX = more rig and take flexibility, weaker materials.
 
 ## Learn more
 

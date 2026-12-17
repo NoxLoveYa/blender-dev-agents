@@ -9,7 +9,7 @@
 | PS2 | 128-256, some 64 | 8-bit palettes common | smooth alpha for hair and leaves |
 | DC / GC | 128-256 | RGB565 / RGB5A3 / DXT1 | 1-4 bit |
 
-Use powers of two. Keep one texel size per scene: a 64 px prop beside a 256 px prop shows.
+Use powers of two. Keep one texel size per scene: a 64 px prop beside a 256 px prop shows. Era-independent mechanics (Closest filter, pixel-snapped UVs, margins) are in `blender-uv-texturing/references/pixel-textures.md`.
 
 ## Painting
 

@@ -6,11 +6,11 @@ code: `lowpoly-character` + `blender-character-pipeline`.
 
 | Style | Geometry and budget | Texture | Shading, edges, render | Breaks it |
 |---|---|---|---|---|
-| psx | 300-1,000; limbs 5-6 sides; hair as polygon chunks; joints are plain seams | 64-128 px, one shared sheet, Closest; face a few px | flat shade, vertex colour, unlit; no outline | smooth normals; bilinear filter; texture over 256 |
+| psx | 300-800; limbs 5-6 sides; hair as polygon chunks; joints are plain seams | 64-128 px, one shared sheet, Closest; face a few px | flat shade, vertex colour, unlit; no outline | smooth normals; bilinear filter; texture over 256 |
 | n64 | 500-1,500; rounded organic forms; hair as a shell | 32-128 px, Linear; face smooth Gouraud | smooth shade on low count, vertex tint, fog | Closest filter (reads PS1); normal maps |
-| ps2 | 2,000-8,000 (?); mid-poly, vertex-by-vertex modelling; alpha-card hair | 128-256 body, 256 face, hand-painted or stencil-painted | baked light, soft normals, env-map on metal, bloom | modern SSS skin; 2K textures; perfectly smooth everywhere |
+| ps2 | 2,000-5,000 (measured games up to 8,800: `blender-style-retro/references/ps2.md`); mid-poly, vertex-by-vertex modelling; alpha-card hair | 128-256 body, 256 face, hand-painted or stencil-painted | baked light, soft normals, env-map on metal, bloom | modern SSS skin; 2K textures; perfectly smooth everywhere |
 | dc-gc | 2,000-5,000 (Wind Waker Link 2.8k); separate face meshes with swappable eye and mouth textures | 128-256; tiny shared body sheet, many solid colours on one UV point | cel: 2-step ramp + inverted-hull outline | gradient shading; outline on every piece; no cel step |
-| lowpoly-anime | 3,000-10,000 (?); silhouette first, chunky head, wedge hair | 256-512 painted | cel ramp, thin or no outline | photoreal normal maps; over-smooth faces |
+| lowpoly-anime | 500-1,500 (Legends hero ~486); silhouette first, chunky head, wedge hair | 128-256 or 512-1,024 painted | cel ramp, thin or no outline | photoreal normal maps; over-smooth faces |
 | lowpoly | 1,000-5,000 (?); faceted, 3-5 wedge hair meshes | palette atlas, Closest | Shade Flat, flat colour | smooth shading; gradients; unique texture per character |
 | voxel | 1,000-3,000 (?); cuboid limbs, hair as blocks, cube face | 16 px tiles, Closest | flat, no bevel | bevels; smooth normals; Linear filter |
 | pixel-3d | sprite = 1 plane billboard facing the camera; face is part of the sprite | sprite sheet, Closest, alpha clip | point-light shadow from the sprite; never lit as a 3D surface | mipmapped sprite; billboard not facing camera |

@@ -7,6 +7,8 @@ metadata:
 
 # UVs, materials and texturing
 
+Target: render may keep procedural node materials; game bakes every procedural shader to images first (`references/baking.md`).
+
 Verified in Blender 5.3.1 headless (operators, enums, nodes, a Cycles bake). Modelling is `blender-modeling`; engine hand-off is `blender-export`; code-built character UVs are `blender-character-pipeline/references/uv-and-paint.md`.
 
 ## Rules
@@ -32,7 +34,7 @@ Verified in Blender 5.3.1 headless (operators, enums, nodes, a Cycles bake). Mod
 | Procedural nodes, mask recipes, bake-before-export | `references/procedural-materials.md` |
 | Painting in Blender: slots, brushes, options, saving, Quick Edit | `references/texture-painting.md` |
 | Baking: settings, cage, high to low, script, troubleshooting | `references/baking.md` |
-| Palette textures, trim sheets, atlases, vertex colours | `references/trims-atlases-vertex-colour.md` |
+| Palette textures, trim sheets, atlases, vertex colours (palette UV script: `blender-style-lowpoly/references/palette-texturing.md`; AO to vertex colour: `blender-style-retro/references/textures.md`) | `references/trims-atlases-vertex-colour.md` |
 | Pixel art: Closest, pixel-snapped UVs, PS1 / PS2 textures | `references/pixel-textures.md` |
 | ArmorPaint, Substance, Krita, Aseprite round trips | `references/external-painters.md` |
 

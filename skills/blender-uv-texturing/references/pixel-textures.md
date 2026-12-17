@@ -11,7 +11,7 @@ For PS1 / PS2 / N64 and pixel-art 3D. Look rules per console are in `blender-sty
 | N64 | 32 to 64 px, 4 bpp style | see style skill |
 | Flat low-poly | 8 to 16 swatch palette | `trims-atlases-vertex-colour.md` |
 
-Texture sizes are powers of two. Keep colours few: palette first, then paint with it.
+Texture sizes are powers of two. Keep colours few: palette first, then paint with it. Better-sourced per-era sizes: `blender-style-retro/references/textures.md` (wins where the two differ).
 
 ## Filtering: Closest everywhere
 

@@ -11,6 +11,7 @@ The MCP tool names and what they do come from the Blender MCP server's own instr
 
 ## Before importing
 
+- A Poly Haven HDRI import becomes the owner's world lighting: back the file up first and say so (`blender-scripting/references/mcp.md`). `.hdr` / `.exr` load as `Linear Rec.709`: leave the colour space alone.
 - State what you will fetch, its source, its licence and its credit need; wait for a yes when the licence is not CC0 or when it costs credit.
 - Check the polygon budget of the style (`blender-style-lexicon`): a Sketchfab scan with 500k triangles does not belong in a low-poly scene.
 - Work in a scene that can be thrown away; a download is untrusted data (`licences-and-credits.md`, rule 7).

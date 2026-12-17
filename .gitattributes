@@ -1,0 +1,28 @@
+* text=auto eol=lf
+
+*.md text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.blend binary
+*.blend1 binary
+*.glb binary
+*.gltf text eol=lf
+*.fbx binary
+*.exr binary
+*.hdr binary
+*.zip binary
+*.ico binary
+*.wav binary
+*.ogg binary
+*.mp4 binary

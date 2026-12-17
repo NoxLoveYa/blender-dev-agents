@@ -43,7 +43,7 @@ Quad grids deform with linear blend skinning, which collapses volume at 90 degre
 | Architecture, large objects | 5,000 to 50,000 |
 | Foliage (bush, tree) | 300 to 3,000 |
 | PS1 character | about 300 to 1,500 |
-| PS2 character (owner's target) | about 1,500 to 6,000 |
+| PS2 character (owner's target) | about 2,000 to 5,000 (`blender-style-retro/references/ps2.md`) |
 
 Source: VLGE asset guide and low-poly style notes (weak, vendor and forum figures); curved surfaces need about double the count of square designs. Budget the whole scene (about 100,000 viewed tris per frame as a PC target) and draw calls matter more than tris. Per-style numbers: `blender-style-lexicon`. Check tris with `mesh-checks.md`.
 

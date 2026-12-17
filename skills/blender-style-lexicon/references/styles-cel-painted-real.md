@@ -27,7 +27,7 @@ Same layout as `styles-retro-flat.md`. `(?)` = unverified estimate. How to build
 - **Markers:** hard-edged characters on soft painted backgrounds with visible brush texture, watercolour gradients,
   warm soft light; the painted background is the signature; no single "Ghibli shader".
 - **Refs:** Studio Ghibli films (Kazuo Oga backgrounds), Ni no Kuni, Breath of the Wild grass.
-- **Budget:** character 5,000-15,000 (?); trees 5,000-20,000 (?); background texture 1024-2048 painted (?).
+- **Budget:** character 5,000-15,000 (?); trees 500-3,000 (`blender-vegetation`); background texture 1024-2048 painted (?).
 - **Shading:** characters: cel ramp + thin outline; environment: painted image as Base Color, low specular, soft
   diffuse, hue-shifted shadows (lavender), grass with transferred normals.
 - **Preset:** Toon / NPR + Glare Bloom; `Standard` keeps paint colours.
@@ -46,7 +46,7 @@ Same layout as `styles-retro-flat.md`. `(?)` = unverified estimate. How to build
 - **Markers:** diffuse painted with visible brushwork, light and shadow painted in, no grunge overlay, no pore detail,
   chunky clean forms, mostly blank normal maps, saturated sky, soft bloom; clean edges carry the style.
 - **Refs:** World of Warcraft, Sea of Thieves (Rare, GDC 2018 / SIGGRAPH 2018 talks), League of Legends, Overwatch.
-- **Budget:** hero 10,000-30,000 (?); tree 2,000-10,000 (?); painted texture 512-2048 (?).
+- **Budget:** hero 10,000-30,000 (?); tree 1,000-5,000 (`blender-vegetation`); painted texture 512-2048 (?).
 - **Shading:** Image Texture -> Base Color, roughness high, specular low, vertex AO baked; optional silhouette line.
 - **Preset:** EEVEE final, `Standard` or AgX (test one frame); Glare Bloom.
 
@@ -72,7 +72,7 @@ Same layout as `styles-retro-flat.md`. `(?)` = unverified estimate. How to build
   textures, correct metre scale.
 - **Refs:** The Last of Us Part II, Horizon Forbidden West, Red Dead Redemption 2 (?).
 - **Budget:** hero LOD0 20,000-100,000 (outfit 35,000-75,000 in one vendor guide); prop 5,000-50,000 (?); tree
-  50,000-200,000 with LODs (?); 512 px/m typical, 1,024 hero; textures 2K-4K.
+  5,000-20,000 at LOD0 plus LODs (`blender-vegetation`); 512 px/m typical, 1,024 hero; textures 2K-4K.
 - **Shading:** Base Color sRGB; Roughness, Metallic, Normal Non-Color; high-to-low bake (Cycles, Selected to Active).
 - **Preset:** EEVEE final or Cycles fast preview, `AgX`.
 

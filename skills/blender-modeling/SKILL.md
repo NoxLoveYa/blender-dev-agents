@@ -7,6 +7,8 @@ metadata:
 
 # Modelling, sculpting and topology
 
+Target: render keeps modifiers live (Subdivision, Mirror, Bevel); game applies them, then checks tris, normals and non-manifold.
+
 Style-neutral technique, verified in Blender 5.3.1. Hard-surface workflow is in `blender-props`; what a style changes is in `blender-style-lexicon`; characters in `blender-characters` and `lowpoly-character`.
 
 ## Rules

@@ -21,7 +21,7 @@ Heightmap round trips (Gaea, EXR, adaptive subdivision) are in `blender-terrain`
 |---|---|---|---|---|---|
 | Geo-Scatter | $99 individual, $299 team, $899 studio | Page: 2.83 to 5.3 | Biomes, masks, wind, instancing at scale | `Scatter on Surface` asset, Distribute + Instance on Points (`blender-geometry-nodes`) | https://superhivemarket.com/products/scatter |
 | Botaniq | $1.99 starter, $39.99 lite, $99.99 full | Page: 4.2 to 5.3 | Plant and tree asset library for Cycles and Eevee | Free libraries (`blender-asset-libraries`) | https://superhivemarket.com/products/botaniq-trees |
-| Sapling Tree Gen | free, GPL | ext: **min 5.2** (v1.3.4); not bundled with 5.3 (checked: absent from the bundled add-ons) | Parametric trees with leaves, armature, wind | Geometry-node trees (`blender-vegetation`) | https://extensions.blender.org/add-ons/sapling-tree-gen/ |
+| Sapling Tree Gen | free, GPL | ext: **min 5.2** (v1.3.0, run in 5.3.1); not bundled with 5.3 (checked: absent from the bundled add-ons) | Parametric trees with leaves, armature, wind | Geometry-node trees (`blender-vegetation`) | https://extensions.blender.org/add-ons/sapling-tree-gen/ |
 | Modular Tree | free, GPL | ext: min 4.5 (v5.6.0) | Node-based procedural trees | Geometry nodes | https://extensions.blender.org/add-ons/modular-tree/ |
 | Easy Tree | free, GPL | ext: min 4.5 (v1.0.1) | One-click procedural trees | Geometry nodes | https://extensions.blender.org/add-ons/easy-tree/ |
 | BagaPie | free (research) | not on the platform index; not checked | Scatter and city helpers | Geometry nodes | not checked |
