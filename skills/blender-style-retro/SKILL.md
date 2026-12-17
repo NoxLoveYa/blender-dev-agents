@@ -30,7 +30,7 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 7. **Subdivide big faces near the camera** on PS1 only (the console clipped them).
 8. **Count triangles per object and per frame** (Triangulate modifier, then Statistics overlay or
    `len(mesh.loop_triangles)`), against the table below.
-9. **Check at 1:1 and at x4.** The look is judged at the output size, not in the viewport.
+9. **Check at 1:1 and x4**, at the output size, not in the viewport.
 
 ## Eras
 
@@ -49,26 +49,26 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 | PS1 hardware to Blender, ranges, UV and build steps | `references/psx.md` |
 | N64: TMEM limits, blur, fog, vertex colour | `references/n64.md` |
 | PS2: triangle spending, eyes, painted face UVs, KH / FFX unlit look, lighting | `references/ps2.md` |
+| PS2 scenes, shadows, post-processing | `references/ps2-scenes-and-post.md` |
 | Dreamcast and GameCube: VQ and S3TC textures, cel, outlines | `references/dc-gc.md` |
-| Late-90s low-poly anime, Crashsune course route | `references/lowpoly-anime.md` |
-| Render preset script, unlit PSX material with fog, glTF-unlit material, nearest upscale, Pixelate | `references/render-presets.md` |
+| Late-90s low-poly anime: course route; hand-build parts, hair, 1K unlit texture | `references/lowpoly-anime.md`, `references/lowpoly-anime-build.md` |
+| Render presets: unlit PSX material with fog, glTF-unlit, nearest upscale, Pixelate | `references/render-presets.md` |
 | Vertex snapping and affine warp as Geometry Nodes (script) | `references/psx-effects.md` |
 | Painting at low resolution, palettes, PS1 dither script, vertex colours, atlases | `references/textures.md` |
 | Filter and pixel-snapped UV mechanics (shared, not retro-only) | `blender-uv-texturing/references/pixel-textures.md` |
 
 ## Do
 
-1. Name the era and game; pick target ranges from the table (recommendations); load that era's file.
-2. Build with the scripting skill's rules (headless first, backup before edits).
-3. Apply the preset from `render-presets.md`; add `psx-effects.md` only for PS1.
-4. Render, upscale, then compare against a reference frame at the same size; fix the three biggest differences.
+1. Name the era and game; pick target ranges from the table; load that era's file.
+2. Build with the scripting skill's rules; apply `render-presets.md` (`psx-effects.md` for PS1 only).
+3. Render, upscale, compare with a reference frame at the same size; fix the three biggest differences.
 
 ## Learn more
 
 - *Create a 3D Low Poly Character (even if you've never opened Blender)*, Crashsune Academy,
-  https://www.youtube.com/watch?v=EQHdi5rX5fs, beginner to intermediate, free (3.5 h; paid full course exists).
+  https://www.youtube.com/watch?v=EQHdi5rX5fs, beginner to intermediate, free (3.5 h).
 - *How I Make PS2 Style Characters in Blender*, phatboislumped, https://www.youtube.com/watch?v=t--Y6R2ba3E,
-  intermediate, free (9 min).
+  intermediate, free.
 - *How To Make PS2 Graphics*, WUSHIN, https://www.youtube.com/watch?v=L5K6BovdOsc, free; *How I Learned to Create
   Retro Game Characters*, KeyframeChef, https://www.youtube.com/watch?v=1FteWqBSg4c, free.
 - *How PlayStation Graphics & Visual Artefacts Work*, Pikuma, https://pikuma.com/blog/how-to-make-ps1-graphics.

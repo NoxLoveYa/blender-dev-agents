@@ -31,7 +31,7 @@ All take `group_select_mode`; `'ALL'` is the value that always exists (verified)
 
 Order: Limit Total first (drops the smallest), then Normalize All, then Clean, then Normalize All again.
 
-## Paint (Weight Paint Mode, Ctrl+Tab on the armature, or select the mesh with the rig then Weight Paint)
+## Paint (select the armature, then the mesh, and pick Weight Paint in the mode dropdown; Ctrl+Tab opens the mode pie)
 
 5.3 defaults (checked in 5.3.1): the active brush is **Add Weight** (blend `ADD`, weight 1.0); the old "Paint" brush is renamed **Set Weight**. `scene.tool_settings.use_auto_normalize` and `use_multipaint` are on; `mesh.use_mirror_vertex_groups` is on. Old tutorials say these are off: skip the "turn on Auto Normalize" step, but still run Normalize All after bulk edits.
 

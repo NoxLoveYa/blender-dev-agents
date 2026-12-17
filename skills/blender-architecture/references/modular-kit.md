@@ -57,6 +57,20 @@ def check_kit(objs, grid=1.0, thick=(0.2,), tol=1e-4):
 
 Test: a 4 x 0.2 x 3 m wall and a 4 x 4 x 0.2 m floor passed with `grid=1.0, thick=(0.2,)`; a 3.9 m wall failed. Run it on the kit collection after every edit, then also print tris per piece and compare with the style's usual range.
 
+## Worked example: a 2 m kit (one written tutorial, Merustack)
+
+Metric, Unit Scale 1, Increment snap with Absolute Grid on. All pieces share one material.
+
+| Piece | Size (m) | Pivot / cuts |
+|---|---|---|
+| Floor | 2 x 2 plane or a thin slab | min corner on the origin (move the plane 1 in X and Y after adding it) |
+| Wall | 2 x 0.2 x 3 | apply scale, then move 1 in X and 1.5 in Z so the base edge starts at the origin |
+| Door wall | wall with an opening | loop cuts at X 0.5 and 1.5, top at Z 2.2; Edge > Bridge Edge Loops (`mesh.bridge_edge_loops`) opens it |
+| Window wall | wall with a hole | cuts at X 0.6 and 1.4, Z 1 and 2 (a 0.8 x 1 m window) |
+| Pillar | 0.3 x 0.3 x 3 | origin at the base |
+
+UVs: UV > Cube Projection with the **same** `cube_size` on every piece keeps texel density equal across the kit. Checked: `uv.cube_project(cube_size=2.0)` gave 0.5 UV units per metre on the wall, the pillar and the floor alike. In Unity set the move increment to the same 2 so placed pieces land on the grid. These are game proportions (1 x 2.2 m door), not the real-world table above.
+
 ## Naming and collections
 
 `Kit_<theme>` collection; objects `<theme>_<type>_<size>_<variant>`, e.g. `stone_wall_4m_door_A`, `stone_floor_4m`, `stone_corner_in`. Collections `Kit_Test` (the assembled test scene) and `Kit_Export`. Put variants side by side on the grid for review. Asset Browser marking: `blender-asset-libraries`.

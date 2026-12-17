@@ -31,6 +31,8 @@ Terrain is `blender-terrain` (rock and scatter texturing: `blender-terrain/refer
 | Rocks and cliffs: low-poly, sculpt, displace, GN rock, variants | `references/rocks-cliffs.md` |
 | Water: Ocean modifier, foam, stylised shader, shore, rivers, lakes | `references/water.md` |
 | Sky, Sun, clouds, fog, volumes | `references/sky-atmosphere.md` |
+| Node-only world sky: horizon mask, clouds, stars, glow | `references/procedural-sky-world.md` |
+| Moving toon water: drivers, loop length, held frames | `references/toon-water-motion.md` |
 | Scatter and dressing: rules, density, collections, composition | `references/set-dressing.md` |
 | Camera, depth, light and grade for an environment shot | `references/environment-shots.md` |
 

@@ -41,7 +41,7 @@ One row per publisher (or per group of small publishers). "Rows" counts the sour
 | YouTube (videos, playlists, channels) | www.youtube.com | Each video is under its creator's copyright and the standard YouTube licence (unless the creator marks CC BY). YouTube Terms of Service forbid downloading content and access by automated means (robots, scrapers) without permission. | https://www.youtube.com/t/terms | link-only | We link videos, list their chapters and learn techniques; we publish no transcript, quote, frame or audio. For the videos listed under Videos with local transcripts the caption text was downloaded with an automated tool (youtube-transcript-api, yt-dlp) for private study only; those files stay local and gitignored. That download is not covered by an explicit permission, so the maintainer decides whether to keep doing it. | 93 |
 | Blender Manual and Python API reference (docs.blender.org) | docs.blender.org | Manual: CC BY-SA 4.0 (page footer). Python API reference: copyright Blender Authors. | https://docs.blender.org/manual/en/latest/ | ok-attribution | Facts, settings and menu paths in our own wording, plus links. No adapted text. Attribution line below. | 38 |
 | Blender developer documentation and release notes (developer.blender.org) | developer.blender.org | Content is available under CC BY-SA 4.0 unless otherwise noted (page footer). | https://developer.blender.org/docs/ | ok-attribution | Version-change facts in our own wording, plus links. Attribution line below. | 29 |
-| Blender Studio (studio.blender.org) | studio.blender.org | Unless notified otherwise, all digital content (webpages, video, artwork, 3D data) is under CC BY 4.0. | https://studio.blender.org/terms-and-conditions/ | ok-attribution | Public course pages, chapter lists and blog posts only; facts in our own wording, plus links. Attribution line below. | 21 |
+| Blender Studio (studio.blender.org) | studio.blender.org | Unless notified otherwise, all digital content (webpages, video, artwork, 3D data) is under CC BY 4.0. | https://studio.blender.org/terms-and-conditions/ | ok-attribution | Public course pages, chapter lists and blog posts only; facts in our own wording, plus links. Attribution line below. | 22 |
 | Blender Extensions platform (extensions.blender.org) | extensions.blender.org | Platform terms: uploaded add-ons must be GPL-3.0-or-later compatible; bundled assets CC0. Each add-on page lists its own licence (shown per row). | https://extensions.blender.org/terms-of-service/ | ok | We read add-on pages and the public extensions index (api/v1/extensions) once for version, minimum Blender, licence and feature facts. Some add-ons were also installed and run locally to check their operators (GPL allows this). No add-on code is copied into the repo. | 37 |
 | Blender project tracker (projects.blender.org) | projects.blender.org | Issue text is user-contributed; the site returned 403 to automated reads and we found no licence statement. | https://projects.blender.org/blender/blender | check | One bare default value (a curve resolution) taken from a search-engine snippet of one issue, linked. Unclear terms for issue text: we keep only the number. | 1 |
 | Blender Artists forum (blenderartists.org) | blenderartists.org | Terms of Service: user contributions are licensed under CC BY-NC-SA 3.0. | https://blenderartists.org/tos | link-only | Forum posts; we keep only bare facts (values, one-line findings) in our own words and link the thread. | 4 |
@@ -65,7 +65,7 @@ One row per publisher (or per group of small publishers). "Rows" counts the sour
 | CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu) | mocap.cs.cmu.edu | Data is free for use in research projects and may be included in commercially sold products, but may not be resold directly. The site asks visitors not to crawl it. | http://mocap.cs.cmu.edu/ | ok | Licence fact and link only; we crawled nothing and ship no motion data. | 1 |
 | Adobe (adobe.com, helpx.adobe.com, Mixamo) | adobe.com, helpx.adobe.com | Mixamo FAQ: characters and animations are royalty-free for personal, commercial and non-profit projects. Other Adobe pages are (c) Adobe with no open licence. | https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html | ok | Licence statements, a trim-sheet planning guide and walk-cycle frame counts as facts, with links. We ship no Mixamo file. | 3 |
 | Motion-capture and animation tool vendors (Rokoko, Reallusion, DeepMotion, Move.ai, Plask, Cascadeur, Truebones, Posemaniacs, Magicsoft) | actorcore.reallusion.com, cascadeur.com, deepmotion.com, docs.move.ai, magicasoft.jp, plask.ai, posemaniacs.com, reallusion.com, rokoko.com, support.rokoko.com, truebones.gumroad.com | Product, pricing and licence pages (c) each vendor. Reallusion content licence: extended licensing needed for some uses; free motions listed on ActorCore. | https://www.reallusion.com/license/content.html | ok | Prices, plan limits, formats and licence labels as facts, with links. No motion files downloaded. | 12 |
-| Superhive / Blender Market (superhivemarket.com) | superhivemarket.com | Product pages are vendor-authored; the marketplace is under Superhive Terms of Use. | https://superhivemarket.com/terms | ok | Version-support field, price and changelog facts read from single product pages on the research date; no product files, screenshots or text copied. | 22 |
+| Superhive / Blender Market (superhivemarket.com) | superhivemarket.com | Product pages are vendor-authored; the marketplace is under Superhive Terms of Use. | https://superhivemarket.com/terms | ok | Version-support field, price and changelog facts read from single product pages on the research date; no product files, screenshots or text copied. | 23 |
 | Add-on, tool and asset vendor pages (itch.io, vendor sites, ArtStation stores) | armorpaint.org, armory.itch.io, blendatlas.com, cgdive.itch.io, danielhickox.com, exoside.com, fawkek.itch.io, fulm3d.artstation.com, indietooling.com, mcp-for-blender.com | Product pages by the add-on or tool authors; no open licence on the page text. | https://itch.io/docs/legal/terms | ok | Price, platform, format and feature facts, with links. | 11 |
 | Paid-course and creator-funding pages (Gumroad, Patreon, Udemy, academies) | academy.cgboost.com, academy.cgdive.com, cgboost.com, crashsune.com, crashsune.gumroad.com, fondanttools.gumroad.com, manisalguero.gumroad.com, p2design-academy.com, patreon.com, poliigon.com, udemy.com, yansculpts.gumroad.com | Gumroad terms bar scraping and automated download of its pages; Patreon posts and Udemy courses are paid or login content. Course material is (c) its authors. | https://gumroad.com/terms | link-only | We read only public listing pages (title, price, chapter list, description) and link them. Paid lessons were never seen; no course content is reproduced. | 13 |
 | Training providers with public pages (Blender Guru, CG Cookie, 4peiron, Apprendre Blender) | 4peiron.dev, apprendre-blender.com, blenderguru.com, cgcookie.com | Public tutorial and course-outline pages; copyright reserved, no open licence. | https://www.blenderguru.com/ | ok | Course structure, lengths and learning order as facts, with links. No lesson text copied. | 7 |
@@ -85,8 +85,10 @@ One row per publisher (or per group of small publishers). "Rows" counts the sour
 | psx-spx PlayStation specifications (psx-spx.consoledev.net) | psx-spx.consoledev.net | The document states that no licence or copyright clearance was acquired for republishing it. | https://psx-spx.consoledev.net/ | check | Only bare hardware numbers (dither offsets, texture page size) taken, linked. | 1 |
 | Community forums and archives (ResetEra, Steam Community, GeoCities archive) | oocities.org, resetera.com, steamcommunity.com | Posts are user content under each site's terms; the archived GeoCities page has no stated rights. | https://steamcommunity.com/dev/websiteterms | link-only | Bare numbers (frame rate cap, triangle chart) taken from single threads, linked. | 3 |
 | Hardware and games-history articles and manuals (Nintendo manual mirror, Team Ico PDF, Digital Foundry, GBAtemp, Pikuma, N64 Squid and others) | assetbench.co.uk, blog.mascherato.com, digitalfoundry.net, dreamcastify.unreliable.network, froyok.fr, game.watch.impress.co.jp, gbatemp.net, github-wiki-see.page, ikamu64.neocities.org, kevinnewman.ca, messypoly.com, n64squid.com, pikuma.com, polylusion.com +6 more | Ordinary copyright; no open licence. Hardware limits and triangle counts are facts. | https://pikuma.com/ | ok | Hardware limits, texture formats, triangle counts and artefact causes as facts in our own wording, with links. The two internal-document PDFs (Making of Shadow of the Colossus) are linked only. | 23 |
-| Independent blogs, tutorials and articles | 3dart.it, 3dskillup.art, animeartmagazine.com, arch2o.com, artsinterstices.com, bitsoulhosting.com, bjayers.artstation.com, bjayers.com, blend.beehiiv.com, blenderbros.com, blog.tenp-kukan.com, blogdunumerique.com, bodyproportion.com, cgbox.jp +37 more | Personal and small-publisher pages with ordinary copyright and no restrictive terms found. Pages are listed one per row. | - | ok (per row) | Settings, numbers, ratios and step orders as facts in our own wording, with links; nothing copied beyond short attributed phrases. | 60 |
-| Blender news and gallery sites (BlenderNation, Blender.fi) | blender.fi, blendernation.com | News posts and mirrored text; copyright reserved by the authors. | https://www.blendernation.com/ | ok | Tutorial pointers and chapter facts, linked. | 4 |
+| Independent blogs, tutorials and articles | 3dart.it, 3dskillup.art, animeartmagazine.com, arch2o.com, artsinterstices.com, bitsoulhosting.com, bjayers.artstation.com, bjayers.com, blend.beehiiv.com, blenderbros.com, blog.tenp-kukan.com, blogdunumerique.com, bodyproportion.com, cgbox.jp +44 more | Personal and small-publisher pages with ordinary copyright and no restrictive terms found. Pages are listed one per row. | - | ok (per row) | Settings, numbers, ratios and step orders as facts in our own wording, with links; nothing copied beyond short attributed phrases. | 70 |
+| Blender news and gallery sites (BlenderNation, Blender.fi) | blender.fi, blendernation.com | News posts and mirrored text; copyright reserved by the authors. | https://www.blendernation.com/ | ok | Tutorial pointers and chapter facts, linked. | 6 |
+| Rosetta caption pages (rosetta.to) | rosetta.to | Pages carry YouTube's captions of creators' videos and say they are generated from captions and may contain minor errors. Captions of the creator's YouTube video, used for paraphrased facts only; no text copied, no machine-written summary blocks used. | https://rosetta.to/ | link-only | Step orders, settings and numbers as facts in our own wording, with links. | 12 |
+| Download-site caption page (videodownloadbot.com) | videodownloadbot.com | A download site that shows timed captions of a video; not a primary source and the terms are unclear. | https://videodownloadbot.com/ | link-only | One tutorial's step list, used only where verified in Blender 5.3; nothing copied. | 1 |
 
 ## Terms notes
 
@@ -175,7 +177,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | BlenderGIS | vendors / authors | https://github.com/domlysz/BlenderGIS | add-on page | price and compatibility notes (several unconfirmed for 5.3) | blender-addons/catalogue-world-assets | GPL-3.0 | ok |
 | Godot Blender exporter | vendors / authors | https://github.com/godotengine/godot-blender-exporter | add-on page | price and compatibility notes (several unconfirmed for 5.3) | blender-addons/catalogue-rig-texture-pipeline | GPL-2.0 | ok |
 
-### blender-animation (51)
+### blender-animation (57)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -230,8 +232,14 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | How to Animate a Walk Cycle! [BEGINNER FRIENDLY] | Crashsune Academy | https://www.youtube.com/watch?v=_DLSWiZ6NHo | video | 25-frame walk layout (contact 1, 13, 25) | blender-animation/SKILL | YouTube standard licence | link-only |
 | How To Create Walk Cycles in Blender - The Fastest Method | Mark Masters | https://youtube.com/watch?v=e_COc0ZVHr0 | video | start from contact and mirror the pose | blender-animation/cycles | YouTube standard licence | link-only |
 | Walk Cycles in Blender for Lazy People - The Easy Method | SouthernShotty | https://www.youtube.com/watch?v=zdsLgXU_HTY | video | contact, down, passing, up | blender-animation/cycles | YouTube standard licence | link-only |
+| Blender Character Animation: Walk Cycle (2015) | Sebastian Lague | https://rosetta.to/u/sebastianlague/blender-character-animation-walk-cycle | caption page (rosetta.to) | Blocking with constant keys, 16 frame cycle, copy and flipped paste, polish copy, path follow | blender-animation/cycle-blocking, blender-animation/walk-along-path | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| Blender Tutorial: Basic Walk Cycle (2012) | Sebastian Lague | https://rosetta.to/u/sebastianlague/blender-tutorial-basic-walk-cycle | caption page (rosetta.to) | Walk loop length rule, movement action and NLA repeat, the control-bone keys trap | blender-animation/cycle-blocking, blender-animation/walk-along-path | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| Blender Character Creation (E05: Walk animation) | Sebastian Lague | https://rosetta.to/u/sebastianlague/blender-character-creation-e05-walk-animation | caption page (rosetta.to) | 12 frame step layout, constant to Bezier polish, knee and toe fixes | blender-animation/cycle-blocking | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| RPG graphics E04: Walk animation [Blender] | Sebastian Lague | https://rosetta.to/u/sebastianlague/rpg-graphics-e04-walk-animation-blender | caption page (rosetta.to) | Contact, down, passing, up poses, edit-first-half workflow, trailing toes and hands | blender-animation/cycle-blocking | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| RPG graphics E05: Run animation [Blender] | Sebastian Lague | https://rosetta.to/u/sebastianlague/rpg-graphics-e05-run-animation-blender | caption page (rosetta.to) | 16 frame run layout, weight shift, idle scaling, sliding IK fix | blender-animation/cycle-blocking | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| Blender Character Creation (E06: Run animation) | Sebastian Lague | https://rosetta.to/u/sebastianlague/blender-character-creation-e06-run-animation | caption page (rosetta.to) | 12 frame run layout, airborne pose, arcs and key clean-up | blender-animation/cycle-blocking | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
 
-### blender-architecture (21)
+### blender-architecture (22)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -256,6 +264,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Standard stair dimensions | SizeMarker | https://www.sizemarker.com/dimensions/standard-stair-dimensions | article | IRC versus IBC stair limits | blender-architecture/building-shell | (c) the authors; no open licence | ok |
 | Trim sheet texturing Blender game artist workflow Unity Unreal | BitSoul | https://bitsoulhosting.com/marketplace/blog/trim-sheet-texturing-blender-game-artist-workflow-unity-unreal | blog | Strip planning, 1024 x 4096 sheet, bake settings (single source) | blender-architecture/materials-trims, blender-props/game-ready | (c) the authors; no open licence | ok |
 | Trim sheets Blender complete guide modular texturing | BitSoul | https://bitsoulhosting.com/marketplace/blog/trim-sheets-blender-complete-guide-modular-texturing | blog | 2048 canvas with 8 strips of 256 px, ORM packing (single source) | blender-architecture/materials-trims | (c) the authors; no open licence | ok |
+| Modular wall and floor kit for game environments | Merustack | https://www.merustack.com/en/blog/modular-wall-and-floor-kit | article | 2 m kit sizes, door and window cut positions, Cube Projection density rule | blender-architecture/modular-kit | (c) the author; no open licence | ok |
 
 ### blender-asset-libraries (20)
 
@@ -342,7 +351,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Master Creating Anime Hair in Blender 4.4 / Easy Beginner Tutorial | Techno V | https://www.youtube.com/watch?v=6hAjwg9sqcw | video (digest) | clump hair, Existing Guide Map; Hair curves, Existing Guide Map | blender-characters/hair, blender-style-realistic/hair-curves, blender-style-toon/anime-hair-eyes | YouTube standard licence | link-only |
 | This changed how I make eyes. / Blender Anime 3D | 2AM | https://www.youtube.com/watch?v=zbAd8sP0Hdo | video (digest) | anime eye build, concave iris; Sclera colour, concave iris | blender-characters/eyes-mouth, blender-style-toon/anime-hair-eyes | YouTube standard licence | link-only |
 
-### blender-environment (17)
+### blender-environment (23)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -363,6 +372,12 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Stylized rocks in Blender tutorial | Digital Art Hub | https://digitalarthub.net/3d/stylized-rocks-in-blender-tutorial | article | Quad sphere, Multires, Scrape brush, three routes | blender-props/organic-props, blender-environment/rocks-cliffs | (c) the authors; no open licence | ok |
 | Toon ocean | Kaicho | https://kaicho-cg.com/en/toon-ocean | article | Toon Ocean modifier, foam attribute, low resolution look | blender-environment/water | (c) the authors; no open licence | ok |
 | Low Poly Rocks - Quick & Easy - Detailed Version | Grant Abbitt (Gabbitt) | https://www.youtube.com/watch?v=1H2YaRPfpdM | video, title only | Low-poly rocks lesson (Learn more) | blender-environment/SKILL | YouTube standard licence | link-only |
+| Creating a Procedural Starry and Cloudy Sky (Melee Island tribute) | Francesco Milanese | https://www.francescomilanese.com/tutorials-en-all/tut-063-en-b3d-melee-island-starry-blue-night?format=html | article with transcript | Horizon-mask gradient, Color Ramp, multiply and mix of cloud and star layers, glow in the compositor | blender-environment/procedural-sky-world | (c) the author; no open licence | ok |
+| Creating a procedural starry and cloudy sky inspired by The Secret of Monkey Island | BlenderNation | https://www.blendernation.com/2024/08/31/creating-a-procedural-starry-and-cloudy-sky-inspired-by-the-secret-of-monkey-island | news post | Pointer to the Milanese tutorial | blender-environment/procedural-sky-world | News posts and mirrored text; (c) the authors | ok |
+| Toon Water docs | Superhive | https://superhivemarket.com/products/toon-water-for-blender/docs | add-on documentation | Loop length 4 s = 96 frames at 24 fps, Hold Frames 2 or 3 | blender-environment/toon-water-motion | Vendor documentation (c) vendor | ok |
+| Tutorial: creating fake anime water in Blender 2.8 | ChrisKearford (BlenderNation) | https://www.blendernation.com/2019/09/28/tutorial-creating-fake-anime-water-blender-2-8 | news post | Displaced plane with cloud texture, strength 0.1 to 0.2, scroll driver frame x 0.001 | blender-environment/toon-water-motion | News posts and mirrored text; (c) the authors | ok |
+| Making a procedural rock material, Blender 4.0.2 | Jen S Abbott | https://jsabbott.artstation.com/blog/RLzVb/making-a-procedural-rock-material-blender-4-0-2 | article | Two-grey Color Ramp, roughness ramp, chained Bump nodes, Cycles displacement | blender-environment/rocks-cliffs | (c) the author; no open licence | ok |
+| How to make rocks and cliffs in Blender | OmniKit3D | https://www.omnikit3d.com/blog/procedural-rocks-cliffs-blender | vendor blog | Second Voronoi Set Position, cavity attribute, Wave strata, Mesh to Volume repair | blender-environment/rocks-cliffs | Vendor blog (c) vendor; sells node groups | ok |
 
 ### blender-export (17)
 
@@ -406,7 +421,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 |---|---|---|---|---|---|---|---|
 | Blender 5 | Urna | https://geturna.com/en/guides/blender-5 | article | Blender 5 notes (Raycast node) | (research for blender-hub, blender-style-lexicon) | (c) the authors; no open licence | ok |
 
-### blender-props (15)
+### blender-props (16)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -425,6 +440,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | COMPLETE Beginners Guide to Hard Surface Modeling (Blender Tutorial) | Josh - Blender Bros | https://www.youtube.com/watch?v=1qVbGr_ie30 | video, chapters only | Beginner hard-surface route | blender-props/SKILL | YouTube standard licence | link-only |
 | SUBD Hard Surface Modeling Tutorial in Blender | Josh - Blender Bros | https://www.youtube.com/watch?v=3wJ81Ua7o_w | video, chapters only | Subdivision hard-surface lessons | blender-props/vehicles | YouTube standard licence | link-only |
 | YouTube channel Imphenzia | Imphenzia | https://www.youtube.com/@Imphenzia | channel | Low-poly car series pointer | blender-props/vehicles | YouTube standard licence | link-only |
+| Weighted Normal guide (JP, measured) | Yoshikawa Studio | https://yoshikawastudio.com/blender-weighted-normal/ | article (Japanese) | Same ordering of Weighted Normal modes and weights as our measurement | blender-modeling/shading-and-normals | (c) the author; no open licence | ok |
 
 ### blender-render (26)
 
@@ -457,7 +473,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | New Compositor and Effects Tab in Blender 5.3! | Ryan King Art | https://www.youtube.com/watch?v=wprKPpSoz8s | video | Learn more: effects stack | blender-render/SKILL | YouTube standard licence | link-only |
 | Render in the Blender Terminal in less than 5 minutes | Spencer Magnusson | https://www.youtube.com/watch?v=6RjCaf9noXo | video | Learn more: command-line renders | blender-render/SKILL | YouTube standard licence | link-only |
 
-### blender-rigging (8)
+### blender-rigging (14)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -469,6 +485,12 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Game Rig Tools (Blender Addon) | CGDive | https://www.youtube.com/watch?v=iZBx1I7vmQ0 | video | Game Rig Tools workflow, Action Bakery, pay-what-you-want | blender-rigging/deform-rig-method, blender-rigging/rig-routes | YouTube standard licence | link-only |
 | How to create INTERMEDIATE SHAPE KEYS - Blender Tutorial 3/3 | Danny Mac 3D | https://youtube.com/watch?v=A6DRDk_MDBY | video | intermediate (50 percent) shape keys | blender-rigging/shape-keys-drivers | YouTube standard licence | link-only |
 | Rigify for Game Engines (Game-ready Rigs #3) | CGDive | https://youtu.be/INK__p3CWUw | video | clear animation data before duplicating a Rigify rig, DEF- prefix | blender-rigging/rigify | YouTube standard licence | link-only |
+| Blender Character Creation: Rigging 1/2 | Sebastian Lague | https://rosetta.to/u/sebastianlague/blender-character-creation-rigging-1-2 | caption page (rosetta.to) | Bone chain order, naming, parenting rules, IK leg and pole target, foot control idea, mirror and flip names, automatic weights | blender-rigging/hand-rig-workflow | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| Blender Character Creation: Rigging 2/2 | Sebastian Lague | https://rosetta.to/u/sebastianlague/blender-character-creation-rigging-2-2 | caption page (rosetta.to) | Weight fixes for neck, hips, thigh and boot, hat bone with Child Of, root bone | blender-rigging/weight-fixes, blender-rigging/hand-rig-workflow | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| Blender Character Creation (E03: Rigging) | Sebastian Lague | https://rosetta.to/u/sebastianlague/blender-character-creation-e03-rigging | caption page (rosetta.to) | Empty-group parenting, pivot-to-cursor mirror, root bone, flipped pose check | blender-rigging/hand-rig-workflow | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| RPG graphics E02: Character rig [Blender] | Sebastian Lague | https://rosetta.to/u/sebastianlague/rpg-graphics-e02-character-rig-blender | caption page (rosetta.to) | Scale and origin setup, bone chain, foot copy rotation, mirror, roll | blender-rigging/hand-rig-workflow | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| Blender Character Creation (E04: Rigging addendum) | Sebastian Lague | https://rosetta.to/u/sebastianlague/blender-character-creation-e04-rigging-addendum | caption page (rosetta.to) | Toe bones and vertex groups, 0.5/0.5 toe loop, Unity humanoid foot parenting | blender-rigging/weight-fixes, blender-rigging/hand-rig-workflow | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
+| RPG graphics E03: Weight painting [Blender] | Sebastian Lague | https://rosetta.to/u/sebastianlague/rpg-graphics-e03-weight-painting-blender | caption page (rosetta.to) | Preserve Volume, colour meaning, brush use, knee and pole fixes | blender-rigging/weight-fixes | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
 
 ### blender-scripting (7)
 
@@ -580,7 +602,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Realistic Skin in Blender 5 (multires, color, SSS) | Ghost Studios | https://www.youtube.com/watch?v=bKJ3h4B5oFY | video (chapters) | skin order: multires, colour, SSS, freckles | blender-style-realistic/SKILL | YouTube standard licence | link-only |
 | Realistic Skin Texture in 6 Minutes | Sina Sinaie | https://www.youtube.com/watch?v=oD2tz_738GQ | video (chapters) | lips, pores, freckles order | blender-style-realistic/skin-shading | YouTube standard licence | link-only |
 
-### blender-style-retro (29)
+### blender-style-retro (30)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -611,8 +633,9 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | How I Make PS2 Style Character Bodies in Blender (Beginner) | phatboislumped | https://www.youtube.com/watch?v=sIkwrtalElw | video | mid-poly, vertex-based modelling, stencil painting | blender-style-retro/SKILL, blender-style-retro/ps2 | YouTube standard licence | link-only |
 | How to make PS2 Characters in Blender! | Thomas Potter | https://www.youtube.com/watch?v=4nmGalgbP9A | video (chapters) | PS2 character steps | blender-style-retro/ps2 | YouTube standard licence | link-only |
 | How To Make PS2 Graphics | Garbaj | https://www.youtube.com/watch?v=0_-K56PVeh4 | video | flat ambient plus one light (single source) | blender-style-retro/ps2 | YouTube standard licence | link-only |
-| How To Make PS2 Graphics | WUSHIN | https://www.youtube.com/watch?v=L5K6BovdOsc | video | Triangle spending, eye spheres plus teeth and tongue, 64-256 original textures, 512 or less modern atlas, baked light, one hue per region, 16-bit colour in RE4, Heather/NPC/GTA/DQ8 counts | blender-style-retro/SKILL, blender-style-retro/ps2, blender-style-retro/textures | YouTube standard licence | link-only |
+| How To Make PS2 Graphics | WUSHIN | https://www.youtube.com/watch?v=L5K6BovdOsc | video | Triangle spending, eye spheres plus teeth and tongue, 64-256 original textures, 512 or less modern atlas, baked light, one hue per region, 16-bit colour in RE4, Heather/NPC/GTA/DQ8 counts | blender-style-retro/SKILL, blender-style-retro/ps2, blender-style-retro/ps2-scenes-and-post, blender-style-retro/textures | YouTube standard licence | link-only |
 | Okay, Fine... I'll Fix Your Furry Models | Vertex Arcade | https://www.youtube.com/watch?v=jQfVoXErHa0 | video | Unlit shadeless look, painted eyes, S-curve posture, front-projected face UVs, shape-key proportion comparison | blender-style-retro/ps2 | YouTube standard licence | link-only |
+| Creating Stylized Low Poly Characters in Blender | not shown | https://videodownloadbot.com/video/creating-stylized-low-poly-characters-in-blender-668295/ | download-site page with timed captions of a 2024 video | Head, torso, leg, shoe and hair-shell recipe, one 1K unlit texture, texture painting settings; low trust, used only where verified in Blender 5.3 | blender-style-retro/lowpoly-anime-build | Download site, not a primary source; (c) the video's creator | link-only |
 
 ### blender-style-stylized (6)
 
@@ -656,7 +679,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | We mixed Akira with the Spider-Verse / Blender Grease Pencil Workflows | Class Creatives | https://www.youtube.com/watch?v=ZVvyfZSdkhk | video | Grease Pencil layers and modifiers, halftone as shadow mask, impact frames | blender-style-toon/spiderverse | YouTube standard licence | link-only |
 | YouTube watch URL pattern | - | https://www.youtube.com/watch?v= | pattern | a placeholder in a skill example; not a source | (research for blender-style-toon, blender-style-stylized) | n/a | ok |
 
-### blender-terrain (18)
+### blender-terrain (20)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -678,6 +701,8 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | How To Create Terrain and Landscapes in Blender | ChuckCG | https://www.youtube.com/watch?v=FOMmvspCcQk | video | terrain, erosion, scatter outline | blender-terrain/SKILL, blender-terrain/ant-landscape | YouTube standard licence | link-only |
 | Quick Gaea 2.0 to Blender Workflow | Martin Klekner | https://www.youtube.com/watch?v=DcJmrgPHqGI | video (title and description) | Gaea 2 to Blender pointer | blender-terrain/external-generators | YouTube standard licence | link-only |
 | This Free Blender Add-on Builds Entire Landscapes For You | My Quick Path | https://www.youtube.com/watch?v=tq7RUAokDVM | video | A.N.T. Landscape install (chapter list, from research); A.N.T. workflow outline | blender-addons/SKILL, blender-terrain/SKILL, blender-terrain/ant-landscape | YouTube standard licence | link-only |
+| Blender 5.2 procedural terrain with geometry nodes, step by step | Blender Deluxe | https://blenderdeluxe.com/en/3d-design/blender-52-procedural-terrain-with-geometry-nodes-step-by-step-1147 | article | 100 m grid, 200 to 300 vertices per side, noise scale layers, Smoothstep Map Range | blender-terrain/gn-terrain-erosion | (c) the authors; no open licence | ok |
+| Natural terrain with geometry nodes (JP, measured) | Eight Engineering | https://eight-engineering-blog.com/p1004 | article (Japanese) | Closed pit counts by noise detail and resolution, 0.7 % flat land on a 2048 m tile | blender-terrain/gn-terrain-erosion | (c) the author; no open licence; single source | ok |
 
 ### blender-uv-texturing (12)
 
@@ -696,7 +721,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Retopology For Beginners / Blender Tutorial | Kenny Praise | https://youtube.com/watch?v=7XdbJX8roCg | video | UV checklist, margin value, edge-flow quote | blender-uv-texturing/uv-unwrap, blender-uv-texturing/pixel-textures, blender-modeling/topology | YouTube standard licence | link-only |
 | Vertex colors: the hidden workhorse of shaders | Jenny Tirkkonen (Blender Conference 2024) | https://www.youtube.com/watch?v=-OqRp9o9vQA | video | vertex-colour talk chapters | blender-uv-texturing/trims-atlases-vertex-colour | YouTube standard licence | link-only |
 
-### blender-vegetation (4)
+### blender-vegetation (8)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -704,6 +729,10 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | 3D Trees with Blender Geometry Nodes | 3D Tudor | https://www.udemy.com/course/3d-trees-with-blender-geometry-nodes/ | course | listing only | blender-vegetation/SKILL | Platform terms; paid content (c) authors | link-only |
 | Anime Stylized Trees - Tutorial + Download Blender scene | Emanuele Serra (3DArt) | https://3dart.it/en/anime-stylized-trees-download-blender-scene | article | node-based tree idea: Rotate Instances to the camera, noise wind | blender-vegetation/leaves-canopy, blender-vegetation/procedural-trees-gn | (c) the authors; no open licence | ok |
 | Anime Grass Tutorial / Blender (include Project Files) | trungduyng | https://www.youtube.com/watch?v=M4kMri55rdE | video | blade about 16 tris, Standard view transform, Data Transfer last in stack | blender-vegetation/grass-groundcover, blender-vegetation/leaves-canopy | YouTube standard licence | link-only |
+| Procedural stylized tree with geometry nodes (JP) | sttzki | https://note.com/st_tzki/n/n7682ea1b5fdf | article (Japanese) | Five-sided trunk profile, Resample 16 and Delete Geometry by index for branch variety, random branch gate | blender-vegetation/trunks-branches | (c) the author; no open licence | ok |
+| Tree Generator, Geometry Nodes from Scratch | Blender Studio | https://studio.blender.org/training/geometry-nodes-from-scratch/example-tree-generator | course page | Compatibility note for 4.5: Mesh Boolean Exact and Hole Tolerant, Curve to Mesh Scale input | blender-vegetation/trunks-branches | Blender Studio terms; page note only | ok |
+| Blender low poly trees | coeleveld | https://coeleveld.com/blender-low-poly-trees | article | Skin modifier skeleton, six-sided trunk, knife notches | blender-vegetation/trunks-branches | (c) the author; no open licence | ok |
+| Low poly tree (JP) | Studio Gone | https://goneee.com/blender-low-polygon-tree | article (Japanese) | Hair particles with an object instance for leaves, Make Instances Real, about 5,000 vertices | blender-vegetation/trunks-branches | (c) the author; no open licence | ok |
 
 ### Cross-cutting and project (2)
 

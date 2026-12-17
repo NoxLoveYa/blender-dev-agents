@@ -44,6 +44,8 @@ maps) would have been enough. Source: https://www.youtube.com/watch?v=1FteWqBSg4
 
 ## Blender build, in this order
 
+Part-by-part recipes, hair shell and painting settings: `lowpoly-anime-build.md`.
+
 1. Reference planes (front, side) at the scene origin; units metres; character 1.7-2 m or the game's height.
 2. Box-model in the course order; `Modifier > Mirror` with `use_clip = True`. For the code route, build with
    `blender-character-pipeline` instead, which keeps the same ring counts.

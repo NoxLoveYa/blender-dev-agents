@@ -55,6 +55,12 @@ Rendered with `HYBRID_MULTIFRACTAL`, grass-to-rock by slope: round peaks over fl
 4. **Do not change Vertices while a heightmap is exported**: the spacing changes and the engine import no longer matches.
 5. Reading the terrain from script needs the evaluated mesh: `ob.evaluated_get(depsgraph).to_mesh()` then `to_mesh_clear()`; `foreach_get("co", buf)`.
 
+## Numbers from written tutorials (not measured here)
+
+- **Layers and grid** (Blender Deluxe, a 5.2 step-by-step): a 100 x 100 m grid with 200 to 300 vertices per side; two or three Noise layers, a low scale (0.01 per metre) for the broad shape and 0.2 or more for fine detail; Map Range with `interpolation_type = 'SMOOTHSTEP'` (enum verified) when remapping noise to height, which avoids spikes; a Color Ramp on the height for sand, rock and snow masks.
+- **Detail makes pits** (Eight Engineering, 5.2, scripted measurement, single source): on a 2048 m tile, Noise Detail 8 produced 832 closed pits (cells lower than all their neighbours) at 129 points per side, 2,891 at 257 and 9,962 at 513, against 40 for the source's low-detail baseline. If water, rivers or drainage matter, run an erosion or pit-fill pass first.
+- **One noise does not fill a big tile** (same source): with one central mountain only 0.7 % of the tile was flat land. Split a large tile into zones (plains, hills, mountains), each with its own noise settings, and blend them with a mask.
+
 ## Extensions of the recipe
 
 - Terraces: `Map Range` with `interpolation_type = STEPPED` on the height (enum exists, not run).

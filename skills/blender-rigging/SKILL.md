@@ -31,7 +31,9 @@ Rigs built as code for low-poly characters: `blender-character-pipeline/referenc
 | Build an armature by hand or code, bone roles, bone collections, roll, naming | `references/armature-basics.md` |
 | Rigify: meta-rig, generate, `DEF-` bones, what to cut for games | `references/rigify.md` |
 | IK, pole targets, copy constraints, stretch | `references/constraints-ik.md` |
+| Hand-built humanoid: bone chain, IK leg, foot roll, root, mirror | `references/hand-rig-workflow.md` |
 | Weights: automatic, paint, limit, normalise, clean, mirror, transfer | `references/weights.md` |
+| Weight defects (neck, hips, knee, foot, toes, hat) and their fixes | `references/weight-fixes.md` |
 | Shape keys, drivers, corrective keys | `references/shape-keys-drivers.md` |
 | Deform-only game rig from a control rig (CGDive method, code) | `references/deform-rig-method.md` |
 | Game-rig checklist and the `check_rig` script | `references/game-rig-checklist.md` |

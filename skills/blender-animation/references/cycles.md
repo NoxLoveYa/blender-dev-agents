@@ -1,10 +1,10 @@
 # Walk, run, idle and jump cycles
 
-Frame layouts are from walk-cycle video excerpts (Crashsune, Blender walk-cycle tutorials) and animation-school timing; the in-between frame numbers marked "derived" are our spacing, not read from a source. Code verified headless on 5.3.1.
+Step-by-step blocking, polish checks and idle: `cycle-blocking.md`; travel along a path: `walk-along-path.md`. Frame layouts are from walk-cycle video excerpts (Crashsune, Blender walk-cycle tutorials) and animation-school timing; the in-between frame numbers marked "derived" are our spacing, not read from a source. Code verified headless on 5.3.1.
 
 ## Walk cycle, 24 frames per full stride
 
-At 24 fps a full stride (two steps) is 24 frames = 1 second, about 12 frames per step (Pluralsight, Adobe walk-cycle guides). Faster cycles of 12 to 16 frames read as hurry (Adobe); we start a run at 16 frames `(our starting value, no source)`.
+At 24 fps a full stride (two steps) is 24 frames = 1 second, about 12 frames per step (Pluralsight, Adobe walk-cycle guides). Faster cycles of 12 to 16 frames read as hurry (Adobe); run tutorials use 12 or 16 frames (`cycle-blocking.md`).
 
 Key poses per step: **contact**, **down**, **passing**, **up**.
 
@@ -57,7 +57,7 @@ Stride length (metres per full cycle) = speed x cycle seconds. A human walk of a
 
 | Clip | Frames at 24 fps (starting values) | Notes |
 |---|---|---|
-| Run | 16 for a full stride `(no source)` | Both feet leave the ground (flight pose), body leans forward, arms bent about 90 degrees |
+| Run | 12 to 16 for a full stride (two tutorials: 12 and 16) | Both feet leave the ground (flight pose), body leans forward, arms bent about 90 degrees; layouts in `cycle-blocking.md` |
 | Idle | 60 to 120, loop | Breathing on the chest and shoulders, a weight shift every few seconds; first = last |
 | Jump | not a loop: anticipation, launch, air, land as separate clips or one clip split by markers | Keep the root in place; the engine moves the body |
 | Crouch walk, strafe | as walk, different pose | Name clips by direction for blend spaces |

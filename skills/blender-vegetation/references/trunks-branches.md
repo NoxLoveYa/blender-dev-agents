@@ -31,6 +31,16 @@ Result: 12 verts, 8 faces, 20 tris. Drop the bottom cap for PS1 (a tree never sh
 
 Edges only: vertices along the trunk and branches. `ob.modifiers.new("Skin", "SKIN")`; radius per vertex: `me.skin_vertices[0].data[i].radius = (rx, ry)`; mark the base vertex `use_root = True`. Settings on the modifier: `branch_smoothing`, `use_smooth_shade`, `use_x/y/z_symmetry`. A 5-vertex, 4-edge skeleton gave 48 verts and 48 faces; follow with a Subdivision Surface only for soft styles (it multiplies tris by 4 per level). In the UI: Properties > Modifiers > Add Modifier > Generate > Skin; Ctrl+A in Edit Mode scales the radius of selected vertices (menu path and hotkey unverified).
 
+## Low-poly trunk and branch notes (written tutorials)
+
+From Japanese and English walkthroughs of 2019 to 2025 (older Blender versions); the node and property names were checked on 5.3.1, the recipes themselves were not rebuilt.
+
+- Trunk profile: `Curve Circle` with `Resolution 5` (radius 0.15) gives a five-sided trunk; `Curve to Mesh` needs the `Radius` node on its `Scale` input to honour the taper (`procedural-trees-gn.md`).
+- Branch variety: instance a short curve on points, `Resample Curve` (count 16), then `Delete Geometry` on the point domain with `Selection = Index > 12` to give some branches a shorter length; a `Random Value` (Boolean) gates which points grow a branch. The source also twists the trunk with `Set Curve Tilt` driven by `Spline Parameter` (our reading, not built).
+- Joining trunk and branches into one watertight mesh: `Mesh Boolean` Union with solver `EXACT` and **Hole Tolerant** on (a Blender Studio tree-generator compatibility note for 4.5; the node has `Hole Tolerant` and `Self Intersection` inputs in 5.3).
+- Leaves by particles (Studio Gone, 2025, about 5,000 vertices): a hair particle system with `render_type = 'OBJECT'` and `instance_object` set to a leaf cluster, density from a vertex group painted in Weight Paint; Object > Apply > Make Instances Real (`bpy.ops.object.duplicates_make_real`) turns the instances into meshes. The operator exists; the whole chain was not run.
+- Low-poly Skin trunk (coeleveld, 2019, after a 2.8 series): Skin modifier on a merged skeleton; six-sided cylinder trunks; Knife cuts for notches, F to cap.
+
 ## Sapling Tree Gen 1.3.0 (extension, GPL-3.0-or-later)
 
 - Install: Edit > Preferences > Get Extensions > search "Sapling" > Install. It needs Blender 5.2 or newer. Menu: Add > Curve > "Sapling: Add Tree" (operator `bpy.ops.curve.tree_add`). The old 4.x add-on (Add > Curve > Sapling Tree Gen, enable in Add-ons) is a different version: its menu and settings differ.
