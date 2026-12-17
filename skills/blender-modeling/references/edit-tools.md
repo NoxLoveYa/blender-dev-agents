@@ -58,9 +58,9 @@ Keys come from the 5.3.1 default keymap. Operator names and parameters were read
 | Auto Merge | header > Options > Auto Merge Vertices (`ts.use_mesh_automerge`), also with Bevel and Symmetrize since 5.0 | `ts.double_threshold` |
 | X-Mirror | header > Mesh Symmetry X, or `mesh.use_mirror_x`; Topology Mirror `use_mirror_topology` | edits both halves; works without a Mirror modifier |
 
-## Loop Tools (native since 5.3)
+## Loop Tools (native: 3 tools in 5.2, 3 in 5.3)
 
-Menu: **Mesh > Transform**. To Circle (`mesh.circularize`: `fit_method`, `regular`, `flatten`), Flatten (`mesh.flatten`), Space Edge Loops Evenly (`mesh.space_edge_loops_evenly`), Relax Edge Loops (`mesh.relax_edge_loops`: `iterations`, `even_spacing`, `interpolation`), Curve Edge Loops Between Selected (`mesh.curve_edge_loops_between_selected`), Fit Edge Loops To Annotation (`mesh.fit_edge_loops_to_annotation`; draw with the Annotate tool first). Each has `factor` and `lock`. The Loop Tools add-on is no longer needed for these.
+5.2: To Circle, Space Edge Loops Evenly, Flatten. 5.3: Relax Edge Loops, Curve Edge Loops Between Selected, Fit Edge Loops To Annotation (release notes; all six exist in 5.3.1). Menu: **Mesh > Transform**. To Circle (`mesh.circularize`: `fit_method`, `regular`, `flatten`), Flatten (`mesh.flatten`), Space Edge Loops Evenly (`mesh.space_edge_loops_evenly`), Relax Edge Loops (`mesh.relax_edge_loops`: `iterations`, `even_spacing`, `interpolation`), Curve Edge Loops Between Selected (`mesh.curve_edge_loops_between_selected`), Fit Edge Loops To Annotation (`mesh.fit_edge_loops_to_annotation`; draw with the Annotate tool first). Each has `factor` and `lock`; the add-on is not needed.
 
 ## Symmetry and mirroring in practice
 

@@ -19,18 +19,17 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
    PS1 rules, or the reverse, reads as wrong.
 2. **Filter decides the era.** PS1 = nearest (Image Texture `interpolation = 'Closest'`). N64 = soft 3-point bilinear.
    PS2, DC, GC = bilinear plus mips: crisp, not blocky.
-3. **Light is painted or in vertex colours.** No PBR, no normal maps, no real-time shadows. Build materials unlit
-   (Emission), render in `Standard` view.
+3. **Light is painted or in vertex colours.** No PBR, no normal maps, no real-time shadows. Unlit (Emission) materials,
+   `Standard` view.
 4. **Render small, upscale by whole numbers.** PS1 / N64 320x240, PS2 about 512x448 or 640x448. `filter_size = 0`,
    1 sample, then nearest-neighbour x2 to x4. A smooth upscale ruins the look.
-5. **Only PS1 jitters and warps.** Vertex snap and affine texture warp come from the PS1's integer 2D rasteriser. The
-   N64 and PS2 divide by depth per pixel (perspective-correct); adding jitter or warp to N64, PS2, DC, GC is wrong.
+5. **Only PS1 jitters and warps.** Vertex snap and affine warp come from the PS1's integer 2D rasteriser. N64 and PS2
+   divide by depth per pixel (N64: a per-draw flag); adding jitter or warp to N64, PS2, DC, GC is wrong.
 6. **Textures are tiny and paletted-looking.** PS1 usually 64-128 px (up to 256, the console's page size), N64 usually under 4 KB (32x32 RGBA16 up to 64x64
    4-bit), PS2 64-256 px per piece, 512-1,024 for a modern atlas (ranges). Paint at final size.
 7. **Subdivide big faces near the camera** on PS1 only (the console clipped them).
-8. **Count triangles per object and per frame** (Triangulate modifier, then Statistics overlay or
-   `len(mesh.loop_triangles)`), against the table below.
-9. **Check at 1:1 and x4**, at the output size, not in the viewport.
+8. **Count triangles per object and per frame** (Statistics overlay or `len(mesh.loop_triangles)`), against the table below.
+9. **Check at 1:1 and x4**, at output size.
 
 ## Eras
 
@@ -46,11 +45,12 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 
 | Task | Load |
 |---|---|
-| PS1 hardware to Blender, ranges, UV and build steps | `references/psx.md` |
-| N64: TMEM limits, blur, fog, vertex colour | `references/n64.md` |
+| PS1: hardware, dither, fog, ranges, build steps | `references/psx.md` |
+| N64: TMEM limits, filters, dither, fog, vertex colour | `references/n64.md` |
 | PS2: triangle spending, eyes, painted face UVs, KH / FFX unlit look, lighting | `references/ps2.md` |
 | PS2 scenes, shadows, post-processing | `references/ps2-scenes-and-post.md` |
-| Dreamcast and GameCube: VQ and S3TC textures, cel, outlines | `references/dc-gc.md` |
+| PS2 GS texture formats, filtering, colour blend | `references/ps2-gs-textures.md` |
+| Dreamcast and GameCube: PVR textures, cel, outlines | `references/dc-gc.md` |
 | Late-90s low-poly anime: course route; hand-build parts, hair, 1K unlit texture | `references/lowpoly-anime.md`, `references/lowpoly-anime-build.md` |
 | Render presets: unlit PSX material with fog, glTF-unlit, nearest upscale, Pixelate | `references/render-presets.md` |
 | Vertex snapping and affine warp as Geometry Nodes (script) | `references/psx-effects.md` |

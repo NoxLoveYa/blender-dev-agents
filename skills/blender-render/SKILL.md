@@ -1,6 +1,6 @@
 ---
 name: blender-render
-description: "Rendering in Blender 5.3: Eevee, Cycles and Workbench settings with preview and final presets, GPU setup (OptiX, HIP, oneAPI, Metal), samples, denoising, light paths, colour management (AgX, Standard, Filmic, looks, exposure), lighting rigs and the world, cameras and lenses, the compositor, output formats and batch renders, turntables and review renders, and render-time budgets. Use for any render, lighting, camera or colour question, and before any final or review render."
+description: "Rendering in Blender 5.3: Eevee, Cycles and Workbench settings with preview and final presets, GPU setup (OptiX, HIP, oneAPI, Metal), samples, denoising, light paths, colour management (AgX, Standard, Filmic, looks, exposure), lighting rigs and the world, cameras and lenses, the compositor, output formats and batch renders, turntables, review renders, render-time budgets. Use for any render, lighting, camera or colour question, and before any final or review render."
 metadata:
   opencode/autoinvoke: false
   blender-dev-agents: true
@@ -29,13 +29,15 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 
 | Task | Load |
 |---|---|
-| Eevee: samples, raytracing, Fast GI, shadows, volumes, motion blur | `references/eevee.md` |
+| Eevee: samples, raytracing, Fast GI, volumes, motion blur | `references/eevee.md` |
+| Eevee ray tracing choices, shadows, light probes | `references/eevee-shadows-probes.md` |
 | Cycles: GPU setup, samples, denoisers, light paths, timings | `references/cycles.md` |
 | Workbench, review renders, ortho views, wireframe pass | `references/workbench-and-review.md` |
 | Colour: views, looks, exposure, working space, texture spaces | `references/colour-management.md` |
 | Lights, world, HDRI, sky, light linking, shadow catcher | `references/lighting.md` |
 | Camera: lens, framing, DoF, ortho, iso angles, tracking | `references/camera.md` |
 | Compositor: effects stack, bloom, nodes, passes, File Output | `references/compositor.md` |
+| Scene Effects operators, order, toggles | `references/scene-effects.md` |
 | Ready-made preset dicts per purpose and per style | `references/presets.md` |
 | Formats, CLI renders, batch, turntable, movies, time budgets | `references/output-and-batch.md` |
 | Old tutorial or script fails: 4.2 to 5.3 render changes | `references/changes-4x-to-53.md` |

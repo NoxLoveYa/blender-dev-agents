@@ -83,6 +83,10 @@ One row per publisher (or per group of small publishers). "Rows" counts the sour
 | The Level Design Book (book.leveldesignbook.com) | book.leveldesignbook.com | Free to read under CC BY-NC-SA 4.0. | https://book.leveldesignbook.com/ | link-only | NC and SA: we copy and adapt nothing; we keep bare metrics (stair slope, door and hall sizes) as facts and link. | 2 |
 | Retro-hardware references under CC BY (Rodrigo Copetti, Sega Retro, Sonic Retro) | blink.copetti.org, copetti.org, info.sonicretro.org, segaretro.org | Copetti: CC BY 4.0. Sega Retro: CC BY 4.0 unless noted. Sonic Retro belongs to the same wiki family (CC BY; page terms were behind a bot check and not re-read). | https://www.copetti.org/writings/consoles/playstation-2/ | ok-attribution | Hardware limits and texture-format facts in our own wording, plus links. Attribution line below. | 4 |
 | psx-spx PlayStation specifications (psx-spx.consoledev.net) | psx-spx.consoledev.net | The document states that no licence or copyright clearance was acquired for republishing it. | https://psx-spx.consoledev.net/ | check | Only bare hardware numbers (dither offsets, texture page size) taken, linked. | 1 |
+| PS2Tek (israpps.github.io/ps2tek) | israpps.github.io | The Unlicense (stated on the page footer). | https://israpps.github.io/ps2tek/ | ok | Texture format and filter facts in our own wording, with a link. | 1 |
+| Dreamcast community documentation (dreamcast.wiki, KallistiOS docs) | dreamcast.wiki, kos-docs.dreamcast.wiki | dreamcast.wiki shows no licence; the KallistiOS documentation is part of an open-source SDK. | https://dreamcast.wiki/ | link-only | Texture format facts only, linked. | 2 |
+| Game-history interviews and press (Shmuplations, Hardcore Gaming 101, GIGAZINE, GameCubicle, So you wanna game dev, Andy Gavin's blog) | shmuplations.com, hardcoregaming101.net, gigazine.net, gamecubicle.com, soyouwannagame.dev, all-things-andy-gavin.com | Ordinary copyright; translations and articles belong to their authors; no open licence. | https://shmuplations.com/ | link-only | Short facts (polygon counts, techniques) with a (single source) tag, in our own wording, with links. | 7 |
+| Khronos ToneMapping repository (github.com/KhronosGroup/ToneMapping) | github.com | Apache-2.0 (repository licence per GitHub). | https://github.com/KhronosGroup/ToneMapping | ok | Tone-mapper constants as facts, linked. | 1 |
 | Community forums and archives (ResetEra, Steam Community, GeoCities archive) | oocities.org, resetera.com, steamcommunity.com | Posts are user content under each site's terms; the archived GeoCities page has no stated rights. | https://steamcommunity.com/dev/websiteterms | link-only | Bare numbers (frame rate cap, triangle chart) taken from single threads, linked. | 3 |
 | Hardware and games-history articles and manuals (Nintendo manual mirror, Team Ico PDF, Digital Foundry, GBAtemp, Pikuma, N64 Squid and others) | assetbench.co.uk, blog.mascherato.com, digitalfoundry.net, dreamcastify.unreliable.network, froyok.fr, game.watch.impress.co.jp, gbatemp.net, github-wiki-see.page, ikamu64.neocities.org, kevinnewman.ca, messypoly.com, n64squid.com, pikuma.com, polylusion.com +6 more | Ordinary copyright; no open licence. Hardware limits and triangle counts are facts. | https://pikuma.com/ | ok | Hardware limits, texture formats, triangle counts and artefact causes as facts in our own wording, with links. The two internal-document PDFs (Making of Shadow of the Colossus) are linked only. | 23 |
 | Independent blogs, tutorials and articles | 3dart.it, 3dskillup.art, animeartmagazine.com, arch2o.com, artsinterstices.com, bitsoulhosting.com, bjayers.artstation.com, bjayers.com, blend.beehiiv.com, blenderbros.com, blog.tenp-kukan.com, blogdunumerique.com, bodyproportion.com, cgbox.jp +44 more | Personal and small-publisher pages with ordinary copyright and no restrictive terms found. Pages are listed one per row. | - | ok (per row) | Settings, numbers, ratios and step orders as facts in our own wording, with links; nothing copied beyond short attributed phrases. | 74 |
@@ -477,7 +481,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | RPG graphics E09: Sword and Shield [Blender] | Sebastian Lague | https://rosetta.to/u/sebastianlague/rpg-graphics-e09-sword-and-shield-blender | caption page (rosetta.to) | Grip, guard and blade build, Curve-modifier bend, NURBS shield, shrink-wrapped emblem | blender-props/weapons-and-shields | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
 | RPG graphics E08: Icons [Blender] | Sebastian Lague | https://rosetta.to/u/sebastianlague/rpg-graphics-e08-icons-blender | caption page (rosetta.to) | Icon render steps: camera snap, square render, transparent background | blender-props/icon-renders | Captions of the creator's YouTube video, used for paraphrased facts only; (c) the creator | link-only |
 
-### blender-render (26)
+### blender-render (29)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -507,6 +511,9 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Blender 4.2! New tone mapping, the Khronos PBR Neutral Tone Mapper. | Christopher 3D | https://www.youtube.com/watch?v=iQ3m0CfuSmg | video | Learn more: Khronos PBR Neutral | blender-render/SKILL | YouTube standard licence | link-only |
 | New Compositor and Effects Tab in Blender 5.3! | Ryan King Art | https://www.youtube.com/watch?v=wprKPpSoz8s | video | Learn more: effects stack | blender-render/SKILL | YouTube standard licence | link-only |
 | Render in the Blender Terminal in less than 5 minutes | Spencer Magnusson | https://www.youtube.com/watch?v=6RjCaf9noXo | video | Learn more: command-line renders | blender-render/SKILL | YouTube standard licence | link-only |
+| Light Probe Volume (5.2 manual) | Blender Foundation | https://docs.blender.org/manual/en/5.2/render/eevee/light_probes/volume.html | manual (CC BY-SA) | volume probe is diffuse only, static, baked; bias fields | blender-render/eevee-shadows-probes | CC BY-SA 4.0 | ok-attribution |
+| Light Settings, EEVEE (dev manual) | Blender Foundation | https://docs.blender.org/manual/en/dev/render/eevee/light_settings.html | manual (CC BY-SA) | jitter, overblur, filter, resolution limit, Shadow buffer full | blender-render/eevee-shadows-probes | CC BY-SA 4.0 | ok-attribution |
+| Khronos PBR Neutral tone mapper | Khronos Group | https://github.com/KhronosGroup/ToneMapping/tree/main/PBR_Neutral | specification and README | constants F90, Ks, Kd; Rec. 709 linear input | blender-render/colour-management | Apache-2.0 (repository licence per GitHub) | ok |
 
 ### blender-rigging (21)
 
@@ -633,7 +640,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Texturing Low Poly Art with Colour Palettes in Blender | Wintermute Digital | https://wintermutedigital.netlify.app/post/lowpoly-colour-palettes | article | palette workflow, projections, decimate consistency; palette method, Decimate density | blender-uv-texturing/trims-atlases-vertex-colour, blender-uv-texturing/pixel-textures, blender-style-lowpoly/palette-texturing, blender-style-lowpoly/lowpoly-flat | (c) the authors; no open licence | ok |
 | Tutorial creating 2D pixel art style isometric sprites from a 3D model in Blender | Jen S Abbott | https://jsabbott.artstation.com/blog/YQaAw/tutorial-creating-2d-pixel-art-style-isometric-sprites-from-a-3d-model-in-blender | tutorial | 54.736 degrees, Filter Size, toon ramp | blender-style-lowpoly/pixel-3d | (c) the authors; no open licence | ok |
 
-### blender-style-realistic (21)
+### blender-style-realistic (22)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -658,8 +665,9 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Blender EEVEE Character Lighting | Gleb Alexandrov | https://www.youtube.com/watch?v=6hPZ0ckL5I0 | video (chapters) | four-level lighting ladder | blender-style-realistic/lookdev | YouTube standard licence | link-only |
 | Realistic Skin in Blender 5 (multires, color, SSS) | Ghost Studios | https://www.youtube.com/watch?v=bKJ3h4B5oFY | video (chapters) | skin order: multires, colour, SSS, freckles | blender-style-realistic/SKILL | YouTube standard licence | link-only |
 | Realistic Skin Texture in 6 Minutes | Sina Sinaie | https://www.youtube.com/watch?v=oD2tz_738GQ | video (chapters) | lips, pores, freckles order | blender-style-realistic/skin-shading | YouTube standard licence | link-only |
+| Live Retopology at BCON22 | Blender Studio (Julien Kaspar) | https://studio.blender.org/blog/live-retopology-at-bcon22 | blog (CC BY) | requirements map, crease and articulation loop rules | blender-style-realistic/retopo-bake | CC BY 4.0 | ok-attribution |
 
-### blender-style-retro (30)
+### blender-style-retro (40)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -693,6 +701,16 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | How To Make PS2 Graphics | WUSHIN | https://www.youtube.com/watch?v=L5K6BovdOsc | video | Triangle spending, eye spheres plus teeth and tongue, 64-256 original textures, 512 or less modern atlas, baked light, one hue per region, 16-bit colour in RE4, Heather/NPC/GTA/DQ8 counts | blender-style-retro/SKILL, blender-style-retro/ps2, blender-style-retro/ps2-scenes-and-post, blender-style-retro/textures | YouTube standard licence | link-only |
 | Okay, Fine... I'll Fix Your Furry Models | Vertex Arcade | https://www.youtube.com/watch?v=jQfVoXErHa0 | video | Unlit shadeless look, painted eyes, S-curve posture, front-projected face UVs, shape-key proportion comparison | blender-style-retro/ps2 | YouTube standard licence | link-only |
 | Creating Stylized Low Poly Characters in Blender | not shown | https://videodownloadbot.com/video/creating-stylized-low-poly-characters-in-blender-668295/ | download-site page with timed captions of a 2024 video | Head, torso, leg, shoe and hair-shell recipe, one 1K unlit texture, texture painting settings; low trust, used only where verified in Blender 5.3 | blender-style-retro/lowpoly-anime-build | Download site, not a primary source; (c) the video's creator | link-only |
+| Geometry Transformation Engine (GTE) | psx-spx | https://psx-spx.consoledev.net/geometrytransformationenginegte | hardware doc | depth-cue factor and colour interpolation toward the far colour | blender-style-retro/psx | no licence stated; bare hardware facts only | check |
+| Crash Bandicoot: an outsider's perspective, part 8 | Andy Gavin | https://all-things-andy-gavin.com/2011/02/16/crash-bandicoot-an-outsiders-perspective-part-8 | blog | polygons per frame in Crash 1 and 2 | blender-style-retro/psx | (c) the author; site terms | ok |
+| GS Textures | PS2Tek (Matias Israelson) | https://israpps.github.io/ps2tek/PS2/GS/Textures.html | community hardware doc | texture formats, size limit, filter modes, colour functions, ST/Q versus UV | blender-style-retro/ps2-gs-textures | The Unlicense | ok |
+| Texture Formats | dreamcast.wiki | https://dreamcast.wiki/Texture_Formats | wiki | twiddled, VQ, palette and mipmap facts, VQ size example | blender-style-retro/dc-gc | licence not visible; facts only | link-only |
+| PVR texture formats | KallistiOS documentation | https://kos-docs.dreamcast.wiki/group__pvr__txr__fmts.html | SDK docs | PVR format constants (formats, VQ flag) | blender-style-retro/dc-gc | open source (KallistiOS) | ok |
+| Mega Man Legends 1998 developer interview | Shmuplations (translation) | https://shmuplations.com/rockmandash | translated interview | silhouette search, cross-pattern polygons for round mecha (single source) | blender-style-retro/lowpoly-anime | licence not stated; facts only | link-only |
+| Mega Man Legends | Hardcore Gaming 101 | http://www.hardcoregaming101.net/mega-man-legends | article | angular models, 90-degree polygons, flat shading (single source) | blender-style-retro/lowpoly-anime | (c) the authors; site terms | ok |
+| Wind Waker creator interview | GameCubicle (translation of Nintendo press event) | https://www.gamecubicle.com/interview-legend_of_zelda_wind_waker_miyamoto.htm | interview | Miyamoto on Link's proportions versus toon shading | blender-style-retro/dc-gc | (c) the authors; site terms | ok |
+| Wind Waker texture analysis (Japanese) | GIGAZINE | https://gigazine.net/news/20140617-legend-of-zelda-analysis-texture | article | one-direction shadow, decal shadows, polygon stars (single source) | blender-style-retro/dc-gc | (c) GIGAZINE; site terms | ok |
+| How do I get the cel shading from Wind Waker? | So you wanna game dev | https://soyouwannagame.dev/watch/cel-lighting | interactive lesson | two-band cel lighting idea | blender-style-retro/dc-gc | licence not visible | link-only |
 
 ### blender-style-stylized (6)
 
@@ -705,7 +723,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Blender 5 Toon Shader Tutorial - Fast, Clean, Stylized NPR | Motion Slickness | https://www.youtube.com/watch?v=aZAqFJKMtjs | video | Standard plus high contrast, rim by Layer Weight Facing | blender-style-toon/cel-shading, blender-style-stylized/render-presets | YouTube standard licence | link-only |
 | Making WoW Style Textures / Painter, UE5 & Blender Devlog | Pete Dimitrov | https://www.youtube.com/watch?v=-HH4y1anvys | video | WoW-style painting, AO, oversized PBR base trick, low-contrast base | blender-style-stylized/SKILL | YouTube standard licence | link-only |
 
-### blender-style-toon (26)
+### blender-style-toon (28)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -735,6 +753,8 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Tutorial: Procedural hatching and manga shaders for EEVEE Blender | Kristof Dedene | https://www.youtube.com/watch?v=2ZR5XIjBmho | video | Procedural hatch, screen-tone Window-ratio trap | blender-style-toon/ghibli-painterly | YouTube standard licence | link-only |
 | We mixed Akira with the Spider-Verse / Blender Grease Pencil Workflows | Class Creatives | https://www.youtube.com/watch?v=ZVvyfZSdkhk | video | Grease Pencil layers and modifiers, halftone as shadow mask, impact frames | blender-style-toon/spiderverse | YouTube standard licence | link-only |
 | YouTube watch URL pattern | - | https://www.youtube.com/watch?v= | pattern | a placeholder in a skill example; not a source | (research for blender-style-toon, blender-style-stylized) | n/a | ok |
+| How to build an anime toon shader with Blender 5.3's lighting nodes | 80 Level | https://80.lv/articles/how-to-build-an-anime-toon-shader-with-blender-5-3-s-lighting-nodes | article | the 5.3 light nodes are used for per-light softness and mixed shadows (tutorial summary) | blender-style-toon/cel-shading | (c) 80 Level; terms bar scraping | link-only |
+| Guilty Gear Xrd GDC 2015 coverage (Japanese) | GAME Watch (Impress) | https://game.watch.impress.co.jp/docs/news/20150307_691725.html | press | 40,000 polygons per character, no normal maps, hand-tuned cel shading, tools | blender-style-toon/SKILL | (c) Impress; facts only | ok |
 
 ### blender-terrain (20)
 
@@ -761,7 +781,7 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Blender 5.2 procedural terrain with geometry nodes, step by step | Blender Deluxe | https://blenderdeluxe.com/en/3d-design/blender-52-procedural-terrain-with-geometry-nodes-step-by-step-1147 | article | 100 m grid, 200 to 300 vertices per side, noise scale layers, Smoothstep Map Range | blender-terrain/gn-terrain-erosion | (c) the authors; no open licence | ok |
 | Natural terrain with geometry nodes (JP, measured) | Eight Engineering | https://eight-engineering-blog.com/p1004 | article (Japanese) | Closed pit counts by noise detail and resolution, 0.7 % flat land on a 2048 m tile | blender-terrain/gn-terrain-erosion | (c) the author; no open licence; single source | ok |
 
-### blender-uv-texturing (12)
+### blender-uv-texturing (23)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -777,6 +797,17 @@ Used sources: 484 (49 publishers or publisher groups). Rows are deduplicated by 
 | Pixel Perfect Texture & Easy Unwrapping! in Blender 2.8 My Workflow Tutorial. | MortMort | https://youtube.com/watch?v=RQVAUaSUP-k | video | UV checklist, margin value, edge-flow quote; Pixel-art UV settings (2.8-era) | blender-uv-texturing/uv-unwrap, blender-uv-texturing/pixel-textures, blender-modeling/topology | YouTube standard licence | link-only |
 | Retopology For Beginners / Blender Tutorial | Kenny Praise | https://youtube.com/watch?v=7XdbJX8roCg | video | UV checklist, margin value, edge-flow quote | blender-uv-texturing/uv-unwrap, blender-uv-texturing/pixel-textures, blender-modeling/topology | YouTube standard licence | link-only |
 | Vertex colors: the hidden workhorse of shaders | Jenny Tirkkonen (Blender Conference 2024) | https://www.youtube.com/watch?v=-OqRp9o9vQA | video | vertex-colour talk chapters | blender-uv-texturing/trims-atlases-vertex-colour | YouTube standard licence | link-only |
+| UV Operators (5.3 manual) | Blender Foundation | https://docs.blender.org/manual/en/latest/modeling/meshes/editing/uv.html | manual (CC BY-SA) | Minimum Stretch no-flip label, Follow Active Quads template rule | blender-uv-texturing/uv-stretch-and-quads | CC BY-SA 4.0 | ok-attribution |
+| UV Operators (4.3 manual) | Blender Foundation | https://docs.blender.org/manual/en/4.3/modeling/meshes/editing/uv.html | manual (CC BY-SA) | older Allow Flips label for the same flag | blender-uv-texturing/uv-stretch-and-quads | CC BY-SA 4.0 | ok-attribution |
+| A UV Unwrapping Guide | Blender Studio | https://studio.blender.org/blog/a-uv-unwrapping-guide | blog (CC BY) | advice to place more seams, stretch overlay | blender-uv-texturing/uv-stretch-and-quads | CC BY 4.0 | ok-attribution |
+| Modeling & UV, 4.5 release notes | Blender Foundation | https://developer.blender.org/docs/release_notes/4.5/modeling | release notes | Image Editor shows UVs of all selected objects | blender-uv-texturing/uv-stretch-and-quads | CC BY-SA 4.0 | ok-attribution |
+| Texel Kit | Megiste Studio | https://extensions.blender.org/add-ons/texel-kit | add-on page | features, units, version and date from the listing | blender-uv-texturing/packing-texel-density | GPL-compatible extension; listing read, code not | ok |
+| A texel density walkthrough for Blender artists | BlenderNation | https://www.blendernation.com/2023/04/21/a-texel-density-walkthrough-for-blender-artists | article | overlap trap when setting density on many islands (single source) | blender-uv-texturing/packing-texel-density | (c) the author; site terms | ok |
+| Texture Paint Introduction (5.3 manual) | Blender Foundation | https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/introduction.html | manual (CC BY-SA) | paint limits (overlap, view plane) | blender-uv-texturing/texture-paint-masks-and-limits | CC BY-SA 4.0 | ok-attribution |
+| Texture Paint Brushes (5.3 manual) | Blender Foundation | https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/brushes.html | manual (CC BY-SA) | Pixel Art brushes work only in the Image Editor | blender-uv-texturing/texture-paint-masks-and-limits | CC BY-SA 4.0 | ok-attribution |
+| Selection and Visibility (5.3 manual) | Blender Foundation | https://docs.blender.org/manual/en/latest/sculpt_paint/selection_visibility.html | manual (CC BY-SA) | paint mask toggles, hide and reveal keys | blender-uv-texturing/texture-paint-masks-and-limits | CC BY-SA 4.0 | ok-attribution |
+| Geometry node (5.3 manual) | Blender Foundation | https://docs.blender.org/manual/en/latest/render/shader_nodes/input/geometry.html | manual (CC BY-SA) | Pointiness meaning (lighter convex, darker concave) | blender-uv-texturing/baking-cage-multires | CC BY-SA 4.0 | ok-attribution |
+| Layered Sculpting for Einar | Blender Studio | https://studio.blender.org/blog/layered-sculpting-for-einar | blog (CC BY) | 2022 note that Multires displacement bake was inaccurate | blender-uv-texturing/baking-cage-multires | CC BY 4.0 | ok-attribution |
 
 ### blender-vegetation (8)
 

@@ -39,6 +39,14 @@ Consistency across assets matters more than the number (Crytek). Higher density 
 3. To give one part (a face, a hero side) more density: scale its island up after averaging and before packing. The Mio3 UV extension offers a texel-density match (shown in donut part 6; its options were not verified here).
 4. Verify with `texel_density` above or the Stretch overlay (area mode) plus a UV grid test image.
 
+## Texel density add-ons
+
+Blender has no texel-density readout: no operator in `bpy.ops.uv` or `bpy.ops.mesh` has "texel" or "density" in its name (checked in 5.3.1), so use the function above or an add-on. From their Blender Extensions listings (Blender 4.2 or newer; behaviour not run here):
+
+- **Texel Kit** (Megiste Studio, 1.0.1, 2026-11-11): measures an object or the selected faces, sets each object or island to a target (presets 256 / 512 / 1024 / 2048), units px/m, px/cm, px/in, px/ft, honours scene unit scale, heatmap green (on target), blue (too low), red (too high), and a checker toggle that restores the original materials. https://extensions.blender.org/add-ons/texel-kit/
+- **Texel Density Checker** (Ivan Vostrikov, 2026.1.1): calculate, then set a value on selected islands; the Extensions build has no C++ backend. https://extensions.blender.org/add-ons/texel-density-checker
+- A Blender News walkthrough shows the overlap trap with such tools: note a reference length, pack, then scale to match the mark (single source). https://www.blendernation.com/2023/04/21/a-texel-density-walkthrough-for-blender-artists
+
 ## Pack Islands
 
 UV > Pack Islands (`uv.pack_islands`). Parameters (verified enums):
@@ -47,11 +55,11 @@ UV > Pack Islands (`uv.pack_islands`). Parameters (verified enums):
 |---|---|---|---|
 | `margin_method` | `SCALED`, `ADD`, `FRACTION` | `SCALED` | `ADD`: margin is a fixed UV amount added; `FRACTION`: fraction of the image; `SCALED`: relative to island size |
 | `margin` | float | 0.001 | gap between islands as UV units. In pixels: margin x texture size (0.004 x 1024 = about 4 px) |
-| `rotate` / `rotate_method` | on / `ANY`, `CARDINAL` (90 degrees), `AXIS_ALIGNED`, `AXIS_ALIGNED_X`, `AXIS_ALIGNED_Y` | on, ANY | turn rotation off for pixel textures, text, trim sheets |
+| `rotate` / `rotate_method` | on / `ANY`, `CARDINAL` (90 degrees), `AXIS_ALIGNED`, `AXIS_ALIGNED_X`, `AXIS_ALIGNED_Y` | on, ANY | `AXIS_ALIGNED_X` / `_Y` read Axis-aligned (Horizontal) / (Vertical) in the UI; turn rotation off for pixel textures, text, trim sheets |
 | `scale` | bool | on | scale islands to fill the space |
 | `merge_overlap` | bool | off | overlapping islands stay overlapped (mirrored parts) |
 | `pin`, `pin_method` | `SCALE`, `ROTATION`, `ROTATION_SCALE`, `LOCKED` | off | keep pinned islands in place |
-| `shape_method` | `CONCAVE`, `CONVEX`, `AABB` | `CONCAVE` | concave hugs islands; AABB is the fastest, boxy |
+| `shape_method` | `CONCAVE`, `CONVEX`, `AABB` | `CONCAVE` | UI labels Exact Shape (Concave), Boundary Shape (Convex), Bounding Box; concave hugs islands; AABB is the fastest, boxy |
 | `udim_source` | `CLOSEST_UDIM`, `ACTIVE_UDIM`, `ORIGINAL_AABB`, `CUSTOM_REGION` | `CLOSEST_UDIM` | 5.0 added Custom Region (`Ctrl+B` in the UV Editor draws one) |
 
 Padding rule of thumb (practice): at least 2^n pixels where n is the number of mip levels you keep; typical 4 to 8 px at 1024 to 2048 for linear filtering with mipmaps; 1 to 2 px for Closest with no mipmaps. Bake margins must be at least the padding (`baking.md`).

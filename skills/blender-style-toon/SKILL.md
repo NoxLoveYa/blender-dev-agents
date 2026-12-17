@@ -40,13 +40,13 @@ Lexicon ids: `anime`, `toon`, `ghibli`, `spiderverse`. Late-90s low-poly anime i
 ## Looks at a glance
 
 - **Genshin-like**: one flat face map or SDF, hair shine mask, painted shadows, thin hull, bright key light. Standard view.
-- **Guilty Gear Xrd-like**: 40,000 triangles, proxy-transferred normals on the whole body, vertex-colour threshold and line width, straight-line UVs, limited animation. A mesh and normals job, not a shader job.
+- **Guilty Gear Xrd-like**: about 40,000 polygons per character (press coverage of the GDC 2015 talk), no normal maps, hand-tuned face shadows, lines from a dark band on each part's polygon edges, colour from painted textures, keyed limited animation. Proxy-transferred normals, vertex-colour threshold and line width are from the talk, not that article (single source). A mesh and normals job, not a shader job.
 - **Ghibli-like**: cel or flat characters, painted soft backgrounds, Kuwahara or paint shader, no hard specular.
 - **Spider-Verse-like**: cel plus halftone plus Line Art, on twos, offset colour planes in the compositor.
 - **Wind Waker-like toon**: two tones, soft outline, bright palette, no texture noise.
 
 ## Learn more
 
-- GDC 2015, "GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D", Junya C. Motomura (Arc System Works), https://www.youtube.com/watch?v=yhGjCzxJV3E. Advanced, free.
+- GDC 2015, "GuiltyGearXrd's Art Style: The X Factor Between 2D and 3D", Junya C. Motomura (Arc System Works), https://www.youtube.com/watch?v=yhGjCzxJV3E. Advanced, free. Japanese press coverage with the 40,000 figure: https://game.watch.impress.co.jp/docs/news/20150307_691725.html.
 - "Smooth 3D Anime Shading For Impatient People", Noggi, https://www.youtube.com/watch?v=kU9paK3H374. Beginner to intermediate, free.
 - "How Blender 5.3's New EEVEE Material Lighting Nodes Actually Work", PIX Cores, https://www.youtube.com/watch?v=HPXNHdvTWqs. Intermediate, free.

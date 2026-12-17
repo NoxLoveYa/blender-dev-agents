@@ -58,7 +58,7 @@ A single texture of horizontal strips (bevels, panels, pipes, planks) that many 
 
 Use vertex colours for: flat low-poly with a handful of colours, baked AO, wind masks for foliage, PS1/PS2 unlit lighting. Use `CORNER` for flat colours that must stay sharp at edges, `POINT` for smooth gradients.
 
-Engine side (unverified here): the glTF exporter writes the active colour attribute as vertex colour data and has its own vertex-colour option; FBX writes a colour set. The engine's material must read vertex colour (Godot: BaseMaterial3D vertex colour as albedo; Unity: a vertex colour shader). Details: `blender-export`, `character-to-godot`.
+glTF export (operator properties and defaults read in 5.3.1): `export_vertex_color` is `MATERIAL` by default, which exports a colour only when the material feeds it into Base Color as a multiplier; an unused colour attribute is dropped. Set `ACTIVE` to export the active colour attribute even when no material uses it, `NAME` (with `export_vertex_color_name`) for a named one, `NONE` for no colours. `export_all_vertex_colors` (default on) adds the other attributes as extra sets (`COLOR_1`, ...); `export_active_vertex_color_when_no_material` (default on) covers objects without a material. FBX has its own colour options (`colors_type`, `prioritize_active_color`; unverified here). The engine's material must read vertex colour (Godot: BaseMaterial3D vertex colour as albedo; Unity: a vertex colour shader). Details: `blender-export`, `character-to-godot`.
 
 Talk worth watching: "Vertex colors: the hidden workhorse of shaders" (Jenny Tirkkonen, Blender Conference 2024; chapters: understanding vertex colours, classic vertex painting, best practices, engine setup, vertex colours as data maps) `https://www.youtube.com/watch?v=-OqRp9o9vQA`.
 
@@ -77,4 +77,4 @@ Talk worth watching: "Vertex colors: the hidden workhorse of shaders" (Jenny Tir
 - Palette cells bleed colour at mip levels: use cell padding (2 px border of the same colour), Closest interpolation, no mipmaps, or leave one empty cell between swatches.
 - Atlas islands overlap after Average Islands Scale: re-pack after scaling.
 - Vertex colour not visible in Solid view: Viewport Shading > Color > Vertex / Attribute (`View3DShading.color_type = 'VERTEX'`, verified enum); Material Preview and Rendered need a Color Attribute node in the material.
-- BYTE_COLOR is sRGB-like 8 bits; FLOAT_COLOR linear; do not mix them on one mesh in an export.
+- BYTE_COLOR and FLOAT_COLOR differ in precision, not colour space: through Python both give linear values with `.color` and sRGB with `.color_srgb`. Test: a linear 0.5 written to a BYTE_COLOR read back as 0.5029 (8-bit steps), and 0.123456 on FLOAT_COLOR read back exactly. Use FLOAT_COLOR for data masks (wind, weights); BYTE_COLOR is enough for painted colour.

@@ -6,7 +6,7 @@ Baking writes surface data (normal, AO, colour, roughness...) into an image or v
 
 `COMBINED`, `AO`, `SHADOW`, `POSITION`, `NORMAL`, `UV`, `ROUGHNESS`, `EMIT`, `ENVIRONMENT`, `DIFFUSE`, `GLOSSY`, `TRANSMISSION`. `pass_filter` set (for DIFFUSE, GLOSSY, TRANSMISSION, COMBINED): `COLOR`, `DIRECT`, `INDIRECT`, `DIFFUSE`, `GLOSSY`, `TRANSMISSION`, `EMIT`, `NONE`. Albedo without light: `type='DIFFUSE', pass_filter={'COLOR'}`.
 
-There is no curvature type. Curvature: add a Geometry `Pointiness` (Cycles) into an Emission shader and bake `EMIT`, or compute from `Bevel` / AO nodes (recipe unverified), or bake in ArmorPaint or Substance.
+There is no curvature type. Curvature: Geometry `Pointiness` into Emission, bake `EMIT` (ran in 5.3.1; details in `baking-cage-multires.md`), or Bevel / AO nodes (unverified), or ArmorPaint or Substance.
 
 ## Settings (`scene.render.bake`; verified fields)
 
@@ -15,9 +15,9 @@ There is no curvature type. Curvature: add a Geometry `Pointiness` (Cycles) into
 | `margin` | 16 px | padding that fills beyond UV borders. Practice: at least 4 px at 512, 8 px at 1024, 16 px at 2048 or 4096; do not exceed the UV padding or neighbouring islands bleed |
 | `margin_type` | `ADJACENT_FACES` (scene), `EXTEND` (operator) | `EXTEND` repeats border colour (good for normals and flat albedo); `ADJACENT_FACES` blends neighbours |
 | `use_selected_to_active` | off | on for high-to-low |
-| `cage_extrusion` | 0.0 | ray start offset in metres: set 0.01 to 0.1 for most props |
-| `max_ray_distance` | 0.0 (unlimited) | 0.1 to 0.5 stops rays hitting the wrong parts |
-| `use_cage`, `cage_object` | off | build a custom cage mesh when extrusion is not enough |
+| `cage_extrusion` | 0.0 | ray start offset in metres, 0.01 to 0.1 for most props; with a cage it is the cage distance |
+| `max_ray_distance` | 0.0 (unlimited) | manual: the no-cage limit, 0.1 to 0.5 stops hits on the wrong part |
+| `use_cage`, `cage_object` | off | custom cage when extrusion is not enough: `baking-cage-multires.md` |
 | `normal_space` | `TANGENT` | `OBJECT` for static props with an object-space map |
 | `normal_r/g/b` | POS_X, POS_Y, POS_Z | Blender's OpenGL layout; change to NEG_Y on green for DirectX |
 | `use_clear` | True | clear the image first; turn off to bake several objects into one atlas |
@@ -83,7 +83,7 @@ For AO: `bpy.ops.object.bake(type='AO')`, image `is_data=True`. For flat albedo 
 
 ## Multires and displacement
 
-`bk.use_multires`, `bk.use_lores_mesh` and `bk.displacement_space` exist (verified) for baking a Multires sculpt down to a low level; the workflow itself is unverified here.
+`bk.use_multires`, `bk.use_lores_mesh`, `bk.displacement_space` bake a Multires sculpt down (`bpy.ops.object.bake_image`). A 5.3.1 test ran but did not match a known height: `baking-cage-multires.md`.
 
 ## Troubleshooting
 
@@ -91,7 +91,7 @@ For AO: `bpy.ops.object.bake(type='AO')`, image `is_data=True`. For flat albedo 
 |---|---|---|
 | Black image | no active Image Texture node, no UVs, low object not selected as active | set the active node; check UV map name (`uv_layer` operator argument) |
 | Normal map looks inverted | green channel flip | `normal_g='NEG_Y'` (DirectX) or fix in the node setup |
-| Rays hit the wrong part | `max_ray_distance` 0 on stacked parts | set 0.1 to 0.5; separate overlapping parts with a cage |
+| Rays hit the wrong part | `max_ray_distance` 0 on stacked parts | set 0.1 to 0.5 (no cage); separate overlapping parts with a cage |
 | Gaps or spikes at silhouettes | cage too small or large | `cage_extrusion` between 0.01 and 0.1; or custom cage (`use_cage`) |
 | Visible seams in game | margin smaller than mip padding | raise `margin`, keep `EXTEND` for normals |
 | Different shading in engine | triangulation differs, or tangent space method differs | triangulate low first; match the engine's baker (glTF specifies MikkTSpace tangents; check the engine, unverified) |

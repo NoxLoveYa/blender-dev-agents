@@ -12,7 +12,7 @@
 | Big faces vanish near the camera | near clipping; Sony told developers to subdivide them | subdivide floors and walls near the path |
 | Gaps (sparks) at T-junctions | fixed-point rounding | not imitated |
 
-Source for the cause column: Pikuma's article (see SKILL.md). Dither table: the psx-spx GPU page.
+Source for the cause column: Pikuma's article (see SKILL.md). Dither table: the psx-spx GPU page (https://psx-spx.consoledev.net/graphicsprocessingunitgpu/); fog: the psx-spx GTE page (https://psx-spx.consoledev.net/geometrytransformationenginegte/).
 
 ## Numbers
 
@@ -25,6 +25,15 @@ Source for the cause column: Pikuma's article (see SKILL.md). Dither table: the 
 | Atlas | one shared sheet per character or room | saved VRAM; PSX Retro Tools can bake one |
 | Output | 320x240 default; 256x240, 512x240, 640x480 also | |
 | Transparency | cut-out (1 bit) or additive | no soft alpha |
+
+Crash Bandicoot as a reference point (Andy Gavin's blog posts): the hero is 512 polygons, textured only for spots and shoelaces; most characters use untextured polygons with corner (vertex) colours, because polygons a few pixels wide look better shaded than textured and it saves texture memory. Frame counts they give: over 1,800 polygons per frame in Crash 1, about 3,100 in Crash 2. https://blog.mascherato.com/2011/02/04/making-crash-bandicoot-part-3/ , https://all-things-andy-gavin.com/2011/02/16/crash-bandicoot-an-outsiders-perspective-part-8
+
+## Dither, modulation, fog (psx-spx hardware document)
+
+- **Dither**: one bit in the draw-mode word (GP0 E1h, bit 9) turns on 24 to 15 bit dithering. Each pixel in a repeating 4x4 block gets an offset added to its 8-bit channels, the sum is clamped to 0..255 and divided by 8: rows `-4 +0 -3 +1 / +2 -2 +3 -1 / -3 +1 -4 +0 / +3 -1 +2 -2`. It touches only Gouraud-shaded or modulated polygons; flat untextured polygons and all rectangles (sprites) are never dithered; lines always are. Script: `textures.md`.
+- **Modulation**: final channel = texel x vertex colour / 128, clamped. 128 is neutral, 255 gives about twice the brightness. Untextured primitives use 255 as full white. In Blender: Image Texture colour x Color Attribute x 2.0, with 0.5 grey vertex colour as the neutral value (arithmetic, nodes not run here).
+- **Textures**: a texture page is 256x256 texels in 4-bit palette (16 colours), 8-bit palette (256) or 15-bit direct colour. The texture window repeats a sub-area of a page, at most 256x256. No filtering, so nearest.
+- **Fog (depth cue)**: the geometry engine gives each vertex a factor from 0 to 1 (0 to 1000h in fixed point), about `(H / SZ) x DQA + DQB` (H projection distance, SZ screen depth, DQA and DQB set by the game), clamped; the vertex colour then moves toward the far colour by `colour + (far - colour) x factor`. The fog sits in the vertex colour, so a big face fogs unevenly between its corners (my inference from that design).
 
 ## Build steps
 

@@ -21,7 +21,12 @@ Material > Settings > Displacement: `material.displacement_method` in `BUMP, DIS
 | IOR | `inputs["Subsurface IOR"]` | 1.4 (skin mode only) | 1.4 |
 | Anisotropy | `inputs["Subsurface Anisotropy"]` | 0.0 to 0.8 (compare) | 0.0 |
 
-- Method enum values: `BURLEY, RANDOM_WALK, RANDOM_WALK_SKIN, RANDOM_WALK_LEGACY`.
+- Method enum values: `BURLEY, RANDOM_WALK, RANDOM_WALK_SKIN, RANDOM_WALK_LEGACY` (verified). What the 5.3 manual says of each:
+  Christensen-Burley is less accurate than Random Walk but can resolve noise faster; Random Walk is Cycles only and best
+  on closed meshes (overlapping faces and holes cause problems); Random Walk (Skin) is Cycles only, adjusts the radius
+  from the colour texture, enters the surface with a mix of diffuse and specular transmission using a custom IOR, and
+  keeps more surface detail and colour; Random Walk (Legacy) keeps the old albedo mapping and the manual says it will be removed.
+- Radius channels map X, Y, Z to R, G, B (manual).
 - Set the method first: the `Subsurface IOR` socket is disabled (hidden from name lookup) in every other method.
 - The manual says skin measured about 0.8 anisotropy. 5.2 remapped anisotropy and radius scaling and allows negative
   values: do not paste numbers from older tutorials, compare against your reference photo.
@@ -33,6 +38,7 @@ Material > Settings > Displacement: `material.displacement_method` in `BUMP, DIS
   quickly but its subsurface is a different approximation: judge SSS in Cycles.
 - Scale is in scene units. A head modelled 10x too big (or in cm) has the wrong softness (too hard or too waxy). Check Dimensions.
 - Python: `p.subsurface_method = "RANDOM_WALK_SKIN"; p.inputs["Subsurface Weight"].default_value = 1.0`.
+- **Thin Wall** (5.2; boolean input `inputs["Thin Wall"]`, verified): the surface becomes a zero-thickness sheet, and Subsurface Radius, Scale and Method are ignored. Use it for paper, leaves and window sheets, not for face skin. In EEVEE set Thickness to 0 and the thickness mode to Slab (release notes and manual).
 
 ## 3. Surface layers
 

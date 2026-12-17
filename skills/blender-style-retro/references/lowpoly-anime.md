@@ -15,6 +15,13 @@ few spiky clumps, and almost no shading. The owner's reference course is Crashsu
 
 Choose the texture size by how faithful the owner wants to be: 128-256 px for a PS1 look, 512-1024 px for the course look.
 
+## What the original team said (translated interviews and an article; each a single source)
+
+- Silhouette first: the team searched for a simple but unique silhouette per character (Tron's bold hair is the example), and the artists wanted anime-style faces with many expressions because plain polygon faces felt expressionless. https://shmuplations.com/rockmandash/
+- Round mecha: perfect circles are hard in polygons, so the team overlapped polygons in a cross pattern to fake roundness (same interview). Our reading: build round parts from a few crossed discs or a low ring count, not a smooth sphere.
+- Look in play: angular models, most polygons meeting at 90 degrees, flat or almost absent shading, fake shading from minimal line work on the characters. http://www.hardcoregaming101.net/mega-man-legends
+- The two sources disagree on whether the game counts as pioneering cel shading (one article says so, the other says shading is flat or absent); the build rules here follow the flat reading.
+
 ## The course route (EQHdi5rX5fs, 3 h 31 min, free)
 
 Chapters from the video page, so the owner can jump in: downloading the face texture 0:31, legs 13:26, upper body

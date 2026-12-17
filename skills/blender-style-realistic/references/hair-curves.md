@@ -67,9 +67,10 @@ Verified default inputs:
 
 ## 4. Render settings
 
-- Cycles: Render > Curves, `scene.cycles_curves.shape` in `RIBBONS` (default, fast), `THICK` (accurate close up),
-  `THICK_LINEAR` (faster, not identical across CPU and GPU, avoid on mixed-hardware farms); `subdivisions` default 2
-  applies to ribbons. 5.0 added Linear 3D Curves (`THICK_LINEAR`).
+- Cycles: Render > Curves, `scene.cycles_curves.shape`. UI names (verified enum, 5.3.1): `RIBBONS` = Rounded Ribbons
+  (default, fast, fixed subdivision count), `THICK` = 3D Curves (circular geometry, subdivided until smooth, for close
+  ups), `THICK_LINEAR` = Linear 3D Curves (faster, can show corners at low resolution, CPU and GPU results differ:
+  avoid on mixed-hardware farms). `subdivisions` (power of 2, default 2) applies to ribbons. 5.0 added Linear 3D Curves.
 - Viewport / EEVEE shape: `scene.render.hair_type` in `STRAND` (default), `STRIP`, `CYLINDER`. Cylinder (5.0) gives
   thicker curves without the ribbon look and better intersection.
 - Every GPU holds all strands: cut children for distant shots before reducing quality (single source).

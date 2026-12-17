@@ -17,7 +17,7 @@ sc.view_settings.view_transform = "Standard"   # or "AgX", "Khronos PBR Neutral"
 sc.view_settings.look = "None"                 # AgX looks: "AgX - Punchy", "AgX - High Contrast", ...
 ```
 
-Compare on a real test frame; do not judge on a flat colour square. `bpy` exposes the view transforms as `Standard`, `ACES 1.3`, `ACES 2.0`, `Khronos PBR Neutral`, `AgX`, `Filmic`, `Filmic Log`, `False Color`, `Raw`.
+Khronos PBR Neutral compresses highlights only and leaves most base colours near unchanged (constants and source: `blender-render/references/colour-management.md`). Compare on a real test frame; do not judge on a flat colour square. `bpy` exposes the view transforms as `Standard`, `ACES 1.3`, `ACES 2.0`, `Khronos PBR Neutral`, `AgX`, `Filmic`, `Filmic Log`, `False Color`, `Raw`.
 
 ## Presets
 

@@ -13,7 +13,7 @@ Paint colour (or roughness, masks) straight onto an image through the model's UV
 
 ## Brushes (assets, 5.x)
 
-Asset shelf at the bottom of the viewport, or `Shift+Space` for the popup. Essential brushes verified in 5.3.1 for texture paint: Paint Hard, Paint Soft, Paint Hard Pressure, Paint Soft Pressure, **Paint Pixel Art**, **Erase Pixel Art** (5.0), Erase Hard / Soft (and Pressure), Airbrush, Draw Pencil / Pen / Ink / Marker / Block / Noise, Fill, Clone, Smear, Soften, Blur, Mix, Add, Subtract, Multiply, Darken, Lighten, Average. The sculpt brushes also appear because the file is shared.
+Asset shelf at the bottom of the viewport, or `Shift+Space` for the popup. Essential brushes verified in 5.3.1 for texture paint: Paint Hard, Paint Soft, Paint Hard Pressure, Paint Soft Pressure, **Paint Pixel Art**, **Erase Pixel Art** (5.0; Image Editor only, see `texture-paint-masks-and-limits.md`), Erase Hard / Soft (and Pressure), Airbrush, Draw Pencil / Pen / Ink / Marker / Block / Noise, Fill, Clone, Smear, Soften, Blur, Mix, Add, Subtract, Multiply, Darken, Lighten, Average. The sculpt brushes also appear because the file is shared.
 
 | Key | Action |
 |---|---|
@@ -59,7 +59,7 @@ Symmetry paints on the mirrored UV location; it needs a symmetric mesh and uniqu
 
 ## Painting in the Image Editor
 
-Image Editor header mode `Paint` (`SpaceImageEditor.ui_mode = 'PAINT'`) paints directly on the 2D image (UV overlay optional). Use it for pixel art, patching seams, stamping.
+Image Editor header mode `Paint` (`SpaceImageEditor.ui_mode = 'PAINT'`) paints directly on the 2D image (UV overlay optional). Use it for pixel art (the only place the Pixel Art brushes work), patching seams, stamping. Masks, limits, 5.x brush facts: `texture-paint-masks-and-limits.md`.
 
 ## Projection and round trip
 
@@ -72,7 +72,7 @@ Image Editor header mode `Paint` (`SpaceImageEditor.ui_mode = 'PAINT'`) paints d
 
 1. Image 64 or 128 px, `interpolation = CLOSEST` (and Image Texture node Interpolation Closest).
 2. Brush **Paint Pixel Art**, size 1 to 3 px, Strength 1.0; use palette swatches (`image_paint.palette`).
-3. Paint in the Image Editor (Paint mode) for exact pixels, in 3D for placement.
+3. Paint the pixels in the Image Editor (Paint mode): the Pixel Art brushes do not work in the 3D view. Use other brushes with Closest filtering in 3D for placement and rough colour.
 4. Do not smooth, blur or use Soft brushes; avoid anti-aliasing.
 5. See `pixel-textures.md` for the UV snapping and filtering rules.
 
