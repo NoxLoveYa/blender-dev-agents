@@ -43,11 +43,15 @@ $advertised = @($hub, "lowpoly-character", "blender-character-pipeline", "charac
 $retired = @()
 # blender-* words that are not skill IDs (repo, folder and tool names); other packs' IDs are not checked either.
 $notSkills = @("blender-dev-agents", "blender-transcripts", "blender-mcp", "blender-model-brief")
-# Ownership: every skill of this repo carries `blender-dev-agents: true` under metadata. Older installs of this repo
-# carried only `opencode/autoinvoke: false` (and the hub nothing), so those still count as ours.
-$markerRx = '(?m)^\s+blender-dev-agents:\s*true\s*$'
-$legacyRx = '(?m)^\s+opencode/autoinvoke:\s*false\s*$'
-$hiddenRx = $legacyRx
+# Ownership: every skill of this repo carries `blender-dev-agents: true` under metadata, in the frontmatter only.
+# `opencode/autoinvoke: false` is a generic OpenCode key and proves nothing: a skill with only that is not ours
+# (it is backed up, which costs nothing).
+$markerRx = '(?m)^[ \t]+blender-dev-agents:[ \t]*true[ \t]*$'
+$hiddenRx = '(?m)^[ \t]+opencode/autoinvoke:[ \t]*false[ \t]*$'
+# Marker file inside the installed transcripts folder: only a folder holding it is deleted by this script.
+$transcriptsMarker = ".blender-dev-agents"
+# SHA256 of older agents/blender.md versions this script installed (kept as ours; add the hash before changing the file).
+$knownAgentHashes = @()
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 # -WhatIf is read once and cleared: Invoke-Step decides, and the cmdlets used for reading stay quiet.
 $dry = [bool] $WhatIfPreference
@@ -77,30 +81,50 @@ function Copy-One([string] $src, [string] $dst) {
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst))
     [IO.File]::Copy($src, $dst, $true)
 }
+# Moves a file, folder or junction (the junction itself, not its target). One rename on one volume, so it is whole or
+# not done; a failure throws before anything is deleted.
+function Move-Entry([string] $src, [string] $dst) {
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst))
+    if ([IO.Directory]::Exists($src)) { [IO.Directory]::Move($src, $dst) } else { [IO.File]::Move($src, $dst) }
+}
+function Get-JunctionTarget([string] $path) {
+    $t = @((Get-Item -LiteralPath $path -Force).Target)[0]
+    if ($t) { ($t -replace '^\\\?\?\\', '') }
+}
 function Get-Hash([string] $path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash }
 # Runs the action, or only says what it would do under -WhatIf.
 function Invoke-Step([string] $message, [scriptblock] $action) {
     if ($dry) { "  would $message" } else { & $action; "  $message" }
 }
-# A skill folder is ours when it is a junction, carries the marker (or an older install's marker), or is the old hub.
+# A skill entry is ours when it is a junction to this repo's skills/<id>, or a folder whose SKILL.md frontmatter
+# carries the marker. Anything else (another skill of the same name, a user's own junction) is not ours.
 function Test-OurSkill([string] $path, [string] $id) {
-    if (Test-Junction $path) { return $true }
+    if (Test-Junction $path) {
+        $t = Get-JunctionTarget $path
+        if (-not $t) { return $false }
+        $want = [IO.Path]::GetFullPath([IO.Path]::Combine($skillsRoot, $id)).TrimEnd('\')
+        return [string]::Equals([IO.Path]::GetFullPath($t).TrimEnd('\'), $want, [StringComparison]::OrdinalIgnoreCase)
+    }
     $file = [IO.Path]::Combine($path, "SKILL.md")
     if (-not [IO.File]::Exists($file)) { return $false }
-    $text = Read-Text $file
-    ($text -match $markerRx) -or ($text -match $legacyRx) -or ($id -eq $hub -and $text -match '(?m)^# Blender hub \(router\)')
+    $head = Get-Frontmatter (Read-Text $file)
+    [bool]($head -and ($head -match $markerRx))
 }
-# The agent file is ours when it equals the repo's copy or is an older version of it.
+# The agent file is ours when it equals the repo's copy or a known older version; an edited copy is the user's.
 function Test-OurAgent([string] $path) {
-    if ((Get-Hash $path) -eq (Get-Hash $agentFile)) { return $true }
-    (Read-Text $path) -match "(?m)^You are the owner's Blender expert"
+    $h = Get-Hash $path
+    ($h -eq (Get-Hash $agentFile)) -or ($knownAgentHashes -contains $h)
+}
+# The installed transcripts folder is ours only when it holds the marker file this script drops in it.
+function Test-OurTranscripts([string] $path) {
+    (-not (Test-Junction $path)) -and [IO.File]::Exists([IO.Path]::Combine($path, $transcriptsMarker))
 }
 function Get-BackupDirs {
     $b = [IO.Path]::Combine($Target, "backups")
     if (-not [IO.Directory]::Exists($b)) { return @() }
     @(Get-ChildItem -LiteralPath $b -Directory -Filter "blender-dev-agents-*" | Sort-Object Name -Descending)
 }
-# The newest backup of a skill (or of the agent file) made by an earlier install.
+# The newest backup of a skill (or of the agent file, or of the transcripts) made by an earlier install.
 function Find-Backup([string] $relative) {
     foreach ($d in Get-BackupDirs) {
         $p = [IO.Path]::Combine($d.FullName, $relative)
@@ -118,8 +142,8 @@ function Test-DescriptionYaml([string] $head, [string] $label, [ref] $problems) 
         if ($v -notmatch '^"(?:[^"\\]|\\.)*"$') { $problems.Value += "${label}: description has a bad double-quoted string (unescaped quote?)" }
     } elseif ($v.StartsWith("'")) {
         if ($v -notmatch "^'(?:[^']|'')*'$") { $problems.Value += "${label}: description has a bad single-quoted string" }
-    } elseif ($v -match ': |:$| #') {
-        $problems.Value += "${label}: unquoted description holds ': ' or ' #' (invalid YAML): put it in double quotes"
+    } elseif ($v -match ': |:$| #|^[\[{&*!%@`]') {
+        $problems.Value += "${label}: unquoted description holds ': ' or ' #' or starts with a YAML indicator (invalid YAML): put it in double quotes"
     }
 }
 # Text of the top-level `mcp` object of an OpenCode config (JSON with comments), or $null.
@@ -149,21 +173,30 @@ if ($Uninstall) {
     if (Test-Path -LiteralPath $agentDest) {
         if (Test-OurAgent $agentDest) {
             Invoke-Step "remove $agentDest" { Remove-Item -LiteralPath $agentDest -Force }
+            # A backup is moved back, so each one is restored once.
             $old = Find-Backup "agents/blender.md"
-            if ($old) { Invoke-Step "restore $old -> $agentDest" { Copy-One $old $agentDest } }
+            if ($old) { Invoke-Step "restore $old -> $agentDest" { Move-Entry $old $agentDest } }
         } else {
-            Write-Warning "kept ${agentDest}: it is not the one this repo installed"
+            Write-Warning "kept ${agentDest}: it is not the one this repo installed (edited, or an older version)"
         }
     }
     foreach ($name in @($skillDirs | ForEach-Object Name) + $retired) {
         $path = [IO.Path]::Combine($skillsDest, $name)
         if (-not (Test-Entry $path)) { continue }
-        if (-not (Test-OurSkill $path $name)) { Write-Warning "kept ${path}: it is not a skill of this repo (no blender-dev-agents marker)"; continue }
+        if (-not (Test-OurSkill $path $name)) { Write-Warning "kept ${path}: it is not a skill of this repo (no blender-dev-agents marker in its frontmatter, or a junction to somewhere else)"; continue }
         Invoke-Step "remove skill $name" { Remove-Folder $path }
         $old = Find-Backup $name
-        if ($old) { Invoke-Step "restore $old -> $path" { Copy-Tree $old $path } }
+        if ($old) { Invoke-Step "restore $old -> $path" { Move-Entry $old $path } }
     }
-    if (Test-Path -LiteralPath $transcriptsDest) { Invoke-Step "remove $transcriptsDest" { Remove-Folder $transcriptsDest } }
+    if (Test-Entry $transcriptsDest) {
+        if (Test-OurTranscripts $transcriptsDest) {
+            Invoke-Step "remove $transcriptsDest" { Remove-Folder $transcriptsDest }
+            $old = Find-Backup "blender-transcripts"
+            if ($old) { Invoke-Step "restore $old -> $transcriptsDest" { Move-Entry $old $transcriptsDest } }
+        } else {
+            Write-Warning "kept ${transcriptsDest}: it has no $transcriptsMarker marker, so this script did not install it"
+        }
+    }
     if ((Get-BackupDirs).Count) { "kept $([IO.Path]::Combine($Target, 'backups')) (older copies this install replaced); delete it by hand when you no longer need them" }
     return
 }
@@ -236,11 +269,12 @@ if ($Check) { return }
 $backupRoot = [IO.Path]::Combine($Target, "backups", "blender-dev-agents-$stamp")
 if ((Test-Path -LiteralPath $agentDest) -and -not (Test-OurAgent $agentDest)) {
     $backup = [IO.Path]::Combine($backupRoot, "agents", "blender.md")
-    Invoke-Step "back up old $agentDest -> $backup" { Copy-One $agentDest $backup }
+    Invoke-Step "back up old $agentDest -> $backup" { Move-Entry $agentDest $backup }
 }
 Invoke-Step "copy agents/blender.md -> $agentDest" { Copy-One $agentFile $agentDest }
 
-# 3. Skills: replace, never merge. A real folder that is not ours (no marker: another skill of the same name) is backed up first.
+# 3. Skills: replace, never merge. An entry that is not ours (no marker: another skill of the same name, or a junction
+# somewhere else) is moved to the backup first; if the move fails the script stops with that entry untouched.
 # A copy of ours that was edited in place is replaced without a backup: edit the repo, not the installed copy.
 Invoke-Step "ensure $skillsDest" { [void][IO.Directory]::CreateDirectory($skillsDest) }
 foreach ($name in $retired) {
@@ -251,11 +285,13 @@ foreach ($dir in $skillDirs) {
     $path = [IO.Path]::Combine($skillsDest, $dir.Name)
     $source = $dir.FullName
     if (Test-Entry $path) {
-        if (-not (Test-OurSkill $path $dir.Name)) {
+        if (Test-OurSkill $path $dir.Name) {
+            Invoke-Step "remove old $path$(if (Test-Junction $path) { ' (junction only)' })" { Remove-Folder $path }
+        } else {
             $backup = [IO.Path]::Combine($backupRoot, $dir.Name)
-            Invoke-Step "back up old $path -> $backup" { Copy-Tree $path $backup }
+            if (Test-Junction $path) { Write-Warning "${path} is a junction to $(Get-JunctionTarget $path), not to this repo: the junction is moved to the backup" }
+            Invoke-Step "back up old $path -> $backup" { Move-Entry $path $backup }
         }
-        Invoke-Step "remove old $path$(if (Test-Junction $path) { ' (junction only)' })" { Remove-Folder $path }
     }
     if ($Link) {
         Invoke-Step "link $path -> $source" { New-Item -ItemType Junction -Path $path -Target $source | Out-Null }
@@ -266,9 +302,19 @@ foreach ($dir in $skillDirs) {
 
 # 4. Transcripts: outside skills/, so they are never sampled as skill files.
 if (Test-Path -LiteralPath $transcripts -PathType Container) {
-    if (Test-Path -LiteralPath $transcriptsDest) { Invoke-Step "remove old $transcriptsDest" { Remove-Folder $transcriptsDest } }
+    if (Test-Entry $transcriptsDest) {
+        if (Test-OurTranscripts $transcriptsDest) {
+            Invoke-Step "remove old $transcriptsDest" { Remove-Folder $transcriptsDest }
+        } else {
+            $backup = [IO.Path]::Combine($backupRoot, "blender-transcripts")
+            Invoke-Step "back up old $transcriptsDest -> $backup" { Move-Entry $transcriptsDest $backup }
+        }
+    }
     $count = @(Get-ChildItem -LiteralPath $transcripts -File -Filter *.md).Count
-    Invoke-Step "copy transcripts ($count files) -> $transcriptsDest" { Copy-Tree $transcripts $transcriptsDest }
+    Invoke-Step "copy transcripts ($count files) -> $transcriptsDest" {
+        Copy-Tree $transcripts $transcriptsDest
+        [IO.File]::WriteAllText([IO.Path]::Combine($transcriptsDest, $transcriptsMarker), "installed by blender-dev-agents install.ps1`n")
+    }
 } else {
     "no transcripts/ folder: the agent works without them. To fetch them (needs the .venv, see tools/README.md):"
     "  .venv\Scripts\python.exe tools\fetch_transcripts.py   then run ./install.ps1 again"

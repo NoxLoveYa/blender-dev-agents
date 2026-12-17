@@ -73,10 +73,12 @@ cd blender-dev-agents
 Everything goes into `~/.config/opencode/` (`agents/blender.md`, `skills/<name>/`, `blender-transcripts/`), because
 Blender work is not tied to one project. Run it again after a `git pull` (not needed with `-Link`).
 
-- A skill folder or an `agents/blender.md` that is not from this repo (your own `lowpoly-character`, an agent named
-  `blender`) is copied to `backups/blender-dev-agents-<date-time>/` before it is replaced. `-Uninstall` removes only
-  what this repo installed (a skill is ours when it carries the marker, the agent when it equals the repo's file),
-  then restores the newest backup of each. It leaves anything else alone and says so.
+- A skill folder, junction, `blender-transcripts/` or `agents/blender.md` that is not from this repo (your own
+  `lowpoly-character`, an edited or other agent named `blender`) is moved to `backups/blender-dev-agents-<date-time>/`
+  before it is replaced. `-Uninstall` removes only what this repo installed (a skill is ours when the frontmatter
+  carries the marker or it is a junction to this checkout, the agent when it equals the repo's file, the transcripts
+  when they hold the `.blender-dev-agents` marker file), then moves the newest backup of each back, once. It leaves
+  anything else alone and says so.
 - Reinstalling replaces this repo's own copies without a backup: edit the repo, not the installed copy.
 - `-WhatIf` lists every step and changes nothing.
 
