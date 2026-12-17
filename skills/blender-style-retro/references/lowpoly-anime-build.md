@@ -31,7 +31,7 @@ A shell with a lip still shows its thin edge from the side and three-quarter vie
 2. One material for every part: select the parts, the one with the material last (active), Ctrl+L > Link Materials (`bpy.ops.object.make_links_data(type='MATERIAL')`).
 3. Unlit: the material outputs the texture through Emission (`render-presets.md`; glTF `KHR_materials_unlit` in game targets).
 4. Seams in hidden places (inside the arm, under the hair line); split the shoes from the socks; raise the island margin. Group islands by cloth, skin and hair so the sheet stays readable.
-5. Face: select the face polygons, front view, UV > Project from View (`ps2.md`, `pixel-textures.md` for pixel snapping).
+5. Face: select the face polygons, front view, UV > Project from View (`ps2.md`, `blender-uv-texturing/references/pixel-textures.md` for pixel snapping).
 
 ## Painting in Blender (Texture Paint)
 

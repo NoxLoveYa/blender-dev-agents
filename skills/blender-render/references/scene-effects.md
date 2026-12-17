@@ -13,9 +13,9 @@ The effect stack lives on `scene.compositor_effects` (code recipe, essentials as
 | Operator | Parameters | Use |
 |---|---|---|
 | `scene.new_compositor_effect_node_group` | none | new effect with an empty group (Group Input and Group Output, an Image socket in and out) |
-| `scene.duplicate_compositor_effect` | none | duplicate the active effect (ran: count went 1 to 2) |
+| `scene.duplicate_compositor_effect` | `name` | duplicate the active effect (ran: count went 1 to 2) |
 | `scene.add_compositor_effect`, `scene.add_compositor_effect_menu` | none | add menu |
-| `scene.add_compositor_effect_node_group_asset` | `asset_library_type`, `asset_library_identifier`, `relative_asset_identifier` | add an asset effect such as Bloom |
+| `scene.add_compositor_effect_node_group_asset` | `asset_library_type`, `asset_library_identifier`, `relative_asset_identifier`, `session_uid` | add an asset effect such as Bloom |
 | `scene.duplicate_compositor_effect_node_group` | none | give the active effect its own copy of the group |
 | `scene.move_compositor_effect_to_index` | `name`, `index` | reorder |
 | `scene.set_active_compositor_effect`, `scene.remove_compositor_effect` | `name` | select, delete |

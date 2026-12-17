@@ -27,7 +27,7 @@ Cube > Mirror X > extrude torso, arms, legs by `E` and `S` > loop cuts for joint
 
 ## Low-poly prop (outline)
 
-Primitive (Cube, Cylinder with 6 to 12 sides) > extrude and scale to shape > bevel only where the silhouette needs it > keep faces similar in size > Shade Flat or Shade Smooth by Angle 30 > palette or atlas texture (`blender-uv-texturing`, `trims-atlases-vertex-colour.md`) > triangle count against the target range (`mesh-checks.md`).
+Primitive (Cube, Cylinder with 6 to 12 sides) > extrude and scale to shape > bevel only where the silhouette needs it > keep faces similar in size > Shade Flat or Shade Smooth by Angle 30 > palette or atlas texture (`blender-uv-texturing/references/trims-atlases-vertex-colour.md`) > triangle count against the target range (`mesh-checks.md`).
 
 ## Sculpt-first (outline)
 

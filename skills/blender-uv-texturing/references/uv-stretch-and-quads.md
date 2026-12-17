@@ -20,7 +20,7 @@ Facts marked verified ran headless in Blender 5.3.1. Seams and the other unwrap 
 ## Reading the stretch overlay
 
 - Overlays > Stretch (`SpaceUVEditor.show_stretch`, `display_stretch_type` ANGLE or AREA).
-- The Blender Studio UV guide advises more seams, not fewer, to cut stretch; fewer seams always means more stretch. Fix an island by cutting it, then re-unwrap.
+- The Blender Studio UV guide advises more seams, not fewer, to cut stretch; fewer seams usually means more stretch. Fix an island by cutting it, then re-unwrap.
 - Selection leak test: in face mode `L` over one face should stop at a seam loop; if the selection spills past, the loop has a gap (single source: a vendor guide).
 
 ## Selection model changes (release notes)

@@ -24,6 +24,6 @@ Pick one route per character; do not mix two rig systems on one mesh.
 1. Engine rig fixed (Roblox avatar, UE Mannequin, Godot humanoid library)? Build to that skeleton, export deform bones only.
 2. Needs lots of animation from libraries? Mixamo or the engine's rig, retarget in Blender or in the engine.
 3. Animator-driven cutscenes with IK? Rigify + game-rig copy.
-4. Low-poly, few bones, code-built? Hand or code rig (`rig-as-code.md`), 15 to 25 bones.
+4. Low-poly, few bones, code-built? Hand or code rig (`blender-character-pipeline/references/rig-as-code.md`), 15 to 25 bones.
 
 Check every rig with `game-rig-checklist.md` before export.

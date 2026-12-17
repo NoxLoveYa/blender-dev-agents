@@ -12,8 +12,8 @@ Key poses per step: **contact**, **down**, **passing**, **up**.
 |---|---|---|
 | 1 | Contact, right foot forward | Crashsune (contact at 1) |
 | 4 | Down (lowest hip) | tutorial excerpt: "frame 4 = down pose" |
-| 7 | Passing (derived) | |
-| 10 | Up (derived) | |
+| 7 | Passing | `cycle-blocking.md` |
+| 10 | Up | `cycle-blocking.md` |
 | 13 | Contact, mirrored: left foot forward | Crashsune, 20-minute tutorial |
 | 16, 19, 22 | Down, passing, up of the other leg (derived) | |
 | 25 | Copy of frame 1, closes the loop | Crashsune |

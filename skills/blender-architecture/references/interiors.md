@@ -31,7 +31,7 @@ Furniture and props themselves: `blender-props`. Camera and grade: `blender-envi
 
 - `scene.eevee.use_raytracing = True` with `ray_tracing_method` `'SCREEN'` or `'PROBE'`; `use_fast_gi = True` with `fast_gi_method` `'GLOBAL_ILLUMINATION'` or `'AMBIENT_OCCLUSION_ONLY'` (all verified settable). Place Light Probe volumes and spheres where the light changes (large rooms, windows).
 - Shadows: `scene.eevee.use_shadows`; per-light `use_shadow`. Window light as a Sun plus an Area light inside the opening for soft fill.
-- Volumetrics for god rays: `scene.eevee.volumetric_*`, world or box volume scatter at low density (`sky-atmosphere.md`).
+- Volumetrics for god rays: `scene.eevee.volumetric_*`, world or box volume scatter at low density (`blender-environment/references/sky-atmosphere.md`).
 - EEVEE has no light portal; place the area light in the opening directly.
 
 ### Game targets (baked lighting)

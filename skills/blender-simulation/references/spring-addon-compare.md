@@ -4,7 +4,7 @@ Add-on facts from the Blender Extensions listings and the developer README as re
 
 ## Wiggle Bones (Hans_Xwh, GPL-3.0-or-later)
 
-- Version 1.1.2 (listing dated 2026-05-30, 1.1.2 on 2026-09-07). The listing says Blender 4.5 LTS and newer; the README says 5.0 and newer. They disagree: test on your build (it loaded and ran on 5.3.1).
+- Version 1.1.2 (1.1.2, released 2026-09-07). The listing says Blender 4.5 LTS and newer; the README says 5.0 and newer. They disagree: test on your build (it loaded and ran on 5.3.1).
 - **Solvers** (per the README): Forward (default, fastest, cannot use pins), Backwards (accurate on long chains), Mixed, Dual (strongest pinning, most cost).
 - **Pinning:** enable "Pinning on Armature", then set a Pin Target in the bone's Tail settings. Pinning accuracy follows the scene's Quality setting. Pinning was rewritten in 1.1.0 so it no longer depends on Blender constraints. "Bone Pairs" is still experimental.
 - **Collision and bake:** collisions against meshes or collections with friction, bounce and stickiness. Bake turns the visible wiggle bones into keys, with preroll and a loop option. The baked keys are ordinary rotation keys: glTF and FBX carry them (`spring-bones.md`).
@@ -14,7 +14,7 @@ Add-on facts from the Blender Extensions listings and the developer README as re
 
 | Add-on | Listed | Notes |
 |---|---|---|
-| Wiggle 2: RTX Edition | 2.4.0, 4.2 LTS and newer, updated for 5.0 and 5.1 | Predecessor of Wiggle Bones |
+| Wiggle 2: RTX Edition | 2.4.2, 4.2 LTS and newer, updated for 5.0 and 5.1 | Predecessor of Wiggle Bones |
 | Jiggle Physics (naelstrof) | 4.5.3, Blender 4.2+ | Verlet solver, squash and stretch |
 | Jiggle Bake | 0.5.6, tested on 4.2.2, 4.5.15 and 5.2.3 | Bakes into a copy of the action; colliders are spheres, capsules, meshes and bones |
 

@@ -18,7 +18,7 @@ Trims texture many pieces from one sheet and cut memory and draw calls: all piec
 1. Plan strips on paper: each horizontal strip is one surface you will use (top-edge chamfer, panel recess, skirting with a small bullnose, pipe, trim moulding). Do not cross strip boundaries.
 2. Size: a 1024 x 4096 sheet can serve a whole corridor set; an 8-strip layout on a 2048 canvas gives 256 px per strip (single source: BitSoul). Use a power-of-two canvas and equal strip heights where possible; tileable along U.
 3. Model the high-poly strips as flat geometry above planes of the final strip size; texel density for the kit about 512 px/m (secondary source); hero strips higher.
-4. Bake high to low with Selected to Active (set ray distance just above the tallest detail); bake Normal (Tangent), AO (32 or more samples), Roughness and any Metallic or Curvature; then pack Occlusion, Roughness, Metallic into one image if the engine wants an ORM map (`game-ready.md` in `blender-props` has the verified bake call).
+4. Bake high to low with Selected to Active (set ray distance just above the tallest detail); bake Normal (Tangent), AO (32 or more samples), Roughness and any Metallic or Curvature; then pack Occlusion, Roughness, Metallic into one image if the engine wants an ORM map (`blender-props/references/game-ready.md` has the verified bake call).
 5. Apply: UV islands slide only horizontally along a strip; vertical position selects the surface; scale along U beyond 0..1 to repeat. Hotspot mapping automates it (DreamUV free, Zen UV paid; 5.3 compatibility unconfirmed).
 
 Strip placement by script (verified, bmesh):

@@ -7,7 +7,7 @@ Facts from the engines' own documentation (links at the end); nothing here was r
 | Roblox R15 avatar body | The standard hierarchy lists `Root`, `HumanoidRootNode`, `LowerTorso`, `UpperTorso`, `Head`, three bones per arm and three per leg: 17 names, of which 15 are skinned body parts. A tutorial example counted 16 (Root + 15). Advanced R15 allows up to 37 more optional bones (spine, chest, clavicles, fingers, toes) | `LowerTorso` and `Root` at 0, 0, 0; no influence on `Root`; at most 4 influences per vertex; I, A or T pose; optional bones must be skinned and named exactly; advanced rigs need `HumanoidRigDescription` (and `DigitsRigDescription` for hands) inserted in Studio |
 | Godot `SkeletonProfileHumanoid` | 56 bones in 4 groups: Body, Face, LeftHand, RightHand | Root `Root`, scale base bone `Hips`. Reference pose: T-pose, facing +Z, +Y from parent joint to child joint, +X rotation bends like a contracting muscle. Details: `character-to-godot/references/retarget-and-springs.md` |
 | Unity Humanoid avatar | At least 15 bones | Avatar Mapping marks required bones with solid circles and optional ones with dotted circles; Unity interpolates unmapped optional bones, and mapping more of them improves retargeting. Mapping menu: Clear, Automap, Save, Load (`.ht` human template); Pose menu: Sample Bind-pose, Enforce T-Pose, Reset |
-| Mixamo | `mixamorig:` set with motion on `Hips` | `mocap-retarget.md` |
+| Mixamo | `mixamorig:` set with motion on `Hips` | `blender-animation/references/mocap-retarget.md` |
 
 Notes:
 

@@ -45,7 +45,7 @@ UV_SEAMS, CREASES, BEVEL_WEIGHT, SHARP_EDGES, FACE_SET_BOUNDARIES`; `sculpt.face
 - 5.3: Multires textures and colour attributes now show in Sculpt Mode (5.2 showed them black).
 - Hotkeys, default keymap (read from the 5.3.1 keymap file): Ctrl+R voxel remesh in Sculpt Mode; Ctrl+0 to Ctrl+5 set
   the subdivision level (`object.subdivision_set`); Alt+1 and Alt+2 step it down and up in Sculpt Mode. F brush size and
-  Shift+F strength: `(unverified)`.
+  Shift+F strength.
 
 ## 4. Sculpt layers for tertiary detail
 

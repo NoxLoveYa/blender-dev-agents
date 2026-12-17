@@ -42,7 +42,7 @@ For collision, add the helper mesh to the same collection: `crate` plus `crate-c
 
 ## Rigs and sockets
 
-- Humanoid bone names for Godot's retargeting (`SkeletonProfileHumanoid`): `Hips`, `Spine`, `Chest`, `UpperChest`, `Neck`, `Head`, `LeftShoulder`, `LeftUpperArm`, `LeftLowerArm`, `LeftHand`, `LeftUpperLeg`, `LeftLowerLeg`, `LeftFoot`, `LeftToes` (pipeline names used in `rig-as-code.md`); engine-side BoneMap can also map other names.
+- Humanoid bone names for Godot's retargeting (`SkeletonProfileHumanoid`): `Hips`, `Spine`, `Chest`, `UpperChest`, `Neck`, `Head`, `LeftShoulder`, `LeftUpperArm`, `LeftLowerArm`, `LeftHand`, `LeftUpperLeg`, `LeftLowerLeg`, `LeftFoot`, `LeftToes` (pipeline names used in `blender-character-pipeline/references/rig-as-code.md`); engine-side BoneMap can also map other names.
 - Sockets: a non-deform child bone exported with `export_def_bones=False` (so deform-only is off), or a named empty (an empty becomes a `Node3D` in glTF; the `-colonly` empty shapes apply to Collada only).
 - Single-frame pose actions only carry moving tracks; see `character-to-godot` for `import_rest_as_RESET`.
 

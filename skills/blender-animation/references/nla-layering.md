@@ -38,7 +38,7 @@ Manual (not run): Tab starts tweaking the strip's action with the whole stack st
 - Track: `mute`, `lock`, `is_solo` (header: speaker, padlock, star). Object-level "Disable NLA stack": `ad.use_nla = False` `(assumed to be the same switch, not compared in the UI)`.
 - Shift+T adds a transition strip between two adjacent action strips for a crossfade (`bpy.ops.nla.transition_add`, manual for the key). A hand blend: overlap two strips and set `blend_in` and `blend_out` frames.
 - Ctrl+A applies a strip's scale into its action, Alt+S clears it (`nla.apply_scale`, `nla.clear_scale`); Sync Action Length resets a strip to its action's first and last key (`nla.action_sync_length`, `use_sync_length`); U makes a strip's action single-user (`nla.make_single_user`); keys per the manual.
-- Evaluation order is bottom to top; hold the pose at the end of a one-shot with `extrapolation = 'HOLD'` on the last strip only (`HOLD_FORWARD` holds after, not before).
+- Evaluation order is bottom to top; hold the pose at the end of a one-shot with `extrapolation = 'HOLD_FORWARD'` on the last strip (it holds after, not before; only a track's first strip holds backwards).
 - The manual frame range (`use_frame_range`) is a hint for exporters and tools; it does not change evaluation (manual).
 
 ## Action Editor and slot operators (manual, 5.3)

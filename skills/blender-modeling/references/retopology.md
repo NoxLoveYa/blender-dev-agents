@@ -24,7 +24,7 @@ Retopology = a clean low mesh over a dense one (sculpt, scan, remesh). Needed wh
 8. Relax: Mesh > Transform > Relax Edge Loops (5.3), Space Edge Loops Evenly, or the Smooth brush in Sculpt Mode with the low mesh.
 9. Draw flow guides first: Annotate tool on the surface, then Mesh > Transform > Fit Edge Loops To Annotation (5.3) to snap loops to your strokes.
 10. Clean: Merge by Distance, Recalculate Normals, check poles (`topology.md`), apply scale.
-11. UV unwrap the low mesh (`blender-uv-texturing`), bake normal and AO from high to low (`baking.md` there).
+11. UV unwrap the low mesh (`blender-uv-texturing`), bake normal and AO from high to low (`blender-uv-texturing/references/baking.md`).
 
 ## Density targets
 

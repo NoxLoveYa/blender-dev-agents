@@ -12,7 +12,7 @@ Operators, properties and the numbers marked "checked" ran on Blender 5.3.1 head
 6. **Apply** the Curve modifier on the blade (`modifier_apply`), delete the curve, apply the Mirror on the guard and collar, join the parts (Ctrl+J) and **put the origin at the grip centre**: select the handle faces, Shift+S > Cursor to Selected, then Object > Set Origin > Origin to 3D Cursor. Apply rotation and scale (Ctrl+A).
 7. **Materials** (one per colour region in a flat low-poly style): metal for the guard and pommel, dark metal for the pommel tip, a grey blade and a white blade highlight on the edge loops.
 
-The prop's local axes become the bone's axes when parented to a hold bone: build the blade along +Y, or rotate 90 degrees (`weapon-grips.md`).
+The prop's local axes become the bone's axes when parented to a hold bone: build the blade along +Y, or rotate 90 degrees (`blender-animation/references/weapon-grips.md`).
 
 ## Shield
 

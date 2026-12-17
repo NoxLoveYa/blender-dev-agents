@@ -7,7 +7,7 @@ For PS1 / PS2 / N64 and pixel-art 3D. Look rules per console are in `blender-sty
 | Look | Texture | Notes |
 |---|---|---|
 | PS1 character or prop | 64 to 256 px, one shared atlas, few colours | PSX Retro Tools bakes everything to one atlas |
-| PS2 character | original pieces 64 to 256 px; modern one atlas 512 or less, 1,024 when needed (`textures.md` in the style skill) | mid-poly geometry carries shape (phatboislumped) |
+| PS2 character | original pieces 64 to 256 px; modern one atlas 512 or less, 1,024 when needed (`blender-style-retro/references/textures.md`) | mid-poly geometry carries shape (phatboislumped) |
 | N64 | 32 to 64 px, 4 bpp style | see style skill |
 | Flat low-poly | 8 to 16 swatch palette | `trims-atlases-vertex-colour.md` |
 

@@ -23,7 +23,7 @@ Automatic weights (`weights.md`) are a first pass. Typical defects of a low-poly
 | Knee points out | Add weight on the loop above the knee for `shin` and the loop below it for `thigh`, then on the back of the leg |
 | Toes bend with the whole foot | New groups `toes.L`, `toes.R` (names exactly the bone names), remove toe vertices from `foot`, assign the loop on the toe joint to both bones at 0.5 |
 | IK pole flips the leg | Move the pole bone further out in front of the knee (Edit Mode), not a weight problem |
-| A hat that comes off | Own bone and vertex group `hat`, hat vertices removed from `head`; Child Of on the hat bone (`props-on-characters.md`), Set Inverse before keying influence |
+| A hat that comes off | Own bone and vertex group `hat`, hat vertices removed from `head`; Child Of on the hat bone (`blender-animation/references/props-on-characters.md`), Set Inverse before keying influence |
 
 After a bulk fix: Limit Total 4, Normalize All, Clean (`weights.md`), then test the poses of the Do list in `SKILL.md`.
 

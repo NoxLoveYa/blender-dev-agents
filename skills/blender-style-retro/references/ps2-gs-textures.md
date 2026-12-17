@@ -4,7 +4,7 @@ Hardware facts from the public PS2Tek document (GS Textures page). They explain 
 
 ## Formats and sizes
 
-- Colour formats: 32-bit, 24-bit, 16-bit and a 16-bit variant (PSMCT32, PSMCT24, PSMCT16, PSMCT16S), plus palette-indexed 8-bit and 4-bit (PSMT8, PSMT4) and two modes that keep 8-bit or 4-bit indices in the unused bits of a 32-bit pixel (PSMT8H, PSMT4HL, PSMT4HH). The palette (CLUT) can be 32 or 16 bit.
+- Colour formats: 32-bit, 24-bit, 16-bit and a 16-bit variant (PSMCT32, PSMCT24, PSMCT16, PSMCT16S), plus palette-indexed 8-bit and 4-bit (PSMT8, PSMT4) and three formats (PSMT8H, PSMT4HL, PSMT4HH) that keep 8-bit or 4-bit indices in the unused bits of a 32-bit pixel. The palette (CLUT) can be 32 or 16 bit.
 - Width and height are powers of two, at most 1024 each. So an artist's 256 or 512 atlas is normal, a 2048 one is not possible in one piece.
 - A 4-bit or 8-bit palette texture limits colours to 16 or 256: paint with a limited palette when you want that look.
 

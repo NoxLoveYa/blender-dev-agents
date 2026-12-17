@@ -5,7 +5,7 @@ UV = a 2D copy of the mesh surface (U right, V up, 0 to 1 square). Each material
 ## Before you unwrap
 
 1. Apply scale (`Ctrl+A` > Scale): unapplied or non-uniform scale gives distorted islands and wrong texel density.
-2. Clean the mesh (`blender-modeling` > `mesh-checks.md`): no doubles, normals consistent.
+2. Clean the mesh (`blender-modeling/references/mesh-checks.md`): no doubles, normals consistent.
 3. Finish the modelling; topology changes after unwrapping break the UVs.
 4. Open the **UV Editing** workspace (3D Viewport in Edit Mode on the left, UV Editor on the right). Since 5.0 UV **sync selection is on by default** (`ts.use_uv_select_sync`): selecting in either view selects in both, and the UV editor shows every face.
 

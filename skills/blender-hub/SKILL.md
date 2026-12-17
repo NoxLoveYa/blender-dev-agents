@@ -35,7 +35,7 @@ skills; `blender-scripting` before any build; `blender-export` last (game only).
 | "retro" alone | ask: psx, n64 or ps2? | retro |
 | low poly, Kenney, Synty, flat shaded | lowpoly | `blender-style-lowpoly` |
 | voxel, Minecraft, blocky | voxel | lowpoly |
-| pixel art 3D, HD-2D, Octopath | pixel-3d | lowpoly: `blender-style-lowpoly/references/pixel-3d.md`, `hd-2d.md` |
+| pixel art 3D, HD-2D, Octopath | pixel-3d | lowpoly: `blender-style-lowpoly/references/pixel-3d.md`, `blender-style-lowpoly/references/hd-2d.md` |
 | anime, cel-shaded, Genshin-like | anime | `blender-style-toon` |
 | toon, Wind Waker, Fortnite, NPR | toon | toon |
 | Ghibli, Ni no Kuni, painterly | ghibli | toon |

@@ -13,8 +13,8 @@
 | 5.0 | Light probe volume baking honours BackFace Culling (it was inverted since 4.2): re-bake old files | Notes |
 | 5.1 | Raycast shader node; Light Path intensity controls; planar reflections gain glossy and refraction | `ShaderNodeRaycast` exists (checked) |
 | 5.2 | Screen-space raytracing overhaul: `Far Thickness` removed, Backface and Radiance Scale options, Fast GI changes (also AO pass and node); shadow pool 1.5 / 2 GB; Blended materials work with probe planes | options checked: `use_backface_hit`, `backface_radiance_scale`, `trace_max_roughness` |
-| 5.3 | Vulkan default backend (Windows x64, Linux); Material Lighting nodes; panoramic camera; Sky sun disc lights the scene; Workbench hardware shadows on Metal and Vulkan | Vulkan: `gpu.init()` + `backend_type_get()` returned `VULKAN`; nodes exist (checked) |
 | 5.2 | Lights can be hidden from camera rays in EEVEE | `object.visible_camera` exists (checked); see `eevee-shadows-probes.md` |
+| 5.3 | Vulkan default backend (Windows x64, Linux); Material Lighting nodes; panoramic camera; Sky sun disc lights the scene; Workbench hardware shadows on Metal and Vulkan | Vulkan: `gpu.init()` + `backend_type_get()` returned `VULKAN`; nodes exist (checked) |
 | 5.3 | Vector Transform gains a Light Space conversion (Material Lighting set) | `convert_from` / `convert_to` accept `'LIGHT'` (checked) |
 
 Defaults to remember in 5.3: `eevee.use_raytracing` is **False**; `ray_tracing_options.resolution_scale` is `'2'` (half resolution); shadow rays 1, steps 6; `taa_render_samples` 64.
@@ -23,11 +23,11 @@ Defaults to remember in 5.3: `eevee.use_raytracing` is **False**; `ray_tracing_o
 
 | Version | Change | Status |
 |---|---|---|
+| 4.0 | Principled subsurface method Random Walk (Skin) added (the 3.6 Random Walk behaviour) | enum `RANDOM_WALK_SKIN` checked |
 | 5.0 | Volumes use unbiased null scattering; step settings only used with `cycles.volume_biased`. Adaptive subdivision always on. Normal Map node can use undisplaced normal. Render Time pass. Minimum GPU sm_50 | `volume_biased` exists (checked); rest Notes |
 | 5.0 | "Use Tiling" removed from the UI | `cycles.use_auto_tile` and `tile_size` **still exist** (checked): leave them alone |
 | 5.1 | HIP-RT on by default for AMD; GPU 5 to 10 % faster | `cp.use_hiprt` default True (checked) |
 | 5.2 | Texture cache (`maketx`), Random Walk SSS converted to "Legacy" in old files, OptiX needs driver 575+, OIDN not GPU-accelerated on RDNA2 | `render.use_texture_cache` default True (checked); rest Notes |
-| 4.0 | Principled subsurface method Random Walk (Skin) added (the 3.6 Random Walk behaviour) | enum `RANDOM_WALK_SKIN` checked |
 | 5.2 | Principled BSDF gains a boolean Thin Wall input; Random Walk radius scaling changed, so old files use Random Walk (Legacy), which the manual says will be removed | `inputs["Thin Wall"]`, `RANDOM_WALK_LEGACY` checked |
 | 5.3 | DLSS (Ray Reconstruction) as a viewport denoiser | `cycles.preview_denoiser` accepts `'DLSS'` (checked on RTX) |
 

@@ -5,7 +5,7 @@ Complements `ps2.md` (characters, textures, render recipe). Ranges are what one 
 ## Scene tricks
 
 - Ground details: cut a hole in the ground mesh and put a second mesh with its own texture under it (a puddle, a manhole, a pond edge). Two cheap meshes beat one complex shader.
-- Make every ground, wall and road texture tileable; spend the saved texture budget on the character atlas (`ps2.md`, at most 512 x 512).
+- Make every ground, wall and road texture tileable; spend the saved texture budget on the character atlas (`ps2.md`: usual range 256 to 512, 1,024 for a detailed modern atlas).
 - Bake or paint light and shadow into the textures; one dominant colour per region keeps the look readable at 480 lines.
 - Many surfaces in the originals use 64 to 256 px maps: when one environment texture looks too sharp, drop it a size before touching the model.
 

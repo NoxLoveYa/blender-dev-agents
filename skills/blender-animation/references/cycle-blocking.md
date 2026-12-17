@@ -14,11 +14,11 @@ How to key a looping clip on a hand-built humanoid rig (`blender-rigging/referen
 
 | Clip | Frames | Poses (frame numbers in the cycle) | Loop closes |
 |---|---|---|---|
-| Walk, 2016 and 2017 videos | 24 (12 per step) | contact 1, down 4, passing 7, up 10, mirrored contact 13 | frame 25 = frame 1, action range 1 to 24 |
+| Walk, 2016 and 2017 videos | 24 (12 per step) | contact 1, down 4, passing 7, up 10, mirrored contact 13 | frame 25 = frame 1, action range 1 to 25 |
 | Walk, 2015 video | 16 (8 per step) | contact 1, passing 9, up about 13, mirrored contact 17 | end frame 16 |
 | Run, 2016 video | 12 (6 per side) | contact 1, down 2, passing 4, mirrored contact 7 | ends on frame 12 |
 | Run, 2017 video | 16 (8 per side) | contact 1, down 3, passing 5, up 8, mirrored contact 9 | ends on frame 16 |
-| Idle | about 100 | neutral pose, breathing pose halfway | last key = first, range ends one frame before |
+| Idle | about 100 | neutral pose, breathing pose halfway | last key = first, range includes the repeated last key |
 
 A run differs from a walk by an airborne frame where both feet are off the ground; keep the up pose close to the contact height.
 

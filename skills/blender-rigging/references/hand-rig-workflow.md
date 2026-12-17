@@ -19,7 +19,7 @@ Order of work for a rig built bone by bone (the route `rig-routes.md` calls "han
 
 ## 3. IK leg and foot roll
 
-Controls are deform-off bones, children of `root`; IK recipe and pole angle: `constraints-ik.md`. Layout used in the test (character faces +Y, bones lie along +Y, roll 0, so local X = world X):
+Controls are deform-off bones, children of `root`; IK recipe and pole angle: `constraints-ik.md`. Layout used in the test (character faces +Y, bones lie along +Y, roll 0, so local X = world X; the same layout mirrored to face -Y, Blender's front view, bones along -Y, roll 0, local X = world -X, was checked too):
 
 | Bone | Head at | Parent | Role |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Measured on the layout above (ankle at z 0.10 at rest):
 | `roll_toe.L` X -30 deg | 0.227 | heel lifts higher, pivot on the toe tip |
 | `ik_foot.L` X -20 deg | 0.067, toe tip z -0.123 | toes sink: use **+X** on the heel pivot to lift the toes |
 
-Rule: on bones lying along +Y, negative X lifts the heel, positive X lifts the toes. The sign flips if the rig faces another way, so test once and write it on the control's custom shape or name. In the game rig, bake the result onto `foot.L` and `toes.L`; engines never see the roll bones.
+Rule: on bones lying along Y, negative X lifts the heel, positive X lifts the toes. The same sign held for a -Y-facing rig with roll 0 or Recalculate Roll Global +Z; it flips only if the roll differs by 180 degrees. Test once and write it on the control's custom shape or name. In the game rig, bake the result onto `foot.L` and `toes.L`; engines never see the roll bones.
 
 An IK constraint has `use_tail` on by default (the bone's tail is the end of the chain); older videos switch it off for a one-bone toe chain `(not needed with Copy Rotation, not tested)`.
 

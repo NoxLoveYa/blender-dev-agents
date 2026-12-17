@@ -36,7 +36,7 @@ Cycles samples: `scene.cycles.samples` 4 to 16 is enough for normals, 16 to 64 f
 
 ## High to low (normal, AO, colour)
 
-1. Name the objects `Thing_high` and `Thing_low`. Both need applied scale. High: smooth shading; low: sharp edges set (`shading-and-normals.md`).
+1. Name the objects `Thing_high` and `Thing_low`. Both need applied scale. High: smooth shading; low: sharp edges set (`blender-modeling/references/shading-and-normals.md`).
 2. Position them in the same place; a small gap between high and low parts is fine with ray distance.
 3. Select `Thing_high`, then `Thing_low` last (active). `use_selected_to_active = True`.
 4. Set `cage_extrusion`, `max_ray_distance`, margin; pick `normal_space='TANGENT'`.

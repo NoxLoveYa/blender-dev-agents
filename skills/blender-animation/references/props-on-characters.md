@@ -42,7 +42,7 @@ UI route for the same job: at frame F, Object > Apply > Visual Transform (`objec
 
 - A Child Of made by script starts with `set_inverse_pending = True`: the first evaluation stores an inverse so the prop stays where it is. Assigning `c.inverse_matrix` (as `grab()` does) clears the flag (False after the assignment), so your matrix is not overwritten.
 - Per-channel following: `use_location_x/y/z`, `use_rotation_x/y/z`, `use_scale_x/y/z`. With rotation off on all three axes the prop stayed at rotation 0 while the bone twisted 90 degrees; with `use_location_y` off the prop ignored the bone's Y. Use it to keep a hat level or a shoulder bag upright.
-- Child Of cannot follow a connected bone chain (head to tail). For a weighted blend of several bones use the Armature constraint (`ARMATURE`, `targets`, `use_deform_preserve_volume`).
+- Child Of cannot follow a connected bone chain (head to tail) `(unverified)`. For a weighted blend of several bones use the Armature constraint (`ARMATURE`, `targets`, `use_deform_preserve_volume`).
 - Copy a constraint stack to other objects: Ctrl+L > Copy Constraints, `bpy.ops.object.make_links_data(type='CONSTRAINTS')` (5.2 notes; `CONSTRAINTS` is in the checked enum, test copied `COPY_LOCATION` and `TRACK_TO`); on bones `pose.constraints_copy`.
 - Geometry Attribute constraint (5.0, `GEOMETRY_ATTRIBUTE`; `target`, `attribute_name`, `domain`, `data_type`, `sample_index`, `mix_loc`, `mix_rot`, `mix_scl`): reads a vector, quaternion or matrix attribute from geometry onto a transform, a route from a geometry-nodes simulation to a bone `(properties checked, evaluation not run)`.
 

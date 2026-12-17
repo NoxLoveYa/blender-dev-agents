@@ -31,7 +31,7 @@ Heightmap round trips (Gaea, EXR, adaptive subdivision) are in `blender-terrain`
 | Add-on | Cost | 5.x status | Notes | Built-in alternative | Link |
 |---|---|---|---|---|---|
 | Physical Atmosphere 2 | $118 | Page: **5.2 to 5.3** | Physically based sky and sun | Sky Texture node (`sky_type` `SINGLE_SCATTERING`, `MULTIPLE_SCATTERING`, `PREETHAM`, `HOSEK_WILKIE`) | https://superhivemarket.com/products/physical-atmosphere/ |
-| Gaffer | $19 | Page changelog: fixes for 5.0 and 5.1 (2026-03); 5.3 not stated | HDRI and light manager | World nodes (`blender-asset-libraries`, `hdri-lighting.md`) | https://superhivemarket.com/products/gaffer-light-manager |
+| Gaffer | $19 | Page changelog: fixes for 5.0 and 5.1 (2026-03); 5.3 not stated | HDRI and light manager | World nodes (`blender-asset-libraries/references/hdri-lighting.md`) | https://superhivemarket.com/products/gaffer-light-manager |
 | HDRI Rotator | free | ext: min 4.2 | Move and rotate HDRIs, shadows and lights from the viewport | Mapping node Rotation Z | https://extensions.blender.org/add-ons/hdrirotator/ |
 | HDRI LightBrush | free | ext: min 4.2 | Paint HDRIs on a sphere for studio light | Area lights | https://extensions.blender.org/add-ons/hdri-lightbrush/ |
 | Light It Up | free | ext: min 4.2 | Adjustable studio lighting presets | Three-point rig by hand | https://extensions.blender.org/add-ons/light-it-up/ |
