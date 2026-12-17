@@ -13,7 +13,7 @@ only when the step needs it.
 - **render**: film, short, trailer or still, shown from Blender. No tri budget; live modifiers, procedural and
   Cycles-only shaders, control rigs, live physics.
 - **game** (name the engine): budgets, applied modifiers, baked shaders, deform-only rigs, baked physics, then export.
-- TODO: `blender-export/references/render-vs-game.md` (checklist, not written yet).
+- Render vs game table, 15-step conversion: `blender-export/references/render-vs-game.md`.
 
 ## Load order
 
@@ -62,11 +62,12 @@ Whole scene: `blender-environment`.
 
 | Task | Skill |
 |---|---|
-| beginner, interface, hotkeys, first course | `blender-basics`, `blender-basics/references/donut-course.md` |
+| beginner, interface, hotkeys, first course | `blender-basics` |
 | modelling, topology, modifiers, sculpt | `blender-modeling` |
-| UV, material, texture, bake | `blender-uv-texturing`, `blender-uv-texturing/references/pixel-textures.md` |
+| UV, material, texture, bake | `blender-uv-texturing` |
 | rig, weights, shape keys, Rigify, Mixamo | `blender-rigging`, `blender-rigging/references/rig-routes.md` |
-| animation, walk cycle, NLA, game clips | `blender-animation`, `blender-animation/references/game-export.md` |
+| animation, walk cycle, NLA, camera move, prop in hand, Mixamo, mocap | `blender-animation` |
+| jiggle, spring bones, cloth, cape, physics, rigid body, bake sim | `blender-simulation` |
 | render, Eevee, Cycles, light, camera, colour | `blender-render`; HDRI: `blender-asset-libraries/references/hdri-lighting.md` |
 | geometry nodes, procedural, scatter | `blender-geometry-nodes` |
 | MCP, headless, bpy, script | `blender-scripting` |

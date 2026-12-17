@@ -28,8 +28,8 @@ R8 `terrain-addons-hdri.md` (all in `research/`). "Gap" marks a topic no researc
 
 Start here for any Blender question or task: teaching, modelling, sculpting, UVs, texturing, materials, rigging, animation, Eevee / Cycles rendering, geometry nodes, terrain, trees, props, buildings, bpy scripting, the Blender MCP and headless runs, and export to Godot, Roblox, Unity or Unreal, in any style (low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel). Maps the request to a target (render or game), style, object and task, and names the skills to load next; they load by ID. (The installed description in `SKILL.md` is shorter.)
 
-- SKILL.md: target axis (render: film, short, trailer, still; game: which engine; TODO pointer to
-  `blender-export/references/render-vs-game.md`, not written yet); load order; style words -> style id -> family skill; object words -> object id -> object skill and matrix
+- SKILL.md: target axis (render: film, short, trailer, still; game: which engine; pointer to
+  `blender-export/references/render-vs-game.md`); load order; style words -> style id -> family skill; object words -> object id -> object skill and matrix
   file; task words -> task skill; engines -> export skills; when the 4 deep skills win; 3 to 5 worked examples;
   sources and transcripts. No references: the hub is one file.
 - Research: R1 (style words and ids), every file (skill IDs).
@@ -180,11 +180,27 @@ Rigging in Blender 5.3: armatures and bone roles, deform versus control bones, R
 
 ### `blender-animation`
 
-Animation in Blender 5.3: keyframes, interpolation and the Graph Editor, the Dope Sheet, actions with slots, the NLA, walk, run and idle cycles with key poses and frame counts, game loops and root motion, the pose library, mocap retargeting, shape-key and object animation, and exporting actions to engines with names, loop modes and frame ranges. Use for any animation question or task.
+Animation in Blender 5.3: keyframes, the Graph Editor, actions with slots, the NLA, walk, run and idle cycles, game loops and root motion, camera animation (rigs, shake, focus pull, cuts, turntables), character craft (blocking to splining, motion paths, pose library, IK/FK, lip sync), props on characters (Child Of hand-offs, sockets), animation per art style (anime on twos, PS1, cartoon), motion libraries and licences (Mixamo, Rokoko, CMU), mocap retargeting, and exporting clips to engines. Use for any animation, camera-move or prop-in-hand question or task.
 
-- References (written): `keyframes-graph`, `actions-nla`, `cycles`, `game-export`, `mocap-retarget`.
-- Research: R6 digests 6 to 10 and the walk-cycle checklist; R7 §2 (actions with slots). Gap: NLA, mocap (filled by
-  headless tests and web search; see the files). Status: written, verified in 5.3.1.
+- References (written): `keyframes-graph`, `actions-nla`, `cycles`, `game-export`, `mocap-retarget`, plus
+  `camera-animation` (Follow Path + Track To + Noise rig, focus, markers, bake, glTF camera), `character-craft`
+  (blocking to splining, motion paths, 12 principles, IK/FK snap, lip sync), `props-on-characters` (Child Of without a
+  pop, two-handed props, sockets), `animation-per-style` (anime on twos, PS1 and PS2, cartoon, in-place clips),
+  `motion-libraries` (clips and licences) and `motion-tools` (video mocap, Cascadeur, pose references).
+- Research: R6 digests 6 to 10 and the walk-cycle checklist; R7 §2 (actions with slots); `research/animation-camera-props-physics.md`
+  §1 to 3, 6 and 8. Gap: NLA, mocap (filled by headless tests and web search; see the files). Status: written,
+  verified in 5.3.1 (camera, Child Of, IK/FK, motion paths, Stepped, glTF camera and prop checks).
+
+### `blender-simulation`
+
+Secondary motion and physics in Blender 5.3 for characters and scenes: spring and jiggle bones (hair, tails, capes, body-part jiggle on a chest, belly or cheek bone), the Wiggle Bones add-on and a no-add-on spring baker, cloth (pinned capes and skirts), soft body, hair dynamics, rigid bodies, drivers and geometry-nodes simulation zones for reactive effects, baking every simulation for export (keys, shape keys, Alembic, vertex animation textures, flipbooks), what to simulate in Blender versus in the engine (Godot SpringBoneSimulator3D, VRM, Unity, Unreal, Roblox). Use for any jiggle, wiggle, cloth, physics, simulation or secondary-motion question or task.
+
+- References (written): `spring-bones`, `cloth-softbody-hair`, `rigid-body`, `bake-for-export`,
+  `interactive-procedural`, `engine-side`; links `blender-geometry-nodes/references/zones-and-sim.md` (zones),
+  `blender-animation` and `blender-rigging` (no copy).
+- Research: `research/animation-camera-props-physics.md` §4, 5 and 9.7; Godot, Unreal, Unity and VRM pages read for
+  the engine side. Status: written, verified in 5.3.1 (spring baker, Wiggle Bones, cloth, soft body, rigid body,
+  Alembic, VAT, glTF export); engine behaviour read from docs, not run.
 
 ### `blender-render`
 
@@ -218,8 +234,10 @@ Driving Blender from an agent: the Blender MCP in Code Mode (tools.blender execu
 
 Export from Blender 5.3 to game engines and the web: glTF 2.0 and FBX settings, axes, units and scale, applying transforms, origins, naming and engine import suffixes, materials that survive export and baking procedural ones, LODs and collision meshes, animations and shape keys, per-engine recipes for Godot 4, Roblox, Unity and Unreal, and a verify-after-export check. Use whenever a model leaves Blender; rigged characters also load character-to-godot or character-to-roblox.
 
-- References (written): `gltf`, `fbx`, `godot`, `roblox`, `unity`, `unreal`, `web`, `lods-collision`, `verify`.
-- Research: R7 §3; R6 digests 1 to 5; R8 §1 (terrain export); the 2 character-to skills (link). Gap: Unreal, web
+- References (written): `gltf`, `fbx`, `godot`, `roblox`, `unity`, `unreal`, `web`, `lods-collision`, `verify`, plus
+  `render-vs-game` (render asset vs game asset: differences table and the 15-step conversion checklist).
+- Research: R7 §3; R6 digests 1 to 5; R8 §1 (terrain export); `research/animation-camera-props-physics.md` §9; the 2
+  character-to skills (link). Gap: Unreal, web
   (filled from Epic and Unity docs and exporter tests; engine-side claims marked). Status: written, verified in 5.3.1.
 
 ### `blender-addons`

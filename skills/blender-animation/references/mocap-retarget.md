@@ -12,7 +12,7 @@ Check scale after import: the character height must match your rig (`dimensions.
 
 ## Mixamo specifics
 
-- Free with an Adobe account; read Adobe's current terms before shipping (not found in the searches).
+- Free with an Adobe account; licence, formats and the other libraries: `motion-libraries.md`.
 - Bones are `mixamorig:Hips`, `Spine`, `Spine1`, `Spine2`, `Neck`, `Head`, `LeftShoulder`, `LeftArm`, `LeftForeArm`, `LeftHand`, `LeftUpLeg`, `LeftLeg`, `LeftFoot`, `LeftToeBase` and the right side `Right...` (names from memory).
 - Motion is on `Hips` (no root bone). "In Place" versions remove travel.
 - For better results upload your character to Mixamo so its auto-rig matches your proportions (suggested by retarget guides in the search results), or retarget onto your own rig.

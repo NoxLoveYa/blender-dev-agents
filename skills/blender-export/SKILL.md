@@ -36,7 +36,9 @@ The Blender side of every engine. The engine's import side lives with the engine
 | Web: Draco, meshopt, gltfpack, KTX2, budgets | `references/web.md` |
 | LOD chain script, collision hulls, pivots, per-engine naming | `references/lods-collision.md` |
 | Verify after export: re-import script and what to compare | `references/verify.md` |
-| Geometry-nodes output (unrealized instances vanish silently), attributes, vertex colours | `blender-geometry-nodes/references/bake-and-export.md` |
+| Render vs game asset: differences, 15-step conversion checklist | `references/render-vs-game.md` |
+| Geometry-nodes output (unrealized instances vanish), attributes, vertex colours | `blender-geometry-nodes/references/bake-and-export.md` |
+| Simulations (cloth, rigid body, spring bones) to export: keys, shape keys, Alembic, VAT | `blender-simulation/references/bake-for-export.md` |
 | OBJ, STL, PLY (`wm.obj_export`, `wm.stl_export`, `wm.ply_export`) | `blender-scripting/references/api-changes.md` |
 | Rigged low-poly characters to Godot or Roblox | `blender-character-pipeline/references/export.md`, `character-to-godot`, `character-to-roblox` |
 
@@ -51,11 +53,10 @@ The Blender side of every engine. The engine's import side lives with the engine
 
 ## Teach
 
-- Each engine has a native axis and unit; the exporter converts, the file declares its unit, the importer converts back.
+- Each engine has a native axis and unit: the exporter converts, the importer converts back.
 - Anything procedural, constraint-driven or driver-driven must be baked to images and keys before it leaves Blender.
 
 ## Learn more
 
 - *Blender to Godot: Rigged Character Workflow* (glTF export and import at 9:34), CGDive, https://www.youtube.com/watch?v=qwz9aPdVoFg, intermediate, free.
 - *Export a Rigged Character From Blender: Deform Bones Only*, Playermotion, https://playermotion.games/lessons/blender-rigging/export-clean-deform-bones, intermediate, text lesson.
-- Godot docs *Importing 3D scenes* and *Node type customization using name suffixes*, https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html, reference, free.

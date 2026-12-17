@@ -14,9 +14,9 @@ The Godot and Roblox packs use the same skills: `gd-modeller` and `rbx-modeller`
 
 ## Skills
 
-28 skills. The agent loads one small skill first, `blender-hub`, which maps the request to a target (render or game), a
+29 skills. The agent loads one small skill first, `blender-hub`, which maps the request to a target (render or game), a
 style, an object type and a task and names the few skills to load next. Only `blender-hub` appears in the skill list;
-the other 27 set `metadata: opencode/autoinvoke: false` and load by ID, so they cost no context until loaded.
+the other 28 set `metadata: opencode/autoinvoke: false` and load by ID, so they cost no context until loaded.
 
 | Skill | What it holds |
 |---|---|
@@ -37,11 +37,12 @@ the other 27 set `metadata: opencode/autoinvoke: false` and load by ID, so they 
 | `blender-modeling` | edit tools, modifiers, topology, sculpting, retopology, mesh checks |
 | `blender-uv-texturing` | UVs, materials, texture painting, baking, trims, external painters |
 | `blender-rigging` | armatures, Rigify, weights, shape keys, the game rig checklist |
-| `blender-animation` | keys, Graph Editor, actions, NLA, cycles, game clips, mocap |
+| `blender-animation` | keys, Graph Editor, actions, NLA, cycles, game clips, cameras, character craft, props in hands, animation per style, mocap libraries |
+| `blender-simulation` | spring and jiggle bones, cloth, soft body, rigid body, drivers, baking sims for export, engine-side springs |
 | `blender-render` | Eevee, Cycles, Workbench, colour management, lighting, cameras, compositor, presets |
 | `blender-geometry-nodes` | fields, scatter, curves, procedural recipes, zones, export |
 | `blender-scripting` | the Blender MCP, headless runs, bpy patterns, builder scripts, checks, safety |
-| `blender-export` | glTF and FBX for Godot, Roblox, Unity, Unreal and the web; verify after export |
+| `blender-export` | glTF and FBX for Godot, Roblox, Unity, Unreal and the web; verify after export; render asset vs game asset |
 | `blender-addons` | add-ons per task, free and paid, with 5.x compatibility |
 | `blender-asset-libraries` | HDRIs, textures and models, licences, Asset Browser, HDRI lighting per style |
 | `lowpoly-character` | art direction for a low-poly PSX / anime character (from a finished character) |
@@ -54,11 +55,11 @@ the other 27 set `metadata: opencode/autoinvoke: false` and load by ID, so they 
 ```powershell
 git clone https://github.com/NoxLoveYa/blender-dev-agents.git
 cd blender-dev-agents
-./install.ps1                    # check, then copy the agent and the 28 skills, for every project
+./install.ps1                    # check, then copy the agent and the 29 skills, for every project
 ./install.ps1 -WhatIf            # list every copy and removal, change nothing
 ./install.ps1 -Link              # the same, but each skill is a junction to this checkout (a git pull updates it)
 ./install.ps1 -Check             # only check the agent and skill files (sizes, links, frontmatter), install nothing
-./install.ps1 -Uninstall         # remove the agent, the 28 skills and the transcripts copy
+./install.ps1 -Uninstall         # remove the agent, the 29 skills and the transcripts copy
 ./install.ps1 -Target <folder>   # install into another OpenCode config folder (default ~/.config/opencode)
 ```
 

@@ -5,3 +5,8 @@ __pycache__/
 
 # local notes (owner decides before publishing)
 research/
+
+# secrets and temp files: never commit
+*cookies*.txt
+*.cookies
+*.tmp
