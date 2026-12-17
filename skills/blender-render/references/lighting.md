@@ -48,7 +48,7 @@ w = bpy.context.scene.world; nt = w.node_tree; nt.nodes.clear()
 tc, mp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping")
 env, bg = nt.nodes.new("ShaderNodeTexEnvironment"), nt.nodes.new("ShaderNodeBackground")
 out = nt.nodes.new("ShaderNodeOutputWorld")
-env.image = bpy.data.images.load(r"D:\hdri\studio_2k.hdr")   # colour space stays Linear Rec.709
+env.image = bpy.data.images.load(bpy.path.abspath("//hdri/studio_2k.hdr"))   # colour space stays Linear Rec.709
 env.interpolation, env.projection = "Linear", "EQUIRECTANGULAR"
 mp.inputs["Rotation"].default_value[2] = math.radians(90)   # turns light and reflections together
 bg.inputs["Strength"].default_value = 1.0

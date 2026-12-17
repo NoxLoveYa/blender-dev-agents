@@ -14,7 +14,7 @@ w = bpy.data.worlds.new('Sky'); scene.world = w           # a new World already 
 nt = w.node_tree; nt.nodes.clear()
 tc  = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping')
 env = nt.nodes.new('ShaderNodeTexEnvironment'); bg = nt.nodes.new('ShaderNodeBackground'); out = nt.nodes.new('ShaderNodeOutputWorld')
-env.image = bpy.data.images.load(r'D:\Assets\hdri\clear_sky_2k.hdr')     # projection EQUIRECTANGULAR, interpolation Linear by default
+env.image = bpy.data.images.load(bpy.path.abspath('//hdri/clear_sky_2k.hdr'))     # projection EQUIRECTANGULAR, interpolation Linear by default
 nt.links.new(tc.outputs['Generated'], mp.inputs['Vector']);  nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
 nt.links.new(env.outputs['Color'], bg.inputs['Color']);       nt.links.new(bg.outputs['Background'], out.inputs['Surface'])
 ```

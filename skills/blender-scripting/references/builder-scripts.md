@@ -5,7 +5,7 @@ The script is the source; the .blend and the exports are its output. A fresh run
 ## Skeleton (one asset, one file)
 
 ```python
-# build_crate.py   run: blender -b --factory-startup --python-exit-code 1 -P build_crate.py -- --out D:\work\crate.blend
+# build_crate.py   run: blender -b --factory-startup --python-exit-code 1 -P build_crate.py -- --out ./crate.blend
 import bpy, bmesh, sys, hashlib, argparse
 P = dict(width=1.0, depth=2.0, height=3.0, name="Crate", collection="GEN_Crate")   # numbers live here
 

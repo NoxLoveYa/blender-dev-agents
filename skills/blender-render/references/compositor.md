@@ -68,7 +68,7 @@ Do not mix the two: the effect tests above ran with `scene.compositing_node_grou
 ```python
 ng = bpy.context.scene.compositing_node_group       # the classic tree above (File Output also works inside an effect group)
 fo = ng.nodes.new("CompositorNodeOutputFile")
-fo.directory = r"D:\out\passes"; fo.file_name = "shot_"      # default is "{blend_name}" in 5.3
+fo.directory = "//passes/"; fo.file_name = "shot_"      # default is "{blend_name}" in 5.3
 fo.format.media_type = "IMAGE"                               # default is a multilayer type: set this first
 fo.format.file_format = "OPEN_EXR"
 fo.file_output_items.new("RGBA", "Image")                    # one item per input socket

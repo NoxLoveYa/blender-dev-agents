@@ -4,9 +4,9 @@ Facts from the 5.3 manual (Asset Libraries preferences, Asset Browser) and check
 
 ## Set up a local library
 
-1. Make an empty folder, e.g. `D:\Assets\blender-lib` (outside any git repo that is public).
+1. Make an empty folder, e.g. `~/BlenderAssets/library` (outside any git repo that is public).
 2. Edit > Preferences > File Paths > Asset Libraries, press **+**, pick the folder, name it. Every `.blend` in it and its subfolders contributes its assets. Options per library: **Import Method** (Link, Append, Append (Reuse Data), Pack) and **Relative Path**.
-3. Script: `bpy.context.preferences.filepaths.asset_libraries.new(name='Mine', directory=r'D:\Assets\blender-lib')`. Library properties (5.3): `name, enabled, path, import_method, use_relative_path, remote_url, extension_id, is_project_defined, use_auth_token`. A fresh profile holds one `User Library` at `Documents\Blender\Assets`.
+3. Script: `bpy.context.preferences.filepaths.asset_libraries.new(name='Mine', directory=os.path.expanduser('~/BlenderAssets/library'))`. Library properties (5.3): `name, enabled, path, import_method, use_relative_path, remote_url, extension_id, is_project_defined, use_auth_token`. A fresh profile holds one `User Library` at `Documents\Blender\Assets`.
 4. Defaults seen in 5.3: `import_method` = **PACK**, `use_relative_path` = True.
 5. Preferences saved in the profile; a script run with `--factory-startup` does not keep the library.
 
@@ -30,10 +30,11 @@ GUI: right-click an object, material, collection, world, node group or pose, **M
 Script (verified: `asset_mark()` works on ID types such as node groups, objects and materials):
 
 ```python
+import os
 mat.asset_mark(); mat.asset_data.description = 'Mossy stone'; mat.asset_data.author = 'me'
 mat.asset_data.tags.new('stone'); mat.asset_data.license = 'CC0'
 mat.asset_generate_preview()                      # thumbnail (exists; GUI draws it automatically)
-bpy.data.libraries.write(r'D:\Assets\blender-lib\stone.blend', {mat}, fake_user=True)
+bpy.data.libraries.write(os.path.expanduser('~/BlenderAssets/library/stone.blend'), {mat}, fake_user=True)
 ```
 
 `asset_data` fields: `author, description, copyright, license, tags, active_tag, catalog_id, catalog_simple_name, use_preferred_import_method, preferred_import_method`. `catalog_id` must name an existing catalog (UUID from the cats file); create the catalog in the GUI first. Operators in `bpy.ops.asset`: `mark, clear, catalog_new, catalog_delete, catalogs_save, library_refresh, tag_add, asset_download`, and others.
