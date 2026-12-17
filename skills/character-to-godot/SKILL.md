@@ -2,7 +2,7 @@
 name: character-to-godot
 description: "Get a rigged low-poly character and its rigid props from Blender into Godot 4: file layout, the headless runtime glTF check (scale, +Z front, bones, sockets, weights, blend shapes, materials, poses) without touching the open editor, socket mounts with BoneAttachment3D and the YXZ Euler trap, Nearest textures and import settings, face-texture swaps, driving fit shape keys, release-build inclusion. Use after blender-character-pipeline exports a character for a Godot project."
 metadata:
-  opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Character → Godot 4

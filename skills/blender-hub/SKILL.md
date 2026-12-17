@@ -1,24 +1,27 @@
 ---
 name: blender-hub
-description: "Start here for any Blender question or task (teach, model, UV, texture, rig, animate, render, geometry nodes, terrain, trees, props, buildings, bpy scripts, the Blender MCP, headless runs, export to Godot, Roblox, Unity or Unreal) in any style (low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel). Maps the request to a target (render or game), style, object and task, and names the skills to load next; they load by ID."
+description: "Start here for any Blender question or task (teach, model, UV, texture, rig, animate, render, geometry nodes, terrain, props, buildings, bpy scripts, the Blender MCP, export to Godot, Roblox, Unity or Unreal) in any style (low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel). Maps the request to target (render or game), style, object and task, and names the skills to load by ID."
+metadata:
+  blender-dev-agents: true
 ---
 
 # Blender hub (router)
 
-Routes only (French or English words). Load skills by ID, at most four at a time, a `references/` file
-only when the step needs it.
+Routes only (French or English). Load skills by ID, four at most at a time, `references/` files only when needed.
 
 ## Target: render or game (ask when unclear)
 
-- **render**: film, short, trailer or still, shown from Blender. No tri budget; live modifiers, procedural and
+- **render**: film, short, trailer or still, shown from Blender. No tri target; live modifiers, procedural and
   Cycles-only shaders, control rigs, live physics.
-- **game** (name the engine): budgets, applied modifiers, baked shaders, deform-only rigs, baked physics, then export.
+- **game** (name the engine): target ranges, applied modifiers, baked shaders, deform-only rigs, baked physics, export.
 - Render vs game table, 15-step conversion: `blender-export/references/render-vs-game.md`.
+- Style budgets (tris, textures, texel density, bones) are usual ranges, never caps: state a gap in one line, go
+  on. Only an "engine limit" is hard: warn, offer split, LOD or bake.
 
 ## Load order
 
-1. Style named: `blender-style-lexicon` + the object's matrix file, then the family skill.
-2. Object, then task skills. 3. `blender-scripting` before any build. 4. `blender-export` last (game only).
+Style named: `blender-style-lexicon` + the object's matrix file, then the family skill; then object and task
+skills; `blender-scripting` before any build; `blender-export` last (game only).
 
 ## Style words -> id -> family skill
 
@@ -57,7 +60,6 @@ only when the step needs it.
 | ciel, sky, cloud, fog, HDRI | sky | `blender-environment`, `blender-asset-libraries` |
 
 Whole scene: `blender-environment`.
-
 ## Task words -> skill
 
 | Task | Skill |
@@ -77,15 +79,10 @@ Whole scene: `blender-environment`.
 | downloads, HDRI, licences | `blender-asset-libraries` |
 
 Engines (Godot, Roblox, Unity, Unreal, web): `blender-export`. A project's own asset-pipeline skill wins on engine
-contracts.
+contracts. A PS1 / Y2K-anime low-poly character: `lowpoly-character`, `blender-character-pipeline`, then
+`character-to-godot` or `character-to-roblox`; they win over the general skills.
 
-A PS1 / Y2K-anime low-poly character: `lowpoly-character`, `blender-character-pipeline`, then `character-to-godot` or
-`character-to-roblox`; they win over the general skills.
+Example, "un arbre PS1 pour Godot": game, psx, vegetation -> lexicon, `blender-style-retro`, `blender-vegetation`,
+`blender-scripting`, `blender-export`.
 
-## Examples
-
-- "un arbre PS1 pour Godot": game, psx, vegetation -> lexicon (`vegetation.md`), `blender-style-retro`,
-  `blender-vegetation`, `blender-scripting`; then `blender-export`.
-- "court métrage toon": render, toon -> `blender-style-toon`, `blender-animation`, `blender-render`.
-
-Sources: `SOURCES.md`. Transcripts: `~/.config/opencode/blender-transcripts/` (`index.md`, grep).
+Sources: `SOURCES.md`. Transcripts: `~/.config/opencode/blender-transcripts/` (`index.md`).

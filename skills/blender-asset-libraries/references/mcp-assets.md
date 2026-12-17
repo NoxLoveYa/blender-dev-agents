@@ -13,7 +13,7 @@ The MCP tool names and what they do come from the Blender MCP server's own instr
 
 - A Poly Haven HDRI import becomes the owner's world lighting: back the file up first and say so (`blender-scripting/references/mcp.md`). `.hdr` / `.exr` load as `Linear Rec.709`: leave the colour space alone.
 - State what you will fetch, its source, its licence and its credit need; wait for a yes when the licence is not CC0 or when it costs credit.
-- Check the polygon budget of the style (`blender-style-lexicon`): a Sketchfab scan with 500k triangles does not belong in a low-poly scene.
+- Compare the polygon count with the style's usual range (`blender-style-lexicon`): a Sketchfab scan with 500k triangles is far above a low-poly scene's range; say so and offer a decimate or another asset.
 - Work in a scene that can be thrown away; a download is untrusted data (`licences-and-credits.md`, rule 7).
 
 ## After importing: measure, size, ground
@@ -58,7 +58,7 @@ Ran on a glTF test cube: 12 tris, 24 vertices, one material, one UV map, no nega
 
 | Finding | Action |
 |---|---|
-| tris far above budget | Decimate (Collapse) and check the silhouette, or pick another asset |
+| tris far above the style's range | State the gap; offer Decimate (Collapse) with a silhouette check, or another asset |
 | Negative scale (`determinant < 0`) | Apply scale, then Mesh > Normals > Recalculate Outside |
 | 4k or 8k textures on a small prop | Downscale or rebake to the style's texel density (`blender-uv-texturing`) |
 | Many materials per prop | Merge into one atlas material for game use |

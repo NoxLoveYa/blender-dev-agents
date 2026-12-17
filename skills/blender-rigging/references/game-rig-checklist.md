@@ -8,7 +8,7 @@ Sources: Playermotion lesson (Blender 5.2.3), CGDive videos, Roblox Creator Hub 
 - [ ] Deform bones follow controls through constraints, not parenting (`deform-rig-method.md`).
 - [ ] One root bone at 0, 0, 0 above the hips. Deform flag on in the **export copy** only, so the exporter keeps it; it carries **no weights** (Roblox rejects any). In the authoring file keep it off, or re-running Automatic Weights puts weights on it.
 - [ ] Names: `.L` / `.R`; no `.001` auto-suffixes except Rigify twist bones; for Godot humanoid retargeting use its bone names (`character-to-godot`), for Roblox the R15 names (`character-to-roblox`).
-- [ ] At most 4 influences (Weights > Limit Total 4, then Normalize All); exporter `export_influence_nb=4`.
+- [ ] At most 4 influences (engine limit; Weights > Limit Total 4, then Normalize All); exporter `export_influence_nb=4`.
 - [ ] Vertex groups equal deform bone names; no extra groups; exactly one Armature modifier per mesh.
 - [ ] Mesh and rig scale 1, 1, 1, rotation 0 (Ctrl+A). Roblox: all bones frozen, scale 1, rotation 0.
 - [ ] Rest pose T or A, pose cleared (Pose Mode, A, Alt+G, Alt+R, Alt+S), `pose_position = 'POSE'`.

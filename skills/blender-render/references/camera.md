@@ -71,3 +71,5 @@ Eevee also needs `eevee.bokeh_max_size` for large blur. Stylised and low-poly re
 - Camera inside geometry, or `clip_start` larger than the subject distance: blank render.
 - Scripted moves leave `matrix_world` stale until `bpy.context.view_layer.update()`.
 - `look(mode="camera")` shows the scene through `scene.camera` at the render aspect: use it before every render.
+
+Moving cameras (rigs, shake, focus pulls, cuts, turntables, baking a camera for export): `blender-animation/references/camera-animation.md`.

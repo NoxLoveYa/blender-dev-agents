@@ -26,4 +26,6 @@ Pinned modifier order on the body: Mirror → RF_face_unmirror (GN) → Armature
 
 ## What linear skinning cannot fix
 
+For secondary motion (hair, capes) see `blender-simulation/references/spring-bones.md`.
+
 Hair through raised arms (dozens of crossing pairs at 150°), the armpit "web" in arms-up, nape hair into the pack on a 30° head turn. Six hair-weight and four vest-weight variants did not beat the baseline. Fixes: spring / jiggle bones on the hair, corrective shape keys driven by the shoulder angle, or an extra ring between the shoulder top and the arm root. Report the counts; the owner decides.

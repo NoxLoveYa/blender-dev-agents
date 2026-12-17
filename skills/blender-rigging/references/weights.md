@@ -21,7 +21,7 @@ All take `group_select_mode`; `'ALL'` is the value that always exists (verified)
 
 | Step | Call | Value |
 |---|---|---|
-| Limit Total | `bpy.ops.object.vertex_group_limit_total(group_select_mode='ALL', limit=4)` | 4 for every engine here |
+| Limit Total | `bpy.ops.object.vertex_group_limit_total(group_select_mode='ALL', limit=4)` | 4: engine limit for every engine here |
 | Normalize All | `bpy.ops.object.vertex_group_normalize_all(group_select_mode='ALL', lock_active=False)` | after every edit |
 | Clean | `bpy.ops.object.vertex_group_clean(group_select_mode='ALL', limit=0.01, keep_single=True)` | drops weights below 0.01, keeps one per vertex |
 | Smooth | `bpy.ops.object.vertex_group_smooth(group_select_mode='ALL', factor=0.5, repeat=1, expand=0.0)` | soften jagged blends |

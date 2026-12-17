@@ -71,11 +71,11 @@ def export_glb(path, objs, anim_mode='NLA_TRACKS'):
         export_cameras=False, export_lights=False, export_extras=False)
 ```
 
-For static props drop `export_skins`, `export_def_bones`, `export_animations`. Script exports; do not click them.
+For static props drop `export_skins`, `export_def_bones`, `export_animations`. Script exports; do not click them. A mesh with shape keys must have no non-Armature modifier here (see Traps): `export_apply=True` would drop its keys.
 
 ## Traps
 
 - Exporting from the authoring file with animation in `ACTIVE_ACTIONS` mode loses all other clips.
-- `export_apply=True` applies modifiers on shape-keyed meshes only for the basis; keep Mirror and Subsurf off meshes with shape keys.
+- `export_apply=True` with any non-Armature modifier (Mirror, Subsurf, Bevel...) on a mesh that has shape keys drops **every** shape key, silently, no log line (verified 5.3.1: re-import shows no keys). Apply or remove those modifiers before export, or export with `export_apply=False`; then check the key names after re-import (`verify.md`).
 - Importing a glb into Blender adds a hidden `glTF_not_exported` collection with an `Icosphere` bone shape; pass `disable_bone_shape=True` on import or skip that collection when counting.
 - Sparse accessors and `EXT_` or `KHR_` extensions need engine support; check the engine's glTF importer (`web.md`).

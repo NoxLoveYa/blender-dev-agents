@@ -69,7 +69,7 @@ Talk worth watching: "Vertex colors: the hidden workhorse of shaders" (Jenny Tir
 | Flat colours, many parts, engine batching | palette texture |
 | Hard-surface buildings, modular kits | trim sheet + vertex colour mask |
 | Many small props | atlas |
-| No UVs, tiny budget, unlit retro | vertex colour (CORNER) |
+| No UVs, tiny texture range, unlit retro | vertex colour (CORNER) |
 | Hero props with unique detail | unique UVs and baked maps |
 
 ## Traps

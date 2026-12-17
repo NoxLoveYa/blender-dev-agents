@@ -64,7 +64,7 @@ vs.exposure = 0.0; vs.gamma = 1.0
 1. Render at 25% size, EEVEE, 32 samples (or Cycles with 64 and denoise).
 2. Compare with the reference: horizon, value structure, colour temperature, scale cue.
 3. List the three biggest differences, fix, re-render. Final: full resolution, correct engine, saved with a version number.
-4. Check budgets: tris, instance count, materials, render time.
+4. Check the numbers against the target ranges: tris, instance count, materials, render time (gaps reported).
 
 ## Traps
 

@@ -3,6 +3,7 @@ name: blender-addons
 description: "Which Blender add-ons and extensions to use per task, free and paid, with Blender 5.x compatibility notes: modelling and hard surface, retopology, UV packing, texturing, rigging and animation, terrain and scatter, trees, toon and NPR, import and export, pipeline tools; how to install from the Extensions platform or a zip, enable them from bpy, and check compatibility before recommending one. Use when the owner asks for a tool, or a task would be much faster with one."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Add-ons and extensions (Blender 5.3)

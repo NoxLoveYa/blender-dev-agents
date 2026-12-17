@@ -4,7 +4,7 @@ How each style changes a character. `(?)` = unverified estimate. Numbers are tri
 `styles-retro-flat.md`, `styles-cel-painted-real.md`. Technique: `blender-characters`. PS1 / Y2K anime characters built by
 code: `lowpoly-character` + `blender-character-pipeline`.
 
-| Style | Geometry and budget | Texture | Shading, edges, render | Breaks it |
+| Style | Geometry and usual range | Texture | Shading, edges, render | Breaks it |
 |---|---|---|---|---|
 | psx | 300-800; limbs 5-6 sides; hair as polygon chunks; joints are plain seams | 64-128 px, one shared sheet, Closest; face a few px | flat shade, vertex colour, unlit; no outline | smooth normals; bilinear filter; texture over 256 |
 | n64 | 500-1,500; rounded organic forms; hair as a shell | 32-128 px, Linear; face smooth Gouraud | smooth shade on low count, vertex tint, fog | Closest filter (reads PS1); normal maps |

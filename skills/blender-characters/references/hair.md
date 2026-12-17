@@ -5,13 +5,13 @@ tutorial outlines (Techno V, blendera); low-poly rules are from `lowpoly-charact
 
 ## 1. Choose
 
-| Style | Approach | Budget | Detail file |
+| Style | Approach | Usual range | Detail file |
 |---|---|---|---|
 | Low-poly / PSX | thick rounded clumps layered over an inner mass; a full volume, never a sheet or card strands | 200 to 600 tris | `lowpoly-character/references/head-face-hair.md` |
-| PS2-era | alpha-card strips, 256 px face | game budget | `blender-style-retro` |
-| Anime / cel | modelled clump shells (path or subsurf-cube extrusions) or curve clumps, flat shading, shine mask | shell budget | below and `blender-style-toon/references/anime-hair-eyes.md` |
-| Stylised, cartoon | sculpted or modelled shapes with a painted gradient; few big locks | style budget | below |
-| Realistic game | alpha hair cards on a skull cap, sometimes strands in cinematic cuts | engine budget | below |
+| PS2-era | alpha-card strips, 256 px face | game range | `blender-style-retro` |
+| Anime / cel | modelled clump shells (path or subsurf-cube extrusions) or curve clumps, flat shading, shine mask | shell range | below and `blender-style-toon/references/anime-hair-eyes.md` |
+| Stylised, cartoon | sculpted or modelled shapes with a painted gradient; few big locks | style range | below |
+| Realistic game | alpha hair cards on a skull cap, sometimes strands in cinematic cuts | engine range | below |
 | Realistic film | Hair Curves (strands) with the Principled Hair BSDF | strand count per shot | `blender-style-realistic/references/hair-curves.md` |
 
 ## 2. Anime clump shells (tutorial outline)

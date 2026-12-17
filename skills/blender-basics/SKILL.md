@@ -3,6 +3,7 @@ name: blender-basics
 description: "Teach Blender 5.3 from zero: interface, editors and workspaces, navigation, selection, modes, the hotkeys that matter per mode with their menu paths, transform, pivot and snapping, collections, preferences (GPU, undo, autosave, keymap, extensions), file habits (versions, append and link, pack resources, recover), what changed since 2.8 / 3.x / 4.x for people following old tutorials, and learning paths with the best free courses by level. Use for beginner questions, where-is-it questions, and whenever a step must be explained to the owner."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Blender basics and teaching

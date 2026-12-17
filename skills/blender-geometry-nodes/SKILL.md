@@ -3,6 +3,7 @@ name: blender-geometry-nodes
 description: "Geometry nodes in Blender 5.3: fields and attributes, instancing and Realize Instances, distribute and scatter, curves to meshes, procedural modelling recipes (fences, stairs, walls, buildings, rocks, trees), repeat and simulation zones, node groups as reusable assets, baking, and making geometry-nodes output exportable to game engines. Use when a request is procedural, parametric, scattered or needs many variants."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Geometry nodes (Blender 5.3)
@@ -18,7 +19,7 @@ Terrain and erosion networks are in `blender-terrain`; tree generators in `blend
 3. **Fields are evaluated where they are plugged in**, on the domain of the node that consumes them (point, edge, face, corner, curve, instance). Wrong domain = wrong values; check in the Spreadsheet or a Viewer.
 4. **Expose what the owner will change** (Seed, Density, Count, Size, Object / Collection) as group inputs with names, min / max and defaults. Never hide a magic number in a node.
 5. **Modifier inputs are keyed by socket identifier** (`Socket_2`), not by name. Since 5.2: `mod.properties.inputs.Socket_2.value = 5.0`. The old `mod["Socket_2"]` raises TypeError. See `references/script-api.md`.
-6. **Count, do not eyeball.** After a build print vertices, faces and instance count; compare with the style budget (`blender-style-lexicon`).
+6. **Count, do not eyeball.** After a build print vertices, faces and instance count; compare with the style's usual range (`blender-style-lexicon`).
 7. **Old tutorials lie.** Removed or renamed: Point Distribute (now Distribute Points on Faces), Auto Smooth (Smooth by Angle), Rotate Euler / Align Euler (use Rotate Rotation / Align Rotation to Vector). See `references/changes-5x.md`.
 8. **Simulation zones step frame by frame.** `frame_set(25)` straight from frame 1 advanced one step only (z 0.042, not 1.0, in a 1 unit/s test). Step 1..N in order, or bake first.
 9. **Heavy results get baked.** Trees, big scatters and sims: Bake node, or apply the modifier to a mesh once the look is approved. Keep the node group as the source.
@@ -45,7 +46,7 @@ Terrain and erosion networks are in `blender-terrain`; tree generators in `blend
 
 ## Do
 
-1. Get the owner's goal as numbers (count, size range, seed behaviour, target engine and tri budget).
+1. Get the owner's goal as numbers (count, size range, seed behaviour, target engine and tri range).
 2. Check the Essentials library, then build the tree by script (`references/script-api.md`) or hand over a step list for the GUI.
 3. Evaluate in headless Blender, print counts and the bounding box, then render a review image.
 4. Name the group, expose inputs, mark as asset if reused.

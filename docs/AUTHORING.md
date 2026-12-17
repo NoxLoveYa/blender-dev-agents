@@ -1,7 +1,7 @@
 # Writing a skill (rules for every writing session)
 
 1. Spec: your skill's section in `docs/skills.md` (description, SKILL.md content, planned references, research files)
-   and the shape in `docs/skills.md` "Common shape". Keep the frontmatter as it is. Quality bar and tone: the done
+   and the shape in `docs/skills.md` "Common shape". Keep the frontmatter as it is (the two `metadata` lines included). Quality bar and tone: the done
    skills `skills/lowpoly-character/` and `skills/blender-character-pipeline/` (read their SKILL.md and one reference).
 2. Size: SKILL.md under 5 KB; each `references/*.md` under 8 KB, one topic each. You may rename, merge or split the
    planned reference files; then update your skill's Routing section and its rows in `docs/skills.md`.
@@ -24,7 +24,11 @@
    `Set-Content`, `Out-File` or `>`.
 9. One source of truth: 5.x Python API traps live only in `skills/blender-scripting/references/api-changes.md`; link to
    it instead of repeating them. Budgets: the better-sourced number wins, and the lexicon follows the family and object
-   skills. Target axis: say where a rule differs between a render target (nothing leaves Blender) and a game target
+   skills. Budgets are recommendations, never caps: write style numbers (tris, textures, texel density, bones) as
+   "usual range" or "target"; the agent reports a gap, it does not refuse. Only a real engine or tool limit (Roblox
+   20,000 tris per mesh, influence limits, Blender's 8 UV maps) is hard, written as "engine limit". Frontmatter keeps
+   `blender-dev-agents: true` under `metadata` (the installer's ownership marker; `install.ps1 -Check` fails without
+   it) and a one-line `description` in double quotes. Target axis: say where a rule differs between a render target (nothing leaves Blender) and a game target
    (an engine), in one line (hub, "Target: render or game").
 10. Final answer: files written with sizes; what you verified in Blender (count, and the script path); what stays
    `(unverified)`; changes other skills or the hub need; and a source table, one row per source you actually used:

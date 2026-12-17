@@ -70,7 +70,7 @@ Fake wind for renders only: `blender-vegetation/references/grass-groundcover.md`
 
 ## Collision and scale
 
-Trunk only: a capsule or cylinder matching the trunk. Do not collide the canopy. 1 Blender unit = 1 m; origin at the trunk base, z up, scale applied. Roblox: one mesh must stay under 20,000 tris (Creator Hub specifications), and 1 stud is about 0.28 m `(unverified)`.
+Trunk only: a capsule or cylinder matching the trunk. Do not collide the canopy. 1 Blender unit = 1 m; origin at the trunk base, z up, scale applied. Roblox: one mesh is limited to 20,000 tris (engine limit, Creator Hub specifications), and 1 stud is about 0.28 m `(unverified)`.
 
 ## Check list
 

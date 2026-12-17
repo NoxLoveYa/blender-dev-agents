@@ -54,7 +54,7 @@ Output from the test: `meshes ['Body'] tris 892`, bounds `(-0.3, -0.3, 0.0)` to 
 | Triangle count | Blender before export (`Triangulate` evaluated) | equal or within vertex-split noise (count triangles, not vertices: seams and hard edges split vertices) |
 | Bounds | Source dimensions | height and width equal within 1 mm; feet at z = 0 |
 | Bones | Deform bones only (`export_def_bones`) | count equals deform count (plus root if kept); no `ik_`, `pole_`, `MCH-` |
-| Influences | `check_rig` | at most 4 per vertex |
+| Influences | `check_rig` | at most 4 per vertex (engine limit) |
 | Clips | Action list | every expected name present, ranges and seconds as set |
 | Shape keys | Source key names | all present |
 | Materials | material names and texture sizes | as expected; no placeholder materials |

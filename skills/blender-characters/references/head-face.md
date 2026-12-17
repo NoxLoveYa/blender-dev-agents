@@ -50,7 +50,7 @@ General drawing canon, not from our research (check against the owner's referenc
 2. Sculpt-mode deformation test: grab and pull the face; loops should follow the muscles, not pinch.
 3. Poles in cheeks and the forehead are fine; poles in the mouth corners or eyelids are not.
 4. Check with the rig: jaw bone rotated 20 degrees, eye bones rotated; no crawling vertices.
-5. Print the quad and tri counts per object; compare with the style budget (`blender-style-lexicon`).
+5. Print the quad and tri counts per object; compare with the style's usual range (`blender-style-lexicon`) and state the gap.
 
 ## 5. Traps
 

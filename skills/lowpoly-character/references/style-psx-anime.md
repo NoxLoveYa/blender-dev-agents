@@ -14,7 +14,7 @@ The target look: few, large, flat polygons; long straight silhouette edges; all 
 ## leedoppo's "Let's LowPoly!" rules (256fes tips), applied
 
 1. **Silhouette priority:** front and 3/4 views over top and bottom views. Put edges where the front / 3/4 outline changes.
-2. **Charm points get the budget.** Rin spends polygons on heavy bangs, soft cheeks and the boot shape; the head takes about half the texture.
+2. **Charm points get the polygons.** Rin spends polygons on heavy bangs, soft cheeks and the boot shape; the head takes about half the texture.
 3. **The face gets big texture space, laid out full width** (not mirrored), so expressions can be asymmetric.
 4. **Straight UVs:** horizontal and vertical pixel lines read crisp, diagonals blur. Lay bands (belt, collar, hems, cuffs, hat band, straps, bedroll, rod segments) out as straight rectangular strips, paint them straight, and let the polygons wrap the strip.
 5. **Rectangular islands** for anything with lines: pockets, baffles, ribs, seams.

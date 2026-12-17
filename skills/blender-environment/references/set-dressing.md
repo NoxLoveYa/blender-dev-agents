@@ -90,7 +90,7 @@ Output stays as instances (cheap, engines instance them) until you Realize Insta
 - PS1: a few dozen billboards and 10 to 30 tri rocks; vertex-colour; fog hides pop-in.
 - Low-poly flat: faceted rocks and cones in 3 to 5 colours; palette; very low density with clear silhouettes.
 - Toon and painted: fewer, larger, cleaner shapes; painted gradients; outline.
-- Realistic: layered density, decals, ground cover; budget instances by LOD.
+- Realistic: layered density, decals, ground cover; plan instance counts by LOD.
 
 ## Traps
 

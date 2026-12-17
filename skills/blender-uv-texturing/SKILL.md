@@ -3,6 +3,7 @@ name: blender-uv-texturing
 description: "UVs, materials and textures in Blender 5.3: seams and unwrap methods, packing and texel density, UDIMs, shader nodes and the Principled BSDF for PBR, procedural materials and baking them to images, texture painting, baking (normal, AO, curvature, colour; high to low with a cage), trim sheets and atlases, vertex colours, pixel-art textures with Closest filtering, and round trips with Substance Painter, ArmorPaint or Krita. Use for any UV, material, texture or bake question or step."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # UVs, materials and texturing

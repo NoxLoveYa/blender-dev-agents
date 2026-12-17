@@ -7,7 +7,7 @@ Part of [DESIGN.md](DESIGN.md). Once the skills are written, their SKILL.md file
 
 Every new SKILL.md (under about 5 KB):
 
-- Frontmatter: `name` (= folder), `description` (final, below), `metadata: {opencode/autoinvoke: false}` except the hub.
+- Frontmatter: `name` (= folder), `description` (final, below), `metadata: {opencode/autoinvoke: false, blender-dev-agents: true}`; the hub and the 4 existing skills (`lowpoly-character`, `blender-character-pipeline`, `character-to-godot`, `character-to-roblox`) have only `blender-dev-agents: true` and stay advertised.
 - `# Title`, one line of scope and where neighbouring topics live.
 - `## Rules`: 5 to 10 rules with numbers, the ones that cost a redo when broken.
 - `## Routing`: task -> `references/<file>.md`. The stubs list the planned files with what each holds; a file is
@@ -24,7 +24,7 @@ R8 `terrain-addons-hdri.md` (all in `research/`). "Gap" marks a topic no researc
 
 ## Router and lexicon
 
-### `blender-hub` (the only advertised skill)
+### `blender-hub` (advertised, with the 4 existing deep skills)
 
 Start here for any Blender question or task: teaching, modelling, sculpting, UVs, texturing, materials, rigging, animation, Eevee / Cycles rendering, geometry nodes, terrain, trees, props, buildings, bpy scripting, the Blender MCP and headless runs, and export to Godot, Roblox, Unity or Unreal, in any style (low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel). Maps the request to a target (render or game), style, object and task, and names the skills to load next; they load by ID. (The installed description in `SKILL.md` is shorter.)
 
@@ -36,7 +36,7 @@ Start here for any Blender question or task: teaching, modelling, sculpting, UVs
 
 ### `blender-style-lexicon`
 
-What each art style means in Blender, for every object type. One definition per style (PS1, N64, PS2, Dreamcast / GameCube, low-poly anime, flat low-poly, voxel, pixel-art 3D, anime cel, toon, Ghibli-like, Spider-Verse-like, hand-painted, cartoon, clay, realistic game, photoreal) with visual markers, reference games and films, triangle and texture budgets, shading, outlines and render preset, plus per-object matrices (character, prop, building, vegetation, rock, terrain, water, sky) saying how the style changes geometry, texture, shading and render. Load before building or judging anything whose look is named by a style.
+What each art style means in Blender, for every object type. One definition per style (PS1, N64, PS2, Dreamcast / GameCube, low-poly anime, flat low-poly, voxel, pixel-art 3D, anime cel, toon, Ghibli-like, Spider-Verse-like, hand-painted, cartoon, clay, realistic game, photoreal) with visual markers, reference games and films, usual triangle and texture ranges, shading, outlines and render preset, plus per-object matrices (character, prop, building, vegetation, rock, terrain, water, sky) saying how the style changes geometry, texture, shading and render. Load before building or judging anything whose look is named by a style.
 
 - SKILL.md: the 17-row style table; choosing a style when two fit; the object routing table.
 - References (written): `styles-retro-flat` and `styles-cel-painted-real` (the full definition per style id, added; the
@@ -48,7 +48,7 @@ What each art style means in Blender, for every object type. One definition per 
 
 ### `blender-style-retro`
 
-Retro console looks in Blender 5.3: PS1 (PSX), N64, PS2, Dreamcast / GameCube and late-90s low-poly anime. Per-era triangle and texture budgets, texture resolution, nearest filtering and dithering, vertex-colour lighting, imitating affine warp and vertex snapping, low-resolution renders and nearest upscale, fog, and how characters, props and environments change per era. Use when the owner names one of these looks or a game from that era.
+Retro console looks in Blender 5.3: PS1 (PSX), N64, PS2, Dreamcast / GameCube and late-90s low-poly anime. Per-era triangle and texture ranges, texture resolution, nearest filtering and dithering, vertex-colour lighting, imitating affine warp and vertex snapping, low-resolution renders and nearest upscale, fog, and how characters, props and environments change per era. Use when the owner names one of these looks or a game from that era.
 
 - SKILL.md: shared rules; era table; render presets and textures pointers. Characters route to `lowpoly-character`.
 - References (written): `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`, `render-presets`, `psx-effects` (split from
@@ -57,7 +57,7 @@ Retro console looks in Blender 5.3: PS1 (PSX), N64, PS2, Dreamcast / GameCube an
 
 ### `blender-style-lowpoly`
 
-Modern flat low-poly, voxel and pixel-art 3D looks: faceted flat shading, palette-texture or vertex-colour materials, gradient atlases, voxel modelling and MagicaVoxel import, blocky characters, pixel-art 3D and HD-2D dioramas (pixelated renders, tilt-shift depth of field), budgets and lighting per look. Use when the owner asks for low-poly (Kenney or Synty-like), voxel or blocky, or pixel-art 3D.
+Modern flat low-poly, voxel and pixel-art 3D looks: faceted flat shading, palette-texture or vertex-colour materials, gradient atlases, voxel modelling and MagicaVoxel import, blocky characters, pixel-art 3D and HD-2D dioramas (pixelated renders, tilt-shift depth of field), usual ranges and lighting per look. Use when the owner asks for low-poly (Kenney or Synty-like), voxel or blocky, or pixel-art 3D.
 
 - References (written): `lowpoly-flat`, `palette-texturing`, `voxel`, `pixel-3d`, `hd-2d` (split from `pixel-3d`),
   `render-presets`.
@@ -93,7 +93,7 @@ Realistic and photoreal work in Blender 5.3: realistic game assets (AAA-style PB
 
 ### `blender-characters`
 
-Characters and creatures in any style: proportions and heads-tall per style, blockout to base mesh, head, face and hand topology, deformation loops, clothing (modelled, solidify, cloth simulation), hair approaches (cards, mesh clumps, curves), eyes and mouths ready for animation, triangle budgets per style, and the hand-off to rigging. Use for any character or creature request; style specifics come from the lexicon and the style skill, code-built low-poly characters from lowpoly-character and blender-character-pipeline.
+Characters and creatures in any style: proportions and heads-tall per style, blockout to base mesh, head, face and hand topology, deformation loops, clothing (modelled, solidify, cloth simulation), hair approaches (cards, mesh clumps, curves), eyes and mouths ready for animation, usual triangle ranges per style, and the hand-off to rigging. Use for any character or creature request; style specifics come from the lexicon and the style skill, code-built low-poly characters from lowpoly-character and blender-character-pipeline.
 
 - References (written): `proportions`, `blockout-base-mesh`, `head-face`, `hands-feet`, `clothing`, `hair`,
   `eyes-mouth`, `creatures` (`creatures` and `hands-feet` are thin: general practice plus one article).
@@ -101,7 +101,7 @@ Characters and creatures in any style: proportions and heads-tall per style, blo
 
 ### `blender-props`
 
-Props, hard-surface models and vehicles: blockout to final, bevels and support loops versus the bevel and weighted-normal modifiers, clean booleans, kitbashing, trim sheets, high-to-low baking for game props, LODs, origins and sockets, collision, and triangle budgets per style. Use for weapons, furniture, tools, containers, machines, vehicles and any hard-surface object.
+Props, hard-surface models and vehicles: blockout to final, bevels and support loops versus the bevel and weighted-normal modifiers, clean booleans, kitbashing, trim sheets, high-to-low baking for game props, LODs, origins and sockets, collision, and usual triangle ranges per style. Use for weapons, furniture, tools, containers, machines, vehicles and any hard-surface object.
 
 - References (written): `workflow`, `hard-surface`, `booleans-kitbash`, `organic-props`, `budgets-lods`, `game-ready`,
   `vehicles`.
@@ -118,7 +118,7 @@ Buildings, interiors and modular level kits: grid and snapping, wall, floor and 
 
 ### `blender-vegetation`
 
-Trees, bushes, grass and flowers: the Sapling Tree Gen add-on, geometry-nodes trees, hand-modelled stylized trees, leaf cards and alpha atlases, clumped stylized canopies with normal transfer, grass and ground cover, wind data in vertex colours, LODs and billboards for games, and budgets per style. Use for any plant or vegetation request.
+Trees, bushes, grass and flowers: the Sapling Tree Gen add-on, geometry-nodes trees, hand-modelled stylized trees, leaf cards and alpha atlases, clumped stylized canopies with normal transfer, grass and ground cover, wind data in vertex colours, LODs and billboards for games, and usual ranges per style. Use for any plant or vegetation request.
 
 - References (written, all five as planned): `trunks-branches`, `leaves-canopy`, `grass-groundcover`,
   `procedural-trees-gn`, `game-ready`.

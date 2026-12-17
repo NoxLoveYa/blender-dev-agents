@@ -1,13 +1,14 @@
 ---
 name: blender-characters
-description: "Characters and creatures in any style: proportions and heads-tall per style, blockout to base mesh, head, face and hand topology, deformation loops, clothing (modelled, solidify, cloth simulation), hair approaches (cards, mesh clumps, curves), eyes and mouths ready for animation, triangle budgets per style, and the hand-off to rigging. Use for any character or creature request; style specifics come from the lexicon and the style skill, code-built low-poly characters from lowpoly-character and blender-character-pipeline."
+description: "Characters and creatures in any style: proportions and heads-tall per style, blockout to base mesh, head, face and hand topology, deformation loops, clothing (modelled, solidify, cloth simulation), hair approaches (cards, mesh clumps, curves), eyes and mouths ready for animation, usual triangle ranges per style, and the hand-off to rigging. Use for any character or creature request; style specifics come from the lexicon and the style skill, code-built low-poly characters from lowpoly-character and blender-character-pipeline."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Characters and creatures
 
-Target: render has no tri budget (hair curves, SSS, a control rig are fine); game needs the budget, hair cards and a deform rig.
+Target: render has no tri target (hair curves, SSS, a control rig are fine); game uses target ranges, hair cards and a deform rig.
 
 Style-neutral technique. Low-poly / PSX characters built as code: `lowpoly-character` (art rules, measuring, review
 loop) and `blender-character-pipeline` (builder scripts, UVs, rig as code, export); engines: `character-to-godot`,
@@ -16,14 +17,14 @@ shading: `blender-style-toon`. Rigs and weights: `blender-rigging`.
 
 ## Rules
 
-1. Ask style, budget (tris, textures, platform) and height first. Write them as a contract: `H`, heads tall, tri budget.
+1. Ask style, target ranges (tris, textures, platform) and height first. Write them as a contract: `H`, heads tall, tri range (recommended, never a cap).
 2. Measure one primary reference into landmark ratios (method in `lowpoly-character/references/proportions.md`);
    a generic spec table makes stick figures.
 3. Silhouette before detail, front and 3/4 first. Rank differences: silhouette and proportions, then topology, then
    joints, then texture; fix the top three per round.
 4. Loops where it bends and talks: eyes, mouth, shoulders, elbows, hips, knees, wrist. Quads in bend zones, poles on
    flat areas, same loop count per finger, rings in multiples of 4.
-5. Budget sets the method: low-poly is box-modelled and painted; stylised is sculpt then retopo; realistic is a base
+5. The tri range sets the method: low-poly is box-modelled and painted; stylised is sculpt then retopo; realistic is a base
    mesh, sculpt, retopo and bake.
 6. Eyes, mouth and hands are rig parts: origin at the eyeball centre, mouth bag and jaw plan, even finger loops,
    A-pose rest (`references/eyes-mouth.md`).
@@ -50,11 +51,11 @@ shading: `blender-style-toon`. Rigs and weights: `blender-rigging`.
 
 - Proportions come before detail: heads tall and landmark heights fix the silhouette.
 - Topology serves deformation: loops follow the muscles and the joints that will bend.
-- The budget decides the method: triangles and texture size choose between box-model, sculpt or bake.
+- The target range decides the method: triangles and texture size choose between box-model, sculpt or bake.
 
 ## Do
 
-1. Brief: style id, budget, height, engine, references (licensed, kept out of the file).
+1. Brief: style id, target ranges, height, engine, references (licensed, kept out of the file).
 2. Blockout with Mirror and guide Empties; check Dimensions and silhouette; owner review.
 3. Head and body topology (loops above); hands and feet; stop if the owner wants changes.
 4. Hair, eyes, mouth; clothes; test poses with a temporary rig or shape keys.

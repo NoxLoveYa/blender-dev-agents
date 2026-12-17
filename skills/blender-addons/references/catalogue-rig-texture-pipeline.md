@@ -14,6 +14,9 @@ Conventions as in `catalogue-modelling-uv.md` (ext = platform index read with Bl
 | Bulletproof Retarget | free | ext: min 5.0 (v1.3.5) | One-click retarget from Mixamo, Rigify and more | same | https://extensions.blender.org/add-ons/bulletproof-retarget/ |
 | AnimAll | free | ext: min 5.0 (v0.14.0) | Keyframe mesh, lattice, curve and surface data | Shape keys, vertex-level keys | https://extensions.blender.org/add-ons/animall/ |
 | Wiggle Bones | free | ext: min 4.5 (v1.1.2, "fixed for 5.0") | Secondary motion on bones | Physics-free: constraints, Damped Track | https://extensions.blender.org/add-ons/wiggle-bones/ |
+| Wiggle 2: RTX Edition | free, GPL-3+ | ext: min 4.2 (v2.4.2) `(not run)` | Bone physics with bake to an action (the fork Wiggle Bones refactors) | Damped Track and Copy Rotation chains, `blender-simulation/references/spring-bones.md` | https://extensions.blender.org/add-ons/wiggle-2/ |
+| Add Camera Rigs | free, GPL-3+ | ext: min 4.2 (v1.9.2) | Dolly, crane and 2D camera rigs with a Camera Rig sidebar panel | Constraint rig in `blender-animation/references/camera-animation.md` | https://extensions.blender.org/add-ons/add-camera-rigs/ |
+| Dynamic Parent | free | Blender 5.0+ (v2.1.0) `(not run)` | One-click pickup and drop (parent switching) | Child Of with keyed influence, `blender-animation/references/props-on-characters.md` | https://extensions.blender.org/add-ons/dynamic-parent/ |
 | Pose Library | free | bundled with 5.3 | Store and apply poses | itself | `blender-animation` |
 | Faceit | about $78 (research $64.35 on sale) | Page: 3.0 to 5.3 | Facial rigs, ARKit shape keys | Shape keys by hand | https://superhivemarket.com/products/faceit/ |
 

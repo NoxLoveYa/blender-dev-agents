@@ -3,6 +3,7 @@ name: blender-animation
 description: "Animation in Blender 5.3: keyframes, the Graph Editor, actions with slots, the NLA, walk, run and idle cycles, game loops and root motion, camera animation (rigs, shake, focus pull, cuts, turntables), character craft (blocking to splining, motion paths, pose library, IK/FK, lip sync), props on characters (Child Of hand-offs, sockets), animation per art style (anime on twos, PS1, cartoon), motion libraries and licences (Mixamo, Rokoko, CMU), mocap retargeting, and exporting clips to engines. Use for any animation, camera-move or prop-in-hand question or task."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Animation
@@ -19,7 +20,7 @@ Rigs and weights: `blender-rigging`. Jiggle, cloth, rigid body and baking sims: 
 4. **5.x actions are slotted.** `action.fcurves` is gone (5.0): F-curves live in `action.layers[0].strips[0].channelbags`. Use `bpy_extras.anim_utils`, never the old API (`blender-scripting/references/api-changes.md`).
 5. **Decide root motion before keying:** in place (the engine moves the body) or the root bone carries travel. Do not mix within one rig.
 6. **Bake constraints, IK and drivers onto the deform bones** before an FBX export; glTF samples them. Keep rotation modes consistent per bone.
-7. **Stepped looks:** set keys to `CONSTANT`, or add a Stepped modifier (`references/animation-per-style.md`). glTF keeps the steps because the exporter samples every frame (13 samples for a 13-frame clip, tested).
+7. **Stepped looks:** set keys to `CONSTANT`, or add a Stepped modifier (`references/animation-per-style.md`). glTF keeps the steps: the exporter samples every frame (tested).
 8. **FBX: export clips as takes, not "Scene":** `bake_anim_use_all_actions=True` or NLA strips honour each clip's range; the default single-action export baked the whole scene range 1 to 250 (tested).
 9. Never delete a clip's only user: push it to an NLA strip or keep the fake user.
 

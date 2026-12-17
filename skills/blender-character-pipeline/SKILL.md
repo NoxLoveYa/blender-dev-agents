@@ -2,7 +2,7 @@
 name: blender-character-pipeline
 description: "Build a low-poly game character in Blender through the Blender MCP as reproducible code: a ring-table builder (box-modelled torso, extruded limbs, mirror), head and hair-shell generators, props with socket origins, procedural straight-strip UVs and a layered pixel painter, fit shape keys with settle loops, a rig with procedural weights and sockets, crossing checks, review renders, glTF / FBX export, and handing the scene to the owner for hand edits. Blender 5.x quirks included. Use when an agent models, textures, rigs or exports a character or wearable in Blender, for Godot or Roblox; art targets come from lowpoly-character."
 metadata:
-  opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Blender character pipeline (code-built, through the MCP)

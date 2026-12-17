@@ -42,11 +42,11 @@ Low-poly game characters are retopologised by builder scripts or by hand per `lo
 
 Built-in 5.3: UV > Pack Islands, UV > Unwrap, Smart UV Project, and the `UV Unwrap` / `Pack UV Islands` geometry nodes (minimum stretch since 5.1). Try them before buying a packer. For palette-atlas UVs and per-face colour see `blender-uv-texturing`.
 
-## Mesh checks, LODs, budgets
+## Mesh checks, LODs, target ranges
 
 | Add-on | Cost | 5.x status | Use | Built-in alternative |
 |---|---|---|---|---|
-| Polygraph (poly, tri, vertex counts and LOD stats) | free | ext: min 4.2 | Budget readout | Statistics overlay, `len(mesh.loop_triangles)` |
+| Polygraph (poly, tri, vertex counts and LOD stats) | free | ext: min 4.2 | Range readout | Statistics overlay, `len(mesh.loop_triangles)` |
 | LODGen, expLODe, LODify | free | ext: min 4.5, 4.2, 4.2 | Make LOD copies | Decimate modifier (Collapse), then check silhouette |
 | ACT: Game Asset Creation Toolset | free | ext: min 4.2 (2025.2.1) | Batch export, LODs, UV tools for Unity, Unreal, Godot | glTF / FBX exporters |
 

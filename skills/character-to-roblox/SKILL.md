@@ -2,7 +2,7 @@
 name: character-to-roblox
 description: "Get a hand-built low-poly character, accessories and held tools from Blender into Roblox Studio: custom skinned NPC vs avatar-compatible R15 body, the 15 body parts, bones, attachments and cages, triangle and influence limits, FBX / glTF export settings and stud scale, pixel-sharp textures with SurfaceAppearance.ResamplerMode, face swaps vs FACS dynamic heads, rigid accessories and Tools. Facts from the Roblox Creator Hub (checked 2026-12). Use after blender-character-pipeline builds a character for a Roblox experience; art rules come from lowpoly-character."
 metadata:
-  opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Character → Roblox
@@ -19,7 +19,7 @@ All facts below are from create.roblox.com/docs pages unless marked; re-check th
 ## R15 avatar body
 
 15 `_Geo` meshes, the R15 bone hierarchy, `_Att` attachments (HatSocket → Hat, FaceSocket → FaceFront, BackSocket →
-BodyBack, RodSocket → RightGrip), 15 outer cages, budgets (head 4,000, torso 1,750, arms and legs 1,248 each, total
+BodyBack, RodSocket → RightGrip), 15 outer cages, avatar-item limits (head 4,000, torso 1,750, arms and legs 1,248 each, total
 10,742, any mesh ≤ 20,000): `character-to-roblox/references/r15-avatar.md`.
 
 ## Export from Blender
@@ -33,7 +33,7 @@ BodyBack, RodSocket → RightGrip), 15 outer cages, budgets (head 4,000, torso 1
 
 - Upload formats PNG, JPG, TGA, BMP; keep avatar textures ≤ 1024² (the docs conflict between 1024 and 4096); rigid accessory Marketplace textures ≤ 2048².
 - **Pixel-sharp:** use `SurfaceAppearance` with `ResamplerMode = Pixelated` (nearest). `MeshPart.TextureID` is always bilinear, so a 256² pixel texture on TextureID blurs. All SurfaceAppearance maps must match the colour map size; one material per mesh, so split meshes by material (body / face / hair).
-- **No unlit mode** is documented; only an emissive mask. Paint the lighting into the texture (as the style does anyway) and accept Roblox's lighting on top; keep contrast a little higher than in Godot.
+- **No unlit mode** is documented; only an emissive mask. Paint the lighting into the texture (as the style does anyway) and accept Roblox's lighting on top.
 
 ## Faces
 
@@ -53,4 +53,4 @@ Roblox equivalent (split by colour region or bake per colourway): `character-to-
 
 ## Pitfalls
 
-Non-watertight limbs, n-gons and zero-area triangles fail validation; any weight on Root or unauthorised bones fails; bones with non-identity transforms (freeze, scale 1, rotation 0); multiple `Handle` parts (a random one wins); anchored tool parts stick the character; hats floating off the head break Marketplace policy; changing cage vertex counts or UVs breaks layered fit.
+Roblox validation (engine limits; warn first): non-watertight limbs, n-gons and zero-area triangles fail; any weight on Root or unauthorised bones fails; bones with non-identity transforms (freeze, scale 1, rotation 0); multiple `Handle` parts (a random one wins); anchored tool parts stick the character; hats floating off the head break Marketplace policy; changing cage vertex counts or UVs breaks layered fit.

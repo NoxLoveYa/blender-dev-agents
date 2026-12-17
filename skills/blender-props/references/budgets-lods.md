@@ -1,8 +1,8 @@
-# Budgets and LODs per style
+# Target ranges and LODs per style
 
-Numbers are starting points from the style research (`research/style-lexicon.md`, many marked unverified there) and polycount guides; the game's real budget wins. Triangles unless stated.
+Numbers are recommended ranges from the style research and polycount guides (many unverified), never caps: a model over a range gets one line stating the gap, not a refusal. The game's own budget wins. Triangles unless stated.
 
-## Prop budgets by style
+## Prop ranges by style
 
 | Style | Hard-surface prop or weapon | Organic prop | Vehicle |
 |---|---|---|---|
@@ -24,14 +24,14 @@ Texture density: about 512 px per metre for general props and environment, 1,024
 - Silhouette and anything at the player's eye level first: handles, grips, rims.
 - Flat or hidden parts last: undersides, backs, parts against walls.
 - Round shapes: segments by screen size (8 for a distant barrel, 16 to 24 for a hand-held cylinder; 6 to 8 in PS1 styles).
-- Style rules that conflict with a budget: faceted looks keep tris low by design; smooth normals on PS1 or low-poly flat break the style.
+- Style rules that conflict with a range: faceted looks keep tris low by design; smooth normals on PS1 or low-poly flat break the style.
 
 ## LODs
 
 - LOD0 full, then roughly halve per level; check the silhouette from the distance where that level swaps in (halving is a first pass, not a law).
 - Measured on a UV sphere (960 tris), Decimate Collapse ratios 0.5 / 0.25 / 0.125 gave 480 / 240 / 120.
 - Distant buildings: drop small details (roof tiles) and bake their shading.
-- Retro styles (PS1, N64) usually ship no LODs: the budget is already minimal.
+- Retro styles (PS1, N64) usually ship no LODs: the range is already minimal.
 - Modern low-poly: LOD1 at 50% is often enough; hero props 3 to 4 levels; foliage and vegetation LODs live in `blender-vegetation`.
 - Environments: occlusion culling can replace many LOD levels (forum).
 
@@ -51,7 +51,7 @@ Verified: a 412-tri prop gave LOD1 206 and LOD2 102 tris at ratios 0.5 and 0.25.
 
 Naming (`_LOD0`, `_LOD1`) and how each engine picks them up: `blender-export` (`lods-collision`).
 
-## Style checks that fail budgets silently
+## Style checks that drift out of range silently
 
 - Bevels everywhere on a PS1 prop: adds tris and breaks the faceted look; do not bevel voxel or PS1.
 - Normal map on a style that is flat-lit: wasted texture memory.

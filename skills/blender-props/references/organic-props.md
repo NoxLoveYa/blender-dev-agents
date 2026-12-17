@@ -50,7 +50,7 @@ Result: 84 tris, 44 verts. Subdivisions 1 gives about 20 tris before the cut. Ra
 - Stylised or hand-painted: painted diffuse, soft gradients baked in, no pore noise.
 - Realistic: subsurface on food and wax, roughness variation, normal map from the sculpt.
 
-Style specifics live in `blender-style-lexicon`; budgets in `budgets-lods.md`.
+Style specifics live in `blender-style-lexicon`; target ranges in `budgets-lods.md`.
 
 ## Traps
 

@@ -3,6 +3,7 @@ name: blender-terrain
 description: "Terrain in Blender 5.3: A.N.T. Landscape, geometry-nodes terrain and erosion approximations, displacement and heightmaps (16-bit images, height scale, adaptive subdivision), sculpted terrain, round trips with Gaea and World Machine, terrain texturing (slope and height blends, triplanar, splat maps), rocks and scatter on terrain, and terrain for game engines: chunking, LODs, heightmap export for Godot, Unity, Unreal and Roblox, collision. Use for landscapes, mountains, islands, canyons and any ground surface."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Terrain
@@ -19,7 +20,7 @@ What a style changes on terrain is in `blender-style-lexicon/references/terrain.
 4. **Displace modifier `mid_level` defaults to 0.5:** set 0.0 or the terrain sinks by half its range. Material displacement defaults to `BUMP` (no movement): set `mat.displacement_method = "DISPLACEMENT"`.
 5. **Geometry-nodes terrain needs a `Set Material` node** (a slot on the object showed white); modifier inputs are `md.properties.inputs.Socket_N.value`; `Grid` vertices are x-major (sort with `np.lexsort` before reshaping).
 6. **Adaptive subdivision (Cycles) is a modifier setting** (`use_adaptive_subdivision`, on Subdivision Surface, last in the stack); `ob.cycles.use_adaptive_subdivision` and the Experimental feature set are gone.
-7. **Chunks share their border row** (129-vertex tiles of a 257 grid matched); LOD by halving samples (129, 65, 33, 17). Roblox meshes stay under 20,000 tris: 65 to 97 verts per side.
+7. **Chunks share their border row** (129-vertex tiles of a 257 grid matched); LOD by halving samples (129, 65, 33, 17). Roblox's engine limit is 20,000 tris per mesh: 65 to 97 verts per side.
 8. **Texture by slope and height:** slope = `1 - normal.z` (30 degrees = 0.134), height from world Z; triplanar Image Texture (`projection = "BOX"`) on cliffs; export masks, not the procedural material.
 9. **A.N.T. scripts need `refresh=True`**; the Eroder only runs on a square A.N.T. grid.
 

@@ -1,9 +1,9 @@
 # Matrix: vegetation (tree, bush, grass, flowers)
 
-How each style changes a plant. `(?)` = unverified estimate. Numbers are triangles. Technique: `blender-vegetation` (its budgets, measured there, win).
+How each style changes a plant. `(?)` = unverified estimate. Numbers are triangles. Technique: `blender-vegetation` (its ranges, measured there, win).
 Wind data in vertex colours and LODs: its `game-ready` file.
 
-| Style | Geometry and budget | Texture | Shading, edges, render | Breaks it |
+| Style | Geometry and usual range | Texture | Shading, edges, render | Breaks it |
 |---|---|---|---|---|
 | psx | tree: 6-sided trunk + 3-5 crossed alpha cards, 20-60 tris (26 built and counted); grass: cross cards, blade 2-16 | 32-64 px, alpha 0 or 1 (cutout), Closest | vertex-colour shade, unlit | alpha blending (sorting pops); smooth leaves |
 | n64 | cone or sphere canopy on a trunk, 50-300 (?); grass = sprite fan or cross cards | 32-64 px Linear | fog fades distance | dense detailed cards |

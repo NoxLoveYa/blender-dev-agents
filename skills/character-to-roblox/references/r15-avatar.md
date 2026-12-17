@@ -8,7 +8,7 @@ Facts from create.roblox.com/docs unless marked; re-check the specification page
 - **Bones:** Root → HumanoidRootNode → LowerTorso → UpperTorso → Head, with the arms and legs per the part names; LowerTorso and Root at 0, 0, 0; export in I / A / T-pose.
 - **Attachments** (Blender `_Att` suffix): Head: FaceCenter, FaceFront, Hat, Hair; UpperTorso: LeftCollar, RightCollar, Neck, BodyBack, BodyFront; LowerTorso: Root, WaistFront, WaistBack, WaistCenter; shoulders on the upper arms; RightGrip / LeftGrip on the hands; foot attachments. Map our sockets: HatSocket → Hat, FaceSocket → FaceFront, BackSocket → BodyBack, RodSocket → RightGrip.
 - **Cages:** one `<PartName>_OuterCage` per part, from the Roblox template, vertex count and UVs unchanged.
-- **Budgets per asset:** Head (DynamicHead) 4,000 tris; torso (upper + lower) 1,750; each arm 1,248; each leg 1,248; total 10,742. Any single mesh ≤ 20,000. A low-poly character is far under these.
+- **Avatar-item limits per asset (platform limits, hard; warn before, offer a split or LOD):** Head (DynamicHead) 4,000 tris; torso (upper + lower) 1,750; each arm 1,248; each leg 1,248; total 10,742. Any single mesh ≤ 20,000 (engine limit). A low-poly character is far under these.
 - Studio's Avatar Setup can add rig, skinning, cages and attachments to a body; it still has to pass validation.
 
 ## Modular parts on Roblox

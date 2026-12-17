@@ -1,6 +1,6 @@
 # Seams and unwrapping (Blender 5.3)
 
-UV = a 2D copy of the mesh surface (U right, V up, 0 to 1 square). Each material slot or texture reads UVs from a UV map. Max **8 UV maps** per mesh (verified: the 9th `uv_layers.new` returned None).
+UV = a 2D copy of the mesh surface (U right, V up, 0 to 1 square). Each material slot or texture reads UVs from a UV map. Blender limit: **8 UV maps** per mesh (verified: the 9th `uv_layers.new` returned None).
 
 ## Before you unwrap
 

@@ -86,7 +86,7 @@ The module's origin decides placement: a module with its origin at its floor cen
 
 ## Game export
 
-Realize Instances and apply to one mesh per building only if budgets allow; otherwise export modules and a placement table, or bake with the Bake node (path templates new in 5.3). Check `check_kit` on the module collection and tris per realized building against the style row. Rules for baked GN outputs: `blender-geometry-nodes/references/bake-and-export.md`.
+Realize Instances and apply to one mesh per building only if the target ranges allow; otherwise export modules and a placement table, or bake with the Bake node (path templates new in 5.3). Check `check_kit` on the module collection and tris per realized building against the style row. Rules for baked GN outputs: `blender-geometry-nodes/references/bake-and-export.md`.
 
 ## Add-ons and learning (research)
 

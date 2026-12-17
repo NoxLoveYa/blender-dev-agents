@@ -3,6 +3,7 @@ name: blender-render
 description: "Rendering in Blender 5.3: Eevee, Cycles and Workbench settings with preview and final presets, GPU setup (OptiX, HIP, oneAPI, Metal), samples, denoising, light paths, colour management (AgX, Standard, Filmic, looks, exposure), lighting rigs and the world, cameras and lenses, the compositor, output formats and batch renders, turntables and review renders, and render-time budgets. Use for any render, lighting, camera or colour question, and before any final or review render."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Render, lighting and colour

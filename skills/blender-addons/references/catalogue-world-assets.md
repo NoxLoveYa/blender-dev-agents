@@ -64,4 +64,4 @@ Generated models: the Blender MCP's `generate_3d` (credit cost, ask first) is in
 | City_pro, TRZX Megacity | free, GPL | ext: min 5.1 | Procedural city generators; untested here | https://extensions.blender.org/ (search "city") |
 | Geometry Nodes Architecture Toolkit, Buildify | paid / free (research) | not checked | Modular building kits; module sizes must match your wall kit | see `blender-architecture` |
 
-Terrain, scatter and city tools output dense meshes; check triangle counts against the style budget before keeping them.
+Terrain, scatter and city tools output dense meshes; check triangle counts against the style's usual range before keeping them (a gap is reported, not a rejection).

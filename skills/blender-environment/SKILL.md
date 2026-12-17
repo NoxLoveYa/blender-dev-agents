@@ -3,6 +3,7 @@ name: blender-environment
 description: "Rocks, cliffs, water and sky, and dressing a scene: rock and cliff modelling (sculpt, displace, remesh, decimate), rivers, lakes and ocean (Ocean modifier, stylized water), sky (Sky Texture, HDRI world, volumetric clouds), fog and atmosphere, scatter and set dressing, and composing an environment shot. Use for natural environment pieces other than terrain and plants, and for assembling a whole scene."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Environment: rocks, water, sky, set dressing
@@ -15,7 +16,7 @@ Terrain is `blender-terrain` (rock and scatter texturing: `blender-terrain/refer
 
 1. Rock families from one base: 3 to 5 variants from a seed or a few meshes, then random scale (0.6 to 1.4), rotation and 10 to 30% sink into the ground. One rock copied ten times reads as a stamp.
 2. Scale cues in every shot: a 1.8 m human blockout, a door, a tree. Rocks 0.3 to 3 m, boulders larger; no scale cue means no sense of size.
-3. Budgets by style (lexicon): PS1 rocks 10 to 30 tris, PS2 100 to 300, flat low-poly 100 to 500, realistic 5 to 20k with normal map and AO.
+3. Usual ranges by style (lexicon; recommendations, never caps): PS1 rocks 10 to 30 tris, PS2 100 to 300, flat low-poly 100 to 500, realistic 5 to 20k with normal map and AO.
 4. Water = a surface plus shading. Geometry is a plane (or the Ocean modifier); the look is colour, roughness, foam and depth. Do not simulate what a shader fakes.
 5. One sky, one sun per scene. The Sun lamp's direction matches the Sky Texture's sun by eye; a second light source needs a reason.
 6. Scatter by rule (slope, height, minimum distance, seed), as geometry-nodes instances, not by hand. Measured: a slope mask cut 302 instances to 179 on a test hill.

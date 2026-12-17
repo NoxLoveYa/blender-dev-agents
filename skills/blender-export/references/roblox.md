@@ -21,9 +21,9 @@ glTF: Studio also imports `.gltf` / `.glb` with rigs, skinning, animation and ca
 
 ## Geometry and rig rules (Roblox specifications)
 
-- **At most 20,000 triangles per mesh**; avatar items have their own budgets.
+- **At most 20,000 triangles per mesh** (engine limit: warn before, offer a split or LOD); avatar items have their own limits.
 - **Watertight:** no holes or open backfaces; **no n-gons** (quads where possible); no zero-thickness meshes.
-- Rigging: all bones **frozen** (scale 1, 1, 1; rotation 0, 0, 0); root bone at **0, 0, 0**; **at most 4 influences**; **no influence on the Root bone**; keep weights symmetric.
+- Rigging: all bones **frozen** (scale 1, 1, 1; rotation 0, 0, 0); root bone at **0, 0, 0**; **at most 4 influences** (engine limit); **no influence on the Root bone**; keep weights symmetric.
 - **One animation track per export** (FBX): one clip per file, so export per clip (`blender-animation/references/game-export.md`).
 - Cages: `<Mesh>_InnerCage`, `<Mesh>_OuterCage` named after the primary mesh; never delete cage vertices or change their UVs.
 
@@ -35,7 +35,7 @@ glTF: Studio also imports `.gltf` / `.glb` with rigs, skinning, animation and ca
 ## Collision and LODs
 
 - `MeshPart.CollisionFidelity` (Default, Hull, Box, PreciseConvexDecomposition) is set in Studio, not from Blender names `(engine side, from memory)`.
-- Roblox generates render LODs from `RenderFidelity` in Studio `(from memory)`; Blender only needs one clean mesh. Keep triangles below the 20,000 limit rather than shipping hand-made LODs.
+- Roblox generates render LODs from `RenderFidelity` in Studio `(from memory)`; Blender only needs one clean mesh. Stay below the 20,000-triangle engine limit rather than shipping hand-made LODs.
 
 ## Checks
 

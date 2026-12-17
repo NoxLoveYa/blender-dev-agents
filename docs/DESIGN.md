@@ -1,18 +1,20 @@
 # blender-dev-agents: design
 
-Status: approved by nobody yet. The repo is local (`D:\Project\blender-dev-agents`, `git init`, no remote, no push)
-until the owner approves. The per-skill spec is in [skills.md](skills.md).
+Status: design of record; the skills and the installer are written (see the README). The per-skill spec is in
+[skills.md](skills.md).
 
 ## Recommendation
 
 - One agent, `blender`, `mode: primary`, no subagents. The Godot and Roblox modellers do not call it; they load the
   same skills through `blender-hub`. One knowledge base, two packs keep their own contracts.
-- Context economy through visibility: only `blender-hub` is advertised in the skill list. The 27 other skills set
-  `metadata.opencode/autoinvoke: false` and load by ID when the hub names them. Outside Blender work this costs about
-  150 tokens per step, against about 3,400 if all 28 descriptions were advertised.
+- Context economy through visibility: 29 skills; 24 set `metadata.opencode/autoinvoke: false` and load by ID when the
+  hub names them. The hub and the 4 existing deep skills (`lowpoly-character`, `blender-character-pipeline`,
+  `character-to-godot`, `character-to-roblox`) stay advertised, because other agents already use those 4. Outside
+  Blender work this costs about 750 tokens per step (5 descriptions), against about 4,500 if all 29 were advertised.
 - Styles are ids in `blender-style-lexicon` (17 ids in 5 families). The lexicon holds one row per style and one matrix
   file per object type; the family style skill holds the how-to. A request loads style + object + task, never all.
-- The 4 existing skills keep their names and bodies; only their frontmatter gains the `autoinvoke: false` line.
+- The 4 existing skills keep their names, bodies and visibility; their frontmatter only gains the ownership marker
+  `metadata: {blender-dev-agents: true}` (every skill of this repo has it, so the installer tells its own from others).
 - Global install, no submodule: Blender work is cross-project, and the agent needs nothing from opencode-agents.
 - Sources: one public `SOURCES.md` replaces the planned `sources/videos.md`; transcripts and the raw research notes
   stay local.
@@ -36,6 +38,10 @@ From the brief and the owner's notes:
 9. The Godot and Roblox packs draw on this agent's skills for 3D work.
 10. Safety: never overwrite the owner's open .blend without a copy, one Blender instance one job, look and render
     checks after building.
+11. Budgets are recommendations, never caps (owner rule, every style): triangle counts, texture sizes, texel density
+    and bone counts tied to a style are usual ranges. The agent states a gap in one line and goes on. Only a real
+    engine or tool limit is hard (Roblox 20,000 tris per mesh, engine bone and influence limits, Blender's 8 UV maps):
+    it is labelled "engine limit" in the skills, the agent warns before and offers a split, LOD or bake.
 
 Found in the code: OpenCode advertises every skill with a description on every model step, for every agent, unless
 `metadata.opencode/autoinvoke: false` hides it (it stays loadable by ID). A `mode: all` agent appears in the subagent
@@ -53,7 +59,7 @@ blender-dev-agents/
   agents/blender.md         the agent prompt
   docs/DESIGN.md            this file
   docs/skills.md            per-skill spec (moves to docs/history/ once the skills are written)
-  skills/<id>/SKILL.md      28 skills; references/ per skill, loaded on demand
+  skills/<id>/SKILL.md      29 skills; references/ per skill, loaded on demand
   tools/fetch_transcripts.py, tools/README.md, tools/requirements.txt (to add)
   research/                 raw research notes (local, gitignored: see Sources)
   transcripts/              fetched transcripts (local, gitignored)
@@ -81,7 +87,7 @@ Recommendation: `primary`. Revisit only if a pack wants a Blender worker with no
 - Mode pick: a question is teach, an order is do; unclear, ask once.
 - Teach: concept, why, steps with menu paths and default-keymap hotkeys, trap, one exercise, best video from the skill's
   Learn more section. No Blender changes unless asked for a demo.
-- Do: plan (style id, object, size, budget, materials, outputs, engine), build with re-runnable scripts, check each
+- Do: plan (style id, object, size, target ranges, materials, outputs, engine), build with re-runnable scripts, check each
   step with `look` or a review render plus measured numbers.
 
 ### MCP or headless
@@ -108,7 +114,7 @@ The executable is `$env:BLENDER_EXE`, else `C:\Program Files\Blender Foundation\
 
 Mechanism:
 
-1. Only `blender-hub` is advertised. All other skills, the 4 existing ones included, carry
+1. The hub and the 4 existing deep skills are advertised. The other 24 skills carry
    `metadata: {opencode/autoinvoke: false}`. They load by ID through the skill tool.
 2. Load order (written in the hub): lexicon when a style matters, then the family style skill, then the object
    skill, then task skills, `blender-scripting` before any build, `blender-export` last. At most four skills loaded
@@ -125,10 +131,10 @@ Expected cost (1 KB is about 250 tokens; skills at their target sizes):
 | Teach: "how does a tree differ between PS1 and anime?" | prompt, hub, lexicon, `vegetation.md` matrix | ~4.7k |
 | Do: "a PS1 tree for Godot" | prompt, hub, lexicon + matrix, retro + `psx.md`, vegetation + `game-ready.md`, scripting + `mcp.md`, export + `godot.md` | ~13k |
 | Do: "an anime character rigged for Roblox" (over the session) | the above pattern with toon (2 refs), characters, rigging, `character-to-roblox` | ~18k |
-| Everything (never) | 28 SKILL.md and about 170 references | ~190k |
+| Everything (never) | 29 SKILL.md and about 200 references | ~200k |
 
-The 4 existing skills are advertised in every session today (about 600 tokens per step); after the install they are
-not.
+The 4 existing skills are advertised in every session today (about 600 tokens per step) and stay so after the install:
+other agents rely on seeing them.
 
 ## Style system
 
@@ -147,10 +153,10 @@ Eight object ids: `character`, `prop`, `building`, `vegetation`, `rock`, `terrai
 
 Where each fact lives (one owner per fact):
 
-- The lexicon SKILL.md: one row per style id (markers, reference games and films, budgets, texture size and filtering,
+- The lexicon SKILL.md: one row per style id (markers, reference games and films, usual ranges, texture size and filtering,
   shading and outline, render preset name).
 - `blender-style-lexicon/references/<object>.md`: the style x object matrix for one object, one row per style id
-  (geometry, budget, texture, shading, outlines, render, the mistake that breaks it). The cell is the summary.
+  (geometry and usual range, texture, shading, outlines, render, the mistake that breaks it). The cell is the summary.
 - The family style skill: how to make the look (shaders, textures, render preset values), per style id in
   `references/<style-id>.md`, plus object files only where the style changes the technique (anime face and hair).
 - The object skill: style-neutral technique (how to build a tree), pointing back to the matrix for style changes.
@@ -226,7 +232,7 @@ Modelled on the Godot pack's script; Windows PowerShell 5.1 and 7.
 ```
 
 1. Check (always): `agents/blender.md` has `description`, `mode`, `model`; every `skills/<id>/SKILL.md` has `name`
-   equal to its folder and a `description`; every skill except `blender-hub` has `opencode/autoinvoke: false`; every
+   equal to its folder and a `description`; every skill has the `blender-dev-agents: true` marker, the hub and the 4 existing skills have no `autoinvoke: false`, every other skill has it, and every description is valid YAML (an unquoted one-line description may not hold `: `); every
    skill of this repo is named in `blender-hub` (a hidden skill the hub does not name is unreachable), and every
    `blender-*` ID the hub names exists. IDs of other packs (`godot-asset-pipeline`, `blender-model-brief`) are not
    checked. Fail on these. Warn: SKILL.md over 5 KB, agent over 5 KB, a
@@ -317,7 +323,7 @@ Each step is one brief; checks start together where independent.
 1. **This skeleton** (done): stubs, agent, README, SOURCES.md, this design. Check: every SKILL.md has `name` and
    `description`.
 2. **install.ps1** (dev): per the spec. Check: `./install.ps1 -Check` passes on the stubs with warnings only; a real
-   install, then the skill list in a new OpenCode session shows `blender-hub` and none of the 27 hidden skills, and
+   install, then the skill list in a new OpenCode session shows `blender-hub` and the 4 existing skills but none of the 24 hidden skills, and
    `skill blender-style-lexicon` loads by ID.
 3. **fetch_transcripts.py changes** (dev): the four changes in its spec. Check: `--selftest`; a second run fetches 0.
 4. **Hub + lexicon** (writer, from `research/style-lexicon.md` and every research file's IDs): Check: hub under 5 KB,

@@ -46,11 +46,11 @@ if __name__ == "__main__":
 
 ## Rules
 
-1. **Numbers at the top** in named tables (sizes in metres, ring tables, palettes as hex, budgets). Never magic numbers in the middle.
+1. **Numbers at the top** in named tables (sizes in metres, ring tables, palettes as hex, target ranges). Never magic numbers in the middle.
 2. **Generated objects live in a `GEN_<asset>` collection**; `clean()` removes only that collection. Hand-made objects, cameras and lights stay.
 3. **Deterministic:** iterate sorted data, `random.Random(seed)` with a seed from the table (never the global `random`, never `time`), no timestamps in meshes or textures. Check by hashing vertices and faces twice (above); for images compare pixels, not bytes (Blender writes date and time metadata into PNGs).
-4. **One entry point** (`rebuild_all()`) that runs the steps in order and prints one `RESULT` line with the numbers that matter (tris, size, bounds, budgets). The agent reads that line, not the log.
-5. **Check inside the script:** `assert` the budgets (`tris <= 800`, size within 1 cm of the plan). A failed assert exits with the `--python-exit-code` number.
+4. **One entry point** (`rebuild_all()`) that runs the steps in order and prints one `RESULT` line with the numbers that matter (tris, size, bounds, gaps to the target ranges). The agent reads that line, not the log.
+5. **Check inside the script:** `assert` what must be right (size within 1 cm of the plan, engine limits such as Roblox's 20,000 tris per mesh, non-manifold count); a failed assert exits with the `--python-exit-code` number. A style target range (e.g. `tris` 300-800) is only printed in `RESULT` with its gap, never asserted.
 6. **Save numbered copies** per step (`<name>_<NN>_<step>.blend`) next to the working file; the build script writes a new copy, never over the owner's file.
 7. **No operators when data will do**; if an operator is needed, wrap it in `temp_override` and check its result set.
 8. **The generated .blend is disposable**: tell the owner that re-running the script overwrites hand edits to generated objects (put hand-made work in other collections).

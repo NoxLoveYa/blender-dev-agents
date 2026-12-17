@@ -3,6 +3,7 @@ name: blender-style-toon
 description: "Anime, toon and NPR looks in Blender 5.3: cel shading (Shader to RGB, colour ramps, the 5.3 toon and material-lighting nodes), outlines (inverted hull, Line Art, Freestyle, compositor), face normal editing and face shadows, anime hair and eyes, Ghibli-like painterly scenes, Spider-Verse-like 2D look with stepped animation, NPR foliage, and render and colour settings for NPR. Use when the owner names anime, toon, cel-shaded, NPR, Ghibli, Genshin, Guilty Gear, Wind Waker or Spider-Verse looks."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Anime, toon and NPR

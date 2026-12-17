@@ -51,7 +51,7 @@ bm.to_mesh(o.data); bm.free()
 - Collapsed arch or leaning pillar: rotate the piece 2 to 10 degrees off axis and sink it; a pillar base clipped into the ground.
 - Broken edges on trims: Displace by a texture on the high-poly strip before baking.
 - Overgrowth: a vegetation scatter on top faces with a slope mask (`blender-vegetation`), moss as a second material mask driven by a Normal-Z test (`blender-environment/references/set-dressing.md`).
-- Game budgets: ruins add tris fast (the 354-tri wall); apply the stack, decimate dissolve and re-check `check_kit` only on pieces that still snap.
+- Game target ranges: ruins add tris fast (the 354-tri wall); apply the stack, decimate dissolve and re-check `check_kit` only on pieces that still snap.
 
 ## Per-style notes (building row of the lexicon)
 

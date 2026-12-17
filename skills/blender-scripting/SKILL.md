@@ -1,8 +1,9 @@
 ---
 name: blender-scripting
-description: "Driving Blender from an agent: the Blender MCP in Code Mode (tools.blender execute_blender_code, look, get_scene_info, get_addon_status, search_assets, import_asset, generate_3d), headless runs (blender -b --factory-startup -P script.py -- args, exit codes, parallel jobs, PowerShell quoting), bpy patterns for 5.3 (data API before operators, context overrides, bmesh, node lookup by type, reading enums), deterministic builder scripts, measuring a scene (triangles, bounds, non-manifold, crossings), review renders from code, the safety rules (backup copy before edits, one job per Blender) and API changes that break old scripts. Load before any build task."
+description: "Driving Blender from an agent: the Blender MCP tools, called directly or as tools.blender.* inside Code Mode execute (execute_blender_code, look, get_scene_info, get_addon_status, search_assets, import_asset, generate_3d), headless runs (blender -b --factory-startup -P script.py -- args, exit codes, parallel jobs, PowerShell quoting), bpy patterns for 5.3 (data API before operators, context overrides, bmesh, node lookup by type, reading enums), deterministic builder scripts, measuring a scene (triangles, bounds, non-manifold, crossings), review renders from code, the safety rules (backup copy before edits, one job per Blender) and API changes that break old scripts. Load before any build task."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Scripting, MCP and headless Blender
@@ -35,6 +36,8 @@ Character-specific builder patterns are in `blender-character-pipeline`; render 
 | API changes 4.x to 5.3 that break old scripts | `references/api-changes.md` |
 
 ## Do (first three calls of a build session)
+
+The MCP tools are called directly, or as below inside Code Mode `execute` (same names and arguments).
 
 ```js
 const st = await tools.blender.get_addon_status({});                     // version, libraries, generators

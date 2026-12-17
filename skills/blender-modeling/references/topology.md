@@ -34,7 +34,7 @@ Quad grids deform with linear blend skinning, which collapses volume at 90 degre
 - Creases need `use_creases` on the modifier (default on).
 - Never apply Subdivision Surface on a game mesh to "make it smooth": use smooth shading and normals instead (`shading-and-normals.md`).
 
-## Triangle and density budgets (community defaults, verify per project)
+## Triangle and density ranges (community defaults, recommendations, verify per project)
 
 | Asset | Tris |
 |---|---|
@@ -45,7 +45,7 @@ Quad grids deform with linear blend skinning, which collapses volume at 90 degre
 | PS1 character | about 300 to 1,500 |
 | PS2 character (owner's target) | about 2,000 to 5,000 (`blender-style-retro/references/ps2.md`) |
 
-Source: VLGE asset guide and low-poly style notes (weak, vendor and forum figures); curved surfaces need about double the count of square designs. Budget the whole scene (about 100,000 viewed tris per frame as a PC target) and draw calls matter more than tris. Per-style numbers: `blender-style-lexicon`. Check tris with `mesh-checks.md`.
+Source: VLGE asset guide and low-poly style notes (weak, vendor and forum figures); curved surfaces need about double the count of square designs. Plan the whole scene (about 100,000 viewed tris per frame as a PC target) and draw calls matter more than tris. Per-style numbers: `blender-style-lexicon`. Check tris with `mesh-checks.md`.
 
 ## Finding and fixing problems
 

@@ -55,7 +55,7 @@ def check_kit(objs, grid=1.0, thick=(0.2,), tol=1e-4):
     return bad
 ```
 
-Test: a 4 x 0.2 x 3 m wall and a 4 x 4 x 0.2 m floor passed with `grid=1.0, thick=(0.2,)`; a 3.9 m wall failed. Run it on the kit collection after every edit, then also print tris per piece and compare with the budget.
+Test: a 4 x 0.2 x 3 m wall and a 4 x 4 x 0.2 m floor passed with `grid=1.0, thick=(0.2,)`; a 3.9 m wall failed. Run it on the kit collection after every edit, then also print tris per piece and compare with the style's usual range.
 
 ## Naming and collections
 

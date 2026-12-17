@@ -46,4 +46,4 @@ the scan from the shipping file. Sources and licences: `blender-asset-libraries`
 - No flat black or flat grey maps; no baked cage seams; normal map not flipped (Y channel convention: Blender and
   glTF use OpenGL Y+; DirectX engines may need a green flip `(general convention, unverified)`).
 - Materials use only nodes that survive export (Principled BSDF with image textures). Procedural nodes need a bake.
-- LOD0 triangle count inside the budget (`budgets.md`).
+- LOD0 triangle count printed against the target range (`budgets.md`); a gap is reported, not a failure.

@@ -23,4 +23,4 @@
 - **Straps that hug the body are not rigid.** Backpack straps riding on the pack cut through the vest when the arms rise; split them into a separate skinned straps object weighted to the chest and shoulders, shown and hidden together with the pack.
 - **A rod has a child empty `LineTip`** at the tip for the fishing line. Its long axis is local +Z in Blender; orient the hand socket so the rod mounts with an identity transform, and record the mount.
 - **Hand choice follows the game code, not the concept art.** The concepts held the rod in the left hand; the game's player script holds it in the right. Check the code and ask before you pick.
-- **Prop budgets:** hat 50–200, pack 100–300 including straps, rod 80–250.
+- **Prop ranges:** hat 50–200, pack 100–300 including straps, rod 80–250.

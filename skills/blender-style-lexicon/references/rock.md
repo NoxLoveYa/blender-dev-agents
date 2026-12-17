@@ -3,7 +3,7 @@
 How each style changes a rock. `(?)` = unverified estimate. Numbers are triangles. Technique: `blender-environment`
 (sculpt, displace, remesh, decimate); scatter on terrain: `blender-terrain`.
 
-| Style | Geometry and budget | Texture | Shading, edges, render | Breaks it |
+| Style | Geometry and usual range | Texture | Shading, edges, render | Breaks it |
 |---|---|---|---|---|
 | psx | 10-30 tris, ico sphere pushed into a lump | shared 64 px, baked vertex AO | flat shade | smooth normals; detail |
 | n64 | low-poly rounded, 30-150 (?) | 32-64 px Linear | smooth Gouraud, fog | per-face shading |

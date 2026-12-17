@@ -25,7 +25,7 @@ The single list of 5.x script traps: other skills link here instead of repeating
 | `bpy.props` `get`/`set` used to transform a stored value | `get_transform` / `set_transform`; `READ_ONLY` option; a `set` without `get` is an error (5.0) | Notes |
 | `Action.fcurves`, `Action.groups` | slotted layered actions: `action.layers[0].strips[0].channelbags`; use `bpy_extras.anim_utils.action_get_channelbag_for_slot(action, obj.animation_data.action_slot).fcurves`; `cb.fcurves.new(path, index=, group_name=)` | checked (`keyframe_insert` still works and creates a slot) |
 | `mesh.use_auto_smooth`, `auto_smooth_angle`, `calc_normals`, `calc_normals_split` | gone (4.1). `bpy.ops.object.shade_auto_smooth` adds a "Smooth by Angle" NODES modifier pinned last; normals via `mesh.corner_normals`, `polygon_normals`, `vertex_normals` | checked |
-| `mesh.vertex_colors`, `uv_textures` | `vertex_colors` still reads; prefer `mesh.color_attributes`; `uv_textures` gone, use `uv_layers` (max 8) | checked |
+| `mesh.vertex_colors`, `uv_textures` | `vertex_colors` still reads; prefer `mesh.color_attributes`; `uv_textures` gone, use `uv_layers` (Blender limit: 8) | checked |
 | `armature.layers`, `bone.layers` | bone collections: `armature.collections`, `bone.collections` (4.0) | checked |
 | Legacy Grease Pencil (v2) | one type `GREASEPENCIL` (v3) in `bpy.data.grease_pencils` | checked |
 | Light `use_contact_shadow`; Material `shadow_method` | removed. Cast shadow per object: `obj.visible_shadow`. `blend_method` and `surface_render_method` (`DITHERED`, `BLENDED`) exist | checked |

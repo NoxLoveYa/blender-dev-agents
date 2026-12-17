@@ -24,7 +24,7 @@ Do not use `render.file_extension` to find movie outputs (it still read `.png` a
 - A still of one frame in a loop: `s.frame_set(f)`, set `render.filepath`, `bpy.ops.render.render(write_still=True)` (verified; names `pf_001.png`, `pf_003.png`).
 - `bpy.data.images["Render Result"].save_render(path)` writes the last render to a path of your choice; `look(image="Render Result")` shows it.
 - `render.use_overwrite=False` + `render.use_placeholder=True` let several processes share a frame range (each skips frames that already have a file); concurrent use is (unverified).
-- Never overwrite the owner's renders: new folder or `_agent_<yyyymmdd-hhmm>` suffix.
+- Never overwrite the owner's renders: new folder or `_agent_<yyyymmdd-hhmmss>` suffix.
 
 ## Command line (flags run left to right)
 

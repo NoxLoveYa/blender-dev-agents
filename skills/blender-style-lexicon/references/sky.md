@@ -3,7 +3,7 @@
 How each style changes the sky and world light. `(?)` = unverified estimate. Technique: `blender-environment`
 (`sky-atmosphere`); HDRI recipes per style: `blender-asset-libraries` (`hdri-lighting`).
 
-| Style | Geometry and budget | Texture | Shading, edges, render | Breaks it |
+| Style | Geometry and usual range | Texture | Shading, edges, render | Breaks it |
 |---|---|---|---|---|
 | psx | gradient vertex-colour dome; cloud sprites (a few planes) | 64-128 sprites | unlit, flat gradient, fog colour matches the horizon | HDRI; volumetric clouds |
 | n64 | skybox, or a painted dome | 128-256 | fog matches the sky | dynamic sky |

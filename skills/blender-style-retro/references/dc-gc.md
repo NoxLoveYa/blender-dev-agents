@@ -2,7 +2,7 @@
 
 Two consoles, one look: the first generation where textures are sharp and filtered, models are rounded, and artists
 reach for cel shading and outlines because the hardware could do it cleanly. Cel and outline details live in
-`blender-style-toon`; this file sets budgets, textures and the render preset.
+`blender-style-toon`; this file sets target ranges, textures and the render preset.
 
 ## Hardware facts that shape the art
 
@@ -40,7 +40,7 @@ reach for cel shading and outlines because the hardware could do it cleanly. Cel
 ## Characters
 
 Rounded, chunky shapes; hands as mitts; big readable face painted on a 128-256 px texture; hair as a few solid clumps.
-Use `lowpoly-character` for the build rules and relax its PSX budget (1,000-3,000 tris body).
+Use `lowpoly-character` for the build rules and relax its PSX range (1,000-3,000 tris body).
 
 ## Traps
 

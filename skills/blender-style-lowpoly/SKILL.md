@@ -1,8 +1,9 @@
 ---
 name: blender-style-lowpoly
-description: "Modern flat low-poly, voxel and pixel-art 3D looks: faceted flat shading, palette-texture or vertex-colour materials, gradient atlases, voxel modelling and MagicaVoxel import, blocky characters, pixel-art 3D and HD-2D dioramas (pixelated renders, tilt-shift depth of field), budgets and lighting per look. Use when the owner asks for low-poly (Kenney or Synty-like), voxel or blocky, or pixel-art 3D."
+description: "Modern flat low-poly, voxel and pixel-art 3D looks: faceted flat shading, palette-texture or vertex-colour materials, gradient atlases, voxel modelling and MagicaVoxel import, blocky characters, pixel-art 3D and HD-2D dioramas (pixelated renders, tilt-shift depth of field), usual ranges and lighting per look. Use when the owner asks for low-poly (Kenney or Synty-like), voxel or blocky, or pixel-art 3D."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Flat low-poly, voxel and pixel-art 3D
@@ -32,7 +33,7 @@ characters are `lowpoly-character`.
 
 | Look | Load |
 |---|---|
-| Flat low-poly (Kenney, Synty-like): modelling, budgets, rocks and trees | `references/lowpoly-flat.md` |
+| Flat low-poly (Kenney, Synty-like): modelling, ranges, rocks and trees | `references/lowpoly-flat.md` |
 | Palette textures, UV-to-cell assignment, gradient atlas, vertex colours (script) | `references/palette-texturing.md` |
 | Voxel and blocky: voxel mesh from code, MagicaVoxel import, Remesh Blocks, merging faces | `references/voxel.md` |
 | Pixel-art 3D: ortho camera, preset, toon tones, outline, palette snap, direction sheets (script) | `references/pixel-3d.md` |
@@ -41,7 +42,7 @@ characters are `lowpoly-character`.
 
 ## Do
 
-1. Name the look and the reference (Kenney, Minecraft, Octopath, Crossy Road). Pick budgets from the rules.
+1. Name the look and the reference (Kenney, Minecraft, Octopath, Crossy Road). Pick target ranges from the rules.
 2. Make the palette first (`palette-texturing.md`), then model with it; keep a flat-shaded view on.
 3. Build through the scripting skill's rules (headless first); count triangles; render with the preset.
 4. For pixel looks render at the final size, upscale, compare with the reference at 1:1.

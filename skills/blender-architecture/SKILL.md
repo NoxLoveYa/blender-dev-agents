@@ -3,13 +3,14 @@ name: blender-architecture
 description: "Buildings, interiors and modular level kits: grid and snapping, wall, floor and roof modules with metric sizes, doors and windows, trim sheets and tiling materials, procedural buildings with geometry nodes, ruins and damage, interiors, and exporting kit pieces to engines. Use for houses, castles, shops, dungeons, city blocks and any architecture."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Architecture and modular kits
 
-Target: render may build one-off geometry; game builds a modular kit with trim sheets and a tris budget.
+Target: render may build one-off geometry; game builds a modular kit with trim sheets and a tris target range.
 
-Buildings, rooms, kits of wall, floor and roof pieces. Props that fill rooms: `blender-props`. Terrain around buildings: `blender-terrain`. Style budgets: `blender-style-lexicon` (building row). UV, bake: `blender-uv-texturing`. Export: `blender-export`. Verified in Blender 5.3.1 unless marked `(unverified)`.
+Buildings, rooms, kits of wall, floor and roof pieces. Props that fill rooms: `blender-props`. Terrain around buildings: `blender-terrain`. Style target ranges: `blender-style-lexicon` (building row). UV, bake: `blender-uv-texturing`. Export: `blender-export`. Verified in Blender 5.3.1 unless marked `(unverified)`.
 
 ## Rules
 

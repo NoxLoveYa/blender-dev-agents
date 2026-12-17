@@ -3,13 +3,13 @@
 | Workflow | Use for | Core steps | Check |
 |---|---|---|---|
 | **Box (block-out + subdivide)** | characters, organic props, low-poly characters | primitive or cube > Mirror > loop cuts and extrusions > Subdivision Surface | silhouette from front, side, top |
-| **Poly (vertex-by-vertex / extrude)** | low-poly props, PS1 and PS2 assets, game characters | extrude edges and faces by hand, keep quads, small count | tris budget, UV ready |
+| **Poly (vertex-by-vertex / extrude)** | low-poly props, PS1 and PS2 assets, game characters | extrude edges and faces by hand, keep quads, small count | tris in the style's range, UV ready |
 | **Hard-surface (bevel, boolean, kit)** | machines, weapons, vehicles | blockout > Booleans / Bevel > Weighted Normal > clean | `blender-props` for the full workflow |
 | **Sculpt first, then retopo** | creatures, faces, anything where form matters more than count | block with Quad Sphere or voxel remesh > sculpt > retopologise > bake | `sculpting.md`, `retopology.md` |
 | **Curve / Skin** | tubes, cables, branches, tentacles, rails | Curve with bevel > convert to mesh; or Skin modifier on a vertex chain (`Ctrl+A` sizes each vertex) | `object.convert(target='MESH')` |
 | **Procedural** | repeated pieces, scattering, modular kits | geometry nodes | `blender-geometry-nodes` |
 
-Rule: choose by the final shape budget. A game asset under about 2,000 triangles is poly-modelled; above that, sculpt or box-plus-subdivide then decimate or retopologise.
+Rule: choose by the final triangle range. A game asset under about 2,000 triangles is poly-modelled; above that, sculpt or box-plus-subdivide then decimate or retopologise.
 
 ## Start every model
 
@@ -27,7 +27,7 @@ Cube > Mirror X > extrude torso, arms, legs by `E` and `S` > loop cuts for joint
 
 ## Low-poly prop (outline)
 
-Primitive (Cube, Cylinder with 6 to 12 sides) > extrude and scale to shape > bevel only where the silhouette needs it > keep faces similar in size > Shade Flat or Shade Smooth by Angle 30 > palette or atlas texture (`blender-uv-texturing`, `trims-atlases-vertex-colour.md`) > triangle budget check (`mesh-checks.md`).
+Primitive (Cube, Cylinder with 6 to 12 sides) > extrude and scale to shape > bevel only where the silhouette needs it > keep faces similar in size > Shade Flat or Shade Smooth by Angle 30 > palette or atlas texture (`blender-uv-texturing`, `trims-atlases-vertex-colour.md`) > triangle count against the target range (`mesh-checks.md`).
 
 ## Sculpt-first (outline)
 

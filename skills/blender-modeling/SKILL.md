@@ -3,6 +3,7 @@ name: blender-modeling
 description: "Polygon modelling, sculpting and topology in Blender 5.3: edit-mode tools, the modifier stack (mirror, subdivision, bevel, solidify, array, boolean, weighted normal), box, poly, curve and sculpt-first workflows, clean quad topology and edge flow for deformation, poles and support loops, shading (smooth by angle, custom normals), sculpt brushes, remesh and multires, retopology, mesh clean-up and checks (non-manifold, n-gons, applied scale). Use for any how-do-I-model question or topology question, and before building a mesh by hand or by code."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Modelling, sculpting and topology
@@ -31,7 +32,7 @@ Style-neutral technique, verified in Blender 5.3.1. Hard-surface workflow is in 
 | Pick a workflow, start a model, reference images, scale and origin | `references/workflows.md` |
 | Edit-mode tools: extrude, inset, bevel, loop cut, knife, bridge, merge, dissolve, Loop Tools | `references/edit-tools.md` |
 | Modifier stack, order, apply or keep, per-modifier settings and defaults | `references/modifiers.md` |
-| Topology: quads, poles, edge flow, deformation loops, subdivision, budgets | `references/topology.md` |
+| Topology: quads, poles, edge flow, deformation loops, subdivision, target ranges | `references/topology.md` |
 | Smooth by Angle, sharp edges, custom normals, Weighted Normal, artifacts | `references/shading-and-normals.md` |
 | Sculpt brushes, symmetry, voxel remesh, dyntopo, multires, masks | `references/sculpting.md` |
 | Retopology: snapping, Poly Build, Shrinkwrap, QuadriFlow, density | `references/retopology.md` |
@@ -46,7 +47,7 @@ Style-neutral technique, verified in Blender 5.3.1. Hard-surface workflow is in 
 ## Do
 
 1. Choose a workflow (`workflows.md`), set units and scale, block out with primitives, mirror from the first vertex.
-2. Refine: extrude, loop cut, bevel; keep the quad budget in `topology.md`.
+2. Refine: extrude, loop cut, bevel; keep to the quad range in `topology.md`.
 3. Measure: run `mesh_report(ob)` from `mesh-checks.md` after every scripted or hand step; the numbers (tris, ngons, non-manifold, doubles, unapplied scale) replace guessing.
 4. Look: MCP `look` from front, side, three-quarter, with Face Orientation and Wireframe overlays; compare against references.
 5. Shade (`shading-and-normals.md`), then hand off to `blender-uv-texturing`. Save a numbered copy.

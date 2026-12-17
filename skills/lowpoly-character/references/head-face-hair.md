@@ -35,7 +35,7 @@ like a cape. Build:
 - **An inner mass under the outer clumps** (a second layer or a closed core) so no gap, edge or underside reads as
   paper-thin; the back and sides are full and round, not a flat panel.
 - Clumps layered (inner under outer), tips kicking out a little for an irregular outline.
-- Budget up to about 600 tris for long hair; it is the character's main charm point.
+- Usual range up to about 600 tris for long hair; it is the character's main charm point.
 
 Earlier stages that each failed, in order: skull-hugging cap with spikes ("flat"), flat single-polygon strand cards
 ("each strand looks weird"), 13 narrow locks with stripy paint ("dreadlocks"), one smooth outer shell of 7 broad

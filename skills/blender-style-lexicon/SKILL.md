@@ -1,13 +1,14 @@
 ---
 name: blender-style-lexicon
-description: "What each art style means in Blender, for every object type. One definition per style (PS1, N64, PS2, Dreamcast / GameCube, low-poly anime, flat low-poly, voxel, pixel-art 3D, anime cel, toon, Ghibli-like, Spider-Verse-like, hand-painted, cartoon, clay, realistic game, photoreal) with visual markers, reference games and films, triangle and texture budgets, shading, outlines and render preset, plus per-object matrices (character, prop, building, vegetation, rock, terrain, water, sky) saying how the style changes geometry, texture, shading and render. Load before building or judging anything whose look is named by a style."
+description: "What each art style means in Blender, for every object type. One definition per style (PS1, N64, PS2, Dreamcast / GameCube, low-poly anime, flat low-poly, voxel, pixel-art 3D, anime cel, toon, Ghibli-like, Spider-Verse-like, hand-painted, cartoon, clay, realistic game, photoreal) with visual markers, reference games and films, usual triangle and texture ranges, shading, outlines and render preset, plus per-object matrices (character, prop, building, vegetation, rock, terrain, water, sky) saying how the style changes geometry, texture, shading and render. Load before building or judging anything whose look is named by a style."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Style lexicon
 
-Target: budgets and looks here are for a game. A render target (film, still) has no tri budget: keep the look, subdivide and use SSS or volumes freely.
+Target: ranges and looks here are for a game and are recommendations, never caps. A render target (film, still) has no tri target: keep the look, subdivide and use SSS or volumes freely.
 
 Meaning of every style id the hub and the style skills use. The how-to is in the family skill (`blender-style-retro`,
 `-lowpoly`, `-toon`, `-stylized`, `-realistic`) and the object skills. `?` = unverified estimate.
@@ -34,7 +35,7 @@ Meaning of every style id the hub and the style skills use. The how-to is in the
 | realistic-game | realistic | PBR, normal maps, LODs | 20-100k | 2-4k |
 | photoreal | realistic | path-traced, scanned, DOF | 100k+ ? | 4-8k |
 
-Full definition per id (references, budgets, shading, outline, render preset): `references/styles-retro-flat.md`
+Full definition per id (references, usual ranges, shading, outline, render preset): `references/styles-retro-flat.md`
 (psx to pixel-3d), `references/styles-cel-painted-real.md` (anime to photoreal).
 
 ## Choosing a style
@@ -59,7 +60,7 @@ Full definition per id (references, budgets, shading, outline, render preset): `
 | water | `references/water.md` |
 | sky, clouds, fog | `references/sky.md` |
 
-Columns: geometry and budget, texture, shading / edges / render, what breaks it.
+Columns: geometry and usual range, texture, shading / edges / render, what breaks it.
 
 ## Cross-style
 

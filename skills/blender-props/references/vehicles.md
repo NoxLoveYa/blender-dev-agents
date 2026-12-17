@@ -1,6 +1,6 @@
 # Vehicles
 
-Cars, carts, boats, aircraft, mechs: a hard-surface body plus parts the engine moves. Style budgets in `budgets-lods.md`: PS1 300 to 800 tris, N64 about 500, PS2 2 to 5k, hero modern 15 to 30k, AAA 100k+.
+Cars, carts, boats, aircraft, mechs: a hard-surface body plus parts the engine moves. Style target ranges in `budgets-lods.md`: PS1 300 to 800 tris, N64 about 500, PS2 2 to 5k, hero modern 15 to 30k, AAA 100k+.
 
 ## Plan
 

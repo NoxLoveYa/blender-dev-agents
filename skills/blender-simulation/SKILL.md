@@ -3,6 +3,7 @@ name: blender-simulation
 description: "Secondary motion and physics in Blender 5.3 for characters and scenes: spring and jiggle bones (hair, tails, capes, body-part jiggle on a chest, belly or cheek bone), the Wiggle Bones add-on and a no-add-on spring baker, cloth (pinned capes and skirts), soft body, hair dynamics, rigid bodies, drivers and geometry-nodes simulation zones for reactive effects, baking every simulation for export (keys, shape keys, Alembic, vertex animation textures, flipbooks), what to simulate in Blender versus in the engine (Godot SpringBoneSimulator3D, VRM, Unity, Unreal, Roblox). Use for any jiggle, wiggle, cloth, physics, simulation or secondary-motion question or task."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Simulation, secondary motion and baking

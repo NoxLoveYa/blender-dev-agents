@@ -3,6 +3,7 @@ name: blender-asset-libraries
 description: "Asset sources for Blender work and their licences: HDRIs, textures and models (Poly Haven, ambientCG, Sketchfab CC, Poly Pizza, Kenney, Quaternius, BlenderKit, Blender Studio and others), what each licence allows, credits, the Asset Browser setup, the MCP's search_assets, import_asset and generate_3d, sizing imported models, and HDRI lighting setups per style (realistic, toon, low-poly). Use before downloading, importing or generating any asset, and when lighting a scene with an HDRI."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Asset libraries, licences and HDRIs
@@ -39,7 +40,7 @@ Where assets come from, what you may do with them, how to bring them into Blende
 
 ## Do
 
-1. Ask what the asset is for (style, budget, engine) and whether paid or credited sources are allowed.
+1. Ask what the asset is for (style, target ranges, engine) and whether paid or credited sources are allowed.
 2. Search CC0 first; show the licence and credit need for each candidate; wait for a yes when not CC0.
 3. Fetch into a scratch folder; import into a scratch scene; inspect tris, materials, UVs, textures, scale, scripts.
 4. Fit and ground it, render beside a reference, record it, then move it into the project.

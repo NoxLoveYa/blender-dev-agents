@@ -2,7 +2,7 @@
 
 How each style changes water. `(?)` = unverified estimate. Technique: `blender-environment` (`water`).
 
-| Style | Geometry and budget | Texture | Shading, edges, render | Breaks it |
+| Style | Geometry and usual range | Texture | Shading, edges, render | Breaks it |
 |---|---|---|---|---|
 | psx | flat quad, 2-50 tris; UV scrolled, blended | 32-64 px, scrolled | flat, vertex colour, semi-transparent | refraction; smooth waves |
 | n64 | scrolling-texture plane, blended | 32-64 px Linear | fog, vertex alpha | reflections |

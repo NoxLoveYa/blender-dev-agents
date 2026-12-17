@@ -1,6 +1,6 @@
 # Deform-only game rig from a control rig
 
-Method from CGDive's *Blender to Godot: Rigged Character Workflow* and *Game Rig Tools* (videos read as excerpts only; the code below is ours and was run in 5.3.1 headless, pose error 0.0 over frames 1, 7, 13, 19).
+Method from CGDive's *Blender to Godot: Rigged Character Workflow* and *Game Rig Tools* (videos read as excerpts only; the code below is ours and was run in 5.3.1 headless, pose error 0.0 over frames 1, 7, 13, 19; two clips baked in a row both exact, error 0.0).
 
 ## Idea
 
@@ -46,21 +46,27 @@ def make_game_rig(ctrl, flat=False):
     return game
 
 def bake_game(game, f0, f1):
+    # do_constraint_clear=False: the constraints must survive until the LAST clip is baked
     opts = anim_utils.BakeOptions(only_selected=False, do_pose=True, do_object=False, do_visual_keying=True,
-        do_constraint_clear=True, do_parents_clear=False, do_clean=True, do_location=True, do_rotation=True,
+        do_constraint_clear=False, do_parents_clear=False, do_clean=True, do_location=True, do_rotation=True,
         do_scale=False, do_bbone=False, do_custom_props=False)     # do_scale=True for setup B
     return anim_utils.bake_action(game, action=None, frames=range(f0, f1 + 1), bake_options=opts)
+
+def clear_game_constraints(game):
+    for pb in game.pose.bones:
+        for c in list(pb.constraints): pb.constraints.remove(c)
 ```
 
-`bake_action` returns a new action named `Action`; rename it to the clip name (`act.name = "walk-loop"`). The slot is `OB<object name>`. Constraints are removed by `do_constraint_clear=True`.
+`bake_action` returns a new action named `Action`; rename it to the clip name (`act.name = "walk-loop"`). The slot is `OB<object name>`. With `do_constraint_clear=True` the first bake would strip the constraints and the next clip would bake the unconstrained rig (wrong pose, verified): bake every clip with `False`, then call `clear_game_constraints(game)` once.
 
 ## Steps
 
 1. Weight the mesh to the **control rig**'s deform bones (Rigify: `DEF-*`). Controls have Deform off.
 2. `game = make_game_rig(ctrl)`; weight transfer is not needed because bone names match: move the Armature modifier to `game` (`mod.object = game`) or re-parent the mesh.
-3. Animate the control rig. Bake each clip: `bake_game(game, start, end)`, rename, push to NLA (`blender-animation/references/actions-nla.md`).
-4. Fix the hierarchy if setup A needs a different parent (clavicle under chest, legs under hips): mute the constraints on the **game rig only**, parent with Keep Offset (Ctrl+P), unmute. Never mute the control rig.
-5. Export the game rig plus meshes (`blender-export`).
+3. Animate the control rig. For each clip set it as the control rig's action, `bake_game(game, start, end)`, rename the result, push to NLA (`blender-animation/references/actions-nla.md`). The constraints stay on the game rig for every clip.
+4. Fix the hierarchy if setup A needs a different parent (clavicle under chest, legs under hips): mute the constraints on the **game rig only**, parent with Keep Offset (Ctrl+P), unmute. Never mute the control rig. Do it before the bakes.
+5. After the last clip: `clear_game_constraints(game)`.
+6. Export the game rig plus meshes (`blender-export`).
 
 ## Rules and traps
 
@@ -69,7 +75,7 @@ def bake_game(game, f0, f1):
 - Rename baked actions or they keep `.001` suffixes (Game Rig Tools note).
 - The Armature modifier and vertex groups go to the game rig; the control rig keeps its own copy of the mesh if you still animate against it.
 - Rigify rigs: all `DEF-*` bones are deform, including twist bones (`DEF-thigh.L.001`). Setup A keeps them; merge or drop twist bones if the engine rig has none (Godot humanoid, Roblox R15).
-- After the bake, the game rig has no constraints; check `[len(pb.constraints) for pb in game.pose.bones]` is all zeros.
+- After `clear_game_constraints`, check `[len(pb.constraints) for pb in game.pose.bones]` is all zeros; before it (between clips) the counts must not be zero.
 
 ## Game Rig Tools (paid add-on, same method)
 

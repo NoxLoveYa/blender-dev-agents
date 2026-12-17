@@ -3,11 +3,12 @@ name: blender-style-realistic
 description: "Realistic and photoreal work in Blender 5.3: realistic game assets (AAA-style PBR, high-to-low bake, texel density, scans), photoreal film and archviz scenes (Cycles, real-world scale and light), realistic characters (anatomy, sculpt, retopology, skin with subsurface scattering, eyes, hair with curves, clothing), and the look-dev loop against reference photos. Use when the owner asks for realistic, photoreal or AAA-quality results."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Realistic and photoreal
 
-Target: render is Cycles lookdev with SSS and volumes; game is PBR maps baked from high poly inside the budget.
+Target: render is Cycles lookdev with SSS and volumes; game is PBR maps baked from high poly to the target range.
 
 Lexicon ids: `realistic-game`, `photoreal`. Neighbours: character topology, proportions, clothing and hair
 approaches in `blender-characters`; bake, UV and PBR node detail in `blender-uv-texturing`; render engines in
@@ -29,8 +30,8 @@ approaches in `blender-characters`; bake, UV and PBR node detail in `blender-uv-
    0.01 m is 2 cm thick: set the profile.
 7. Cornea: separate surface, Transmission 1, Roughness 0, IOR 1.376, shadow off (`references/eyes.md`).
 8. Colour: Cycles final, AgX view (default), data maps Non-Color. Compare in the view transform the reference uses.
-9. Budgets are targets, not guesses: hero game character 20k to 100k tris, textures 2K to 4K; film has no triangle
-   budget, 4K to 8K UDIM (`references/budgets.md`). Ask for the platform first.
+9. Ranges are recommendations, not caps: hero game character 20k to 100k tris, textures 2K to 4K; film has no triangle
+   target, 4K to 8K UDIM (`references/budgets.md`). Ask for the platform first.
 10. Stop for owner review after the design sculpt, after retopology, and before hair and final shading.
 
 ## Routing
@@ -46,7 +47,7 @@ approaches in `blender-characters`; bake, UV and PBR node detail in `blender-uv-
 | Eyes: sizes, cornea, ray visibility | `references/eyes.md` |
 | Look-dev loop and lighting ladder against reference photos | `references/lookdev.md` |
 | Cycles and EEVEE realistic settings, colour management | `references/render-presets.md` |
-| Game versus film triangle, texture and texel-density budgets | `references/budgets.md` |
+| Game versus film triangle, texture and texel-density ranges | `references/budgets.md` |
 | Clothing: sculpt versus simulate, cloth, solidify | `blender-characters/references/clothing.md` |
 | Base meshes, MPFB, proportions, hands, face loops | `blender-characters` references |
 
@@ -59,7 +60,7 @@ AgX looks, EEVEE (`BLENDER_EEVEE`) properties.
 
 ## Do
 
-1. Confirm target (game, film, still), platform, and budget. Collect references.
+1. Confirm target (game, film, still), platform, and target ranges. Collect references.
 2. Base mesh and sculpt, approval stop, retopology, shapes and bakes, textures, shading, hair, eyes, light, render.
 3. Run the checks per file; print triangle counts and the Dimensions each round.
 

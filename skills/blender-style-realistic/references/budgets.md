@@ -1,6 +1,6 @@
-# Budgets: game vs film (realistic)
+# Target ranges: game vs film (realistic)
 
-Counts are triangles, not quads. These ranges are ballparks from general guides and vendor docs, not standards: ask the
+Counts are triangles, not quads. These ranges are ballparks from general guides and vendor docs, not standards or caps: ask the
 target engine or studio for the real numbers. Sources are weak where marked.
 
 ## Characters
@@ -10,7 +10,7 @@ target engine or studio for the real numbers. Sources are weak where marked.
 | Mobile | 3k to 20k | 1K | |
 | PC / console hero (LOD0) | 20k to 100k (50k typical) | 2K to 4K | close-ups may go higher |
 | Outfit on a vendor hero | 35k to 75k per outfit | 4K = about 60 to 80 MB VRAM (PC high) | 4 to 7 draw calls (Ida Faber doc) |
-| Film | no reliable triangle budget | 4K to 8K UDIM tiles | quads for subdivision; detail goes in maps |
+| Film | no reliable triangle target | 4K to 8K UDIM tiles | quads for subdivision; detail goes in maps |
 | Sculpt reference | millions (one paper: 12.08 M polys) | | not a rule |
 
 - Style lexicon (research, unverified rows): realistic PBR game hero 60k to 150k LOD0, photoreal 100k+ with displacement.
@@ -30,7 +30,7 @@ target engine or studio for the real numbers. Sources are weak where marked.
 
 ## Hair and props
 
-- Hair cards for games: budget by the engine; see `blender-characters/references/hair.md`.
+- Hair cards for games: range set by the engine; see `blender-characters/references/hair.md`.
 - Hair curves in film: every GPU holds every strand; set the Spline Resolution and children count per shot
   (`hair-curves.md`).
 - Props: 5k to 50k (PBR game), 5k to 20k (AAA hard-surface) in the style lexicon rows (unverified); details in
@@ -39,6 +39,6 @@ target engine or studio for the real numbers. Sources are weak where marked.
 ## How to use
 
 1. Ask for the target first (platform, LOD count, texture memory).
-2. Write the budget at the top of the build notes and print the counts every round
+2. Write the target range at the top of the build notes and print the counts every round, with the gap
    (`blender-scripting` measure steps).
 3. Spend triangles where the camera looks: face, hands, silhouette of hair and clothes.

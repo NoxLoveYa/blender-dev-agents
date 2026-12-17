@@ -1,8 +1,9 @@
 ---
 name: blender-style-retro
-description: "Retro console looks in Blender 5.3: PS1 (PSX), N64, PS2, Dreamcast / GameCube and late-90s low-poly anime. Per-era triangle and texture budgets, texture resolution, nearest filtering and dithering, vertex-colour lighting, imitating affine warp and vertex snapping, low-resolution renders and nearest upscale, fog, and how characters, props and environments change per era. Use when the owner names one of these looks or a game from that era."
+description: "Retro console looks in Blender 5.3: PS1 (PSX), N64, PS2, Dreamcast / GameCube and late-90s low-poly anime. Per-era triangle and texture ranges, texture resolution, nearest filtering and dithering, vertex-colour lighting, imitating affine warp and vertex snapping, low-resolution renders and nearest upscale, fog, and how characters, props and environments change per era. Use when the owner names one of these looks or a game from that era."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Retro styles (PS1, N64, PS2, Dreamcast / GameCube, low-poly anime)
@@ -14,7 +15,7 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 
 ## Rules
 
-1. **Era first.** Ask which console or game. Budgets differ ten times between PS1 and PS2; a PS2 character built on
+1. **Era first.** Ask which console or game. Usual ranges differ ten times between PS1 and PS2; a PS2 character built on
    PS1 rules, or the reverse, reads as wrong.
 2. **Filter decides the era.** PS1 = nearest (Image Texture `interpolation = 'Closest'`). N64 = soft 3-point bilinear.
    PS2, Dreamcast, GameCube = bilinear plus mips, so crisp but not blocky.
@@ -24,8 +25,8 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
    1 sample, then nearest-neighbour x2 to x4. A smooth upscale ruins the look.
 5. **Only PS1 jitters and warps.** Vertex snap and affine texture warp come from the PS1's integer 2D rasteriser. The
    N64 and PS2 divide by depth per pixel (perspective-correct); adding jitter or warp to N64, PS2, DC, GC is wrong.
-6. **Textures are tiny and paletted-looking.** PS1 64-128 px (256 max), N64 under 4 KB (32x32 RGBA16 up to 64x64
-   4-bit), PS2 128-256 px. Paint at final size; never downscale a big paint.
+6. **Textures are tiny and paletted-looking.** PS1 usually 64-128 px (up to 256, the console's page size), N64 usually under 4 KB (32x32 RGBA16 up to 64x64
+   4-bit), PS2 128-256 px (recommended ranges). Paint at final size; never downscale a big paint.
 7. **Subdivide big faces near the camera** on PS1 (the console clipped them); on other eras big faces are fine.
 8. **Count triangles per object and per frame** (Triangulate modifier, then Statistics overlay or
    `len(mesh.loop_triangles)`), against the table below.
@@ -35,7 +36,7 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 
 | Era (id) | Hero tris | Textures | Filter | Look in one line |
 |---|---|---|---|---|
-| PS1 (`psx`) | 300-800 | 64-128, max 256 | nearest | warp, jitter, dither, vertex-colour Gouraud |
+| PS1 (`psx`) | 300-800 | 64-128, up to 256 | nearest | warp, jitter, dither, vertex-colour Gouraud |
 | N64 (`n64`) | 500-1,500 | 32-64 | 3-point bilinear | soft, smeared textures, vertex colour, fog |
 | PS2 (`ps2`) | 2,000-5,000 | 128-256 (8-bit palettes) | bilinear + mips | mid-poly, painted-in light, bloom |
 | DC / GC (`dc-gc`) | 1,000-5,000 | 128-256 | bilinear / trilinear | sharp textures, cel and effects, outlines |
@@ -45,7 +46,7 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 
 | Task | Load |
 |---|---|
-| PS1 hardware to Blender, budgets, UV and build steps | `references/psx.md` |
+| PS1 hardware to Blender, ranges, UV and build steps | `references/psx.md` |
 | N64: TMEM limits, blur, fog, vertex colour | `references/n64.md` |
 | PS2: mid-poly rules, texture painting, lighting, per-object advice | `references/ps2.md` |
 | Dreamcast and GameCube: VQ and S3TC textures, cel, outlines | `references/dc-gc.md` |
@@ -57,7 +58,7 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 
 ## Do
 
-1. Name the era and game; pick budgets from the table; load that era's file.
+1. Name the era and game; pick target ranges from the table (recommendations); load that era's file.
 2. Build with the scripting skill's rules (headless first, backup before edits).
 3. Apply the preset from `render-presets.md`; add `psx-effects.md` only for PS1.
 4. Render, upscale, then compare against a reference frame at the same size; fix the three biggest differences.

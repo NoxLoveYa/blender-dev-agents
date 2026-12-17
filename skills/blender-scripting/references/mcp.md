@@ -1,6 +1,6 @@
-# The Blender MCP (live Blender, from Code Mode)
+# The Blender MCP (live Blender)
 
-The MCP drives the owner's open Blender. Tools are called as `await tools.blender.<name>({...})` inside the Code Mode `execute` tool; each returns text (`{result: string}`) or, for `look`, an image. This file describes the tools from their signatures and the owner's notes; the agent that wrote this skill did not call them (the owner may be using that Blender), so behaviour not stated by the signatures is marked (unverified).
+The MCP drives the owner's open Blender. The Blender MCP tools are called directly, or as `await tools.blender.<name>({...})` inside the Code Mode `execute` tool (same names and arguments); each returns text (`{result: string}`) or, for `look`, an image. This file describes the tools from their signatures and the owner's notes; the agent that wrote this skill did not call them (the owner may be using that Blender), so behaviour not stated by the signatures is marked (unverified).
 
 ## Tools
 
@@ -36,7 +36,7 @@ The MCP drives the owner's open Blender. Tools are called as `await tools.blende
 
 ## Generated models
 
-Ask the owner first: each call can cost a credit or monthly quota. One object per call: not a scene, ground or parts to assemble. Resume an unfinished job with `generate_3d({job, name})`; a repeated identical request resumes instead of paying twice. After import: check scale and facing, rename, count tris, and decide with the owner whether it fits the style budget.
+Ask the owner first: each call can cost a credit or monthly quota. One object per call: not a scene, ground or parts to assemble. Resume an unfinished job with `generate_3d({job, name})`; a repeated identical request resumes instead of paying twice. After import: check scale and facing, rename, count tris, and decide with the owner whether it fits the style's usual range (a gap is stated, not a rejection).
 
 ## Telemetry
 

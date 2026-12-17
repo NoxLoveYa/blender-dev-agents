@@ -69,7 +69,7 @@ Blender's Cloth modifier (`CLOTH`), defaults verified: `quality` 5, `mass` 0.3, 
 ## 6. Layering for games
 
 - Order inner to outer: body, underlayer, shirt, jacket. Each outer layer is offset by the clearance above.
-- Share one skeleton and one UV space per slot; one material per slot; vendor outfit budgets in
+- Share one skeleton and one UV space per slot; one material per slot; vendor outfit ranges in
   `blender-style-realistic/references/budgets.md` (35k to 75k per outfit, 4 to 7 draw calls).
 - Never export a simulation; export the frozen mesh with weights.
 

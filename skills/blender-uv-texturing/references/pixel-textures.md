@@ -1,8 +1,8 @@
 # Pixel-art textures, pixel-snapped UVs, retro low-poly (Blender 5.3)
 
-For PS1 / PS2 / N64 and pixel-art 3D. Look rules per console are in `blender-style-retro` (era budgets, dither, vertex snap, render presets). This file covers the texture and UV mechanics.
+For PS1 / PS2 / N64 and pixel-art 3D. Look rules per console are in `blender-style-retro` (era ranges, dither, vertex snap, render presets). This file covers the texture and UV mechanics.
 
-## Sizes and budgets (community defaults, no single source)
+## Sizes and usual ranges (community defaults, recommendations, no single source)
 
 | Look | Texture | Notes |
 |---|---|---|

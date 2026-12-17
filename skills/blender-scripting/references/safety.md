@@ -11,15 +11,18 @@ def backup_copy():
     if not fp:
         raise RuntimeError("untitled scene: ask the owner where to save it first")
     stem, _ = os.path.splitext(fp)
-    b = "%s_before-agent_%s.blend" % (stem, time.strftime("%Y%m%d-%H%M"))
+    base = "%s_before-agent_%s" % (stem, time.strftime("%Y%m%d-%H%M%S"))
+    b, n = base + ".blend", 1
+    while os.path.exists(b):                      # never overwrite an earlier backup
+        n += 1; b = "%s-%d.blend" % (base, n)
     bpy.ops.wm.save_as_mainfile(filepath=b, copy=True)     # copy=True: the open file keeps its path and name
     return b
 ```
 
-- Name: `<name>_before-agent_<yyyymmdd-hhmm>.blend`, next to the file. Print the path and put it in the report.
+- Name: `<name>_before-agent_<yyyymmdd-hhmmss>.blend`, next to the file; if that name exists, `-2`, `-3`... (checked: two calls in one second gave `...-2.blend`, the first file untouched). Never overwrite a backup. Print the path and put it in the report.
 - `copy=True` was checked: the copy exists, `bpy.data.filepath` is unchanged, the open file stays the open file.
 - Untitled scene with content (`bpy.data.filepath == ""`): do not save into a temp folder silently. Ask where to save, or build in a new scene/collection the owner agrees to.
-- One backup per session is enough; make another before a destructive pass (a rebuild that deletes objects, a purge, an import that replaces the world).
+- One backup per session is enough; make another before a destructive pass (a rebuild that deletes objects, a purge, an import that replaces the world). It gets its own name: it never replaces the first, untouched one.
 - Never save over the owner's file unless they ask. Never close, restart, revert or `open_mainfile` the owner's Blender. Never touch a Blender process you did not start.
 - `bpy.data.is_dirty` stayed False after edits in a headless run, so it is not a reliable "unsaved changes" signal there (live behaviour not verified).
 

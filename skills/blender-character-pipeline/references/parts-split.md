@@ -29,7 +29,7 @@ switches to the parts.
 ## Checks (headless engine check, e.g. `check_parts_glb.gd`)
 
 Same bones in the same order with rests within 0.1 mm; bind = rest; ≤ 4 normalised weights, none on sockets; tris and
-materials equal the reference and within budget; body UV2 present with every value `k + 0.5` and all region ids used;
+materials equal the reference (a gap to the style's target range is reported, not a failure); body UV2 present with every value `k + 0.5` and all region ids used;
 UV2 absent on garments; hair keys present; masks same size as albedo, only 0 / 255, one channel per texel; default-colour texels decode to the channel's neutral ± 1 level, zero clipped texels, catalogue neutral = reference value; every catalogue `ready` row's files exist and load.
 
 ## Review renders

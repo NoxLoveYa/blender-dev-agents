@@ -1,12 +1,12 @@
 # Render asset or game asset
 
-A render asset never leaves Blender: film, short, trailer, still. A game asset is limited by the engine's GPU, memory and frame budget. Numbers marked `(secondary)` come from one guide each; per-style budgets live in `blender-style-lexicon` and the family skills and win over them. Facts come from engine docs and manuals read for this repo; steps were checked in Blender 5.3.1 where the other skills say so. Export settings: `gltf.md`, `fbx.md`; checks: `verify.md`.
+A render asset never leaves Blender: film, short, trailer, still. A game asset is limited by the engine's GPU, memory and frame budget. Numbers marked `(secondary)` come from one guide each; per-style target ranges (recommendations, never caps) live in `blender-style-lexicon` and the family skills and win over them; a real engine limit is labelled "engine limit" and is the only hard number. Facts come from engine docs and manuals read for this repo; steps were checked in Blender 5.3.1 where the other skills say so. Export settings: `gltf.md`, `fbx.md`; checks: `verify.md`.
 
 ## Differences
 
 | Aspect | Render (Blender) | Game |
 |---|---|---|
-| Detail | Subdivision or Multires at render level; no fixed limit, frame time decides | fixed LOD0 plus LODs, about 50 % fewer triangles per step (Unity tip); hero 8k to 15k tris low-end phone, 15k to 35k mid, 35k to 100k desktop (AssetBench, secondary); budgets `blender-props/references/budgets-lods.md` |
+| Detail | Subdivision or Multires at render level; no fixed limit, frame time decides | fixed LOD0 plus LODs, about 50 % fewer triangles per step (Unity tip); hero 8k to 15k tris low-end phone, 15k to 35k mid, 35k to 100k desktop (AssetBench, secondary); ranges `blender-props/references/budgets-lods.md` |
 | Vertices | not counted | count vertices, not only tris: each UV seam, hard edge or material split adds some; each material section is a draw call |
 | Modifiers | live (Subsurf, Mirror, Array, Geometry Nodes) | applied on the export copy (glTF Apply Modifiers, which drops shape keys; keep a face copy) |
 | Geometry nodes | live | Realize Instances last, apply; zones are baked (`blender-geometry-nodes/references/bake-and-export.md`) |
@@ -15,8 +15,8 @@ A render asset never leaves Blender: film, short, trailer, still. A game asset i
 | Normal map | OpenGL (Y+) | flip green for DirectX engines |
 | Textures | 4K, 2K, 1K UDIM tiles for heroes | mostly 2K or less, power of two for mips, atlas or trim sheet; Unreal mip clamp 8192; texel density 5.12 px/cm third person, 10.24 first person, 2.56 top-down (Maxon) |
 | Rig | control rig: constraints, drivers, IK/FK, widgets (Rigify, CloudRig) | deform bones only; controls, constraints, drivers do not export (`blender-rigging/references/deform-rig-method.md`) |
-| Bones | no cap | mobile 20 to 60, console hero 60 to 120 (secondary); Unreal 256 with 8-bit indices; Unity cost grows per bone |
-| Influences | unlimited | 4 (Unity linear blend skinning max 4; Unreal default 4 or 8, unlimited capped at 12) |
+| Bones | no cap | mobile 20 to 60, console hero 60 to 120 (secondary); engine limit: Unreal 256 with 8-bit indices; Unity cost grows per bone |
+| Influences | unlimited | 4 (engine limit: Unity linear blend skinning max 4; Unreal default 4 or 8, unlimited capped at 12) |
 | Scale and roll | free | no scale on bones; apply transforms; consistent roll or axes flip |
 | Animation | NLA, constraints, drivers, modifiers, any fps | bake onto deform bones; glTF samples; action must be active or in the NLA; 30 fps typical; name loops; in place or root motion per clip (`blender-animation/references/game-export.md`) |
 | Simulation | live, cached | baked: bones, shape keys, Alembic, VAT, flipbook (`blender-simulation/references/bake-for-export.md`) |
@@ -27,7 +27,7 @@ A render asset never leaves Blender: film, short, trailer, still. A game asset i
 
 ## Convert in this order (checklist)
 
-1. **Target and budgets:** platform tier; write LOD0 tris, LOD steps, bones, influences (4), texture size, materials and draw calls per asset in a file the team can diff.
+1. **Target and ranges:** platform tier; write LOD0 tris, LOD steps, bones, influences (4), texture size, materials and draw calls per asset in a file the team can diff.
 2. **One asset per file;** nested assets are references, not duplicated geometry (Blender Studio, Dogwalk).
 3. **Topology:** retopo or decimate to LOD0, triangulate, count vertices after export.
 4. **Modifiers:** apply on a copy; keep shape keys where needed; bake Multires detail to a normal map first.
@@ -41,7 +41,7 @@ A render asset never leaves Blender: film, short, trailer, still. A game asset i
 12. **Looks:** list every render-only node and effect; rebuild each in the engine.
 13. **Export:** GLB, +Y up on, Apply Modifiers as decided, textures embedded, animations on, cameras and lights off (`gltf.md`).
 14. **Engine check:** root scale 1, size against a 1.8 m reference, facing (+Z in Godot), loops, bone count and influences in the profiler.
-15. **Frame budget:** test on the lowest target; count draw calls and texture memory.
+15. **Frame cost:** test on the lowest target; count draw calls and texture memory.
 
 ## Sources
 

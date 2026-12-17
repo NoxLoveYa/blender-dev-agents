@@ -2,7 +2,7 @@
 
 How each style changes a prop. `(?)` = unverified estimate. Numbers are triangles. Technique: `blender-props`.
 
-| Style | Geometry and budget | Texture | Shading, edges, render | Breaks it |
+| Style | Geometry and usual range | Texture | Shading, edges, render | Breaks it |
 |---|---|---|---|---|
 | psx | prop 50-300 (weapon under 200); vehicle 300-800; food blob 20-80 | 64 px, vertex colour, Closest | flat shade, vertex AO; per-polygon sort pops on vehicles | detail from normal maps; smooth shading |
 | n64 | prop 200-800; vehicle ~500 (?); food 100-400 | 32-128 px Linear | smooth Gouraud, fog | per-face flat shading; Closest |

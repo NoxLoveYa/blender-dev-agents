@@ -8,7 +8,7 @@ few spiky clumps, and almost no shading. The owner's reference course is Crashsu
 | Item | Value | Note |
 |---|---|---|
 | Original hero | about 486 tris | a fan rip of the Legends hero, Sketchfab (single source) |
-| Course character | not stated by the course | build to the `lowpoly-character` budget: body 500-1,000, head 150-250, hair 200-600 |
+| Course character | not stated by the course | build to the `lowpoly-character` target ranges: body 500-1,000, head 150-250, hair 200-600 |
 | Texture | Love-chan sheet 1024x512 (powers of two; overlapping UVs are fine for this style) | course transcript |
 | Original textures | 64-128 px | PS1 hardware, see `psx.md` |
 | Shading | flat or very soft; painted shadow; no outline | |

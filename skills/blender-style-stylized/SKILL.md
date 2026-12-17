@@ -3,6 +3,7 @@ name: blender-style-stylized
 description: "Stylized 3D looks: hand-painted (WoW, Sea of Thieves or League of Legends-like: painted diffuse with light baked in, chunky shapes), Pixar or DreamWorks-like cartoon (shape language, exaggerated sculpted forms, stylized PBR) and claymation (clay surface, fingerprints, stop-motion timing). Use when the owner asks for stylized, hand-painted, cartoon, Pixar-like or clay looks."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Stylized: hand-painted, cartoon, clay

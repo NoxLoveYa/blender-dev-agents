@@ -54,6 +54,8 @@ Verified node idnames in 5.3: `CompositorNodeLensdist` (inputs Image, Type, Dist
 - Bokeh dots around lights: Glare (Fog Glow) mixed with a dotted texture as factor.
 - Comic grain: Pixelate or Posterize at low strength on a background layer.
 
+Motion on twos, holds and smears per style: `blender-animation/references/animation-per-style.md`.
+
 ## Mistakes
 
 Smooth shading with no lines; continuous 24 fps; perfectly clean renders (add halftone, offset, wobble); stepping the camera; AgX washing the flat colours.

@@ -47,7 +47,7 @@ def prop_report(o):
 
 Read it like this:
 
-- `tris` against the budget. Evaluated mesh, so modifiers count.
+- `tris` against the target range (gap reported, not a failure). Evaluated mesh, so modifiers count.
 - `open_edges` > 0 on a prop meant to be closed: a hole or a flipped boolean. Planes and open shells are fine by design.
 - `scale` must be (1, 1, 1) before export; `dims` must match the real size.
 - `normal_spread` above about 0.05 on a face that should look flat: add Harden Normals or Weighted Normal (`hard-surface.md`).

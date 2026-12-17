@@ -63,7 +63,7 @@ Results seen: a 1 m cube: 12 tris, bounds (-0.5..0.5), non_manifold `(0, 0, 0)`;
 | Crossings | 0 between neighbours that must not intersect; check the shape-key states and poses too | `overlap` returns triangle pairs; objects that only touch may also report pairs (not tested): compare against the plan |
 | Degenerate faces | 0 (`f.calc_area() < 1e-8` in bmesh) | |
 | N-gons | 0 for game meshes (`len(p.vertices) > 4`) | quads are fine, the exporter triangulates |
-| Texel density | within 20 % across the asset | pixels per metre; compare to the style budget |
+| Texel density | within 20 % across the asset | pixels per metre; compare to the style's usual range |
 | Normals | volume positive (`bm.calc_volume(signed=True) > 0`) | negative = flipped |
 | Rig | bones, unweighted vertices | `get_scene_info(fields=["topology","weights"])` in the live Blender reports them |
 | Determinism | two runs, same `mesh_hash` | |

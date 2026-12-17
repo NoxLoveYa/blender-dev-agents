@@ -16,7 +16,7 @@ the workflow part comes from one creator's video descriptions (see Sources note)
 | Shadows from a low-poly proxy | SotC shadow model about 1/40 of the real one | Team Ico making-of |
 | Resolution | SotC 512x448, 640x448 progressive | GBAtemp analysis |
 
-## Budgets (measured models)
+## Ranges (measured models)
 
 | Model | Tris | Textures |
 |---|---|---|
@@ -32,7 +32,7 @@ the workflow part comes from one creator's video descriptions (see Sources note)
 (Polycount "triangle counts" thread via search snippets, Froyok's SotC breakdown, Team Ico document. Quote ranges, not
 single numbers.)
 
-**Working budget:** hero 2,000-5,000 tris (body, clothes and head; head and hair take roughly a third, starting point
+**Working range (recommended, not a cap):** hero 2,000-5,000 tris (body, clothes and head; head and hair take roughly a third, starting point
 not measured), prop 200-1,500, vehicle 2,000-5,000, texture one 256x256 or 256x128 per character. Colossus-size
 creatures may reach 20,000 with 128 px textures.
 
@@ -42,7 +42,7 @@ phatboislumped (video descriptions, not transcripts): PS2 topology is **mid-poly
 balancing geometry against texture detail; references Silent Hill 3 and Shadow of the Colossus. Comment trick (single
 source): flatten geometry that only casts shadows.
 
-1. Block out at about 40% of the final budget; add edge loops at joints and where the silhouette changes.
+1. Block out at about 40% of the target range; add edge loops at joints and where the silhouette changes.
 2. Quads, smooth shading is fine (Gouraud-lit); keep a flat-shaded view to find bad vertices.
 3. Fingers may merge (mitten with thumb), eyes are painted, ears and nose are shapes.
 4. Hair: a solid shell plus alpha cards for ends; clothes get geometry only where the outline changes (belts, collars,

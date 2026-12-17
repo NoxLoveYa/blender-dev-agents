@@ -60,7 +60,7 @@ Rules for the script:
 - Scale 1, rotation applied, origin set, name set.
 - 0 non-manifold edges unless the design is open; 0 loose vertices; 0 doubles; 0 zero-area faces.
 - No red in Face Orientation.
-- Triangle count inside the budget in `topology.md` or the style skill.
+- Triangle count printed against the target range in `topology.md` or the style skill (a gap is reported in one line, not a failure).
 - UV map present, all faces inside 0 to 1 unless UDIM or tiling (checks in `blender-uv-texturing`).
 - Each material slot is used.
 

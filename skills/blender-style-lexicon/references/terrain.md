@@ -3,7 +3,7 @@
 How each style changes the ground. `(?)` = unverified estimate. Numbers are triangles unless noted. Technique and
 engine export: `blender-terrain`.
 
-| Style | Geometry and budget | Texture | Shading, edges, render | Breaks it |
+| Style | Geometry and usual range | Texture | Shading, edges, render | Breaks it |
 |---|---|---|---|---|
 | psx | quad grid, subdivided more near the camera; 200-2,000 per tile (?) | 128 px tiled, Closest, vertex colour blend | flat shade, vertex colour; affine warp shows on big quads | one huge quad (warp reads as a bug); smooth normals |
 | n64 | coarse grid, vertex-colour painted | 32-128 tiled, Linear | fog blends the edge | detailed heightmap |

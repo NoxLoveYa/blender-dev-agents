@@ -47,7 +47,7 @@ Cut-out alpha, nodes: `Image Texture(Alpha) -> Math(ROUND) -> Mix Shader(Fac)`, 
 ## Characters
 
 Use `lowpoly-character` (`lowpoly-character/references/style-psx-anime.md`): box-modelled torso, 5-6 sided limbs, texture detail painted,
-face on its own texture. The numbers there (body 500-1,000 tris, whole character 3,000 maximum) are the generous end of
+face on its own texture. The numbers there (body 500-1,000 tris, whole character about 3,000 at the top) are the generous end of
 PS1; shrink them for a strict 300-800 look.
 
 ## Traps

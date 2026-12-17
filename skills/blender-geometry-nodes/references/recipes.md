@@ -60,7 +60,7 @@ Bricks as separate objects cost a lot: 24 bricks x 8 vertices here, 5,000 bricks
 
 ## Buildings and modules
 
-Build from modules: one wall panel, corner, window, door, roof piece, each with the same width and height as the kit (module width and height must match the wall kit exactly, one source on a commercial building generator). Chain: footprint curve or grid -> Instance on Points per floor and per bay -> Pick Instance among panel variants -> Realize. The `Array` Essentials asset covers repeated bays and rings (inputs Shape, Count, Offset, Transform Object, Randomize). See `blender-architecture` for style and budgets.
+Build from modules: one wall panel, corner, window, door, roof piece, each with the same width and height as the kit (module width and height must match the wall kit exactly, one source on a commercial building generator). Chain: footprint curve or grid -> Instance on Points per floor and per bay -> Pick Instance among panel variants -> Realize. The `Array` Essentials asset covers repeated bays and rings (inputs Shape, Count, Offset, Transform Object, Randomize). See `blender-architecture` for style and target ranges.
 
 ## Grass tuft and vegetation
 

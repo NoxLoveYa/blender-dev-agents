@@ -38,7 +38,7 @@ Principled identifiers in 5.3: `Subsurface Weight`, `Subsurface Radius`, `Subsur
 - AgX or Khronos PBR Neutral keeps highlights from clipping and a character from going harsh; AgX desaturates a saturated red from 0.906 to 0.784 on the same colour (measured), so push base colours up a little or use Neutral.
 - Depth of field: camera `dof.use_dof`, `dof.aperture_fstop`, `dof.focus_object`; mild for film, off for games.
 
-## Budgets (estimates, unverified)
+## Usual ranges (estimates, unverified; recommendations)
 
 Game hero 10,000 to 30,000 triangles, texture 512 to 1,024; film characters are subdivision surfaces with few base quads; use LODs for games.
 

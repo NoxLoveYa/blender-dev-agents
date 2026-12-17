@@ -3,6 +3,7 @@ name: blender-rigging
 description: "Rigging in Blender 5.3: armatures and bone roles, deform versus control bones, Rigify (meta-rig, generate, exporting only the deform bones to engines), constraints and IK, automatic and painted weights with clean-up, shape keys, drivers and corrective keys, the Mixamo, Auto-Rig Pro and Game Rig Tools routes, and the game-engine rig checklist (at most 4 influences, no scale on bones, root at the origin, naming). Use for any rig, weight-paint, shape-key or driver question or task."
 metadata:
   opencode/autoinvoke: false
+  blender-dev-agents: true
 ---
 
 # Rigging, weights and shape keys
@@ -13,7 +14,7 @@ Rigs built as code for low-poly characters: `blender-character-pipeline/referenc
 
 ## Rules
 
-1. **At most 4 influences per vertex, weights summing to 1.** Weights > Limit Total (4), then Normalize All. `parent_set(type='ARMATURE_AUTO')` left weights summing to something other than 1 on a test cylinder.
+1. **At most 4 influences per vertex (engine limit), weights summing to 1.** Weights > Limit Total (4), then Normalize All. `parent_set(type='ARMATURE_AUTO')` left weights summing to something other than 1 on a test cylinder.
 2. **Mesh and armature at scale 1, rotation applied** (Ctrl+A) before binding. A scaled rig exports scaled bones.
 3. **Vertex group names equal deform bone names.** No leftover `Group`; one Armature modifier per mesh.
 4. **Only deform bones go to the engine.** Controls, IK targets, poles and mechanism bones stay in the authoring file; deform bones follow controls through constraints, never as children of controls.

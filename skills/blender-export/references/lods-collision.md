@@ -22,17 +22,17 @@ lods = [make_lod(rock, r, i + 1) for i, r in enumerate((0.5, 0.25, 0.1))]
 
 A depsgraph fetched before the modifier existed returned the full 960 triangles (the first run did exactly that). Materials and the UV layer were kept on all LODs. Collapse decimation damages UV seams and hard edges on stylised meshes: for low-poly art hand-model LOD1 or use `UNSUBDIV` or `DISSOLVE` (planar, angle limit).
 
-Budgets (starting values, ours): LOD0 100 percent, LOD1 50, LOD2 25, LOD3 10 or an impostor. Characters: LOD0 as designed, LOD1 about 50 percent with fewer weights and no face detail.
+Targets (starting values, ours; recommendations, not caps): LOD0 100 percent, LOD1 50, LOD2 25, LOD3 10 or an impostor. Characters: LOD0 as designed, LOD1 about 50 percent with fewer weights and no face detail.
 
 ## Engines
 
 | Engine | LOD naming and use |
 |---|---|
 | Godot | Import option generates LODs automatically for meshes `(from memory, 4.x import dock)`; no suffix needed |
-| Unity | `Name_LOD0`, `Name_LOD1` ... in one FBX builds a LOD Group on import (max 8), or Generate Mesh LODs in the Model tab (Unity 6) |
+| Unity | `Name_LOD0`, `Name_LOD1` ... in one FBX builds a LOD Group on import (engine limit: 8 levels), or Generate Mesh LODs in the Model tab (Unity 6) |
 | Unreal | Align all LODs at the same pivot, import with Import LODs on; skeletal LODs import in Persona > LOD Settings > LOD Import. Each LOD may use fewer materials. UE also auto-generates LODs |
-| Roblox | Studio generates render LODs from `RenderFidelity` `(from memory)`; stay under 20,000 triangles |
-| Web | One glb per LOD or load by distance in code; keep LOD0 under the budget |
+| Roblox | Studio generates render LODs from `RenderFidelity` `(from memory)`; engine limit: 20,000 triangles per mesh |
+| Web | One glb per LOD or load by distance in code; aim LOD0 at the target range |
 
 ## Collision meshes
 
@@ -71,6 +71,6 @@ Keep each hull under about 64 triangles `(our target)`; split a concave object i
 
 ## Checks
 
-1. Triangle counts per LOD printed and below budget.
+1. Triangle counts per LOD printed next to the target ranges (a gap is stated, not a failure); engine limits (Roblox 20,000 per mesh) respected.
 2. Colliders hidden from render (keep them in an excluded collection or name them so the engine strips them); do not export them for engines that ignore the naming.
 3. Re-import and compare (`verify.md`).

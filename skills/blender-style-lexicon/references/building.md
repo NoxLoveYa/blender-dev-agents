@@ -3,7 +3,7 @@
 How each style changes a building. `(?)` = unverified estimate. Numbers are triangles. Technique: `blender-architecture`
 (modular grid, trims); procedural: `blender-geometry-nodes`.
 
-| Style | Geometry and budget | Texture | Shading, edges, render | Breaks it |
+| Style | Geometry and usual range | Texture | Shading, edges, render | Breaks it |
 |---|---|---|---|---|
 | psx | box shells and modular rooms, under 500 per house (?); big quads are subdivided so affine warp stays small | 128 px modular, Closest; windows painted | vertex AO baked, flat, no real shadow | huge quads near the camera, unsubdivided |
 | n64 | boxes with a roof wedge, 100-800 (?); stairs often a flat texture with fake light | 32-128 px Linear, tiling | fog hides the far wall | normal maps; sharp 2K textures |

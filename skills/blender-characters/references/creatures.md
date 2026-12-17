@@ -44,7 +44,7 @@ mentions, marked as such. Treat this file as a checklist, not a method.
 
 - Silhouette reads at game distance; the species is recognisable in black.
 - Joint rotation test: legs through a full stride; no collapse at shoulder or hip.
-- Triangle budgets from the style (`blender-style-lexicon`).
+- Triangle target ranges from the style (`blender-style-lexicon`).
 - Owner review stops after blockout and before rig.
 
 ## Gaps
