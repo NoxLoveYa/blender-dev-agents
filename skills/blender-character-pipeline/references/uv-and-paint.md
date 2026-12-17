@@ -4,9 +4,9 @@
 
 - **Strip islands** (`body_strip_defs()`): each chain section (torso, yoke, collar, neck, sleeve, arm, upper leg, lower leg / flare, boot, instep, cuff and hem insides) unrolls as a straight rectangular strip, one row per ring, snapped to texel borders. Every new ring must be added to its strip's row list. Density inside a strip stays within about 0.8-1.25; a flare cannot be even (about 0.7-1.3) and hidden insides may run at half density.
 - **Other islands:** group the remaining faces by normal (within 50 deg), project with up kept up, and pack with a skyline packer (try several orders, keep the fullest). Padding 2 px is enough with nearest filtering and no mipmaps.
-- **Props:** cut long strips (brim edge, crown, straps, rod segments) into pieces so they pack; rod node rings sit at segment tops.
+- **Props:** cut long strips (brim edge, crown, straps, tool segments) into pieces so they pack; tool node rings sit at segment tops.
 - **Face:** front projection onto a full-width texture (for example 128x64) with the centre line at u = 0.5, eye rows on pixel rows. Tilt the eye by moving face UV vertices a pixel or two.
-- **Mirror and full-width UVs:** the Mirror modifier gives both halves the same UVs. `use_mirror_u` cannot be used when the body atlas shares the mesh (it flips the body on -X too). Put a small Geometry Nodes modifier `RF_face_unmirror` directly after Mirror that sets u -> 1 - u only on the mirrored face-slot corners; keep it right after Mirror (and before Armature) forever.
+- **Mirror and full-width UVs:** the Mirror modifier gives both halves the same UVs. `use_mirror_u` cannot be used when the body atlas shares the mesh (it flips the body on -X too). Put a small Geometry Nodes modifier `GN_face_unmirror` directly after Mirror that sets u -> 1 - u only on the mirrored face-slot corners; keep it right after Mirror (and before Armature) forever.
 - **Hair:** unroll the two shell halves side by side on 256x256 (or 256x128); texture columns run along the strands. Unwrapping the dome and the hanging part separately raises coverage above about 40 %.
 
 ## Painter passes (one texel at a time, from its 3D point)

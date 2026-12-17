@@ -10,7 +10,7 @@
    for a menu path or API: say when a technique changed with a version.
 4. Verify in Blender 5.3, headless: every bpy property path, enum identifier, operator and operator parameter, node
    type and socket name you write. Run
-   `& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python <script.py>`
+   `& $B -b --factory-startup --python <script.py>` (`$B` = Blender 5.3 executable, see `skills/blender-scripting/references/headless.md`)
    (scripts in a temp folder, never inside the repo; no GUI Blender, never the Blender MCP: someone may be using it).
    What you cannot verify gets `(unverified)` next to it.
 5. Sources, in this order: local research notes in `research/` (when present); course transcripts in `transcripts/`

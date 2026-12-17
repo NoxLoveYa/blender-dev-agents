@@ -19,7 +19,7 @@ All facts below are from create.roblox.com/docs pages unless marked; re-check th
 ## R15 avatar body
 
 15 `_Geo` meshes, the R15 bone hierarchy, `_Att` attachments (HatSocket -> Hat, FaceSocket -> FaceFront, BackSocket ->
-BodyBack, RodSocket -> RightGrip), 15 outer cages, avatar-item limits (head 4,000, torso 1,750, arms and legs 1,248 each, total
+BodyBack, ToolSocket -> RightGrip), 15 outer cages, avatar-item limits (head 4,000, torso 1,750, arms and legs 1,248 each, total
 10,742, any mesh <= 20,000): `character-to-roblox/references/r15-avatar.md`.
 
 ## Export from Blender
@@ -43,7 +43,7 @@ BodyBack, RodSocket -> RightGrip), 15 outer cages, avatar-item limits (head 4,00
 ## Accessories and held props
 
 - **Rigid accessory:** a single mesh <= 4,000 tris, Plastic, transparency 0, VertexColor 1, 1, 1, no scripts; attached through an Accessory with a named Attachment (HatAttachment, BodyBackAttachment ...). Export with the origin at the attach point and transforms applied (community practice; the docs do not say it outright).
-- **Held tool (the rod):** a `Tool` with exactly one part named `Handle`, not anchored; the Handle attaches to RightHand; tune `Tool.Grip` (a CFrame) by experiment. Put the fishing-line start (our `LineTip`) as an Attachment on the Handle.
+- **Held tool:** a `Tool` with exactly one part named `Handle`, not anchored; the Handle attaches to RightHand; tune `Tool.Grip` (a CFrame) by experiment. Put the effect start (our `ToolTip`) as an Attachment on the Handle.
 - **Layered clothing** (vests, jackets) needs an Inner and an Outer cage and R15 weights; jackets use BodyFrontAttachment, pants WaistCenterAttachment.
 
 ## Modular parts on Roblox

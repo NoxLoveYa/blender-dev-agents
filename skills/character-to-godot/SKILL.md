@@ -9,7 +9,7 @@ metadata:
 
 ## Files
 
-`export/characters/<char>.glb` (armature + skinned meshes + single-frame pose animations), `export/hats/hat_<name>.glb`, `export/back/back_<name>.glb`, `export/rods/rod_<name>.glb` (rigid, origin at the attach point, identity), textures in `export/textures/` and `export/faces/`. Art-source folders (refs, blockout, scripts, blender, renders) carry a `.gdignore`; the `export/` folder does not, so the editor imports it and the release build packs it.
+`export/characters/<char>.glb` (armature + skinned meshes + single-frame pose animations), `export/hats/hat_<name>.glb`, `export/back/back_<name>.glb`, `export/tools/tool_<name>.glb` (rigid, origin at the attach point, identity), textures in `export/textures/` and `export/faces/`. Art-source folders (refs, blockout, scripts, blender, renders) carry a `.gdignore`; the `export/` folder does not, so the editor imports it and the release build packs it.
 
 ## Orientation and scale
 
@@ -26,7 +26,7 @@ var err := doc.append_from_file(path, state)
 var root := doc.generate_scene(state)
 ```
 
-Run `godot --headless --path <project> -s res://<path>/check_<char>_glb.gd` (a `-s` script loads even from a `.gdignore`d folder), queued on the machine's job queue, with a time cap. Print PASS / FAIL lines and `quit(1 if fails > 0 else 0)`. Check:
+Run `godot --headless --path <project> -s res://<path>/check_<char>_glb.gd` (a `-s` script loads even from a `.gdignore`d folder), with a time cap. Print PASS / FAIL lines and `quit(1 if fails > 0 else 0)`. Check:
 
 - loads with error 0; one Skeleton3D; every expected bone by name; parents match Blender;
 - global rest heads and axes = Blender values converted to Y-up (x, z, -y) within 1 mm (read them from the exporter's reference JSON);
@@ -41,7 +41,7 @@ The editor imports new `.glb` files when its window regains focus. Its first imp
 
 ## Socket mounts (BoneAttachment3D child `rotation_degrees`, Godot YXZ)
 
-Measure them in Godot, not from Blender Euler numbers: Blender's `to_euler("YXZ")` is Rz*Rx*Ry while Godot's YXZ is Ry*Rx*Rz, so the same letters give different angles. Mira's: HatSocket (0, 0, 0); FaceSocket (-90, 180, 0); BackSocket (90, 0, 0); RodSocket (0, 0, 0); NameplateAnchor (0, 0, 0).
+Measure them in Godot, not from Blender Euler numbers: Blender's `to_euler("YXZ")` is Rz*Rx*Ry while Godot's YXZ is Ry*Rx*Rz, so the same letters give different angles. Values from one character: HatSocket (0, 0, 0); FaceSocket (-90, 180, 0); BackSocket (90, 0, 0); ToolSocket (0, 0, 0); NameplateAnchor (0, 0, 0).
 
 ## Import and materials
 
@@ -58,4 +58,4 @@ a look dictionary sent once on join: `character-to-godot/references/modular-char
 
 - Face expressions: duplicate the face material per player and set its albedo (and emission, if kept) to `face_<char>_<expr>.png`.
 - Fit shape keys: `set_blend_shape_value(find_blend_shape_by_name("hair_tuck"), 1.0)` when HatSocket holds a hat, same for `hair_pack` and BackSocket; show / hide the skinned straps with the pack.
-- Hats, packs and rods go on `BoneAttachment3D` nodes at the sockets with the mounts above; the fishing line starts at the rod's `LineTip`.
+- Hats, packs and tools go on `BoneAttachment3D` nodes at the sockets with the mounts above; effects start at the tool's `ToolTip`.

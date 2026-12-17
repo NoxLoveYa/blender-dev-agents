@@ -48,7 +48,7 @@ No native spring bones: the sourced answer is a script that drives `Motor6D.C0` 
 ## Sources
 
 - https://docs.godotengine.org/en/4.4/classes/class_springbonesimulator3d.html and https://docs.godotengine.org/en/4.4/classes/class_springbonecollision3d.html (Godot).
-- https://github.com/miramocha/Extended-VRM-Specs/blob/main/specs/extensions/physics/vrmxt-spring-bone-override.md (VRM spring bone mapping, draft).
+- https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md (VRM 1.0 spring bone spec).
 - https://github.com/unity3d-jp/UnityChanSpringBone, https://assetstore.unity.com/packages/tools/physics/magica-cloth-2-242307, https://magicasoft.jp/en/mc2_about/ (Unity).
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprint-animdynamics-in-unreal-engine and https://github.com/pafuhana1213/KawaiiPhysics (Unreal).
 - https://zenn.dev/unitychan/articles/a4fb924659526c (VRMSpringBone and Magica settings notes, Japanese).

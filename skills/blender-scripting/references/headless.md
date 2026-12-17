@@ -1,12 +1,38 @@
 # Headless Blender (5.3)
 
-All commands below ran on Windows with `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (5.3.1, Python 3.13.13). Set `$env:BLENDER_EXE` to it.
+All commands below ran on Windows with Blender 5.3.1 (Python 3.13.13). Flags are the same on every OS; only the executable path and the shell syntax differ.
+
+## Finding Blender
+
+Take the first that exists: `BLENDER_EXE` (environment variable), `blender` on PATH, then the OS default install:
+
+| OS | Default executable |
+|---|---|
+| Windows | `C:\Program Files\Blender Foundation\Blender <ver>\blender.exe` (checked with 5.3) |
+| macOS | `/Applications/Blender.app/Contents/MacOS/Blender` `(unverified)` |
+| Linux | `/usr/bin/blender`, `/snap/bin/blender`, or `blender` inside the unpacked download `(unverified)` |
+
+```powershell
+$B = if ($env:BLENDER_EXE) { $env:BLENDER_EXE } elseif (Get-Command blender -ErrorAction SilentlyContinue) { 'blender' } else { 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' }
+& $B --version      # prints "Blender 5.3.1" and the build date (checked)
+```
+
+```sh
+B="${BLENDER_EXE:-$(command -v blender || echo /Applications/Blender.app/Contents/MacOS/Blender)}"   # (unverified)
+"$B" --version
+```
+
+5.3 is the targeted version. On an older or newer 5.x, expect small differences and apply the traps in `api-changes.md`; before 5.0 do not trust these paths and properties.
 
 ## The standard command
 
 ```powershell
-& $env:BLENDER_EXE -b --factory-startup --python-exit-code 1 -P build.py -- --name crate --n 3
+& $B -b --factory-startup --python-exit-code 1 -P build.py -- --name crate --n 3
 "exit $LASTEXITCODE"
+```
+
+```sh
+"$B" -b --factory-startup --python-exit-code 1 -P build.py -- --name crate --n 3; echo "exit $?"
 ```
 
 - `-b` background (no window), `--factory-startup` ignores the owner's startup file and preferences (repeatable results), `-P` = `--python`, `--python-expr "code"` for one-liners. Options are processed left to right.
@@ -30,18 +56,19 @@ print("RESULT", {"tris": 1234})          # machine-readable line the agent greps
 
 Print one `RESULT {...}` line and write files to paths from arguments; the agent reads the exit code, the RESULT line and the output files, not the whole log.
 
-## Running from an agent (PowerShell)
+## Running from an agent (PowerShell; POSIX notes inline)
 
-- Foreground, short: `& $env:BLENDER_EXE ...` then `$LASTEXITCODE`.
+- Foreground, short: `& $B ...` then `$LASTEXITCODE` (POSIX: `"$B" ...` then `$?`).
 - Background with a cap, by PID:
 
 ```powershell
-$p = Start-Process $env:BLENDER_EXE -PassThru -NoNewWindow -ArgumentList @('-b','--factory-startup','--python-exit-code','1','-P','build.py') `
+$p = Start-Process $B -PassThru -NoNewWindow -ArgumentList @('-b','--factory-startup','--python-exit-code','1','-P','build.py') `
      -RedirectStandardOutput build.log -RedirectStandardError build.err
 $p | Wait-Process -Timeout 600
 if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; "timeout" } else { "exit " + $p.ExitCode }
 ```
 
+- POSIX, same cap: `timeout 600 "$B" -b --factory-startup --python-exit-code 1 -P build.py > build.log 2>&1; echo "exit $?"` (124 means the cap hit) `(unverified)`.
 - `Start-Process -ArgumentList` splits an array element at spaces (`'a b'` became `a` and `b`). Avoid spaces in arguments there, or use `&`.
 - Parallel jobs: start each with its own log files, collect the PIDs, wait on each with a timeout. 3 parallel jobs started with `Start-Process` finished cleanly here; two started with `Start-Job` hung once (see `api-changes.md`). Cap at CPU cores - 2; never two GPU renders at once.
 - Stop only processes you started, by PID. Never stop by name: the owner's Blender has the same name.
@@ -55,7 +82,7 @@ if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; "timeout" } else { "exit
 ## Blender as a Python module (`bpy`)
 
 ```powershell
-& 'C:\Users\<you>\AppData\Local\Programs\Python\Python313\python.exe' -m venv .venv
+py -3.13 -m venv .venv          # POSIX: python3.13 -m venv .venv, then .venv/bin/python
 .venv\Scripts\python.exe -m pip install bpy==5.3.1        # win_amd64 wheel is about 356 MB
 .venv\Scripts\python.exe -I tool.py out\m
 ```

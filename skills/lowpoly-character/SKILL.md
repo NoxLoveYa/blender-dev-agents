@@ -1,6 +1,6 @@
 ---
 name: lowpoly-character
-description: "Design and art-direct a stylised low-poly game character (PSX / Y2K anime look, hand-modelled feel, pixel textures) for any engine: style rules with numbers, how to measure reference models into proportion targets, head / face / hair / body / clothes / props rules, triangle ranges, the render-compare review loop, owner-feedback patterns, and reference sourcing with licences. Lessons from building the Rhythm Fishing character Mira end to end. Use for any character or wearable model brief, review or fix, in Godot or Roblox; pair with blender-character-pipeline for the build and character-to-godot / character-to-roblox for the engine side."
+description: "Design and art-direct a stylised low-poly game character (PSX / Y2K anime look, hand-modelled feel, pixel textures) for any engine: style rules with numbers, how to measure reference models into proportion targets, head / face / hair / body / clothes / props rules, triangle ranges, the render-compare review loop, owner-feedback patterns, and reference sourcing with licences. Lessons from building a character end to end. Use for any character or wearable model brief, review or fix, in Godot or Roblox; pair with blender-character-pipeline for the build and character-to-godot / character-to-roblox for the engine side."
 metadata:
   blender-dev-agents: true
 ---
@@ -34,6 +34,6 @@ The art side of a character: what to build and how to judge it. The build mechan
 | Finding study models, licences, what may be downloaded and kept | `references/references-and-licences.md` |
 | Making the character customisable: slots on one skeleton, body regions, garment layering, shade map + tint mask with headroom, face / scalp / prop masks, catalogue | `references/modular-parts.md` |
 
-## Step order that worked (Mira, 12 steps)
+## Step order that worked (12 steps)
 
 Setup with ref planes and locked blockout guides -> base body (box-modelled, limbs extruded, mirrored) -> head joined at the neck -> hair -> clothes as body surface -> props with origins at their sockets -> UVs and textures -> measured rework passes (face, body ratios, shoulders, hair) -> outfit -> rig and sockets with test poses -> export and engine check -> clean the scene for the owner to hand-edit. Stop for owner review after body + head, and before rig.

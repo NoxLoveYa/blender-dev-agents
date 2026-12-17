@@ -2,7 +2,9 @@
 
 ## fetch_transcripts.py
 
-Fetches YouTube transcripts for every video URL in `SOURCES.md` and `research/*.md` (each when present) into `transcripts/<video-id>.md`, plus `transcripts/index.md` and `transcripts/failures.md`. `transcripts/` is gitignored: transcripts are copyrighted, never commit them. `install.ps1` copies the folder to `~/.config/opencode/blender-transcripts/`.
+Fetches YouTube transcripts for every video URL in `SOURCES.md` and `research/*.md` (each when present) into `transcripts/<video-id>.md`, plus `transcripts/index.md` and `transcripts/failures.md`. `install.ps1` copies the folder to `~/.config/opencode/blender-transcripts/`.
+
+Optional, for personal study only. Downloading captions automatically may conflict with YouTube's Terms of Service, so whether to run this script is the user's decision. Transcripts are copyrighted: `transcripts/` is gitignored, they are never committed, and no transcript text is published in this repo.
 
 Setup (once):
 

@@ -512,8 +512,10 @@ if (Test-Path -LiteralPath $transcripts -PathType Container) {
 }
 
 # 5. Environment, warnings only.
-$exe = if ($env:BLENDER_EXE) { $env:BLENDER_EXE } else { "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" }
-if (-not (Test-Path -LiteralPath $exe)) { Write-Warning "Blender not found at ${exe}: set BLENDER_EXE; the agent can still teach." }
+$onPath = Get-Command blender -ErrorAction SilentlyContinue
+$exes = @($env:BLENDER_EXE, $(if ($onPath) { $onPath.Source }), "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe", "/Applications/Blender.app/Contents/MacOS/Blender", "/usr/bin/blender") | Where-Object { $_ }
+if ($env:BLENDER_EXE -and -not (Test-Path -LiteralPath $env:BLENDER_EXE)) { Write-Warning "BLENDER_EXE points to $($env:BLENDER_EXE), which does not exist." }
+elseif (-not ($exes | Where-Object { Test-Path -LiteralPath $_ })) { Write-Warning "Blender not found (BLENDER_EXE, PATH and the default install paths were tried): set BLENDER_EXE; the agent can still teach." }
 # Read only: this file holds the owner's secrets, it is never written. Only the `mcp` block counts (an agent named blender does not).
 $config = @("opencode.jsonc", "opencode.json") | ForEach-Object { [IO.Path]::Combine($Target, $_) } | Where-Object { Test-Path -LiteralPath $_ }
 $hasMcp = $config | Where-Object { $block = Get-McpBlock ([IO.File]::ReadAllText($_)); $block -and $block -match '"blender[^"]*"\s*:' }

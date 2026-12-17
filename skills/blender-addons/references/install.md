@@ -32,7 +32,7 @@ GUI: Edit > Preferences > Get Extensions. Online access must be on (`preferences
 CLI (the global flag `--online-mode` is needed for anything that downloads):
 
 ```powershell
-$b = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+$b = $env:BLENDER_EXE    # or blender on PATH, or the OS default: `blender-scripting/references/headless.md`
 & $b -b --online-mode --command extension sync                    # fetch the index
 & $b -b --command extension list                                  # packages from enabled repos; [installed] marks yours
 & $b -b --online-mode --command extension install --enable looptools   # package id, comma-separated list allowed

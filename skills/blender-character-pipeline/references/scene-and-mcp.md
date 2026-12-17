@@ -17,7 +17,7 @@
 
 ## Review renders
 
-An orthographic camera framed on the visible meshes (skip `REF_`, `GUIDE`, `RF_` objects; optionally exclude a long prop from framing with an env var), Workbench with flat light and TEXTURE colour (falls back to material colour), Standard view transform; a shaded pass with studio light; wireframe pass via a temporary Wireframe modifier. Restore every render setting afterwards and remove the temporary camera. Blender stamps date / time into PNGs, so compare renders by pixels, not bytes.
+An orthographic camera framed on the visible meshes (skip `REF_` and `GUIDE` objects; optionally exclude a long prop from framing with an env var), Workbench with flat light and TEXTURE colour (falls back to material colour), Standard view transform; a shaded pass with studio light; wireframe pass via a temporary Wireframe modifier. Restore every render setting afterwards and remove the temporary camera. Blender stamps date / time into PNGs, so compare renders by pixels, not bytes.
 
 ## Handing the scene to the owner
 

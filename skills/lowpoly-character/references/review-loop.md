@@ -31,7 +31,7 @@
 | "chin at the height of the neck-head joint" (side sketch) | nape joint lowered to chin height (delta <= 1 cm) |
 | "hair flat / strands look weird" | replace cards with a shaped shell of broad clumps |
 | "hair should be full, not like a sheet" | thick rounded clumps with depth, layered over an inner mass, full back and sides |
-| "the rod doesn't sit in the hand" | rod orientation from the hand socket bone, gameplay motion as an offset; grip centre at the socket |
+| "the tool doesn't sit in the hand" | tool orientation from the hand socket bone, gameplay motion as an offset; grip centre at the socket |
 | "less like an enderman" | thicker limbs, curves, primary-ref ratios |
 | "this broke the arm / shoulders" | flat shelf, arm root too far out, upper arm measured from the armpit |
 

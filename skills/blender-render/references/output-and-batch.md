@@ -1,6 +1,6 @@
 # Output, batch and command-line renders (5.3)
 
-Properties and command lines ran in headless 5.3.1 on Windows. `BLENDER_EXE` default: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`.
+Properties and command lines ran in headless 5.3.1 on Windows. `$B` below is the Blender executable (`BLENDER_EXE`, `blender` on PATH, or the OS default: `blender-scripting/references/headless.md`).
 
 ## Formats (`scene.render.image_settings`)
 
@@ -29,7 +29,7 @@ Do not use `render.file_extension` to find movie outputs (it still read `.png` a
 ## Command line (flags run left to right)
 
 ```powershell
-$B = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+$B = $env:BLENDER_EXE    # or 'blender' when it is on PATH
 # one frame, Cycles on OptiX, PNG, output set AFTER the .blend
 & $B -b scene.blend -E CYCLES -o //renders/f_#### -F PNG -x 1 -f 1 -- --cycles-device OPTIX
 # frame range as an animation

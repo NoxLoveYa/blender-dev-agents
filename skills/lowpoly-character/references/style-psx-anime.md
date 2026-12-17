@@ -16,7 +16,7 @@ The target look: few, large, flat polygons; long straight silhouette edges; all 
 1. **Silhouette priority:** front and 3/4 views over top and bottom views. Put edges where the front / 3/4 outline changes.
 2. **Charm points get the polygons.** Rin spends polygons on heavy bangs, soft cheeks and the boot shape; the head takes about half the texture.
 3. **The face gets big texture space, laid out full width** (not mirrored), so expressions can be asymmetric.
-4. **Straight UVs:** horizontal and vertical pixel lines read crisp, diagonals blur. Lay bands (belt, collar, hems, cuffs, hat band, straps, bedroll, rod segments) out as straight rectangular strips, paint them straight, and let the polygons wrap the strip.
+4. **Straight UVs:** horizontal and vertical pixel lines read crisp, diagonals blur. Lay bands (belt, collar, hems, cuffs, hat band, straps, bedroll, tool segments) out as straight rectangular strips, paint them straight, and let the polygons wrap the strip.
 5. **Rectangular islands** for anything with lines: pockets, baffles, ribs, seams.
 6. **Distort the face UV on purpose:** paint lashes as straight horizontal strokes, and get the eye tilt or droop by moving face UV vertices.
 7. **Paint in layers** (unlit, so the texture is the lighting): (a) base colour; (b) shading gradient toward the sides of each limb / clump; (c) ambient occlusion by multiply in grooves and overlaps (under hair, collar, chin, brim; armpits; between legs; inside sleeves and hems; between hair clumps; the hair's shadow on the forehead); (d) highlights on top surfaces and edges, faded where AO is, so the AO survives; (e) hue shifts and detail last.

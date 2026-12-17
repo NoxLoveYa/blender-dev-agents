@@ -7,7 +7,7 @@ The build side of `lowpoly-character/references/modular-parts.md`.
 `rebuild_all()` -> `build_rig()` -> owner delta table (if any) -> `split_parts()` -> `export_parts()` -> checks. Keep it a
 script step (`parts_split.py`) so two full reruns give byte-identical glbs, textures, thumbs and reference JSON (the
 .blend itself differs between runs; ignore it). Save the parts work file separately (`<char>_parts.blend`); never edit
-the owner's working file, and keep the original single-mesh export (`mira.glb`) exporting unchanged until the game
+the owner's working file, and keep the original single-mesh export (`hero.glb`) exporting unchanged until the game
 switches to the parts.
 
 ## Steps

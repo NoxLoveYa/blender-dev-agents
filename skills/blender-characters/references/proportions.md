@@ -14,7 +14,7 @@ Head = chin to crown. Body height H = n x head height. Sources: drawing-proporti
 | Realistic adult | 7.5 (real people 6.5 to 7.5) | 1.75 m adult -> head about 0.233 m |
 | Idealised / "model" | 8 | drawing canon |
 | Heroic | 8.5 or more, extra length in the legs | superheroes, action games |
-| Anime adult (shounen, shoujo) | 7 to 8 (teen 6 to 6.5) | Mira (low-poly PSX anime) used 7.0 |
+| Anime adult (shounen, shoujo) | 7 to 8 (teen 6 to 6.5) | a low-poly PSX anime character used 7.0 |
 | Child | 4 to 5 (anime elementary school child) | big head, short limbs |
 | Stylised / cartoon game | 2 to 6 | Pixar-like and Overwatch-like around 4 to 6 `(rule of thumb)` |
 | Chibi, mascot | 2 to 4 (super-deformed 2 to 3) | huge head, tiny hands and feet |

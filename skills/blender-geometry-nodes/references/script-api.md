@@ -82,8 +82,10 @@ Pairing and item APIs are in `zones-and-sim.md`. For simulation zones call `scen
 ## Run
 
 ```powershell
-& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 --python build.py -- <args>
+& $B -b --factory-startup --python-exit-code 1 --python build.py -- <args>
 ```
+
+`$B` is the Blender executable (`BLENDER_EXE`, `blender` on PATH, or the OS default: `blender-scripting/references/headless.md`).
 
 Scripts live outside the repo; print compact lines (counts, bounding box) and grep them. Never load the user's file for a throwaway test. The Blender MCP works for the same API but keep builds in files so they replay.
 

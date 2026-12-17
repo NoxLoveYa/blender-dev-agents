@@ -95,7 +95,8 @@ Source of truth: `agents/blender.md`. Design decisions behind it:
 | iterating on a look with `look` between steps | measuring reference models, review and final renders |
 | | the MCP is not connected, or Blender is busy with the user's work |
 
-The executable is `$env:BLENDER_EXE`, else `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`. Downloaded
+The executable is `$BLENDER_EXE`, else `blender` on PATH, else the OS default install (Windows, macOS, Linux paths in
+`blender-scripting/references/headless.md`). Downloaded
 .blend files run headless with `--disable-autoexec`.
 
 ### Safety
@@ -229,7 +230,7 @@ Windows PowerShell 5.1 and 7. Switches: `-Link`, `-Check`, `-Uninstall`, `-Targe
    `$retired` list, empty today).
 4. Transcripts: when `transcripts/` exists, mirror it to `~/.config/opencode/blender-transcripts/`; else print how to
    fetch them.
-5. Environment checks, warnings only: Blender at `$env:BLENDER_EXE` or the default path; a server named `blender` in
+5. Environment checks, warnings only: Blender at `$BLENDER_EXE`, on PATH or at an OS default path; a server named `blender` in
    the global OpenCode config (read only, never written: the file may hold secrets).
 6. Print what was installed and `pick "blender" in the agent list`.
 

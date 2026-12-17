@@ -96,16 +96,20 @@ change the `model:` line in `agents/blender.md` (`opencode models` lists the ids
 
 ## Blender and the MCP
 
-- Blender 5.3. The agent runs `$env:BLENDER_EXE`, or `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`
-  when it is not set.
+- Blender 5.3 is the target. The agent runs `$BLENDER_EXE` when set, else `blender` from your PATH, else the default
+  install (Windows `C:\Program Files\Blender Foundation\Blender <version>\blender.exe`, macOS
+  `/Applications/Blender.app/Contents/MacOS/Blender`, Linux `/usr/bin/blender`), and checks `blender --version`.
+  Other versions mostly work; the skills flag what changed in 5.x.
 - The Blender MCP server (`pip install blender-mcp`, plus its add-on enabled in Blender) gives the agent the live
   Blender. Without it the agent still teaches and works headless. `install.ps1` warns when no `blender` server is in
   your OpenCode config; it never edits that config.
 
 ## Course transcripts (local only)
 
-The skills distil courses and tutorials into steps, settings and numbers. The transcripts themselves are copyrighted
-and never committed. To give the agent the full text for private study:
+The skills distil courses and tutorials into steps, settings and numbers. The transcript script is optional and meant
+for personal study. Downloading captions automatically may conflict with YouTube's Terms of Service, so whether to run
+it is your decision. Transcripts are copyrighted: they are gitignored, never committed, and no transcript text is
+published in this repo. To give the agent the full text for private study:
 
 ```powershell
 python -m venv .venv
