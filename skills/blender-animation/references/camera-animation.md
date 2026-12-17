@@ -38,7 +38,7 @@ for fc in [f for f in channelbag(shake).fcurves if f.data_path == "rotation_eule
         m.phase = 3.7 * (fc.array_index + 1) + scale           # a different phase per axis or X, Y, Z move in lockstep
 ```
 
-Measured: per-axis range 0.012 to 0.014 rad, largest step 0.002 rad per frame. `scale` = frames per wave (bigger = slower), `strength` in radians for rotation. `blend_type`: `REPLACE ADD SUBTRACT MULTIPLY`; 5.x also has `use_legacy_noise`. Two layers read as handheld; keep position noise tiny (near objects swing more). Noise cannot be keyed and is Blender-only: bake before export. Camera Shakify (free add-on, recorded real handheld takes) is another route `(not run)`.
+Measured: per-axis range 0.012 to 0.014 rad, largest step 0.002 rad per frame. `scale` = frames per wave (bigger = slower), `strength` in radians for rotation. `blend_type`: `REPLACE ADD SUBTRACT MULTIPLY`; 5.x also has `use_legacy_noise`. Two layers read as handheld; keep position noise tiny (near objects swing more). Noise cannot be keyed and is Blender-only: bake before export. Noise in ADD mode is not centred (it lifts a curve by about half its strength, `keyframes-graph.md`): the two layers above lift each axis by roughly 0.016 rad (1 degree, estimated from the measured ranges), and a larger strength drifts the aim further. Camera Shakify (free add-on, recorded real handheld takes) is another route `(not run)`.
 
 ## Focus and DoF (checked)
 
@@ -75,7 +75,7 @@ Dolly zoom: keep distance/lens constant: `d2 = d1 * f2 / f1` (6 m at 35 mm to 14
 
 ## Add Camera Rigs (extension, free, GPL-3.0+)
 
-Add > Camera > Dolly, Crane or 2D Camera Rig (v1.9.2, min Blender 4.2). Bones: `Root`, `Camera`, `Camera_Offset`, `Aim` (Crane adds `Crane_Height`, `Crane_Arm`). Sidebar > Item > Camera Rig: Set DOF to Aim, Dolly Zoom, Shift To Pivot (turntable), Swap Lens, Add Marker and Bind. Loaded outside the extension system, `object.build_camera_rig` failed on a preferences lookup, so the build is `(unverified)` on 5.3; install it normally (`blender-addons/references/install.md`). Without it the constraint rig above does the same.
+Add > Camera > Dolly, Crane or 2D Camera Rig (v1.9.2, min Blender 4.2). Bones: `Root`, `Camera`, `Camera_Offset`, `Aim`; the Crane rig adds height and arm-length sliders that scale bones on Y (the manual names the sliders, not the bones: read the bone names in the rig). The `Camera` bone tracks `Aim`, a "Tracking (Aim Lock)" slider switches that on or off, and focal distance, f-stop and focal length are custom properties on the camera bone, so they animate inside the armature (manual 4.1). Sidebar > Item > Camera Rig: Set DOF to Aim, Dolly Zoom, Shift To Pivot (turntable), Swap Lens, Add Marker and Bind. Loaded outside the extension system, `object.build_camera_rig` failed on a preferences lookup, so the build is `(unverified)` on 5.3; install it normally (`blender-addons/references/install.md`). Without it the constraint rig above does the same.
 
 ## Bake and export (checked)
 

@@ -70,7 +70,7 @@ One clip per file for Unreal and Roblox: set `rig.animation_data.action` / `acti
 
 - **In place:** the root stays at the origin; the engine moves the body at speed `stride / cycle seconds` (`cycles.md`). Simple, feet can slide if the speeds disagree.
 - **Root motion:** the root bone carries the travel; the engine applies it (Godot: root motion track on the animation tree; Unity: Apply Root Motion; Unreal: root motion in the asset) `(engine settings from memory, not checked)`.
-- Mixamo puts motion on `Hips`; its "In Place" clips remove travel. Pick one family per character.
+- Mixamo puts motion on `Hips`; its "In Place" clips remove travel; an extension can bake the hips travel to a root bone (`mixamo-fbx-import.md`). Pick one family per character. Zero the rig's pose position before an export, or root motion can leak into other clips (Auto-Rig Pro warns of this on FBX).
 
 ## Traps
 

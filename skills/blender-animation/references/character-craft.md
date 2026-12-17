@@ -39,7 +39,7 @@ Settings live on `rig.pose.animation_visualization.motion_path` (`type, frame_st
 | Principle | In Blender |
 |---|---|
 | Timing, slow in and out | frame counts per move; ease handles in the Graph Editor |
-| Squash and stretch | render: scale keys on control bones; game: no bone scale (`blender-rigging`), use shape keys |
+| Squash and stretch | render: Stretch To or Maintain Volume (`squash-stretch.md`); game: no bone scale (`blender-rigging`), use shape keys |
 | Anticipation | a short opposite pose before the main move; keep it 3 to 6 frames at 24 fps (starting value) |
 | Follow-through, overlap | children keyed 2 to 3 frames late, or spring bones (`blender-simulation`) |
 | Arcs | motion paths above |
@@ -103,6 +103,7 @@ Low-poly faces swap a texture instead (`lowpoly-character`, `character-to-godot`
 
 ## Learn more
 
+- *3D Animation* chapter (bouncing ball, keyframes, Graph Editor, Action Editor, bones and constraints; 5.2 content, .blend files CC-BY), Blender Studio, https://studio.blender.org/training/blender-fundamentals-45-lts/chapter/blender-5_2-animation/, beginner, free.
 - *Animation Fundamentals*, Blender Studio, https://studio.blender.org/training/animation-fundamentals, beginner to intermediate, subscription (7 h; free CC-BY practice rigs in the course page).
 - *Mastering Facial Animation*, Blender Studio, https://studio.blender.org/training/, intermediate (free status unverified).
 - *Alive!*, Pierrick Picaut (P2Design), https://p2design-academy.com/p/alive-animation-course-in-blender, intermediate, paid ($89 per research).

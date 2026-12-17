@@ -4,8 +4,8 @@ Retargeting = playing a clip made for rig A on rig B. Constraint code verified h
 
 ## Import
 
-- **FBX (Mixamo, most libraries):** `bpy.ops.import_scene.fbx(filepath=..., use_anim=True, ignore_leaf_bones=True, automatic_bone_orientation=False, global_scale=1.0)`. Checked parameters: `use_anim`, `anim_offset`, `ignore_leaf_bones`, `force_connect_children`, `automatic_bone_orientation`, `primary_bone_axis`, `secondary_bone_axis`, `use_prepost_rot`, `global_scale`, `axis_forward`, `axis_up`. The imported action is named `<armature>|<take>`; rename it.
-- **BVH (the bundled `io_anim_bvh` add-on):** `bpy.ops.import_anim.bvh(target='ARMATURE', global_scale, frame_start, use_fps_scale, update_scene_fps, update_scene_duration, use_cyclic, rotate_mode, axis_forward, axis_up)`; `rotate_mode` includes `QUATERNION`, `NATIVE` and the Euler orders.
+- **FBX (Mixamo, most libraries):** `bpy.ops.wm.fbx_import(filepath=..., use_anim=True, ignore_leaf_bones=True, global_scale=1.0)` is the 5.0+ importer; `import_scene.fbx` is the legacy one. Parameters, action and slot names, scale trap: `mixamo-fbx-import.md`. Rename the imported action.
+- **BVH (the bundled `io_anim_bvh` add-on):** `bpy.ops.import_anim.bvh(target='ARMATURE', global_scale, frame_start, use_fps_scale, update_scene_fps, update_scene_duration, use_cyclic, rotate_mode, axis_forward, axis_up)`; `rotate_mode` includes `QUATERNION`, `NATIVE` and the Euler orders. Since 5.0 the BVH and legacy FBX importers always name the action slot "Slot" (5.0 notes).
 - **glTF:** `bpy.ops.import_scene.gltf`; clips become actions named after the glTF animations. Use `disable_bone_shape=True` to skip the helper bone-shape object.
 
 Check scale after import: the character height must match your rig (`dimensions.z`), and the armature object scale should be 1.
@@ -14,7 +14,7 @@ Check scale after import: the character height must match your rig (`dimensions.
 
 - Free with an Adobe account; licence, formats and the other libraries: `motion-libraries.md`.
 - Bones are `mixamorig:Hips`, `Spine`, `Spine1`, `Spine2`, `Neck`, `Head`, `LeftShoulder`, `LeftArm`, `LeftForeArm`, `LeftHand`, `LeftUpLeg`, `LeftLeg`, `LeftFoot`, `LeftToeBase` and the right side `Right...` (names from memory).
-- Motion is on `Hips` (no root bone). "In Place" versions remove travel.
+- Motion is on `Hips` (no root bone). "In Place" versions remove travel. Armature scale 0.01 on import: `mixamo-fbx-import.md`.
 - For better results upload your character to Mixamo so its auto-rig matches your proportions (suggested by retarget guides in the search results), or retarget onto your own rig.
 
 ## Retarget by constraints and bake (verified)
@@ -49,9 +49,12 @@ Limits: a hips **location** copy is only right when both rigs have the same leg 
 
 | Tool | Cost | Notes |
 |---|---|---|
-| Retarget (KBS-DEV) on extensions.blender.org | free | Presets for Mixamo, Unreal, VRoid, MMD, DAZ, Auto-Rig Pro, Rigify; listed for Blender 5.0 (search result), 5.3 `(unverified)` |
-| Rokoko Blender plugin | retargeting not behind a paid account (Rokoko support) | Separate download; Blender 5 support `(unverified)` |
+| Retarget (KBS-DEV) on extensions.blender.org | free | Presets for Mixamo, Unreal, VRoid, MMD, DAZ, Auto-Rig Pro; listing says Blender 5.0 and newer; 5.3 not tried here |
+| Rokoko Blender plugin | retargeting needs no paid account | Release 1.4.4 is "tested up to 5.2"; 5.3 not tried |
 | Auto-Rig Pro Remap | in the paid ARP package | Maps by bone names and rest orientation; changelog mentions 5.2 fixes |
+| Expy Kit | free | Unmaintained since 2022; use Retarget |
+
+Status details and ARP export warnings: `mixamo-fbx-import.md`.
 
 ## Engine-side retargeting
 

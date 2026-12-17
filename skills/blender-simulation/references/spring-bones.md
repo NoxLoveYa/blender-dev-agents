@@ -49,7 +49,7 @@ Test (49-frame loop, hips drop 15 cm and chest twist): tail tip moved 0.129 m of
 
 ## Wiggle Bones add-on (free, GPL-3.0+)
 
-Wiggle Bones 1.1.2 (Hans_Xwh, a refactor of Wiggle 2 for Blender 5.0; listing says Blender 4.5+) loaded and ran headless on 5.3.1 (loaded from a folder, not through the extension installer). Wiggle 2: RTX Edition 2.4.2 (min 4.2) is the other listing `(not run)`.
+Wiggle Bones 1.1.2 (Hans_Xwh, a refactor of Wiggle 2; the listing says Blender 4.5+, the README 5.0+) loaded and ran headless on 5.3.1 (loaded from a folder, not through the extension installer). Wiggle 2: RTX Edition 2.4.2 (min 4.2) is the other listing `(not run)`.
 
 - Enable: `scene.wiggle.enable = True`; per pose bone `pb.wiggle.tail = True` (or `.head` for a translation spring `(not run)`); settings `mass, stiff, damp, stretch, gravity, chain, wind` (used mass 1, stiff 400, damp 8, gravity 1). Live: step the frames in order with `scene.frame_set`; tail.3 moved 0.148 m off the unsprung tail.
 - Bake: Bake Wiggle (`bpy.ops.wiggle.bake()`, armature active, Pose Mode) selects the wiggle bones only and makes a new action `WiggleAction` holding location, rotation and scale of **those bones**; the hand-keyed action stays separate. For one action with everything, bake visually while stepping:
@@ -61,7 +61,7 @@ opts = anim_utils.BakeOptions(only_selected=False, do_pose=True, do_object=False
 act = anim_utils.bake_action(arm, action=None, frames=range(1, 50), bake_options=opts)    # hips, root and tails; tip error 0.00000
 ```
 
-Then turn `scene.wiggle.enable` off: the keys carry the motion. Add-ons change with Blender: re-test before a shot (`blender-addons`).
+Then turn `scene.wiggle.enable` off: the keys carry the motion. Add-ons change with Blender: re-test before a shot (`blender-addons`). Solvers, pinning and the other add-ons: `spring-addon-compare.md`.
 
 ## Export
 

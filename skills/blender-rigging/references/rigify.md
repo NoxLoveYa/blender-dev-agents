@@ -36,4 +36,5 @@ All deform bones are named `DEF-*`; limbs have two segments (`DEF-thigh.L`, `DEF
 - Clear animation data from the meta-rig and from `rig` before duplicating for export, or Rigify logs errors and the scene slows (CGDive, 2021, Blender 2.9 era; the layer numbers in that video are obsolete).
 - `anim.rotation_mode_convert` replaces the removed `pose.convert_rotation` workflow in 5.3 notes; both operators exist in 5.3.1, prefer the new one.
 - Generating also creates a collection `WGTS_rig` (custom bone shapes) and a text datablock `rig_ui.py`; neither belongs in an export (select only `rig` and the meshes).
+- Rigify 5.0 supports action slots in its action and corrective set-ups (corrective set-ups can select two other set-ups): merged PR, not run here.
 - Face rigs add dozens of deform bones; Godot and Roblox do not need them for a low-poly character.

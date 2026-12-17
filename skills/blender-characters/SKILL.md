@@ -42,6 +42,7 @@ shading: `blender-style-toon`. Rigs and weights: `blender-rigging`.
 | Head and face topology, loops, mouth interior, per-style face | `references/head-face.md` |
 | Hands and feet | `references/hands-feet.md` |
 | Clothing: modelled, Solidify, Cloth, weights, layering | `references/clothing.md` |
+| Swappable gear: clothes cut from the body, armour, hide-body shape keys | `references/gear-swap.md` |
 | Hair by style: shells, cards, curves, anime clumps | `references/hair.md` |
 | Eyes and mouth: rig-ready eyes, blink, jaw, shape keys | `references/eyes-mouth.md` |
 | Creatures and quadrupeds | `references/creatures.md` |

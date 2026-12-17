@@ -27,7 +27,7 @@ Engine facts come from each engine's docs or plugin pages read for this repo (li
 - A chain whose end bone equals the root needs the end bone extended (`extend_end_bone`) to wiggle. Per-joint values come from a `Curve`, or switch on individual configuration.
 - Collisions: `SpringBoneCollisionSphere3D`, `...Capsule3D`, `...Plane3D`, children of the simulator, optionally tied to a bone (`bone_name`, `position_offset`). A collision that is not a child does nothing.
 - Do not scale the skeleton or the simulator. Call `reset()` after `AnimationPlayer.play()` without a fade or when the character teleports.
-- Godot 4.6 docs add `external_force` and `mutable_bone_axes` (research, single source).
+- `external_force` and `mutable_bone_axes` are in the stable (4.8) docs. Drag: the greater the value the more wiggle is suppressed. Full options and retargeting: `character-to-godot/references/retarget-and-springs.md`.
 - Our baker's frequency and damping ratio are not Godot's stiffness and drag: tune in the engine by eye.
 
 ## VRM, Unity
@@ -37,18 +37,19 @@ Engine facts come from each engine's docs or plugin pages read for this repo (li
 
 ## Unreal
 
-- **AnimDynamics** node in the Animation Blueprint: built in, light, single bodies or chains with box constraints, linear and angular springs and planar or spherical limits, no real collision.
+- **AnimDynamics** node in the Animation Blueprint: built in, light, single bodies or chains with box constraints, linear and angular springs and planar or spherical limits. Bodies are boxes used for inertia only: collision is not calculated, the constraints do the limiting. Chain mode: Bound Bone is the top, Chain End the bottom; Box Extents and Local Joint Offset set the body and its pivot (an offset of 0 means nothing swings). Angular Damping Override defaults to 0.7 and lower values have no effect. One node covers one bone or one continuous chain; chains cost much more than single bodies (Epic docs UE 4.27 and 5.9, not run).
 - **KawaiiPhysics** plugin (free; versions per Unreal release, 5.3 to 5.9 on v1.22.x): one node, root bone, limits (sphere, capsule, plane, box), keeps bone length, aimed at hair, skirts and breasts. Start with stiffness near 0.05 and damping 0.1 to 0.3 (its FAQ).
 - Sockets from Blender: `SOCKET_` names (`blender-export/references/unreal.md`).
 
 ## Roblox
 
-No native spring bones: the sourced answer is a script that drives `Motor6D.C0` offsets each frame (research, `(single source)`), or Roblox Bones in R15 avatars `(not researched)`. A baked clip plays as a normal animation (`blender-export/references/roblox.md`).
+Roblox documents no cloth simulation, though joints and parts can be physically simulated (Creator Hub). No native spring bones: the sourced answer is a script that drives `Motor6D.C0` offsets each frame (research, `(single source)`), or Roblox Bones in R15 avatars `(not researched)`. A baked clip plays as a normal animation (`blender-export/references/roblox.md`).
 
 ## Sources
 
 - https://docs.godotengine.org/en/4.4/classes/class_springbonesimulator3d.html and https://docs.godotengine.org/en/4.4/classes/class_springbonecollision3d.html (Godot).
 - https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md (VRM 1.0 spring bone spec).
 - https://github.com/unity3d-jp/UnityChanSpringBone, https://assetstore.unity.com/packages/tools/physics/magica-cloth-2-242307, https://magicasoft.jp/en/mc2_about/ (Unity).
-- https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprint-animdynamics-in-unreal-engine and https://github.com/pafuhana1213/KawaiiPhysics (Unreal).
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprint-animdynamics-in-unreal-engine, https://dev.epicgames.com/documentation/en-us/unreal-engine/animdynamics?application_version=4.27 and https://github.com/pafuhana1213/KawaiiPhysics (Unreal).
+- https://create.roblox.com/docs/onboarding/artists (Roblox).
 - https://zenn.dev/unitychan/articles/a4fb924659526c (VRMSpringBone and Magica settings notes, Japanese).

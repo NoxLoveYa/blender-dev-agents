@@ -13,7 +13,7 @@ Sources: Playermotion lesson (Blender 5.2.3), CGDive videos, Roblox Creator Hub 
 - [ ] Mesh and rig scale 1, 1, 1, rotation 0 (Ctrl+A). Roblox: all bones frozen, scale 1, rotation 0.
 - [ ] Rest pose T or A, pose cleared (Pose Mode, A, Alt+G, Alt+R, Alt+S), `pose_position = 'POSE'`.
 - [ ] No scale animation on deform bones unless the engine copes (setup B flat rig only).
-- [ ] Bone count recorded. The Playermotion example is 16 (root + 15); no general target was found, Roblox R15 avatars use the fixed R15 set.
+- [ ] Bone count recorded. The Playermotion example is 16 (root + 15); no general target was found. Engine profiles (Roblox R15, Godot humanoid 56, Unity at least 15): `humanoid-bone-profiles.md`.
 - [ ] Animation baked onto deform bones, constraints cleared or muted after the bake.
 - [ ] Re-import the export into an empty scene and compare bones, influences, bounds (`blender-export/references/verify.md`).
 

@@ -22,6 +22,8 @@ Shift+A > Armature > Single Bone, Tab for Edit Mode, then:
 - Armature > Symmetrize mirrors `.L` to `.R` (needs `.L` / `.R` or `_L` / `_R` names). Armature > Names > Auto-Name Left/Right fixes names.
 - Ctrl+Tab toggles Pose Mode; R / G / S pose a bone; Alt+G, Alt+R, Alt+S clear.
 
+- 5.2 added Armature > Duplicate and Rename (`bpy.ops.armature.duplicate_rename(do_flip_names, search, replace)`, checked): duplicates the selected bones with a name search and replace, so no `.001` suffixes. `bpy.ops.armature.bone_primitive_add(name, space, align, length, use_deform)` has those options in its redo panel, so controls can be added with Deform off. Menu location from the 5.2 notes, not run.
+
 Rules: spine chain Z up, limb bones along their length, roll so the bend axis matches (knee and elbow rotate on local X). Keep heads and tails on the joint, not beside it.
 
 ## Build as code

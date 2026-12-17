@@ -37,6 +37,7 @@ Rigs built as code for low-poly characters: `blender-character-pipeline/referenc
 | Shape keys, drivers, corrective keys | `references/shape-keys-drivers.md` |
 | Deform-only game rig from a control rig (CGDive method, code) | `references/deform-rig-method.md` |
 | Game-rig checklist and the `check_rig` script | `references/game-rig-checklist.md` |
+| Roblox, Godot, Unity humanoid bone profiles and counts | `references/humanoid-bone-profiles.md` |
 | Mixamo, Auto-Rig Pro, Game Rig Tools, rig as code: which route | `references/rig-routes.md` |
 | Spring and jiggle bones (hair, tail, body parts) | `blender-simulation/references/spring-bones.md` |
 | IK/FK switch with a snap, props held with Child Of, sockets | `blender-animation/references/character-craft.md`, `blender-animation/references/props-on-characters.md` |
