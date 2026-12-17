@@ -106,6 +106,33 @@ render with `bpy.ops.render.render(write_still=True)`; `upscale_nearest(path, pa
 Verified results: 320x240 render with 3 unique colours (hard edges, no anti-aliasing); upscale byte-exact; fog 3 m
 pure texture, 12.5 m a linear-light mix, 25 m pure fog colour (start 5, end 20).
 
+## Unlit, painted-light material that exports as glTF unlit (Kingdom Hearts / FFX look)
+
+Plain `Emission` renders flat but exports as an emissive PBR material. The glTF exporter writes `KHR_materials_unlit`
+only for the light-path trick (`Light Path > Is Camera Ray` as Mix Shader factor, Emission in the second slot).
+
+```python
+def make_unlit_material(name, image, interpolation='Linear'):
+    mat = bpy.data.materials.new(name)
+    nt = mat.node_tree
+    nt.nodes.clear()
+    N, L = nt.nodes, nt.links
+    out, mix = N.new('ShaderNodeOutputMaterial'), N.new('ShaderNodeMixShader')
+    emi, clear = N.new('ShaderNodeEmission'), N.new('ShaderNodeBsdfTransparent')
+    lp, tex = N.new('ShaderNodeLightPath'), N.new('ShaderNodeTexImage')
+    tex.image, tex.interpolation = image, interpolation
+    L.new(tex.outputs['Color'], emi.inputs['Color'])
+    L.new(lp.outputs['Is Camera Ray'], mix.inputs['Fac'])
+    L.new(clear.outputs['BSDF'], mix.inputs[1])      # non-camera rays: invisible, casts no light
+    L.new(emi.outputs['Emission'], mix.inputs[2])
+    L.new(mix.outputs['Shader'], out.inputs['Surface'])
+    return mat
+```
+
+Verified in 5.3.1 (`Standard` view): a two-colour texture rendered the exact texture values with no light and with a
+sun plus a point light added; `export_scene.gltf` wrote `extensionsUsed: ["KHR_materials_unlit"]`. Per-scene
+brightness (the games' only light control) = Emission `Strength`.
+
 ## Alternative: render big, pixelate in the compositor
 
 Render at k times the size and add a Pixelate node: output is flat k x k blocks, equal to a true low-res render except

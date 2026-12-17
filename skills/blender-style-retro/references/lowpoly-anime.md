@@ -33,6 +33,15 @@ What the method teaches (from chapters, the course page and the creator's design
 6. Texture on a 2D sheet; **texture animation** swaps face frames (blink, mouth).
 7. Rigify rig, weights, a short walk cycle.
 
+## Creator cross-check (KeyframeChef, retro game characters)
+
+A second creator, aiming slightly above PS1 (PSP / DS-like), agrees on the main points: PS1 characters usually 400-800
+tris and 128 px textures (256 px absolute maximum); model to the concept, silhouette first, paint what the silhouette
+does not need; straight UV islands with even pixel density, the face doubled and the back of the head smaller; lighting is
+painted. Painting order: greyscale values, flat colour in Hard Light, overpaint. Looking back, one texture (or two 128 px
+maps) would have been enough. Source: https://www.youtube.com/watch?v=1FteWqBSg4c. Pixel snapping steps:
+`blender-uv-texturing/references/pixel-textures.md`.
+
 ## Blender build, in this order
 
 1. Reference planes (front, side) at the scene origin; units metres; character 1.7-2 m or the game's height.
@@ -53,3 +62,5 @@ What the method teaches (from chapters, the course page and the creator's design
 - Cel outline: Legends has none; add it only if the owner wants Dreamcast-style (`dc-gc.md`).
 - Course textures at 1024 px next to 64 px props look mismatched; keep one texel density per scene.
 - Hair as a sheet or strands: build solid clumps (see `lowpoly-character/references/head-face-hair.md`).
+- Shaded face on a painted-light model: for a Kingdom Hearts / FFX look use the unlit material in `render-presets.md`
+  and project the face UVs from the front view (`ps2.md`).

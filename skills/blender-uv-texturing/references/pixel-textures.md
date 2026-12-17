@@ -7,7 +7,7 @@ For PS1 / PS2 / N64 and pixel-art 3D. Look rules per console are in `blender-sty
 | Look | Texture | Notes |
 |---|---|---|
 | PS1 character or prop | 64 to 256 px, one shared atlas, few colours | PSX Retro Tools bakes everything to one atlas |
-| PS2 character | 128 to 256 px per character, painted or stencil-painted | mid-poly geometry carries shape (phatboislumped) |
+| PS2 character | original pieces 64 to 256 px; modern one atlas 512 or less, 1,024 when needed (`textures.md` in the style skill) | mid-poly geometry carries shape (phatboislumped) |
 | N64 | 32 to 64 px, 4 bpp style | see style skill |
 | Flat low-poly | 8 to 16 swatch palette | `trims-atlases-vertex-colour.md` |
 
@@ -29,7 +29,8 @@ A UV vertex sits on a texel border when `u * width` and `v * height` are integer
 | Way | How |
 |---|---|
 | By menu | UV Editor > select all > UV > Snap > **Selected to Pixels** (`uv.snap_selected(target='PIXELS')`, in the `Shift+S` UV snap pie). Needs the image loaded in the UV Editor |
-| While dragging | enable UV snapping `Shift+Tab` and snap to Increment (`ts.use_snap_uv`, `ts.snap_uv_element`) |
+| While dragging | enable UV snapping `Shift+Tab`, `snap_uv_element = 'INCREMENT'` (enum has `INCREMENT`, `GRID`, `VERTEX`) and `use_snap_grid_absolute = True` (Absolute Grid Snap), all on `scene.tool_settings`; properties verified, effect in the UV editor unverified (no GUI) |
+| Grid guide | UV Editor Overlays popover > Guides > grid shape **Pixel** (`SpaceUVEditor.grid_shape_source = 'PIXEL'`, enum `DYNAMIC`, `FIXED`, `PIXEL`) so grid lines sit on texel borders; `show_grid_over_image` draws it over the image. Menu wording unverified |
 | By script | `u = round(u * W) / W`, `v = round(v * H) / H` for every loop UV |
 | Cursor | UV > Snap > Cursor to Pixels |
 
@@ -41,6 +42,7 @@ for d in uv:
     d.uv.x = round(d.uv.x * W) / W
     d.uv.y = round(d.uv.y * H) / H
 ```
+To spot warping after snapping, assign a generated grid (`images.new(...).generated_type = 'COLOR_GRID'` or `'UV_GRID'`, enum verified) and look for squares that shear; straighten the topology rather than the UVs (KeyframeChef, https://www.youtube.com/watch?v=1FteWqBSg4c; the creator uses a grid without numbers).
 Checks: `SpaceUVEditor.pixel_round_mode` (`DISABLED`, `CORNER`, `CENTER`; verified enum) controls how the UV editor rounds display and moves, so pick `CORNER` to align to texel corners. Islands then sit on integer boundaries.
 
 ## UV layout for pixel assets
@@ -51,6 +53,7 @@ Checks: `SpaceUVEditor.pixel_round_mode` (`DISABLED`, `CORNER`, `CENTER`; verifi
 4. Snap to pixels. Re-check the stretch overlay: pixel snapping moves vertices by up to half a texel.
 5. Padding of 1 to 2 px is enough with Closest and no mipmaps (`lowpoly-character` notes).
 6. Face texture (characters): a front projection onto a 128 x 64 strip with the centre line at u = 0.5 and eye rows on pixel rows; tilt an eye by moving UV vertices a pixel or two (character pipeline).
+7. Painted PS2 faces (Kingdom Hearts / FFX look): select the face polygons, front view `Numpad 1`, `UV > Project from View` (`uv.project_from_view(orthographic=True)`), so the face is painted as drawn; give it about twice the texel density of the body (`blender-style-retro/references/ps2.md`).
 
 ## Painting pixels
 

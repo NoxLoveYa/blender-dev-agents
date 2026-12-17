@@ -18,7 +18,7 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 1. **Era first.** Ask which console or game. Usual ranges differ ten times between PS1 and PS2; a PS2 character built on
    PS1 rules, or the reverse, reads as wrong.
 2. **Filter decides the era.** PS1 = nearest (Image Texture `interpolation = 'Closest'`). N64 = soft 3-point bilinear.
-   PS2, Dreamcast, GameCube = bilinear plus mips, so crisp but not blocky.
+   PS2, DC, GC = bilinear plus mips: crisp, not blocky.
 3. **Light is painted or in vertex colours.** No PBR, no normal maps, no real-time shadows. Build materials unlit
    (Emission), render in `Standard` view.
 4. **Render small, upscale by whole numbers.** PS1 / N64 320x240, PS2 about 512x448 or 640x448. `filter_size = 0`,
@@ -26,8 +26,8 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 5. **Only PS1 jitters and warps.** Vertex snap and affine texture warp come from the PS1's integer 2D rasteriser. The
    N64 and PS2 divide by depth per pixel (perspective-correct); adding jitter or warp to N64, PS2, DC, GC is wrong.
 6. **Textures are tiny and paletted-looking.** PS1 usually 64-128 px (up to 256, the console's page size), N64 usually under 4 KB (32x32 RGBA16 up to 64x64
-   4-bit), PS2 128-256 px (recommended ranges). Paint at final size; never downscale a big paint.
-7. **Subdivide big faces near the camera** on PS1 (the console clipped them); on other eras big faces are fine.
+   4-bit), PS2 64-256 px per piece, 512-1,024 for a modern atlas (ranges). Paint at final size.
+7. **Subdivide big faces near the camera** on PS1 only (the console clipped them).
 8. **Count triangles per object and per frame** (Triangulate modifier, then Statistics overlay or
    `len(mesh.loop_triangles)`), against the table below.
 9. **Check at 1:1 and at x4.** The look is judged at the output size, not in the viewport.
@@ -38,7 +38,7 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 |---|---|---|---|---|
 | PS1 (`psx`) | 300-800 | 64-128, up to 256 | nearest | warp, jitter, dither, vertex-colour Gouraud |
 | N64 (`n64`) | 500-1,500 | 32-64 | 3-point bilinear | soft, smeared textures, vertex colour, fog |
-| PS2 (`ps2`) | 2,000-5,000 | 128-256 (8-bit palettes) | bilinear + mips | mid-poly, painted-in light, bloom |
+| PS2 (`ps2`) | 1,500-5,000 | 64-256 pieces; one atlas 512-1,024 | bilinear + mips | mid-poly, painted-in light, bloom |
 | DC / GC (`dc-gc`) | 1,000-5,000 | 128-256 | bilinear / trilinear | sharp textures, cel and effects, outlines |
 | Anime (`lowpoly-anime`) | 500-1,500 | 256-1024 | nearest or bilinear | Mega Man Legends: chunky, painted face |
 
@@ -48,10 +48,10 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 |---|---|
 | PS1 hardware to Blender, ranges, UV and build steps | `references/psx.md` |
 | N64: TMEM limits, blur, fog, vertex colour | `references/n64.md` |
-| PS2: mid-poly rules, texture painting, lighting, per-object advice | `references/ps2.md` |
+| PS2: triangle spending, eyes, painted face UVs, KH / FFX unlit look, lighting | `references/ps2.md` |
 | Dreamcast and GameCube: VQ and S3TC textures, cel, outlines | `references/dc-gc.md` |
 | Late-90s low-poly anime, Crashsune course route | `references/lowpoly-anime.md` |
-| Render preset script, unlit PSX material with fog, nearest upscale, Pixelate route | `references/render-presets.md` |
+| Render preset script, unlit PSX material with fog, glTF-unlit material, nearest upscale, Pixelate | `references/render-presets.md` |
 | Vertex snapping and affine warp as Geometry Nodes (script) | `references/psx-effects.md` |
 | Painting at low resolution, palettes, PS1 dither script, vertex colours, atlases | `references/textures.md` |
 | Filter and pixel-snapped UV mechanics (shared, not retro-only) | `blender-uv-texturing/references/pixel-textures.md` |
@@ -69,5 +69,6 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
   https://www.youtube.com/watch?v=EQHdi5rX5fs, beginner to intermediate, free (3.5 h; paid full course exists).
 - *How I Make PS2 Style Characters in Blender*, phatboislumped, https://www.youtube.com/watch?v=t--Y6R2ba3E,
   intermediate, free (9 min).
-- *How PlayStation Graphics & Visual Artefacts Work*, Pikuma, https://pikuma.com/blog/how-to-make-ps1-graphics,
-  theory article, free.
+- *How To Make PS2 Graphics*, WUSHIN, https://www.youtube.com/watch?v=L5K6BovdOsc, free; *How I Learned to Create
+  Retro Game Characters*, KeyframeChef, https://www.youtube.com/watch?v=1FteWqBSg4c, free.
+- *How PlayStation Graphics & Visual Artefacts Work*, Pikuma, https://pikuma.com/blog/how-to-make-ps1-graphics.

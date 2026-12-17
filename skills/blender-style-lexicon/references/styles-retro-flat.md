@@ -28,10 +28,15 @@ skills `blender-style-retro` and `blender-style-lowpoly`.
   metal, bloom and fog, baked-feel light, specular highlights, no full PBR. "Mid-poly, vertex-based modelling,
   geometry balanced against painted texture detail."
 - **Refs:** Silent Hill 3, Shadow of the Colossus, Metal Gear Solid 2 and 3, Devil May Cry 3, God of War, Jak II.
-- **Usual range:** hero 2,000-5,000 working range (GTA San Andreas ~2,000 with one 256x256 texture; MGS2 ~3,800; MGS3 Snake
-  ~4,000-4,800; measured games reach ~8,800, Jak II ~10,000); car 2,000-5,000 (Gran Turismo 3 and 4); texture 128-256
-  (256 for a face, 128 for boots and hands). Measured table: `blender-style-retro/references/ps2.md`.
-- **Shading:** baked or vertex light, Principled with high roughness, soft normals hide bad topology.
+- **Usual range:** hero 1,500-5,000 working range (GameCube / PS2 / Xbox era 1,500-4,500 per ikamu64; GTA San Andreas ~2,000
+  with one 256x256 texture, pedestrians ~1,200; MGS2 ~3,800; MGS3 Snake ~4,000-4,800; Dragon Quest VIII hero under 3,000;
+  close-up heroes reach ~8,800, Jak II ~10,000); car 2,000-5,000 (Gran Turismo 3 and 4); texture: the games used many
+  pieces of 64-256 px; a modern single atlas is 512 or less, 1,024 when needed. Measured table:
+  `blender-style-retro/references/ps2.md`.
+- **Spending:** most triangles in the face, body low, detail painted; eyes are spheres with teeth and tongue (Western /
+  Konami) or painted on the face texture (Square Enix, Kingdom Hearts / FFX).
+- **Shading:** baked or vertex light, Principled with high roughness, soft normals hide bad topology. Kingdom Hearts / FFX
+  look: unlit materials with painted light (`blender-style-retro/references/render-presets.md`, `make_unlit_material`).
 - **Preset:** EEVEE final, `Standard` or AgX, Glare node Bloom, Linear filter.
 
 ## dc-gc

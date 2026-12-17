@@ -6,7 +6,7 @@
 |---|---|---|---|
 | PS1 | 64-128, page limit 256x256 | 16 or 256-colour palettes or 15-bit; 5 bits per channel after dither | 1-bit cut-out, additive |
 | N64 | 32x32 to 64x64 (see `n64.md`) | 4 / 8-bit palettes or RGBA16 (5/5/5/1) | 1-bit |
-| PS2 | 128-256, some 64 | 8-bit palettes common | smooth alpha for hair and leaves |
+| PS2 | many pieces of 64-256 per model; modern one-atlas recreation 512 or less, 1,024 when needed (`ps2.md`) | 8-bit palettes common, 16-bit colour in some games | smooth alpha for hair and leaves |
 | DC / GC | 128-256 | RGB565 / RGB5A3 / DXT1 | 1-4 bit |
 
 Use powers of two. Keep one texel size per scene: a 64 px prop beside a 256 px prop shows. Era-independent mechanics (Closest filter, pixel-snapped UVs, margins) are in `blender-uv-texturing/references/pixel-textures.md`.
@@ -23,6 +23,10 @@ Use powers of two. Keep one texel size per scene: a 64 px prop beside a 256 px p
 4. Limit the palette: 4-6 values per hue; keep hue shifts in shadows. Check a flat-colour render for mud.
 5. Paint light in: edge highlights on top faces, darker bottoms, ambient occlusion in creases. These are the "lighting".
 6. For PS2, stencil-paint from photographs for skin and cloth (see `ps2.md`), then push contrast.
+7. Layer order that works for characters (KeyframeChef): greyscale values first (carry detail you did not model), a flat
+   colour layer in Hard Light on top, then an overpaint layer. Give each region one dominant hue (WUSHIN).
+8. Painted light is the lighting: with an unlit material (`render-presets.md`, `make_unlit_material`) every shadow and
+   highlight must be in the texture; the Kingdom Hearts / FFX models have no real-time light at all.
 
 ## PS1 dither (script)
 
@@ -81,3 +85,12 @@ bpy.ops.object.bake(type='AO')
 - PS1 hardware used 256x256 pages; one page per object keeps a draw call cheap. For stills this does not matter, but the
   limit is part of the look.
 - PSX Retro Tools can bake a whole scene to one low-res atlas (add-on page; not tested).
+- Characters from PS1 up to PS2: equal texel density everywhere except the face (about double) and the back of the head
+  (smaller). One atlas, or two 128 px maps, is enough for the style; extra texture sets were overkill (KeyframeChef).
+  Original PS2 games used many small textures (64-256); a modern single atlas of 512 or less, 1,024 when the detail
+  needs it, is the practical stand-in (WUSHIN, ikamu64). Eyes and mouth used as stickers can sit on their own
+  full-resolution texture (ikamu64).
+
+Sources: *How I Learned to Create Retro Game Characters*, KeyframeChef, https://www.youtube.com/watch?v=1FteWqBSg4c;
+*How To Make PS2 Graphics*, WUSHIN, https://www.youtube.com/watch?v=L5K6BovdOsc; model workflow page, ikamu64,
+https://ikamu64.neocities.org/pg/ikamu3dmodelworkflow.
