@@ -12,6 +12,8 @@ free articles) plus the low-poly rules already in `lowpoly-character`. Thin rese
 | Stylised, cartoon | 4 fingers or 5 with thick fingers, few loops | boot or bare foot with simple toes |
 | Realistic | full anatomy: tendons, thumb pad, knuckles | malleolus bumps, tendons, toes |
 
+Side view, relaxed hand, heels and platforms for low-poly bodies: `lowpoly-character/references/anatomy-depth.md`.
+
 ## 2. Realistic hand (Topology Guides method)
 
 1. Reference first. Check your own hand: the loops on the back of the hand extend down across it because the whole

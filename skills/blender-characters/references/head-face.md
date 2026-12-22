@@ -29,6 +29,8 @@ General drawing canon, not from our research (check against the owner's referenc
 - Anime and chibi: eyes bigger, lower on the face; nose and mouth small. Low-poly anime ratios measured from a real
   reference are in `lowpoly-character/references/head-face-hair.md`.
 
+Profile rules (nose, lips, chin steps, level underside): `lowpoly-character/references/head-face-hair.md`, "Head shape".
+
 ## 3. Per style family
 
 | Style | Face approach | Where |

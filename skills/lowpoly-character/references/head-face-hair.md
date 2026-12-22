@@ -5,6 +5,13 @@
 - **Round skull, full behind the ears**; a flat-ish face plane, gently sloped back below the nose; a small soft pointed chin; a jaw made of 3-4 big polygons; one-wedge ears. No modelled eyes or mouth. The nose may be a ~1 cm bump on one face-plane vertex, or painted.
 - **Front-view outline:** wide, near-vertical cheeks down to about mouth level, then a short turn into a small chin. A V that starts tapering at eye level reads as a long "mask"; one straight jaw facet per side reads as a hexagon.
 - **Side view:** the chin bottom sits at about the same height as the point where the back of the neck meets the skull (within 1 cm), so the underside of the head runs nearly level from chin to neck. A high nape plus a low chin reads as a wedge or "alien".
+- **Profile, top to bottom:** forehead nearly vertical; a dip at the eye line; the nose tip is the furthest point (0.06-0.10 of the head height
+  ahead of the lips); lips, then a small dip, then the chin, each a little further back than the one above (chin 0.05-0.10 of the head
+  height behind the lips). The underside runs back from the chin **nearly level** for about a quarter of the head height to the throat;
+  only behind that does the jaw edge climb to the ear. An underside that climbs straight from the chin to the ear makes a mask
+  hanging in front of the neck.
+- **Model the big face planes even when the features are painted:** eye sockets slightly in, a nose wedge of 3-4 faces, one lip step,
+  cheek plane, chin. A smooth fine grid with a cone for a nose looks like a mask; 80-150 well-placed triangles beat 500 even ones.
 - **Visible neck:** 5-7 cm of skin between chin and collar from the front, thinner than the jaw, with the under-jaw plane readable in 3/4. Get it by lowering the collar / neck-base rings and dropping the shoulder top, not by growing the character.
 - **Join the head to the body at the neck** (one mesh, no seam for the collar or rig to hide), with the face faces on their own material slot so the face texture still swaps.
 
@@ -25,6 +32,25 @@ Typical first-build errors: eyes half the size and too high, the mouth too low (
 **Face texture:** full width (not mirrored) at about 2.7 mm per texel, for example 128x64 for a 0.23-0.29 m head. Paint lashes on straight pixel rows and tilt the eye with UVs. Keep shadow on the face plane light (tones 0..+1); a dark band under the chin turns a soft V into a "muzzle" at full-body distance. Check the face at 128 px tall with nearest downscaling every round.
 
 ## Hair: a full volume, not a sheet
+
+**Fast route:** `blender-character-pipeline/scripts/hair_locks.py` builds closed locks that tile a dome (whorl, ridges, split tips, layers).
+
+**Read the clay, five tests.** Each of these failed on a rebuild that looked fine with its texture on:
+
+1. **Top view:** locks run from one off-centre whorl to a scalloped rim. No hole, no ring of cut-off ends, no jagged crossings.
+2. **Back view:** every lock is a ridge with a V valley on both sides (valley 8-15 % of the lock's width or deeper). Even columns with
+   straight horizontal rows read as a helmet or a lampshade. Vary the widths by a third and the tip heights by 10-15 %.
+3. **Layers:** the upper layer ends in separate points at about the ear or jaw. Under it a second, narrower layer comes out at the nape,
+   hugs the neck, then **kicks outward** at the tips. A nape layer that hangs straight down melts into the back.
+4. **Side view:** the fringe rises from the whorl, bulges forward by 1-2 cm, then **curves back in** so the tips almost touch the brow.
+   A fringe that ends at its furthest point forward is a cap visor. The back of the head is the deepest part, at eye height.
+5. **Flow:** a swept fringe is 4-6 locks that all bend the same way, longest at the low side, the last one lifting off as a flick.
+   Stray locks (ahoge) are thin closed blades rooted at the whorl, 2-3 in total.
+
+Spend about a third of the character's triangles on head and hair, not half: extra rows on a smooth dome add nothing.
+
+**Paint on hair:** dark at the whorl, one broken sheen band that jumps up and down from lock to lock, darker valleys, and the tips back to
+the mid tone. The band is a colour step in the texture; it follows each lock and never crosses it as a level ring.
 
 The owner's final rule (after four hair rounds): **hair must read as a full volume from every view, never as a
 sheet or curtain**. A single outer shell, however well shaped, shows its thin edge in side and 3/4 views and looks

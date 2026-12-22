@@ -14,10 +14,11 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 1. **Builder scripts own the meshes.** Numbers live in named tables at the top (rings, offsets, palette hexes); every rebuild replaces the objects. Never hand-edit a generated mesh, or the next rebuild erases it.
 2. **Pipeline order:** `build(body+head)` -> `build_hair()` -> `build_props()` (pack, settle hair, hat, settle again) -> `uv_paint()` -> `build_rig()`. One entry point (`rebuild_all()`, `rebuild_rigged()`) runs it. Rig and weights are code too, because a rebuild drops weights.
 3. **Deterministic:** sort faces, fix seeds, no time stamps in data; two rebuilds give identical mesh hashes and PNG bytes. Check it each step.
-4. **Check numbers every round:** tris per object and slot, crossing counts (self, between objects, per shape-key state, per pose), landmark measurements. A visual check alone misses hidden crossings and drift.
-5. **Study refs never enter the work file.** Measure reference models in a headless Blender run or a separate `study.blend`.
-6. **Save a numbered copy per step** (`<name>_<NN>_<step>.blend`) next to the working file, back up the scripts before a big pass, and commit after each approved step.
-7. **Hand-off:** when the owner wants to hand-edit, tidy the scene (see `references/scene-and-mcp.md`) and warn them that running the build scripts overwrites their edits.
+4. **Shape before paint:** no UVs or texture until the clay sheet passes from the side, 3/4 and top.
+5. **Check numbers every round:** tris per object and slot, crossing counts (self, between objects, per shape-key state, per pose), landmark measurements. A visual check alone misses hidden crossings and drift.
+6. **Study refs never enter the work file.** Measure reference models in a headless Blender run or a separate `study.blend`.
+7. **Save a numbered copy per step** (`<name>_<NN>_<step>.blend`) next to the working file, back up the scripts before a big pass, and commit after each approved step.
+8. **Hand-off:** when the owner wants to hand-edit, tidy the scene (see `references/scene-and-mcp.md`) and warn them that running the build scripts overwrites their edits.
 
 ## Routing
 
@@ -29,4 +30,7 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 | Armature as code, procedural weights, sockets, test poses, limits of linear skinning | `references/rig-as-code.md` |
 | glTF and FBX export settings, prop export, verification | `references/export.md` |
 | Splitting the finished character into slot glbs (skin under clothes, regions in UV2, garment clearance, shade maps + masks, parts check) | `references/parts-split.md` |
+| Clay review sheet and side-profile numbers of any .blend / .glb: `scripts/clay_sheet.py` (usage in the file header) | run it after every shape change |
+| Camera solve and edge errors against one reference picture: `scripts/fit_view.py` | every reference view, 3/4 first |
+| Hair from locks (dome, whorl, layers, swept fringe): `scripts/hair_locks.py` | import it; art rules in `lowpoly-character/references/head-face-hair.md` |
 | MCP habits, crashes, headless runs, review renders, cleaning the scene for the owner | `references/scene-and-mcp.md` |

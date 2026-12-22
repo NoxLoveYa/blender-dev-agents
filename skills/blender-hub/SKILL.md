@@ -83,6 +83,9 @@ Engines (Godot, Roblox, Unity, Unreal, web): `blender-export`. A project's own a
 contracts. A PS1 / Y2K-anime low-poly character: `lowpoly-character`, `blender-character-pipeline`, then
 `character-to-godot` or `character-to-roblox`; they win over the general skills.
 
+**A character to rebuild from screenshots or concept art ("1:1", "as close as possible"), any low-poly look:** the same two skills,
+and read `lowpoly-character/references/match-screenshots.md` and `anatomy-depth.md` before the blockout.
+
 Example, "a PS1 tree for Godot": game, psx, vegetation -> lexicon, `blender-style-retro`, `blender-vegetation`,
 `blender-scripting`, `blender-export`.
 

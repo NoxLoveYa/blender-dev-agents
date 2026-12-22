@@ -8,6 +8,11 @@ Build the +X half only: start the torso from a cube cut to 8 around with the rin
 
 When a later pass changes proportions, add a block at the end of the builder (`8c`, `8e`, `09` ...) that replaces or remaps tables, and keep the earlier tables untouched, so every step stays reproducible. When remaps stack up, rewrite the affected tables natively in the new frame (hair was rewritten in 8c coordinates rather than scaled again).
 
+**Every ring has its own centre in y (depth).** A leg, arm or torso table with one constant y is a tube. Write the y offsets from
+`lowpoly-character/references/anatomy-depth.md` or from the 3/4 view, front and back radius apart (`rf`, `rb`), not one radius.
+Parts that touch (bust and ribs, shoe and ankle, fingers and palm) share rings; pushing one closed part into another shows a crease,
+a gap from behind and hard shading.
+
 ## Clothes in the same mesh
 
 Assign clothing material slots by ring names (`CLOTH_ZONES` -> `assign_materials()`): every face takes its slot from its vertices' rings. Flares are explicit rings (hem flare plus an inside ring where the skin or boot starts). Raised pockets and ledges are small extra rings or quads. A layered piece that must stand off the body (an open vest) is a separate object built by its own function.
@@ -22,6 +27,13 @@ Also: delete face-less edges before writing, sort faces deterministically (`sort
 
 10 around; rings `M`, `K`, `E`, `T` ... with columns `C` (centre), `F` (front), `SF` (side front), `SB`, `B`. The face slot is a block of those quads (8 per half after the face pass). The neck top ring sits at chin height (the neck-skull joint); the jaw angle lies inside the cheek-to-chin line from the front. A nose is one vertex (`K.C`) pushed out about 1 cm.
 
-## Hair shell
+## Hair from locks
+
+`scripts/hair_locks.py`: set the `Dome` (skull + 1-2.5 cm), then `cap()` for the dark inner mass, `fan()` for each layer, `lock()` for single
+strands (ahoge, side locks). Typical order: nape layer (`start` below the crown, `flare` 0.03-0.05), sides and back, swept fringe
+(`sweep`, negative `flare` so the tips tuck in), side curtains, strays. `tag` gives the lock per face for UV strips and paint. Then run the clay
+sheet and correct single locks by hand-written specs; the random fan is the start, not the result.
+
+## Hair shell (older single-shell route)
 
 `hair_layout(support)` returns the geometry for both the build and the pack-drape key: a crown point plus 3 dome rings around 20 columns; a fringe as 3 blocks with a flat cut underneath; 7 outer clumps hanging in 5 rows with pointed tips; an inner skirt whose top ring sits 3 mm off the scalp (the only open edge); closed ridge locks (across the face, ahoge). Store per-face attributes (`hair_part`, `hair_clump`, `hair_side`) and per-vertex attributes (`hair_s` along the length, `hair_pair` linking inner to outer) for painting and settling, plus vertex groups per clump for weights. Placement rays start from a head centre (`HAIR_C`), so the hair follows any head-table change.

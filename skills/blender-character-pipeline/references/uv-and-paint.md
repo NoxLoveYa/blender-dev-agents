@@ -19,6 +19,15 @@
 
 Keep dither around 0.2 and off metal and the face plane. Write textures to the export folder by relative path and never pack them into the .blend. Images use Closest interpolation.
 
+## Colour level
+
+Paint the texture at the colour the part has in the picture (within about 20 %) and keep one fixed review light where a white card renders
+about 1.0. If a part only matches after you change the lights, the texture is wrong. Compare a flat emission render as well: engines
+light differently, and a texture tuned to a private rig came out 40 % too bright.
+
+Cloth needs life at facet size: a small tone step per facet plus soft folds that start at seams, buttons and under the bust. One AO bake over
+a flat fill looks like plastic.
+
 ## Checks
 
 `atlas_sheet` with every texture enlarged nearest and UVs drawn over it; texel size per atlas (body about 4-4.5 mm at 85 % fill was fine; above 5 mm, split the atlas); `face_128` render; a determinism check (rebuild twice, compare PNG hashes).

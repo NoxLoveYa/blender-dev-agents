@@ -3,6 +3,8 @@
 ## Every round
 
 1. Rebuild from code, then render: front, side, 3/4, back (flat texture colours and shaded); front and side wireframes (black on white); head close-ups (front, 3/4, side, back, with and without hat); the face at 128 px tall with nearest downscaling.
+   Also run `blender-character-pipeline/scripts/clay_sheet.py` (clay body and head, top view, side numbers) and, with reference pictures,
+   `fit_view.py` for each view. A front and back score alone hid a side view that was 18 % off.
 2. Make a **compare sheet** with the references, every figure scaled to the same height (full body) or the same chin-to-crown height (heads). Draw guide lines at the landmarks across all figures (red for the ref, a tick for ours). Add rows for the owner's own reference images whenever they send some.
 3. **List the three biggest differences** in order: silhouette / proportions -> density / edge flow -> joints / transitions -> texture. Fix only those, then re-render. At least 2-3 rounds per step.
 4. **Print numbers measured from the mesh**, not from the picture: tris per object and per material slot, the landmark heights, widths, the target ratios for this step, crossing counts (self, hair x body, prop x body, per shape-key state), clearances.
@@ -32,6 +34,8 @@
 | "hair flat / strands look weird" | replace cards with a shaped shell of broad clumps |
 | "hair should be full, not like a sheet" | thick rounded clumps with depth, layered over an inner mass, full back and sides |
 | "the tool doesn't sit in the hand" | tool orientation from the hand socket bone, gameplay motion as an offset; grip centre at the socket |
+| "looks like a doll / mannequin" | straight side view: calf not behind the thigh, arm on the torso centre line (`anatomy-depth.md`) |
+| "hair looks like a helmet" | even columns, no valleys, no second layer, visor fringe |
 | "less like an enderman" | thicker limbs, curves, primary-ref ratios |
 | "this broke the arm / shoulders" | flat shelf, arm root too far out, upper arm measured from the armpit |
 

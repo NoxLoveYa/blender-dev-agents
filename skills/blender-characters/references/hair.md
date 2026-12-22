@@ -14,6 +14,9 @@ tutorial outlines (Techno V, blendera); low-poly rules are from `lowpoly-charact
 | Realistic game | alpha hair cards on a skull cap, sometimes strands in cinematic cuts | engine range | below |
 | Realistic film | Hair Curves (strands) with the Principled Hair BSDF | strand count per shot | `blender-style-realistic/references/hair-curves.md` |
 
+Clay tests for any clump hair (whorl, valleys, layers, fringe side view): `lowpoly-character/references/head-face-hair.md`; lock builder:
+`blender-character-pipeline/scripts/hair_locks.py`.
+
 ## 2. Anime clump shells (tutorial outline)
 
 1. Curve (Add > Curve > Path), scale, move up in front and side views; Edit Mode, extrude (E) down to follow the skull;
