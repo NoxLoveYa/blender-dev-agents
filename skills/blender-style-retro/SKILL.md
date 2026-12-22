@@ -57,12 +57,6 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 | Painting at low resolution, palettes, PS1 dither script, vertex colours, atlases | `references/textures.md` |
 | Filter and pixel-snapped UV mechanics (shared, not retro-only) | `blender-uv-texturing/references/pixel-textures.md` |
 
-## Do
-
-1. Name the era and game; pick target ranges from the table; load that era's file.
-2. Build with the scripting skill's rules; apply `render-presets.md` (`psx-effects.md` for PS1 only).
-3. Render, upscale, compare with a reference frame at the same size; fix the three biggest differences.
-
 ## Learn more
 
 - *Create a 3D Low Poly Character (even if you've never opened Blender)*, Crashsune Academy,

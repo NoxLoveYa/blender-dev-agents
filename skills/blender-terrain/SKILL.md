@@ -15,7 +15,7 @@ What a style changes on terrain is in `blender-style-lexicon/references/terrain.
 ## Rules
 
 1. **Fix the real numbers first:** width and depth in m, height range in m, vertex spacing in m (`size / (verts - 1)`), 1 Blender unit = 1 m (Scene > Units Metric, Meters, scale 1.0). 
-2. **Heights are 32-bit EXR or 16-bit.** 8-bit PNG gave 215 levels (0.16 m steps) against 13,360 for 16-bit. Godot reads PNG as 8-bit only: give it EXR (RGB) or R16. Write a sidecar with min, max, size: R16 and PNG keep none.
+2. **Heights are 32-bit EXR or 16-bit.** 8-bit PNG gave 215 levels (0.16 m steps) against 13,360 for 16-bit. Godot reads PNG as 8-bit only: give it EXR (RGB) or R16. Write a sidecar with min, max, size: R16 and PNG keep none. Read the file back and print the error in metres.
 3. **A noise "Height" is a multiplier, not the peak** (Height 120 peaked at 50.7 m). A.N.T. clamps at `maximum` (default 1.0): `height=100` gave 1.0. Measure z min and max, then rescale.
 4. **Displace modifier `mid_level` defaults to 0.5:** set 0.0 or the terrain sinks by half its range. Material displacement defaults to `BUMP` (no movement): set `mat.displacement_method = "DISPLACEMENT"`.
 5. **Geometry-nodes terrain needs a `Set Material` node** (a slot on the object showed white); modifier inputs are `md.properties.inputs.Socket_N.value`; `Grid` vertices are x-major (sort with `np.lexsort` before reshaping).
@@ -23,6 +23,7 @@ What a style changes on terrain is in `blender-style-lexicon/references/terrain.
 7. **Chunks share their border row** (129-vertex tiles of a 257 grid matched); LOD by halving samples (129, 65, 33, 17). Roblox's engine limit is 20,000 tris per mesh: 65 to 97 verts per side.
 8. **Texture by slope and height:** slope = `1 - normal.z` (30 degrees = 0.134), height from world Z; triplanar Image Texture (`projection = "BOX"`) on cliffs; export masks, not the procedural material.
 9. **A.N.T. scripts need `refresh=True`**; the Eroder only runs on a square A.N.T. grid.
+10. **Generator:** A.N.T. for a quick look, geometry nodes for parametric or game extents, Gaea or World Machine for real erosion.
 
 ## Routing
 
@@ -35,21 +36,6 @@ What a style changes on terrain is in `blender-style-lexicon/references/terrain.
 | Gaea and World Machine round trips | `references/external-generators.md` |
 | Texturing: slope / height blend, triplanar, splat maps, styles, scatter on terrain | `references/texturing.md` |
 | Game export: Godot Terrain3D, Unity, Unreal, Roblox, chunks, LODs, collision | `references/game-export.md` |
-
-## Teach
-
-- A heightmap is a grey image of height: pixel = height, so size in metres, range in metres and bit depth are the whole contract.
-- Resolution and vertex spacing trade detail for cost: 1 km at 257 verts is 3.9 m between points; halve the spacing, quadruple the vertices.
-- Render terrain (displacement, adaptive, one image) and game terrain (chunks, LODs, heightfield collision) are different builds of the same height data.
-
-## Do
-
-1. Ask the style, extent, engine and whether the owner will sculpt; take the numbers for Rule 1.
-2. Generate: A.N.T. for a quick look, geometry nodes for parametric or game extents, Gaea / World Machine for real erosion.
-3. Evaluate by script: vertex count, bounds, z min and max, slope percentiles; fix the range.
-4. Write the heightmap(s) and sidecar; read them back and print the error in metres.
-5. Material by slope and height; scatter with masks; render three angles and look.
-6. For a game: chunk with shared borders, LOD, export, re-read the file, and report size, range, spacing to the engine side.
 
 ## Learn more
 

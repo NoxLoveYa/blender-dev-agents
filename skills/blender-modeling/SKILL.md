@@ -38,21 +38,6 @@ Style-neutral technique, verified in Blender 5.3.1. Hard-surface workflow is in 
 | Retopology: snapping, Poly Build, Shrinkwrap, QuadriFlow, density | `references/retopology.md` |
 | Clean-up and checks by hand and by code (non-manifold, ngons, doubles, scale, tris) | `references/mesh-checks.md` |
 
-## Teach
-
-- Modes: Object mode moves things; Edit mode changes vertices, edges, faces (`Tab`).
-- Modifiers are non-destructive recipes stacked top to bottom; keep them until the end.
-- Topology follows deformation: loops where it bends, quads where it moves.
-
-## Do
-
-1. Choose a workflow (`workflows.md`), set units and scale, block out with primitives, mirror from the first vertex.
-2. Refine: extrude, loop cut, bevel; keep to the quad range in `topology.md`.
-3. Measure: run `mesh_report(ob)` from `mesh-checks.md` after every scripted or hand step; the numbers (tris, ngons, non-manifold, doubles, unapplied scale) replace guessing.
-4. Look: MCP `look` from front, side, three-quarter, with Face Orientation and Wireframe overlays; compare against references.
-5. Shade (`shading-and-normals.md`), then hand off to `blender-uv-texturing`. Save a numbered copy.
-6. For scripts: use `bmesh` and the data API; call `bm.faces.ensure_lookup_table()` before indexing; operators need an active object and mode.
-
 ## Learn more
 
 - Blender Donut Tutorial (2025) parts 2 and 3 (modelling, organic modelling, Shrinkwrap, Inflate brush), Blender Guru, free, beginner: `https://www.youtube.com/playlist?list=PLjEaoINr3zgGUwGwXlj9kBe7TrVWNjkyv`

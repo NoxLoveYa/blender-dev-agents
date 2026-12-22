@@ -58,12 +58,6 @@ Clothing was merged into `blender-characters` (one file for every style).
 `references/render-presets.md`: a verified Cycles final script, defaults for samples, denoiser, bounces, curve shapes,
 AgX looks, EEVEE (`BLENDER_EEVEE`) properties.
 
-## Do
-
-1. Confirm target (game, film, still), platform, and target ranges. Collect references.
-2. Base mesh and sculpt, approval stop, retopology, shapes and bakes, textures, shading, hair, eyes, light, render.
-3. Run the checks per file; print triangle counts and the Dimensions each round.
-
 ## Learn more
 
 URLs are in `SOURCES.md`.

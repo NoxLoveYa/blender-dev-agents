@@ -17,7 +17,7 @@ What a style changes on a tree is in `blender-style-lexicon/references/vegetatio
 1. **Silhouette and canopy mass first.** Leaf detail is texture or cards, never modelled leaf by leaf (except realistic LOD0).
 2. **Usual range per tree by style (tris, trunk + canopy; recommendations, never caps):** PS1 20 to 60 (6-sided trunk, 3 to 5 crossed cards, 32 to 64 px, Closest); flat low-poly 100 to 600 (icosphere clusters, flat colour); toon / Ghibli 500 to 3,000; hand-painted 1,000 to 5,000; realistic game 5,000 to 20,000 at LOD0 plus LODs. Grass blade 2 to 16 tris, pivot at the root. Print tris after every build.
 3. **Cutout, not blend, for cards.** Alpha -> Math `ROUND` -> Principled Alpha, `mat.surface_render_method = 'DITHERED'`. The glTF exporter reads that chain as `MASK` (cutoff 0.5). `BLENDED` sorts wrongly and costs overdraw.
-4. **Stylized shading comes from normals**, not lights: transfer custom normals from a big proxy sphere (Data Transfer, Face Corner Data > Custom Normals) or set them in geometry nodes. No auto smooth exists since 4.1.
+4. **Stylized shading comes from normals**, not lights: transfer custom normals from a big proxy sphere (Data Transfer, Face Corner Data > Custom Normals) or set them in geometry nodes. Check: mean dot of normal and radial direction about 0.99. No auto smooth exists since 4.1.
 5. **Blender 5.3 traps:** (a) `Set Curve Radius` does nothing until `Radius` -> `Curve to Mesh` input `Scale`; (b) geometry-nodes output has no material until a `Set Material` node; (c) modifier inputs are `md.properties.inputs.Socket_N.value`, and `md["Socket_N"]` raises TypeError.
 6. **Keep scatter as instances.** Realizing grass turned about 1,000 tris into more than 100,000 in one course example. Mask with a baked texture, not a realized colour attribute.
 7. **Wind is data on the mesh** (height weight, phase), baked per vertex; the engine shader moves it. Export it as a `_wind` attribute with `export_attributes=True`.
@@ -32,20 +32,6 @@ What a style changes on a tree is in `blender-style-lexicon/references/vegetatio
 | Grass, flowers, ground cover, Scatter on Surface, wind in nodes | `references/grass-groundcover.md` |
 | Procedural tree in geometry nodes (node chain, sockets, traps) | `references/procedural-trees-gn.md` |
 | Game-ready: LODs, billboards, wind attributes, alpha export, overdraw | `references/game-ready.md` |
-
-## Teach
-
-- A tree is a trunk silhouette plus a few big canopy masses; cards and textures fake the leaf detail.
-- Soft stylized canopies are lit by the normals you give them: point every normal away from the canopy centre.
-- Game trees are cost items: tris, card overlap (overdraw) and alpha mode matter more than looks in the viewport.
-
-## Do
-
-1. Ask the style and engine; load `blender-style-lexicon` for the look, take the range from Rules.
-2. Build the trunk, then the canopy (cards or clusters), as a script that rebuilds from numbers.
-3. Apply the style's normals and material; set the render method to cutout.
-4. Check by number: tris per object, card count, bounds (height in m), normals mean dot with radial direction (about 0.99 when transferred), alpha mode on export.
-5. Render one ortho front view with a transparent film and look at it; export a glb and re-read it.
 
 ## Learn more
 

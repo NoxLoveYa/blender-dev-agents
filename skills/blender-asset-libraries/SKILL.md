@@ -12,7 +12,7 @@ Where assets come from, what you may do with them, how to bring them into Blende
 
 ## Rules
 
-1. **CC0 first** (Poly Haven, ambientCG, Kenney, 5.3 extension libraries), then CC BY, then Quaternius QAL. Never NC, ND or unlicensed assets in a shipped game.
+1. **CC0 first** (Poly Haven, ambientCG, Kenney, 5.3 extension libraries), then CC BY, then Quaternius QAL. Never NC, ND or unlicensed assets in a shipped game. Not CC0: show the licence and credit need, wait for a yes.
 2. **Record before use**: name, author, source URL, licence, licence URL, date, changes (`references/licences-and-credits.md`). A record written later is a guess.
 3. **Quaternius QAL v1.0 (2026-08-28)** allows games and films, no credit, but forbids redistributing the assets themselves: keep raw files out of public repos, packs and templates. Older packs may be CC0; read each pack page.
 4. **Per-model licences** on Sketchfab and Poly Pizza: read the model's own page; credit every CC BY item.
@@ -31,20 +31,6 @@ Where assets come from, what you may do with them, how to bring them into Blende
 | Asset Browser setup, catalogues, Link / Append / Pack, extension libraries, scripts | `references/asset-browser.md` |
 | HDRI world chain, orientation, sun matching, hide sky, toon and low-poly lighting | `references/hdri-lighting.md` |
 | MCP search / import / generate, scale, ground, inspect an import | `references/mcp-assets.md` |
-
-## Teach
-
-- **CC0** means no rights reserved: use anywhere, no credit. **CC BY** needs a credit. **CC BY-SA** makes adaptations share-alike. **NC** forbids commercial use. **ND** forbids changes. **Royalty free** is a vendor licence: use yes, hand out the files no.
-- An **HDRI** is a 360 degree photo with real light values: it lights the scene and shows in reflections; rotate it, do not just brighten it.
-- An **asset library** is a folder of `.blend` files with marked assets; Link keeps them in sync, Append copies, Pack embeds.
-
-## Do
-
-1. Ask what the asset is for (style, target ranges, engine) and whether paid or credited sources are allowed.
-2. Search CC0 first; show the licence and credit need for each candidate; wait for a yes when not CC0.
-3. Fetch into a scratch folder; import into a scratch scene; inspect tris, materials, UVs, textures, scale, scripts.
-4. Fit and ground it, render beside a reference, record it, then move it into the project.
-5. For HDRI light, build the world chain, align sun and sky, check pixels (`references/hdri-lighting.md`).
 
 ## Learn more
 

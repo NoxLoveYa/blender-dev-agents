@@ -24,6 +24,7 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 8. **A review or turntable render restores every setting it touched** and deletes its temporary camera (`references/workbench-and-review.md`).
 9. **Headless: `-o` goes after the .blend** (the file load resets the output path), and `--python-exit-code N` goes before `-P`/`--python-expr` (`references/output-and-batch.md`).
 10. **A render proves the settings ran, not that the look is right:** `look` at it and say what you did not check.
+11. **Final renders:** headless when longer than a minute, to a new path, never over the owner's renders.
 
 ## Routing
 
@@ -41,21 +42,6 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 | Ready-made preset dicts per purpose and per style | `references/presets.md` |
 | Formats, CLI renders, batch, turntable, movies, time budgets | `references/output-and-batch.md` |
 | Old tutorial or script fails: 4.2 to 5.3 render changes | `references/changes-4x-to-53.md` |
-
-## Teach
-
-- Eevee rasterises and approximates bounce light; Cycles traces light paths and converges with samples; Workbench draws without lights.
-- The view transform converts scene-linear light to the screen and changes every colour: pick it before judging a render.
-- Noise is fixed by samples plus a denoiser; shape and colour by lights, materials and camera.
-
-## Do
-
-1. `get_scene_info(fields=["settings"])` (engine, camera, resolution); say what you found.
-2. Apply a preset from `references/presets.md` with `apply()`; read key values back.
-3. Preview small (Workbench or Eevee 16 samples), `look`, fix lights and framing first.
-4. Final render: one GPU render at a time, headless if longer than a minute, to a new path (never over the owner's renders).
-5. `look(image="Render Result")` or open the PNG; report time, samples, size, view transform.
-6. Restore the owner's settings if the scene was theirs.
 
 ## Learn more
 

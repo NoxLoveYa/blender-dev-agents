@@ -38,20 +38,6 @@ Terrain and erosion networks are in `blender-terrain`; tree generators in `blend
 | Build and edit trees by script, evaluate, count, modifier inputs | `references/script-api.md` |
 | What changed 4.1 to 5.3, deprecated nodes | `references/changes-5x.md` |
 
-## Teach
-
-- **Geometry flows left to right** through nodes; each node returns a new geometry, nothing is edited in place.
-- **Fields are recipes, not values**: Position, Index, Noise, Random Value run once per element of whatever domain consumes them.
-- **Instances are cheap references** until Realize Instances turns them into real vertices; scatter as instances, realize only for export or booleans.
-
-## Do
-
-1. Get the owner's goal as numbers (count, size range, seed behaviour, target engine and tri range).
-2. Check the Essentials library, then build the tree by script (`references/script-api.md`) or hand over a step list for the GUI.
-3. Evaluate in headless Blender, print counts and the bounding box, then render a review image.
-4. Name the group, expose inputs, mark as asset if reused.
-5. For export follow `references/bake-and-export.md`, then check the exported file.
-
 ## Learn more
 
 - *Geometry Nodes from Scratch*, Simon Thommes, Blender Studio, https://studio.blender.org/training/geometry-nodes-from-scratch (basics free, rest by membership; built on 3.x, concepts hold).

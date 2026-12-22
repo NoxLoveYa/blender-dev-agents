@@ -22,7 +22,7 @@ The Blender side of every engine. The engine's import side lives with the engine
 6. **Bake procedural materials to images;** Principled BSDF with image textures only (Shader to RGB, light nodes and SDF face shaders never export). Backface culling on for solid meshes (default off exports `doubleSided: true`).
 7. **Name for the engine:** Godot `-col` / `-colonly` / `loop`, Unreal `UCX_` / `SOCKET_`, Unity `_LOD0`, glTF clip names from NLA tracks. No `.001`, no spaces.
 8. **Clips: one action per clip, fake user, set frame range;** glTF `NLA_TRACKS` or FBX `bake_anim_use_all_actions=True` (details in `blender-animation`).
-9. **Verify by re-import** headless every time (`references/verify.md`): triangles, bounds, bones, influences, clip names.
+9. **Verify by re-import** headless every time (`references/verify.md`): triangles, bounds, bones, influences, clip names. New settings: a 1 m cube through the engine first.
 
 ## Routing
 
@@ -42,20 +42,6 @@ The Blender side of every engine. The engine's import side lives with the engine
 | Simulations (cloth, rigid body, spring bones) to export: keys, shape keys, Alembic, VAT | `blender-simulation/references/bake-for-export.md` |
 | OBJ, STL, PLY (`wm.obj_export`, `wm.stl_export`, `wm.ply_export`) | `blender-scripting/references/api-changes.md` |
 | Rigged low-poly characters to Godot or Roblox | `blender-character-pipeline/references/export.md`, `character-to-godot`, `character-to-roblox` |
-
-## Do
-
-1. Prepare: apply transforms, check scale 1, set origins, bake materials, name objects.
-2. Check the rig (`blender-rigging/references/game-rig-checklist.md`) and the clips (`loop_seam`).
-3. Export with the one-asset script for the target (`gltf.md` or `fbx.md`) into the engine's `export/` folder.
-4. Run `verify.md` headless; fix and re-export until the numbers match.
-5. Open it in the engine and compare against the reference JSON; a 1 m cube first when settings are new.
-6. Record the settings in the export script.
-
-## Teach
-
-- Each engine has a native axis and unit: the exporter converts, the importer converts back.
-- Anything procedural, constraint-driven or driver-driven must be baked to images and keys before it leaves Blender.
 
 ## Learn more
 

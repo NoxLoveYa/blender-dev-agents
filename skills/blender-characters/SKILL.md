@@ -48,20 +48,6 @@ shading: `blender-style-toon`. Rigs and weights: `blender-rigging`.
 | Creatures and quadrupeds | `references/creatures.md` |
 | Low-poly / PSX character art, builds as code | `lowpoly-character`, `blender-character-pipeline` |
 
-## Teach
-
-- Proportions come before detail: heads tall and landmark heights fix the silhouette.
-- Topology serves deformation: loops follow the muscles and the joints that will bend.
-- The target range decides the method: triangles and texture size choose between box-model, sculpt or bake.
-
-## Do
-
-1. Brief: style id, target ranges, height, engine, references (licensed, kept out of the file).
-2. Blockout with Mirror and guide Empties; check Dimensions and silhouette; owner review.
-3. Head and body topology (loops above); hands and feet; stop if the owner wants changes.
-4. Hair, eyes, mouth; clothes; test poses with a temporary rig or shape keys.
-5. UV, textures, rig, export in the style or engine skills. Re-measure and render compare sheets each round.
-
 ## Learn more
 
 URLs are in `SOURCES.md`.

@@ -47,20 +47,6 @@ Rigs and weights: `blender-rigging`. Jiggle, cloth, rigid body and baking sims: 
 | Mocap libraries and licences | `references/motion-libraries.md` |
 | Video mocap, Cascadeur, pose references | `references/motion-tools.md` |
 
-## Teach
-
-- A key stores a value at a frame; interpolation and handles shape the motion between keys.
-- An action holds a clip's curves; a slot names the data-block they drive; the NLA stacks clips.
-- Poses give the story; timing and spacing give the weight. Block the key poses first, then refine.
-
-## Do
-
-1. Set fps and the frame range. Key the contact pose at frame 1, mirror it, close the loop.
-2. Add in-betweens (down, passing, up), check the Graph Editor curves for pops.
-3. Name and fake-user the action, set its manual frame range, push it to an NLA track.
-4. Run `loop_seam`, list clips (name, range, seconds), export (`blender-export`) and re-import headless to read them back.
-5. Judge the loop in the engine; fix it in Blender.
-
 ## Learn more
 
 - *How to Animate a Walk Cycle!*, Crashsune Academy, https://www.youtube.com/watch?v=_DLSWiZ6NHo, beginner, free.

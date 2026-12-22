@@ -36,19 +36,6 @@ Teaching, interface and file habits for Blender 5.3. Technique lives in `blender
 | Course order by level (English and French), free references | `references/learning-paths.md` |
 | How to explain: answer shape, level check, exercises, common mistakes | `references/teaching.md` |
 
-## Teach
-
-- Everything is a data-block shown in an editor: areas show the same data in different ways.
-- Modes: Object mode moves whole things, Edit mode changes the geometry, Sculpt and paint modes edit surfaces.
-- `G`, `R`, `S` plus an axis key plus a number: that one pattern does most of the work.
-
-## Do
-
-1. Read the owner's version and keymap (MCP `get_addon_status`, or ask). Ask for a window screenshot if they are lost.
-2. Pick the matching reference; answer in the shape above.
-3. After a build through the MCP, name objects clearly, save a numbered copy, show the owner where to change it.
-4. For a first course use `references/donut-course.md`: ask which part they are on, teach that chapter only.
-
 ## Learn more
 
 - Blender Donut Tutorial (2025), Blender Guru, 8 parts, 5.0, free: `https://www.youtube.com/playlist?list=PLjEaoINr3zgGUwGwXlj9kBe7TrVWNjkyv` (beginner)

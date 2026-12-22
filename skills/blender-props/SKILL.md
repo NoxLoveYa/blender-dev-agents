@@ -38,22 +38,6 @@ Furniture, tools, weapons, containers, machines, vehicles. Style numbers: `blend
 | Sword and shield: Curve-modifier blade, NURBS shield, emblem | `references/weapons-and-shields.md` |
 | Transparent item icons, one render per prop | `references/icon-renders.md` |
 
-## Teach
-
-- The silhouette reads first; detail that does not change it can be a normal map.
-- Bevels exist because real edges catch light; the bevel width is a size, not a style.
-- A game prop has a target range: spend triangles on the silhouette, bake or paint the rest.
-
-## Do
-
-1. Ask or read: object, real size, style, tri range, engine. Set units.
-2. Blockout at scale; render front and 3/4 views; fix proportions.
-3. Build the stack (`hard_surface_stack` in `references/hard-surface.md`), cutters in their own collection.
-4. Run `prop_report` (`references/workflow.md`): tris, dimensions, open edges, scale 1, normal spread near 0.
-5. Review render; fix the three biggest differences; repeat.
-6. Game target: UV, bake or trim, LOD copies, collision hull, origin (`references/game-ready.md`).
-7. Apply modifiers on an export copy only; keep the editable source.
-
 ## Learn more
 
 - COMPLETE Beginners Guide to Hard Surface Modeling, Josh Gambrell (Blender Bros), https://www.youtube.com/watch?v=1qVbGr_ie30 (beginner, free).

@@ -22,7 +22,7 @@ Rigs built as code for low-poly characters: `blender-character-pipeline/referenc
 6. **Rest pose is a clean T or A pose.** Clear the pose (Alt+G, Alt+R, Alt+S) before export; never export posed.
 7. **Names:** `.L` / `.R` suffixes, no auto-suffixes like `.001` on deform bones (Rigify's `DEF-thigh.L.001` twist bones are legitimate).
 8. **Bone collections replace layers (4.0+).** Old "layer 29" tutorials are wrong.
-9. Save the authoring file; do the export prep on a copy.
+9. Save the authoring file; do the export prep on a copy. Run `check_rig` (`references/game-rig-checklist.md`) and fix every line it prints.
 
 ## Routing
 
@@ -41,21 +41,6 @@ Rigs built as code for low-poly characters: `blender-character-pipeline/referenc
 | Mixamo, Auto-Rig Pro, Game Rig Tools, rig as code: which route | `references/rig-routes.md` |
 | Spring and jiggle bones (hair, tail, body parts) | `blender-simulation/references/spring-bones.md` |
 | IK/FK switch with a snap, props held with Child Of, sockets | `blender-animation/references/character-craft.md`, `blender-animation/references/props-on-characters.md` |
-
-## Teach
-
-- Bones move vertices only through weights: a vertex follows the bones that own it, in proportion.
-- Deform bones skin the mesh; control bones are for the animator. The engine only needs the first kind.
-- The rest pose is the contract: weights, the engine's bind pose and every retarget are measured from it.
-
-## Do
-
-1. Pick the route (`rig-routes.md`): hand rig, Rigify, add-on, or the engine's own rig.
-2. Build the armature; keep deform and control bones in separate collections.
-3. Bind (`ARMATURE_AUTO` or paint), then Limit Total 4, Normalize All, Clean 0.01.
-4. Test poses: arms up, knee 80 degrees, head turn; look for collapsing joints.
-5. Make the game rig (`deform-rig-method.md`) or export deform bones only.
-6. Run `check_rig` (`game-rig-checklist.md`) and fix every line it prints.
 
 ## Learn more
 

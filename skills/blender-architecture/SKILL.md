@@ -34,21 +34,6 @@ Buildings, rooms, kits of wall, floor and roof pieces. Props that fill rooms: `b
 | Geometry-nodes building generators | `references/procedural-buildings.md` |
 | Trim sheets, tiling materials, wear, ruins and damage | `references/materials-trims.md` |
 
-## Teach
-
-- The grid is the contract: every piece is a multiple of the footprint and shares one pivot.
-- Modules repeat: a few pieces plus rules make many buildings; art fatigue is the cost.
-- Trims texture many pieces from one sheet; unique textures only for hero spots.
-
-## Do
-
-1. Read engine and style; fix footprint, wall thickness, door size, floor height. Write them down in one table.
-2. Build grey-box pieces on the grid; run `check_kit`.
-3. Assemble a test scene; fix gaps and z-fighting.
-4. Add bevels and details inside the footprint; UV to the trim sheet.
-5. Assemble buildings by hand, with collection instances, or with a geometry-nodes facade.
-6. Export each piece at the origin (`blender-export`); keep the kit collection and the test scene.
-
 ## Learn more
 
 - Skyrim's Modular Approach to Level Design, Joel Burgess and Nate Purkeypile, GDC 2013, https://www.gamedeveloper.com/design/skyrim-s-modular-approach-to-level-design (intermediate, free).

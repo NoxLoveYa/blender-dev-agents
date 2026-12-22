@@ -15,7 +15,7 @@ Rigs and weights: `blender-rigging`. Keys, clips and props: `blender-animation`.
 ## Rules
 
 1. **Step the frames in order from the start frame.** A sim jumped to a later frame shows rest or one step. Bake so jumps replay the same numbers.
-2. **For game characters, spring bones beat cloth and soft body:** cheap, loopable, bakeable, with an engine twin (`references/spring-bones.md`).
+2. **For game characters, spring bones beat cloth and soft body:** cheap, loopable, bakeable, with an engine twin (`references/spring-bones.md`). A cape is cloth in a render, a bone chain in a game. Anime and cartoon want jiggle; PS1 and low-poly usually none.
 3. **Body-part jiggle is spring bones on a short bone** (`breast.L`, `belly`, `cheek.L`) under the body bone, weighted smoothly. Amplitude is bone length x angle: a lever that is too short barely moves.
 4. **Loops need warm-up:** run two periods before the keyed pass and key frame 49 equal to frame 1; the seam then measures 0.00000.
 5. **Cloth needs a pin group and a Collision body;** soft body needs gravity weight 0 for pure jiggle and goals above 0.
@@ -36,20 +36,6 @@ Rigs and weights: `blender-rigging`. Keys, clips and props: `blender-animation`.
 | Bake for export: shape keys, Alembic, VAT, flipbook, order of work | `references/bake-for-export.md` |
 | Drivers, simulation zones, reactive effects, Blender versus engine | `references/interactive-procedural.md` |
 | Godot spring bones, VRM, Unity, Unreal, Roblox | `references/engine-side.md` |
-
-## Teach
-
-- A simulation computes motion from forces frame by frame; it has memory, so it must run in order and be cached.
-- A spring bone is a point on a damped spring: frequency sets how fast it swings, the damping ratio how long it keeps swinging.
-- Baking turns a live process into plain keys or meshes that any engine can play; reactive motion stays in the engine.
-
-## Do
-
-1. Ask the target (render or game) and the style: anime and cartoon want jiggle, PS1 and low-poly usually none.
-2. Pick the tool: jiggle and chains -> spring bones; cape or flag -> cloth (render) or bone chains (game); debris -> rigid body.
-3. Build the chain or modifier, pin and collide, preview with frames stepped in order.
-4. Bake the cache or keys; check that a jump replays and that the loop seam is empty (`blender-animation/references/game-export.md`).
-5. Convert for export, re-import, compare one frame (`blender-export/references/verify.md`), test in the engine.
 
 ## Learn more
 

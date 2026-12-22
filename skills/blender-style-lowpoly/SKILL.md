@@ -40,13 +40,6 @@ characters are `lowpoly-character`.
 | HD-2D: sprite billboards, depth of field, tilt-shift and bloom compositor (script) | `references/hd-2d.md` |
 | Engine and lighting presets per look (EEVEE, Workbench) | `references/render-presets.md` |
 
-## Do
-
-1. Name the look and the reference (Kenney, Minecraft, Octopath, Crossy Road). Pick target ranges from the rules.
-2. Make the palette first (`palette-texturing.md`), then model with it; keep a flat-shaded view on.
-3. Build through the scripting skill's rules (headless first); count triangles; render with the preset.
-4. For pixel looks render at the final size, upscale, compare with the reference at 1:1.
-
 ## Learn more
 
 - *Exploring 3D Pixel Art in Blender 4.2*, Blender Studio blog, https://studio.blender.org/blog/3d-pixel-art-in-blender,

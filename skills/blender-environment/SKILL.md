@@ -36,21 +36,6 @@ Terrain is `blender-terrain` (rock and scatter texturing: `blender-terrain/refer
 | Scatter and dressing: rules, density, collections, composition | `references/set-dressing.md` |
 | Camera, depth, light and grade for an environment shot | `references/environment-shots.md` |
 
-## Teach
-
-- Scale cues make a scene read; rocks and sets need a known size beside them.
-- Light and sky set the mood: choose time of day first, then colour everything under it.
-- Scatter by rule: describe where things grow or fall, not where each one sits.
-
-## Do
-
-1. Read style, time of day, camera, engine. Write one line each.
-2. Build the ground first (`blender-terrain`), then big rocks and cliffs, water, then sky and light, then scatter, then clutter.
-3. Print counts: instances, tris, materials. Render the shot at low resolution every step.
-4. Compare against references: silhouette against the sky, value structure (three or four tones), colour temperature.
-5. Fix the three biggest differences; re-render.
-6. Game target: instance collections, LODs, collision, baked light; hand over to `blender-export`.
-
 ## Learn more
 
 - Low Poly Rocks - Quick and Easy, Grant Abbitt, https://www.youtube.com/watch?v=1H2YaRPfpdM (beginner, free).

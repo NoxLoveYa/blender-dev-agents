@@ -16,7 +16,7 @@ Verified in Blender 5.3.1 headless. Modelling: `blender-modeling`; engine hand-o
 
 1. Apply scale (`Ctrl+A` > Scale) before unwrapping, texel checks and baking.
 2. Seams where they hide (underside, back, hard edges). In scripts always pass `method=` to `uv.unwrap`: the operator's RNA default reads `CONFORMAL`, the UI shows Angle Based.
-3. Texel density: props about 512 px/m, hero 1,024 px/m. Equalise with Average Islands Scale, then Pack Islands; check numbers with the function in `packing-texel-density.md`.
+3. Texel density: props about 512 px/m, hero 1,024 px/m. Equalise with Average Islands Scale, then Pack Islands; check numbers with the function in `packing-texel-density.md`, min and max within 20 percent.
 4. Padding: 4 to 8 px at 1,024 with mipmaps and Linear; 1 to 2 px with Closest and no mipmaps. Bake margin (default 16 px) must not exceed the padding.
 5. Colour spaces: Base Color and Emission sRGB; Roughness, Metallic, Normal, AO, Height, masks **Non-Color**.
 6. Normal maps: tangent space, OpenGL (green up). Triangulate the low mesh before baking.
@@ -41,21 +41,6 @@ Verified in Blender 5.3.1 headless. Modelling: `blender-modeling`; engine hand-o
 | Palette textures, trim sheets, atlases, vertex colours (palette UV script: `blender-style-lowpoly/references/palette-texturing.md`; AO to vertex colour: `blender-style-retro/references/textures.md`) | `references/trims-atlases-vertex-colour.md` |
 | Pixel art: Closest, pixel-snapped UVs, PS1 / PS2 textures | `references/pixel-textures.md` |
 | ArmorPaint, Substance, Krita, Aseprite round trips | `references/external-painters.md` |
-
-## Teach
-
-- UVs unfold the 3D surface onto a 2D image: seams are the cuts, islands are the pieces.
-- Texel density = pixels per metre of surface. Even density keeps detail one size; measure it.
-
-## Do
-
-1. Apply scale, clean the mesh (`blender-modeling/references/mesh-checks.md`).
-2. Seams, unwrap with an explicit method, Average Islands Scale, Pack Islands, UV grid test image, Stretch overlay.
-3. Measure texel density per object; keep min and max within 20 percent.
-4. Material: Principled BSDF, image nodes by type with the right colour space.
-5. Texture: paint (`texture-painting.md`), bake from a high mesh (`baking.md`), or assign palette UVs (`trims-atlases-vertex-colour.md`).
-6. Check in Material Preview with a UV grid: seams, flipped islands, normal direction.
-7. Save images to files with relative paths, then `blender-export`.
 
 ## Learn more
 
