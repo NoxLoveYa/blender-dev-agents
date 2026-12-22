@@ -8,7 +8,7 @@ numbers. Any style: low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, re
 
 | Work | Agent | Model, effort |
 |------|-------|---------------|
-| Blender questions, lessons and hands-on work in any style | `blender` (primary and subagent, no subagents of its own) | Opus 5.5, high |
+| Blender questions, lessons and hands-on work in any style | `blender` (primary and subagent, no subagents of its own) | Opus 5.6, high |
 
 The Godot and Roblox packs hand their Blender builds to this agent: `gd-modeller` and `rbx-modeller` write the engine
 spec (sizes, axes, limits, export format) and call `blender` as a subagent, then import and check the result in the
