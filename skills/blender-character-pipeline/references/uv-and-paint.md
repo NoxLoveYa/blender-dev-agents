@@ -19,6 +19,26 @@
 
 Keep dither around 0.2 and off metal and the face plane. Write textures to the export folder by relative path and never pack them into the .blend. Images use Closest interpolation.
 
+## Projected screenshots
+
+For a rebuild from pictures: every texel takes its colour from the pictures that see it. What decides the quality is the part they do not see (often
+half of the atlas).
+
+1. **Weights:** per texel and view: visible in that view's depth buffer, cosine of normal to camera to the power 4-5, zero below about 0.2 (hair 0.3), less near
+   the outline (rim light and backdrop bleed in). Match the exposure of the views where they overlap.
+2. **Class masks:** cut each picture into skin, hair, cloth, shoe. A texel takes only pixels of its own class, eroded 1-2 px. Hair never gets
+   skin colour and skin never gets hair colour, except the painted shadow under the fringe.
+3. **Locks print on what is behind them.** Where your lock is a little shorter or thinner than the real one, its picture lands on the dome or the cheek as
+   a ghost lock with a dark rim. Treat dome texels within about 1 cm of a lock's edge in that view as unseen.
+4. **Fill, in this order:**
+   - Skin, cloth, shoes: the mirrored point if a picture sees it, then the nearest seen texels of the same part, leaving out the darkest quarter.
+   - Hair: **not the nearest colour.** At the crown and the sides the nearest seen texels are dark roots and shadows, and they spread into a smudge. Use
+     `scripts/fill_unseen.py` (`shade_fill`): smooth shading fitted on the well-seen hair, blended in where the view is grazing.
+   - Head under the hair: the dark hair tone, flat. Ear: skin tone with a darker bowl. Soles and insides: the part's colour, a step darker.
+5. **Look:** a coverage picture (seen, mirrored, filled), then flat renders of the top, both sides and the back. Fix each dark smudge, ghost lock, streak
+   and torn colour border. `strays()` in the same script counts texels that wear another class's colour (use it on hair, cloth and limbs; a face with eyes
+   and lips always scores high).
+
 ## Colour level
 
 Paint the texture at the colour the part has in the picture (within about 20 %) and keep one fixed review light where a white card renders

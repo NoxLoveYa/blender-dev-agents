@@ -32,5 +32,6 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 | Splitting the finished character into slot glbs (skin under clothes, regions in UV2, garment clearance, shade maps + masks, parts check) | `references/parts-split.md` |
 | Clay review sheet and side-profile numbers of any .blend / .glb: `scripts/clay_sheet.py` (usage in the file header) | run it after every shape change |
 | Camera solve and edge errors against one reference picture: `scripts/fit_view.py` | every reference view, 3/4 first |
+| Projected screenshots: colour for texels no picture shows (crown, sides) | `scripts/fill_unseen.py`; rules in `references/uv-and-paint.md` |
 | Hair from locks (dome, whorl, layers, swept fringe): `scripts/hair_locks.py` | import it; art rules in `lowpoly-character/references/head-face-hair.md` |
 | MCP habits, crashes, headless runs, review renders, cleaning the scene for the owner | `references/scene-and-mcp.md` |

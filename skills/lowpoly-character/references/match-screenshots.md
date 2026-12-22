@@ -46,6 +46,10 @@ the owner, who turns the model round.
 - Eyes: compare at the size they have in the picture. The white is grey, cut by the lid and lash. A bright clean white band is
   the first thing people see and reads as a stare.
 
+- **Projecting the screenshots onto the atlas** gives the closest colour and hides bad shape best. Do it only after the gate, and fill the rest with the
+  rules in `blender-character-pipeline/references/uv-and-paint.md`, Projected screenshots. A high overlap or a low colour difference in the
+  projected views proves nothing about the model: those pixels are the picture itself.
+
 ## 5. Compare at the picture's size and at yours
 
 For every view: reference, yours at the same pixel size, yours large, edge overlay. Then the clay sheet. Rank the differences
