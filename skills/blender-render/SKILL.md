@@ -23,7 +23,7 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 7. **`image_settings.media_type` before `file_format`** (5.0).
 8. **A review or turntable render restores every setting it touched** and deletes its temporary camera (`references/workbench-and-review.md`).
 9. **Headless: `-o` goes after the .blend** (the file load resets the output path), and `--python-exit-code N` goes before `-P`/`--python-expr` (`references/output-and-batch.md`).
-10. **A render proves the settings ran, not that the look is right:** `look` at it and say what you did not check.
+10. **A render proves the settings ran, not that the look is right:** open the image and say what you did not check.
 11. **Final renders:** headless when longer than a minute, to a new path, never over the owner's renders.
 
 ## Routing

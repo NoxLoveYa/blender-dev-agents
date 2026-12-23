@@ -16,10 +16,10 @@ Skip steps 4 to 6 for a quick "where is X" answer: give the path, the key, and t
 ## Before teaching
 
 - Level check in one question: "Have you opened Blender before? Do you have a numpad and a middle mouse button?"
-- Version check: `bpy.app.version_string` through the MCP, or the title bar and splash. Say "in 5.3".
+- Version check: ask what the title bar or the splash says (`blender --version` shows only the installed one). Say "in 5.3".
 - Keymap check: left-click select and `Spacebar` plays means default. If a key "does nothing", check Preferences > Keymap.
 - Mode check: most "tool is missing" problems are the wrong mode. Ask what the header mode menu shows.
-- Look: Blender MCP `look` returns a viewport image; ask the owner to share a screenshot of the full window (UI problems need the window, not the viewport).
+- Look: ask the owner for a screenshot of the full window (UI problems need the window, not the viewport).
 
 ## Explaining rules
 
@@ -34,7 +34,7 @@ Skip steps 4 to 6 for a quick "where is X" answer: give the path, the key, and t
 ## Doing it for them vs showing
 
 - If the owner asked to learn: give steps, wait. If they asked for a result: build it, then explain in 3 lines what you made and where to change each part.
-- When building through the MCP, name objects and modifiers clearly (`Mug`, `Handle`, `Subdivision`) so the Outliner reads like a lesson.
+- When building for them, name objects and modifiers clearly (`Mug`, `Handle`, `Subdivision`) so the Outliner reads like a lesson.
 - Leave a versioned copy before a big step: GUI `Ctrl+Alt+S`; in scripts `bpy.ops.wm.save_as_mainfile(filepath=..., copy=True)`.
 
 ## Micro-exercises by level

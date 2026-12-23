@@ -22,7 +22,7 @@ Do not use `render.file_extension` to find movie outputs (it still read `.png` a
 - `render.filepath`: `//renders/shot_####` (`//` = next to the .blend; the number of `#` pads the frame). No `#`: the frame number is appended. A still needs `write_still=True`; an animation needs `animation=True`.
 - Animation of an image format writes `shot_0001.png ...`; a movie writes one file named `<name><start>-<end>.mp4` (checked: `mov_0001-0004.mp4`).
 - A still of one frame in a loop: `s.frame_set(f)`, set `render.filepath`, `bpy.ops.render.render(write_still=True)` (verified; names `pf_001.png`, `pf_003.png`).
-- `bpy.data.images["Render Result"].save_render(path)` writes the last render to a path of your choice; `look(image="Render Result")` shows it.
+- `bpy.data.images["Render Result"].save_render(path)` writes the last render to a path of your choice.
 - `render.use_overwrite=False` + `render.use_placeholder=True` let several processes share a frame range (each skips frames that already have a file); concurrent use is (unverified).
 - Never overwrite the owner's renders: new folder or `_agent_<yyyymmdd-hhmmss>` suffix.
 

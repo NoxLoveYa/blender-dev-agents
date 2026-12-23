@@ -67,10 +67,10 @@ One row per publisher (or per group of small publishers). "Rows" counts the sour
 | Adobe (adobe.com, helpx.adobe.com, Mixamo) | adobe.com, helpx.adobe.com | Mixamo FAQ: characters and animations are royalty-free for personal, commercial and non-profit projects. Other Adobe pages are (c) Adobe with no open licence. | https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html | ok | Licence statements, a trim-sheet planning guide and walk-cycle frame counts as facts, with links. We ship no Mixamo file. | 3 |
 | Motion-capture and animation tool vendors (Rokoko, Reallusion, DeepMotion, Move.ai, Plask, Cascadeur, Truebones, Posemaniacs, Magicsoft) | actorcore.reallusion.com, cascadeur.com, deepmotion.com, docs.move.ai, magicasoft.jp, plask.ai, posemaniacs.com, reallusion.com, rokoko.com, support.rokoko.com, truebones.gumroad.com | Product, pricing and licence pages (c) each vendor. Reallusion content licence: extended licensing needed for some uses; free motions listed on ActorCore. | https://www.reallusion.com/license/content.html | ok | Prices, plan limits, formats and licence labels as facts, with links. No motion files downloaded. | 13 |
 | Superhive / Blender Market (superhivemarket.com) | superhivemarket.com | Product pages are vendor-authored; the marketplace is under Superhive Terms of Use. | https://superhivemarket.com/terms | ok | Version-support field, price and changelog facts read from single product pages on the research date; no product files, screenshots or text copied. | 23 |
-| Add-on, tool and asset vendor pages (itch.io, vendor sites, ArtStation stores) | armorpaint.org, armory.itch.io, blendatlas.com, cgdive.itch.io, danielhickox.com, exoside.com, fawkek.itch.io, fulm3d.artstation.com, indietooling.com, lucky3d.fr, mcp-for-blender.com | Product pages by the add-on or tool authors; no open licence on the page text. | https://itch.io/docs/legal/terms | ok | Price, platform, format and feature facts, with links. | 12 |
+| Add-on, tool and asset vendor pages (itch.io, vendor sites, ArtStation stores) | armorpaint.org, armory.itch.io, blendatlas.com, cgdive.itch.io, danielhickox.com, exoside.com, fawkek.itch.io, fulm3d.artstation.com, indietooling.com, lucky3d.fr | Product pages by the add-on or tool authors; no open licence on the page text. | https://itch.io/docs/legal/terms | ok | Price, platform, format and feature facts, with links. | 11 |
 | Paid-course and creator-funding pages (Gumroad, Patreon, Udemy, academies) | academy.cgboost.com, academy.cgdive.com, cgboost.com, crashsune.com, crashsune.gumroad.com, fondanttools.gumroad.com, manisalguero.gumroad.com, p2design-academy.com, patreon.com, poliigon.com, udemy.com, yansculpts.gumroad.com | Gumroad terms bar scraping and automated download of its pages; Patreon posts and Udemy courses are paid or login content. Course material is (c) its authors. | https://gumroad.com/terms | link-only | We read only public listing pages (title, price, chapter list, description) and link them. Paid lessons were never seen; no course content is reproduced. | 13 |
 | Training providers with public pages (Blender Guru, CG Cookie, 4peiron, Apprendre Blender) | 4peiron.dev, apprendre-blender.com, blenderguru.com, cgcookie.com | Public tutorial and course-outline pages; copyright reserved, no open licence. | https://www.blenderguru.com/ | ok | Course structure, lengths and learning order as facts, with links. No lesson text copied. | 7 |
-| GitHub repositories and docs sites | github.com | Each repository carries its own licence (MIT, GPL, Unlicense...). A repository with no licence file is all rights reserved. | https://docs.github.com/en/site-policy/github-terms/github-terms-of-service | ok (per row) | README and structure facts in our own wording, plus links. Repositories without a licence, or under NC terms, are link-only. | 17 |
+| GitHub repositories and docs sites | github.com | Each repository carries its own licence (MIT, GPL, Unlicense...). A repository with no licence file is all rights reserved. | https://docs.github.com/en/site-policy/github-terms/github-terms-of-service | ok (per row) | README and structure facts in our own wording, plus links. Repositories without a licence, or under NC terms, are link-only. | 16 |
 | Tool and plug-in documentation sites (Gaea, Terrain3D, World Machine, Zen UV, KawaiiPhysics, psxsplash, Maxon) | docs.gaea.app, docs.quadspinner.com, help.maxon.net, help.world-machine.com, pafuhana1213.github.io, psxsplash.github.io, terrain3d.readthedocs.io, zenmastersteam.github.io | Gaea docs: MIT. Terrain3D: MIT (repository). Other sites: (c) their authors, no open licence stated. | https://docs.gaea.app/ | ok | Format tables, parameter names and limits as facts, with links. | 10 |
 | Reddit (reddit.com) | reddit.com | The User Agreement bars scraping without permission and restricts reuse of user content. | https://www.redditinc.com/policies/user-agreement | link-only | A thread was opened once through a fetch tool during research (other Reddit URLs were only cited from search results); we keep a bare one-line fact and the link, no post text. | 1 |
 | Medium (medium.com) | medium.com | The terms page returned 403 to our fetch; authors keep copyright in their posts. | https://policy.medium.com/medium-terms-of-service-9db0094a1e0f | check | Two posts: a dither-shader recipe and an expression note; facts only, linked. Terms unread, so the maintainer should confirm. | 2 |
@@ -109,7 +109,7 @@ Where terms bar automated access, this is what we did:
 
 ## Source list by skill
 
-Used sources: 596 (56 publishers or publisher groups). Rows are deduplicated by URL (youtu.be and youtube.com forms, trailing slashes and tracking parameters merged). A source that feeds several skills appears once, under the skill that links it most, and lists all its skill files. Skill files read `skill/file`; `SKILL` is the skill's main file. Rows marked `(research for ...)` fed the writers' notes but are not linked from a shipped file.
+Used sources: 594 (56 publishers or publisher groups). Rows are deduplicated by URL (youtu.be and youtube.com forms, trailing slashes and tracking parameters merged). A source that feeds several skills appears once, under the skill that links it most, and lists all its skill files. Skill files read `skill/file`; `SKILL` is the skill's main file. Rows marked `(research for ...)` fed the writers' notes but are not linked from a shipped file.
 
 ### blender-addons (67)
 
@@ -363,14 +363,13 @@ Used sources: 596 (56 publishers or publisher groups). Rows are deduplicated by 
 | YouTube playlist PLa1F2ddGya_-UvuAqHAksYnB0qL9yWDO6 | Blender Studio | https://www.youtube.com/playlist?list=PLa1F2ddGya_-UvuAqHAksYnB0qL9yWDO6 | course | 2.8 Fundamentals, marked outdated | blender-basics/learning-paths | YouTube standard licence | link-only |
 | YouTube playlist PLjEaoINr3zgGUwGwXlj9kBe7TrVWNjkyv | Blender Guru | https://www.youtube.com/playlist?list=PLjEaoINr3zgGUwGwXlj9kBe7TrVWNjkyv | video | chapter lists and lengths (parts 1 to 4, 6 read) | blender-basics/SKILL, blender-basics/donut-course, blender-basics/learning-paths, blender-modeling/SKILL, blender-uv-texturing/SKILL | YouTube standard licence | link-only |
 
-### blender-characters (22)
+### blender-characters (21)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
 | Facial Retopology - Edge Flow & Articulation | Blender Studio (Julien Kaspar) | https://studio.blender.org/training/stylized-character-workflow/5e5408388faf011a381510de | course page | title and links only; loop rules came; Three-curve retopo principle | blender-style-realistic/retopo-bake, blender-characters/head-face, blender-style-stylized/cartoon-3d, blender-style-lexicon/styles-cel-painted-real, blender-style-lexicon/character | CC BY 4.0 | ok-attribution |
 | Stylized Character Workflow (Julien Kaspar) | Julien Kaspar | https://studio.blender.org/training/stylized-character-workflow/ | course | Rough retopo, shape keys, clean retopo (search summary) | blender-characters/SKILL, blender-style-stylized/SKILL | CC BY 4.0 | ok-attribution |
 | Correct topology for quadruped legs 700312 | forum (Lane) | https://blenderartists.org/t/correct-topology-for-quadruped-legs/700312 | forum | shoulder sits above the visible leg (single source) | blender-characters/creatures | CC BY-NC-SA 3.0 (user posts) | link-only |
-| Mpfb MCP | MakeHuman community | https://github.com/makehumancommunity/mpfb-mcp | repo (search snippet) | existence of an MPFB MCP server | blender-characters/blockout-base-mesh | GPL-3.0 | ok |
 | animeartmagazine.com (home page) | Anime Art Magazine | https://animeartmagazine.com/ | article (search snippet) | adult, student, child, chibi head counts | blender-characters/proportions | (c) the authors; no open licence | ok |
 | Drawing | Proportion Studio | https://bodyproportion.com/drawing | article (search snippet) | arm about 3 heads, fingertips at mid-thigh | blender-characters/proportions | (c) the authors; no open licence | ok |
 | Figure proportions | Arts Interstices | https://artsinterstices.com/drawing/figure-proportions | article (search snippet) | 7.5, 8, 8.5 head canons | blender-characters/proportions | (c) the authors; no open licence | ok |
@@ -543,14 +542,13 @@ Used sources: 596 (56 publishers or publisher groups). Rows are deduplicated by 
 | Avatar Mapping tab (Unity 7000.0) | Unity | https://docs.unity.com/en-us/engine/7000.0/manual/animation-section/animation-mecanim/avatar-creationand-setup/class-avatar | doc | At least 15 bones, required and optional bones, mapping and pose menus | blender-rigging/humanoid-bone-profiles | CC BY-NC-ND 4.0 (facts only) | link-only |
 | Retarget humanoid animation (Unity 7000.0) | Unity | https://docs.unity.com/en-us/engine/7000.0/manual/animation-section/animation-mecanim/avatar-creationand-setup/retargeting | doc | Humanoid retargeting pointer | blender-rigging/humanoid-bone-profiles | CC BY-NC-ND 4.0 (facts only) | link-only |
 
-### blender-scripting (7)
+### blender-scripting (6)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
 | Info quickstart | Blender Foundation | https://docs.blender.org/api/current/info_quickstart.html | doc | Learn more link | blender-scripting/SKILL | CC BY-SA 4.0 | ok-attribution |
 | Python API 5.1 | Blender Foundation | https://developer.blender.org/docs/release_notes/5.1/python_api/ | doc | strip renames, gpu.init, Geometry Nodes modifier access | blender-scripting/api-changes, blender-scripting/bpy-patterns | CC BY-SA 4.0 | ok-attribution |
 | bpy (PyPI) | Blender Foundation | https://pypi.org/project/bpy/ | PyPI page | 5.3.1 wheels, cp313 only | blender-scripting/headless, blender-scripting/api-changes | Package metadata (bpy: GPL) | ok |
-| mcp-for-blender.com (home page) | MCP for Blender | https://mcp-for-blender.com | add-on page | the 9 tool signatures and parameters | blender-scripting/mcp | Vendor terms (c) vendors | ok |
 | Blender | 4peiron | https://4peiron.dev/course/blender/?lang=en | course | Learn more (Blender 5.0.1, headless first) | blender-scripting/SKILL | (c) the provider | ok |
 | Python scripting | Zach Simms | https://www.zachsimms.com/3d/blender/python-scripting/ | article | temp_override replaced the dict override (single source); 5.0 to 5.2 breaks; Learn more | blender-scripting/SKILL | (c) the authors; no open licence | ok |
 | Here's Everything You Need To Get Started With Blender Scripting! | Mina Pêcheux | https://www.youtube.com/watch?v=aGsbOGK9Ia8 | video | Learn more: scripting basics | blender-scripting/SKILL | YouTube standard licence | link-only |
@@ -894,7 +892,6 @@ The 50 videos below have their caption text stored locally (gitignored) and sear
 | Input | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|
 | Blender 5.3.1 installation (keymap, UI scripts, presets, essentials assets, glTF add-on source, `blender --help`, `bpy` introspection) | menu paths, operators, enums, defaults, brush and node asset names, command-line flags | most skills | GPL (Blender) | ok |
-| MCP for Blender tool descriptions (as shown in the agent tool catalogue; no calls made) | the nine tool signatures and parameters | blender-scripting/mcp, blender-asset-libraries/mcp-assets | GPL-3.0 (project: see https://github.com/ahujasid/mcp-for-blender) | ok |
 | Our own research notes | version notes, checklists, measured values | all skills | MIT (our text; local, not published) | ok |
 
 ## Appendix: consulted, not used
@@ -944,7 +941,7 @@ The 50 videos below have their caption text stored locally (gitignored) and sear
 - **geturna.com** (2): https://geturna.com/en/guides/export-fbx-gltf-blender https://geturna.com/en/guides/stop-motion-blender
 - **ggxrd.com** (1): https://www.ggxrd.com/Motomura_Junya_GuiltyGearXrd.pdf
 - **giantbomb.com** (1): https://giantbomb.com/wiki/Concepts/Cel_Shading
-- **github.com** (5): https://github.com/KhronosGroup/glTF-Blender-IO/blob/main/docs/blender_docs/scene_gltf2.rst https://github.com/Roblox/creator-docs/blob/main/content/en-us/art/modeling/export-requirements.md https://github.com/ahujasid/mcp-for-blender https://github.com/godotengine/godot/issues/90314 https://github.com/xcupsilon/unreal-genshin-character-shader
+- **github.com** (4): https://github.com/KhronosGroup/glTF-Blender-IO/blob/main/docs/blender_docs/scene_gltf2.rst https://github.com/Roblox/creator-docs/blob/main/content/en-us/art/modeling/export-requirements.md https://github.com/godotengine/godot/issues/90314 https://github.com/xcupsilon/unreal-genshin-character-shader
 - **glasp.co** (2): https://glasp.co/youtube/p/EQHdi5rX5fs https://glasp.co/youtube/p/qwz9aPdVoFg
 - **graphics-programming.org** (1): http://graphics-programming.org/blog/blender-baking
 - **gumroad.com** (1): https://gumroad.com/theblenderbros/p/the-blenderbros-hard-surface-game-asset-course-finally-out

@@ -64,7 +64,7 @@ for a, b in ((tc.outputs["Generated"], mp.inputs["Vector"]), (mp.outputs["Vector
   3. Any engine: HDRI Background -> Mix Shader input 1, plain Background -> input 2, Light Path `Is Camera Ray` -> Mix `Fac`, Mix -> World Output. The camera sees the plain colour; light and reflections use the HDRI.
 - Eevee reads the world through probes: `w.probe_resolution` (`'1024'`) and sun extraction `w.sun_threshold` (10), `sun_angle`, `use_sun_shadow`.
 - Toon: HDRI for reflections only, flat light: Cycles `w.cycles_visibility.diffuse = False`, keep `glossy`, strength 0.1 to 0.3 (start), or the Light Path mix above. Low-poly: skip the HDRI, set `w.color` and use a Sun.
-- Libraries and licences: `blender-asset-libraries` (Poly Haven HDRIs are CC0; the MCP `import_asset(source="polyhaven", asset_type="hdris")` becomes the world lighting).
+- Libraries and licences: `blender-asset-libraries` (Poly Haven HDRIs are CC0).
 
 ## Procedural sky
 
@@ -72,6 +72,6 @@ for a, b in ((tc.outputs["Generated"], mp.inputs["Vector"]), (mp.outputs["Vector
 
 ## Checks
 
-- `look` a Workbench or Eevee preview before any Cycles run; fix direction and balance first.
+- Render a Workbench or Eevee preview before any Cycles run; fix direction and balance first.
 - Clipped highlights: raise nothing, lower `exposure`; check the `False Color` view once.
 - Light not visible in Eevee: `use_shadow`, `cutoff_distance`, and `eevee.light_threshold` (far dim lights are culled).

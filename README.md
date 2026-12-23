@@ -2,8 +2,8 @@
 
 An OpenCode / OpenChamber agent and skills for Blender 5.3. Pick `blender` in the agent list and ask in your own
 language. Ask a question and it teaches: the idea, why it works, the menu paths and hotkeys, the usual trap, a small
-exercise and the best course for the topic. Give it an order and it builds: in your open Blender through the Blender
-MCP, or in a headless Blender for batch work, renders and exports, and it checks every step with a look and with
+exercise and the best course for the topic. Give it an order and it builds with scripts in
+headless Blender (no window opens), shows you renders in the chat, and checks every step with a picture and with
 numbers. Any style: low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel.
 
 | Work | Agent | Model, effort |
@@ -50,7 +50,7 @@ bone and influence limits, Blender's 8 UV maps) is hard: it warns first and offe
 | `blender-simulation` | spring and jiggle bones, cloth, soft body, rigid body, drivers, baking sims for export, engine-side springs |
 | `blender-render` | Eevee, Cycles, Workbench, colour management, lighting, cameras, compositor, presets |
 | `blender-geometry-nodes` | fields, scatter, curves, procedural recipes, zones, export |
-| `blender-scripting` | the Blender MCP, headless runs, bpy patterns, builder scripts, checks, safety |
+| `blender-scripting` | headless runs, bpy patterns, builder scripts, checks, safety |
 | `blender-export` | glTF and FBX for Godot, Roblox, Unity, Unreal and the web; verify after export; render asset vs game asset |
 | `blender-addons` | add-ons per task, free and paid, with 5.x compatibility |
 | `blender-asset-libraries` | HDRIs, textures and models, licences, Asset Browser, HDRI lighting per style |
@@ -96,15 +96,14 @@ Then pick `blender` in the agent list.
 The agent uses the Claude Agent provider (`claude-agent/opus`); the part after `#` is the effort. On another provider,
 change the `model:` line in `agents/blender.md` (`opencode models` lists the ids).
 
-## Blender and the MCP
+## Blender
 
 - Blender 5.3 is the target. The agent runs `$BLENDER_EXE` when set, else `blender` from your PATH, else the default
   install (Windows `C:\Program Files\Blender Foundation\Blender <version>\blender.exe`, macOS
   `/Applications/Blender.app/Contents/MacOS/Blender`, Linux `/usr/bin/blender`), and checks `blender --version`.
   Other versions mostly work; the skills flag what changed in 5.x.
-- The Blender MCP server (`pip install blender-mcp`, plus its add-on enabled in Blender) gives the agent the live
-  Blender. Without it the agent still teaches and works headless. `install.ps1` warns when no `blender` server is in
-  your OpenCode config; it never edits that config.
+- The agent never drives an open Blender. It reads and writes files on disk: save your scene before you ask for a
+  change, and open the new file it names afterwards. It opens a Blender window only when you ask to see the result.
 
 ## Course transcripts (local only)
 

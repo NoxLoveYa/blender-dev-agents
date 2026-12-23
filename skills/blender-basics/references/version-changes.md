@@ -35,7 +35,7 @@ Not yet in 5.3: the 5.4 alpha notes exist; do not quote 5.4 features as availabl
 
 ## Checks the agent can run
 
-- Version: `bpy.app.version_string` (MCP get_addon_status).
+- Version: `blender --version`, or `bpy.app.version_string` in a script.
 - A tutorial step that names a missing node or property: `hasattr(bpy.types, "ShaderNodeTexMusgrave")`, or list `bpy.types.Material.bl_rna.properties.keys()`.
 - Never repair a script with `mat.use_nodes = True` as a fix: since 5.0 it does nothing.
 

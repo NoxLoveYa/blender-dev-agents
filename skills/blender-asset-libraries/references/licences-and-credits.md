@@ -28,7 +28,7 @@ CC0 does not clear what the asset shows: brand logos, faces of real people, and 
 3. **Keep a dated copy of the licence page** (print to PDF or save the HTML) next to the asset. Pages change; QAL says changes do not apply to assets you already obtained under an older version, which only helps if you can show the version.
 4. **Credits shipped with the game** list every CC BY / BY-SA asset; CC0 and QAL need none but a thank-you is courteous.
 5. **Do not commit downloaded assets to a public repository** unless the licence is CC0 or the owner confirms it; for QAL it is a redistribution risk.
-6. **Generated models** (the MCP's `generate_3d`, other AI services): the output licence is whatever that provider's terms say, and it can change; record the provider, the prompt or image, the date, and the terms. Ask the owner before generating (it can cost a credit).
+6. **Generated models** (AI services): the output licence is whatever that provider's terms say, and it can change; record the provider, the prompt or image, the date, and the terms. Ask the owner before generating (it can cost a credit).
 7. **Downloads are untrusted files.** Unzip into a new empty folder, import into a scratch scene, look at the data (object names, scripts, huge textures) before it enters a project. Do not enable "Auto-run Python scripts" for a downloaded `.blend`.
 
 ## Credit line formats

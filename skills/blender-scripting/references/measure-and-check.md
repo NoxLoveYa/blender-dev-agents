@@ -48,6 +48,12 @@ def mesh_hash(ob):                             # same geometry -> same 12 hex di
     for v in ob.data.vertices: h.update(("%.5f,%.5f,%.5f;" % tuple(v.co)).encode())
     for p in ob.data.polygons: h.update((",".join(map(str, p.vertices)) + ";").encode())
     return h.hexdigest()[:12]
+
+def rig_check(mesh, arm):                      # weights that reach a deform bone; bones no vertex of this mesh uses
+    deform = {b.name for b in arm.data.bones if b.use_deform}; names = {g.index: g.name for g in mesh.vertex_groups}
+    infl = [[names[g.group] for g in v.groups if g.weight > 0 and names[g.group] in deform] for v in mesh.data.vertices]
+    return {"bones": len(arm.data.bones), "unweighted": sum(not i for i in infl), "max_influences": max(map(len, infl), default=0),
+            "unused_deform_bones": sorted(deform - {n for i in infl for n in i})}
 ```
 
 Results seen: a 1 m cube: 12 tris, bounds (-0.5..0.5), non_manifold `(0, 0, 0)`; the same cube with one face deleted: `(4, 4, 0)`; two cubes 0.5 m apart on X: 5 overlapping triangle pairs, cubes 4 m apart: 0; `bm.calc_volume(signed=True)` of a unit cube 1.0 (negative = inverted normals).
@@ -65,14 +71,14 @@ Results seen: a 1 m cube: 12 tris, bounds (-0.5..0.5), non_manifold `(0, 0, 0)`;
 | N-gons | 0 for game meshes (`len(p.vertices) > 4`) | quads are fine, the exporter triangulates |
 | Texel density | within 20 % across the asset | pixels per metre; compare to the style's usual range |
 | Normals | volume positive (`bm.calc_volume(signed=True) > 0`) | negative = flipped |
-| Rig | bones, unweighted vertices | `get_scene_info(fields=["topology","weights"])` in the live Blender reports them |
+| Rig | 0 unweighted vertices, influences within the engine limit (usually 4) | `rig_check(mesh, armature)`; a separate garment leaves many bones unused, that is normal |
 | Determinism | two runs, same `mesh_hash` | |
 
 Two traps seen while testing: (1) after scripted moves `matrix_world` stays at identity until `bpy.context.view_layer.update()`: bounds and crossings came out wrong until it was added; (2) `BVHTree.overlap` counts triangle pairs, not objects.
 
 ## Renders as checks
 
-- Review sheet (front, back, left, right, top, three-quarter, wire) with `review_render()` from `blender-render/references/workbench-and-review.md`; in the live Blender `look(mode="angles", ...)`.
+- Review sheet (front, back, left, right, top, three-quarter, wire) with `review_render()` from `blender-render/references/workbench-and-review.md`.
 - Compare two renders by pixels, never by bytes (PNG metadata differs per run):
 
 ```python
@@ -86,4 +92,4 @@ def diff(a, b): return sum(abs(x - y) for x, y in zip(a, b)) / max(1, len(a))   
 
 ## Report format
 
-One block per step: object, tris, size (m), bounds, non-manifold, crossings, texel density, hash, plus the `look` or render path. Say which checks were skipped and why.
+One block per step: object, tris, size (m), bounds, non-manifold, crossings, texel density, hash, plus the render paths. Say which checks were skipped and why.

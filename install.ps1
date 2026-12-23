@@ -42,7 +42,7 @@ $advertised = @($hub, "lowpoly-character", "blender-character-pipeline", "charac
 # Skills an older version of this repo shipped and no longer does: removed on install.
 $retired = @()
 # blender-* words that are not skill IDs (repo, folder and tool names); other packs' IDs are not checked either.
-$notSkills = @("blender-dev-agents", "blender-transcripts", "blender-mcp", "blender-model-brief")
+$notSkills = @("blender-dev-agents", "blender-transcripts", "blender-model-brief")
 # Ownership: every skill of this repo carries `blender-dev-agents: true` under metadata, in the frontmatter only.
 # `opencode/autoinvoke: false` is a generic OpenCode key and proves nothing: a skill with only that is not ours
 # (it is backed up, which costs nothing).
@@ -62,6 +62,7 @@ D1DB694DFEBC81A38990B2744FEF92AD43E3683068EDC876EDA499848C7B7763 # 7db3caa
 230B67E1D691021B08118B2ADEE9F205BAD60CAD37049F0463A8759A00900B63 # f3616c7
 836D54E3CCD281765B406B3EA8B7B3E70E1A3C90894EBF64334F365BAEB177D5 # b82496f
 25F06510EA2C3638FFEFD6C90858984604A2E81114F01E3E9B525EAF5EB341BB # 8302413
+EAF28027ACA75E5D6C707B54B3EA692B69694C38D47513BD29E75D1B06D05846 # bbc0b56
 '@
 # The same for skills/<id>/SKILL.md from before the ownership marker (commits up to f19b94c): those installs carry no
 # marker, so a skill whose SKILL.md equals one of these is ours. Later versions are recognised by the marker.
@@ -320,22 +321,6 @@ function Test-DescriptionYaml([string] $head, [string] $label, [ref] $problems) 
         $problems.Value += "${label}: unquoted description holds ': ' or ' #' or starts with a YAML indicator (invalid YAML): put it in double quotes"
     }
 }
-# Text of the top-level `mcp` object of an OpenCode config (JSON with comments), or $null.
-function Get-McpBlock([string] $text) {
-    $m = [regex]::Match($text, '"mcp"\s*:\s*\{')
-    if (-not $m.Success) { return $null }
-    $depth = 0; $i = $m.Index + $m.Length - 1; $start = $i; $inStr = $false
-    for (; $i -lt $text.Length; $i++) {
-        $c = $text[$i]
-        if ($inStr) { if ($c -eq '\') { $i++ } elseif ($c -eq '"') { $inStr = $false }; continue }
-        if ($c -eq '"') { $inStr = $true }
-        elseif ($c -eq '/' -and $i + 1 -lt $text.Length -and $text[$i + 1] -eq '/') { $n = $text.IndexOf("`n", $i); if ($n -lt 0) { break }; $i = $n }
-        elseif ($c -eq '/' -and $i + 1 -lt $text.Length -and $text[$i + 1] -eq '*') { $n = $text.IndexOf("*/", $i + 2); if ($n -lt 0) { break }; $i = $n + 1 }
-        elseif ($c -eq '{') { $depth++ }
-        elseif ($c -eq '}') { $depth--; if ($depth -eq 0) { return $text.Substring($start, $i - $start + 1) } }
-    }
-    $text.Substring($start)
-}
 
 $skillDirs = @(Get-ChildItem -LiteralPath $skillsRoot -Directory)
 $agentDest = [IO.Path]::Combine($Target, "agents", "blender.md")
@@ -521,10 +506,6 @@ $onPath = Get-Command blender -ErrorAction SilentlyContinue
 $exes = @($env:BLENDER_EXE, $(if ($onPath) { $onPath.Source }), "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe", "/Applications/Blender.app/Contents/MacOS/Blender", "/usr/bin/blender") | Where-Object { $_ }
 if ($env:BLENDER_EXE -and -not (Test-Path -LiteralPath $env:BLENDER_EXE)) { Write-Warning "BLENDER_EXE points to $($env:BLENDER_EXE), which does not exist." }
 elseif (-not ($exes | Where-Object { Test-Path -LiteralPath $_ })) { Write-Warning "Blender not found (BLENDER_EXE, PATH and the default install paths were tried): set BLENDER_EXE; the agent can still teach." }
-# Read only: this file holds the owner's secrets, it is never written. Only the `mcp` block counts (an agent named blender does not).
-$config = @("opencode.jsonc", "opencode.json") | ForEach-Object { [IO.Path]::Combine($Target, $_) } | Where-Object { Test-Path -LiteralPath $_ }
-$hasMcp = $config | Where-Object { $block = Get-McpBlock ([IO.File]::ReadAllText($_)); $block -and $block -match '"blender[^"]*"\s*:' }
-if (-not $hasMcp) { Write-Warning "no Blender server in the 'mcp' block of the OpenCode config: add the Blender MCP (pip install blender-mcp) for live work; headless still works." }
 
 # 6. Done.
 "$(if ($dry) { 'dry run: nothing changed. would install' } else { 'installed' }) the agent and $($skillDirs.Count) skills ($(if ($Link) { 'links' } else { 'copies' }))"

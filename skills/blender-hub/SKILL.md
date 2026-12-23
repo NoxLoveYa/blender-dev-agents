@@ -1,6 +1,6 @@
 ---
 name: blender-hub
-description: "Start here for any Blender question or task (teach, model, UV, texture, rig, animate, render, geometry nodes, terrain, props, buildings, bpy scripts, the Blender MCP, export to Godot, Roblox, Unity or Unreal) in any style (low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel). Maps the request to target (render or game), style, object and task, and names the skills to load by ID."
+description: "Start here for any Blender question or task (teach, model, UV, texture, rig, animate, render, geometry nodes, terrain, props, buildings, bpy scripts, headless runs, export to Godot, Roblox, Unity or Unreal) in any style (low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel). Maps the request to target (render or game), style, object and task, and names the skills to load by ID."
 metadata:
   blender-dev-agents: true
 ---
@@ -80,7 +80,7 @@ Whole scene: `blender-environment`.
 | jiggle, spring bones, cloth, cape, physics, rigid body, bake sim | `blender-simulation` |
 | render, Eevee, Cycles, light, camera, colour | `blender-render`; HDRI: `blender-asset-libraries/references/hdri-lighting.md` |
 | geometry nodes, procedural, scatter | `blender-geometry-nodes` |
-| MCP, headless, bpy, script | `blender-scripting` |
+| headless, bpy, script | `blender-scripting` |
 | old tutorial or script breaks | `blender-scripting/references/api-changes.md`, `blender-render/references/changes-4x-to-53.md` |
 | export, glTF, FBX, LOD | `blender-export`, `blender-export/references/verify.md` |
 | add-on, extension | `blender-addons` |

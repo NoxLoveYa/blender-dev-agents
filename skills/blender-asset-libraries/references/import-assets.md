@@ -1,24 +1,24 @@
-# Assets through the Blender MCP: search, import, generate, size, ground
+# Import assets by script: choose, import, size, ground
 
-The MCP tool names and what they do come from the Blender MCP server's own instructions: `search_assets` and `import_asset` (Poly Haven, Sketchfab, Poly Pizza), `generate_3d` (one new textured model from text or an image, 1 to 3 minutes, may cost the user a credit), plus `execute_blender_code`, `look`, `get_scene_info`, `get_addon_status`. The MCP was **not** called while writing this file (the owner may be using it), so tool argument names are unverified. Everything in the code blocks ran in headless Blender 5.3.1.
+Download with the site's API or by hand (`libraries.md`), then import in headless Blender. Everything in the code blocks ran in headless Blender 5.3.1.
 
 ## Order of preference
 
 1. **What the project already has** (own library, earlier imports): reuse before downloading.
-2. **A CC0 library** (`libraries.md`): Poly Haven models, textures and HDRIs through `search_assets` / `import_asset`, or the Kenney and Quaternius kits by hand.
-3. **A CC BY or per-model-licence source** (Sketchfab, Poly Pizza): only with the licence visible in the result and a credit recorded (`licences-and-credits.md`).
-4. **`generate_3d`** only when nothing above fits and the owner has said yes: it can cost a credit, takes minutes, and returns **one object**, never a scene, a ground or parts to assemble. The output licence follows the provider's terms; record them.
+2. **A CC0 library** (`libraries.md`): Poly Haven models, textures and HDRIs through its API, or the Kenney and Quaternius kits by hand.
+3. **A CC BY or per-model-licence source** (Sketchfab, Poly Pizza): only with the licence visible on the model's page and a credit recorded (`licences-and-credits.md`).
+4. **An AI model generator** only when nothing above fits and the owner has said yes: it can cost credits. The output licence follows the provider's terms; record them.
 
 ## Before importing
 
-- A Poly Haven HDRI import becomes the owner's world lighting: back the file up first and say so (`blender-scripting/references/mcp.md`). `.hdr` / `.exr` load as `Linear Rec.709`: leave the colour space alone.
+- An HDRI replaces the scene's world lighting: in an owner's scene, back the file up first and say so (`blender-scripting/references/safety.md`). `.hdr` / `.exr` load as `Linear Rec.709`: leave the colour space alone.
 - State what you will fetch, its source, its licence and its credit need; wait for a yes when the licence is not CC0 or when it costs credit.
 - Compare the polygon count with the style's usual range (`blender-style-lexicon`): a Sketchfab scan with 500k triangles is far above a low-poly scene's range; say so and offer a decimate or another asset.
 - Work in a scene that can be thrown away; a download is untrusted data (`licences-and-credits.md`, rule 7).
 
 ## After importing: measure, size, ground
 
-Imported and generated models arrive at arbitrary scale, offset and sometimes rotation. Read the reported `world_bounding_box` (or compute it) and fix it before building around it. Verified helpers (glTF import of a test file; scale 1.5 to reach 3 m, min z 0.0 and centre xy 0.0 after):
+Imported and generated models arrive at arbitrary scale, offset and sometimes rotation. Compute the world bounding box and fix it before building around it. Verified helpers (glTF import of a test file; scale 1.5 to reach 3 m, min z 0.0 and centre xy 0.0 after):
 
 ```python
 from mathutils import Vector
@@ -65,14 +65,14 @@ Ran on a glTF test cube: 12 tris, 24 vertices, one material, one UV map, no nega
 | No UVs on a generated model | Unwrap, then bake (`blender-character-pipeline/references/uv-and-paint.md` for the method) |
 | Origin not at the base | Set origin to the base centre (Object > Set Origin) after grounding |
 | Missing textures (pink) | Relink or repack: File > External Data > Find Missing Files |
-| Messy topology from `generate_3d` | Retopo or rebuild as low-poly; treat it as a reference, not a final mesh |
+| Messy topology on a generated model | Retopo or rebuild as low-poly; treat it as a reference, not a final mesh |
 
 ## Look at it
 
-Render a front and a 3/4 view next to a reference object of known size (a 1.7 m figure, a 1 m cube) with `look` or a review render; scale errors are obvious beside a reference and invisible alone. Then record the asset (`licences-and-credits.md`) and keep the downloaded originals outside the project repo.
+Render a front and a 3/4 view next to a reference object of known size (a 1.7 m figure, a 1 m cube) with a review render; scale errors are obvious beside a reference and invisible alone. Then record the asset (`licences-and-credits.md`) and keep the downloaded originals outside the project repo.
 
 ## Failure notes
 
-- `search_assets` results can be licence-mixed (Sketchfab); read the licence field per hit, not per source.
-- Poly Haven's API asks for a User-Agent naming your tool and forbids scraping; the MCP integration handles that, a hand-written downloader must too (`libraries.md`).
-- A generation or import that takes more than a few minutes: report and ask, do not retry in a loop (credits).
+- Search results can be licence-mixed (Sketchfab); read the licence per model, not per site.
+- Poly Haven's API asks for a User-Agent naming your tool and forbids scraping; your download script must do both (`libraries.md`). Keep the owner's name, e-mail and project out of that User-Agent.
+- A download or generation that fails or takes more than a few minutes: report and ask, do not retry in a loop.

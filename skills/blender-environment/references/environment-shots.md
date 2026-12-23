@@ -55,7 +55,7 @@ vs.exposure = 0.0; vs.gamma = 1.0
 
 - AgX is the default since 4.0: it desaturates very bright colours and can shift hues; use Standard for flat or cel styles and anything where exact palette colours matter (lexicon, forum opinion; test a frame).
 - Khronos PBR Neutral keeps product and game-asset colours; Filmic is the older look.
-- Look names depend on the OCIO view transform; `'AgX - Base contrast'` was rejected in 5.3.1 while `'AgX - Punchy'` and `'None'` were accepted. Read the valid looks with `vs.bl_rna.properties['look'].enum_items` after setting `view_transform` (a headless session listed only `NONE` before that, so check in the live session).
+- Look names depend on the OCIO view transform; names are case-sensitive (`'AgX - Base Contrast'`, `'AgX - Punchy'`, `'None'` in 5.3.1). `vs.bl_rna.properties['look'].enum_items` lists only `NONE` headless: after setting `view_transform`, assign a bad value and read the valid names in the TypeError (checked).
 - Grade in the compositor (Glare, Color Balance, and the bundled essentials node groups Bloom, Vignette, Film Grain, Chromatic Aberration, present in the 5.3.1 asset files); `blender-render` covers it.
 - Film Transparent (`scene.render.film_transparent`) for renders over a painted sky.
 

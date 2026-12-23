@@ -47,7 +47,7 @@ Heightmap round trips (Gaea, EXR, adaptive subdivision) are in `blender-terrain`
 | Human Generator | $68 to $128 | Page: 3.6 to **5.2** | Realistic humans | https://superhivemarket.com/products/humgen3d/ |
 | MPFB | free, GPL | ext: min 4.2 (v2.0.18) | Human character generator (MakeHuman based) | https://extensions.blender.org/add-ons/mpfb/ |
 
-Generated models: the Blender MCP's `generate_3d` (credit cost, ask first) is in `blender-asset-libraries/references/mcp-assets.md`.
+Generated models (AI services; ask first, they can cost credits): `blender-asset-libraries/references/licences-and-credits.md`.
 
 ## Physics and simulation
 

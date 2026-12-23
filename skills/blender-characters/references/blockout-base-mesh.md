@@ -52,8 +52,7 @@ Blender 5.3. Style-neutral routes from nothing to a base mesh. Properties and op
   - Install the asset pack "MakeHuman system assets" first (MPFB tab > Apply assets > Library settings > Load pack
     from zip file, then restart Blender). Without it the skins, eyes, teeth and proxy meshes are missing.
   - Rig choices include Rigify with IK and FK; works with Mixamo, Unity, Unreal, Godot exports.
-  - It is scriptable (script samples in the project's repository) and an MPFB MCP server exists
-    (`makehumancommunity/mpfb-mcp`) `(not tried)`.
+  - It is scriptable (script samples in the project's repository) `(not tried)`.
   - Every character comes from the same base mesh: heads and bodies share topology, which suits crowds and shared
     rigs but not unusual proportions. It is not a photoreal scan library.
   - Check the asset licence of each pack you add (CC0 versus CC-BY credit lines) before shipping.

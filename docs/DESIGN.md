@@ -22,8 +22,8 @@ How the agent, the 29 skills and the installer fit together, and why. The origin
 
 1. A primary agent for any style (low-poly, PS1, PS2, anime, toon, hand-painted, cartoon, realistic, voxel) and any
    object (characters, props, buildings, trees, rocks, terrain, water, sky), knowing render settings (Eevee, Cycles).
-2. Two behaviours: teach (pedagogical, in the user's language) and do (live Blender via the MCP, or headless Blender
-   5.3).
+2. Two behaviours: teach (pedagogical, in the user's language) and do (scripts in headless Blender 5.3,
+   no window).
 3. Lazy loading: the prompt only routes, the hub only maps request to (style, object, task) to skills, each SKILL.md
    stays under 5 KB, references load on demand.
 4. A style lexicon: what each style means for every object type, loaded first, deeper per-style files on demand.
@@ -85,15 +85,12 @@ Source of truth: `agents/blender.md`. Design decisions behind it:
 - Teach: concept, why, steps with menu paths and default-keymap hotkeys, trap, one exercise, best video from the skill's
   Learn more section. No Blender changes unless asked for a demo.
 - Do: plan (style id, object, size, target ranges, materials, outputs, engine), build with re-runnable scripts, check
-  each step with `look` or a review render plus measured numbers.
+  each step with a review render plus measured numbers.
 
-### MCP or headless
+### Headless only
 
-| Use the live Blender (MCP) when | Use headless (`blender -b --factory-startup -P`) when |
-|---|---|
-| the user works in that Blender, wants to watch, or will hand-edit | batch work, conversions, exports of files not open in the GUI |
-| iterating on a look with `look` between steps | measuring reference models, review and final renders |
-| | the MCP is not connected, or Blender is busy with the user's work |
+All work runs in `blender -b --factory-startup -P`: repeatable, parallel, and it never touches the user's session. The
+user follows it through renders in the chat. A Blender window opens only when the user asks to see the file.
 
 The executable is `$BLENDER_EXE`, else `blender` on PATH, else the OS default install (Windows, macOS, Linux paths in
 `blender-scripting/references/headless.md`). Downloaded
@@ -101,12 +98,11 @@ The executable is `$BLENDER_EXE`, else `blender` on PATH, else the OS default in
 
 ### Safety
 
-- Backup before the first change to an open file: `save_as_mainfile(copy=True)` to
-  `<name>_before-agent_<yyyymmdd-hhmmss>.blend` next to it; unsaved scene with content: ask where first. Never save
-  over, close, restart or revert the user's Blender; never touch a Blender process the agent did not start.
-- One Blender instance, one job: no MCP call while another runs. Headless jobs in parallel up to CPU cores - 2, one
-  GPU render at a time.
-- Asset source, author and licence recorded before use; `generate_3d`, purchases and installs need the user's word.
+- Backup before the first change to a user's file: a copy named `<name>_before-agent_<yyyymmdd-hhmmss>.blend` next to
+  it; the result goes to a new file. Never save over, close, restart or revert the user's Blender; never touch a Blender process the agent did not start.
+- Headless jobs in parallel up to CPU cores - 2, one GPU render at a time.
+- Asset source, author and licence recorded before use; paid services, purchases and installs need the
+  user's word.
 
 ## Context economy
 
@@ -125,7 +121,7 @@ Expected cost (1 KB is about 250 tokens; skills at their target sizes):
 | Any non-Blender session, any project | hub description in the skill list | ~150 per step |
 | Teach: "how do I render on the GPU in Cycles?" | prompt, hub, `blender-render`, `cycles.md` | ~4.6k |
 | Teach: "how does a tree differ between PS1 and anime?" | prompt, hub, lexicon, `vegetation.md` matrix | ~4.7k |
-| Do: "a PS1 tree for Godot" | prompt, hub, lexicon + matrix, retro + `psx.md`, vegetation + `game-ready.md`, scripting + `mcp.md`, export + `godot.md` | ~13k |
+| Do: "a PS1 tree for Godot" | prompt, hub, lexicon + matrix, retro + `psx.md`, vegetation + `game-ready.md`, scripting + `headless.md`, export + `godot.md` | ~13k |
 | Do: "an anime character rigged for Roblox" (over the session) | the above pattern with toon (2 refs), characters, rigging, `character-to-roblox` | ~18k |
 | Everything (never) | 29 SKILL.md and about 200 references | ~200k |
 
@@ -249,8 +245,8 @@ hands-on Blender sessions, the user picks the `blender` primary agent; it is not
 - **Hidden-skill discovery:** if the agent skips the hub, it cannot see the other skills. The prompt orders the hub
   first.
 - **Blender 5.3 drift:** old tutorials and model memory disagree with 5.3. Version notes live in `blender-basics` and
-  `blender-scripting`; the prompt says to verify in the live Blender.
-- **MCP limits:** the MCP runs arbitrary Python in the user's open scene with no undo guarantee; the backup rule and
-  the one-job rule cover it.
+  `blender-scripting`; the prompt says to verify in a headless run.
+- **Files open in the user's Blender:** a headless run sees only what is saved on disk, and the user's next save would
+  erase a change to the same file. The agent asks for a save first and writes to a new file.
 - **Transcripts at scale:** YouTube blocks bulk transcript fetching; the script stops after 5 blocks and resumes later.
 - **Unverified facts:** research gaps are marked `(unverified)` or `(single source)` in the skills.

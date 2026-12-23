@@ -39,7 +39,7 @@ with bpy.context.temp_override(active_object=objs[0], selected_editable_objects=
 
 - The old `bpy.ops.X(override_dict, ...)` form (dict as first argument) was removed in 4.0 (single source: Zach Simms' scripting page): use `temp_override`.
 - Headless there is a window object but no areas: `bpy.ops.view3d.view_selected()` raises "poll() Expected a view3d region". Use the data API, `camera_fit_coords`, or bmesh instead.
-- In the live Blender you can borrow a real area: `win = bpy.context.window_manager.windows[0]; area = next(a for a in win.screen.areas if a.type == "VIEW_3D")`, then `with bpy.context.temp_override(window=win, area=area, region=next(r for r in area.regions if r.type == "WINDOW")):` (unverified live).
+- A script the owner runs in their own Blender (Text Editor) can borrow a real area: `win = bpy.context.window_manager.windows[0]; area = next(a for a in win.screen.areas if a.type == "VIEW_3D")`, then `with bpy.context.temp_override(window=win, area=area, region=next(r for r in area.regions if r.type == "WINDOW")):` (unverified).
 - Mode switches need an active object: `bpy.ops.object.mode_set(mode="EDIT")` then `"OBJECT"` worked headless. Prefer `bmesh.from_edit_mesh` only when the owner's selection matters.
 
 ## Nodes and materials
@@ -64,7 +64,7 @@ with bpy.context.temp_override(active_object=objs[0], selected_editable_objects=
 
 ## Units and scale
 
-`s.unit_settings.system = 'METRIC'`, `scale_length = 1.0` (1 BU = 1 m), `length_unit = 'METERS'`. Check them first in a live scene: scaled units change measured sizes.
+`s.unit_settings.system = 'METRIC'`, `scale_length = 1.0` (1 BU = 1 m), `length_unit = 'METERS'`. Check them first in a supplied scene: scaled units change measured sizes.
 
 ## Libraries and files
 

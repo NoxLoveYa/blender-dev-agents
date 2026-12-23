@@ -1,6 +1,6 @@
 # Render presets (5.3)
 
-Every dotted path below was applied to a 5.3.1 scene without error. Values are my starting points: `apply()` them, render, `look`, then tune. They are not Blender defaults; where a default is kept it is omitted.
+Every dotted path below was applied to a 5.3.1 scene without error. Values are my starting points: `apply()` them, render, open the image, then tune. They are not Blender defaults; where a default is kept it is omitted.
 
 ```python
 import bpy

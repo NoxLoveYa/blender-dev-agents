@@ -56,6 +56,17 @@ print("RESULT", {"tris": 1234})          # machine-readable line the agent greps
 
 Print one `RESULT {...}` line and write files to paths from arguments; the agent reads the exit code, the RESULT line and the output files, not the whole log.
 
+## Look into a file, look at the result
+
+```powershell
+$e = "import bpy; [print('RESULT', o.name, o.type, tuple(round(x, 3) for x in o.dimensions)) for o in bpy.data.objects]"
+& $B -b --factory-startup --disable-autoexec --python-exit-code 1 own.blend --python-expr $e     # objects and sizes (checked)
+```
+
+- **See the work:** render PNGs (`review_render()` in `blender-render/references/workbench-and-review.md`, about 0.02 s per small frame) and open them with your image-reading tool. Put them in the reply too: that is how the owner watches.
+- **Each run starts empty:** nothing stays in memory between two runs. Save the .blend at the end of a step, or rebuild from the script. A crash costs one step.
+- **Show it in Blender only when the owner asks:** `Start-Process $B -ArgumentList '"C:\path\result.blend"'` opens a new window on the finished file. Leave that window alone afterwards and write the next version to a new file name.
+
 ## Running from an agent (PowerShell; POSIX notes inline)
 
 - Foreground, short: `& $B ...` then `$LASTEXITCODE` (POSIX: `"$B" ...` then `$?`).
@@ -75,7 +86,7 @@ if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; "timeout" } else { "exit
 - Output: the log is long (shader and add-on messages). Send it to a file and grep `RESULT`, `Error`, `Traceback`.
 - Windows PowerShell 5.1: `2>&1` on `blender.exe` wraps each stderr line as a red `NativeCommandError`, even when the job works. Use `> build.log 2> build.err` and trust the exit code.
 - `PermissionError` on a file downloaded seconds ago is usually the antivirus scan: retry once after a few seconds before you change anything.
-- A job that needs a render result in another process: write a file, read the file. Do not share a `.blend` between a live session and a headless writer.
+- A job that needs a render result in another process: write a file, read the file. Never write to a `.blend` the owner has open: the next save in their window would undo it.
 
 ## One script, one purpose
 

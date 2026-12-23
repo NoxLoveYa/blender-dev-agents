@@ -17,7 +17,7 @@ General reference sizes (common knowledge, check against the project's reference
 7. Review render with a matcap or a flat light: normals problems show as gradients on flat faces.
 8. Game output: LOD copies, collision, origin (`game-ready.md`, `budgets-lods.md`).
 
-## `prop_report` (run in headless or the MCP; verified in 5.3.1)
+## `prop_report` (headless; verified in 5.3.1)
 
 ```python
 import bpy, bmesh

@@ -1,6 +1,6 @@
 ---
 name: blender-asset-libraries
-description: "Asset sources for Blender work and their licences: HDRIs, textures and models (Poly Haven, ambientCG, Sketchfab CC, Poly Pizza, Kenney, Quaternius, BlenderKit, Blender Studio and others), what each licence allows, credits, the Asset Browser setup, the MCP's search_assets, import_asset and generate_3d, sizing imported models, and HDRI lighting setups per style (realistic, toon, low-poly). Use before downloading, importing or generating any asset, and when lighting a scene with an HDRI."
+description: "Asset sources for Blender work and their licences: HDRIs, textures and models (Poly Haven, ambientCG, Sketchfab CC, Poly Pizza, Kenney, Quaternius, BlenderKit, Blender Studio and others), what each licence allows, credits, the Asset Browser setup, importing downloads by script, sizing imported models, and HDRI lighting setups per style (realistic, toon, low-poly). Use before downloading, importing or generating any asset, and when lighting a scene with an HDRI."
 metadata:
   opencode/autoinvoke: false
   blender-dev-agents: true
@@ -17,8 +17,8 @@ Where assets come from, what you may do with them, how to bring them into Blende
 3. **Quaternius QAL v1.0 (2026-08-28)** allows games and films, no credit, but forbids redistributing the assets themselves: keep raw files out of public repos, packs and templates. Older packs may be CC0; read each pack page.
 4. **Per-model licences** on Sketchfab and Poly Pizza: read the model's own page; credit every CC BY item.
 5. **Downloads are untrusted.** Fetch into a scratch folder, import into a throw-away scene, inspect, only then copy into the project. Keep Auto Run Python Scripts off. Never commit downloaded assets to this repo.
-6. **`generate_3d` can cost a credit and returns one object**: ask first, record the provider and terms.
-7. **Size imports from their bounds**, put them on z = 0, compare against a reference of known size (`references/mcp-assets.md`).
+6. **AI model generators can cost credits**: ask first, record the provider and terms.
+7. **Size imports from their bounds**, put them on z = 0, compare against a reference of known size (`references/import-assets.md`).
 8. **Poly Haven**: use the API (no key, send a User-Agent naming your tool), never scrape the site.
 9. **HDRI rotation**: at Mapping Z = 0 the image centre faces +X; Z = +90 degrees turns the sky clockwise. The sky and the Sun lamp must agree (`references/hdri-lighting.md`).
 
@@ -30,7 +30,7 @@ Where assets come from, what you may do with them, how to bring them into Blende
 | What a licence allows, credit lines, record template | `references/licences-and-credits.md` |
 | Asset Browser setup, catalogues, Link / Append / Pack, extension libraries, scripts | `references/asset-browser.md` |
 | HDRI world chain, orientation, sun matching, hide sky, toon and low-poly lighting | `references/hdri-lighting.md` |
-| MCP search / import / generate, scale, ground, inspect an import | `references/mcp-assets.md` |
+| Which source first, import by script, scale, ground, inspect an import | `references/import-assets.md` |
 
 ## Learn more
 

@@ -60,7 +60,7 @@ Bundled with 5.3 (checked in `addons_core`, enabled headless): glTF 2.0 (`io_sce
 | Quick Export | free | ext: min 4.2 (v1.1.0) | Exports the active object's collection through its exporters | https://extensions.blender.org/add-ons/quick-export-extension/ |
 | Mesh Saver | free | not verified (v1.0.0) | One file per mesh plus a Godot collision scene | https://indietooling.com/posts/mesh-saver-blender-export |
 
-Engine recipes and settings: `blender-export`. Not researched: Roblox exporters, Unreal-specific tools, the Blender MCP and other AI add-ons.
+Engine recipes and settings: `blender-export`. Not researched: Roblox exporters, Unreal-specific tools and AI add-ons.
 
 ## Pipeline checks
 

@@ -21,7 +21,7 @@ Run before rigging, unwrapping, baking and export. The script below was run on a
 | Modifiers | Modifiers tab; Apply or note them | `modifiers.md` |
 | Shape keys, vertex groups | Data tab | names match the rig |
 
-## Report script (headless or MCP)
+## Report script (headless)
 
 Counts use bmesh on the original mesh. Use the evaluated mesh (`bpy.data.meshes.new_from_object(ob.evaluated_get(dg))`) for the count after modifiers. Matrix world is stale until `bpy.context.view_layer.update()`, so read `ob.scale` for sign and scale.
 

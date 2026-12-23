@@ -19,7 +19,7 @@ Video IDs are YouTube `watch?v=` values. Parts 5, 7 and 8 chapter lists were not
 
 ## How to run it
 
-1. Ask: "Which part are you on, and what does your screen show?" Ask for a screenshot (Blender MCP `look`) if they are stuck.
+1. Ask: "Which part are you on, and what does your screen show?" Ask for a screenshot if they are stuck.
 2. Teach only the current chapter. The course already explains; the agent fixes breakage and answers "where is it in 5.3".
 3. Most common blockers in part 1 and 2: no middle mouse (enable Emulate 3 Button Mouse), no numpad (`` ` `` pie), mesh looks faceted (Shade Smooth), `Ctrl+R` loop cut not appearing (cursor over a face of the mesh in Edit mode), mug opening deleted wrong faces (face select mode `3`).
 4. Save versions: `Ctrl+Alt+S` after each part (matches the course's save-with-number habit; see `files-and-data.md`).

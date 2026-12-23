@@ -1,11 +1,11 @@
 ---
 name: blender-character-pipeline
-description: "Build a low-poly game character in Blender through the Blender MCP as reproducible code: a ring-table builder (box-modelled torso, extruded limbs, mirror), head and hair-shell generators, props with socket origins, procedural straight-strip UVs and a layered pixel painter, fit shape keys with settle loops, a rig with procedural weights and sockets, crossing checks, review renders, glTF / FBX export, and handing the scene to the owner for hand edits. Blender 5.x quirks included. Use when an agent models, textures, rigs or exports a character or wearable in Blender, for Godot or Roblox; art targets come from lowpoly-character."
+description: "Build a low-poly game character in headless Blender as reproducible code: a ring-table builder (box-modelled torso, extruded limbs, mirror), head and hair-shell generators, props with socket origins, procedural straight-strip UVs and a layered pixel painter, fit shape keys with settle loops, a rig with procedural weights and sockets, crossing checks, review renders, glTF / FBX export, and handing the scene to the owner for hand edits. Blender 5.x quirks included. Use when an agent models, textures, rigs or exports a character or wearable in Blender, for Godot or Roblox; art targets come from lowpoly-character."
 metadata:
   blender-dev-agents: true
 ---
 
-# Blender character pipeline (code-built, through the MCP)
+# Blender character pipeline (code-built, headless)
 
 Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textures, shape keys, rig and weights byte-identically. Hand edits are only for the very end, by the owner. Art rules come from `lowpoly-character`; engine contracts from `character-to-godot` / `character-to-roblox`.
 
@@ -18,7 +18,7 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 5. **Check numbers every round:** tris per object and slot, crossing counts (self, between objects, per shape-key state, per pose), landmark measurements. A visual check alone misses hidden crossings and drift.
 6. **Study refs never enter the work file.** Measure reference models in a headless Blender run or a separate `study.blend`.
 7. **Save a numbered copy per step** (`<name>_<NN>_<step>.blend`) next to the working file, back up the scripts before a big pass, and commit after each approved step.
-8. **Hand-off:** when the owner wants to hand-edit, tidy the scene (see `references/scene-and-mcp.md`) and warn them that running the build scripts overwrites their edits.
+8. **Hand-off:** when the owner wants to hand-edit, tidy the scene (see `references/scene-and-handoff.md`) and warn them that running the build scripts overwrites their edits.
 
 ## Routing
 
@@ -36,4 +36,4 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 | UV overlap share, colour lookup that ignores the inside of thin cloth: `scripts/paint_checks.py` | import it before any code-painted atlas |
 | Jaw ring to neck ring, direct or with extra rings: `scripts/chin_join.py` | shape and checks in `lowpoly-character/references/face-and-jaw.md` |
 | Hair from locks (dome, whorl, layers, swept fringe): `scripts/hair_locks.py` | import it; art rules in `lowpoly-character/references/head-face-hair.md` |
-| MCP habits, crashes, headless runs, review renders, cleaning the scene for the owner | `references/scene-and-mcp.md` |
+| Headless habits, scene setup, review renders, cleaning the scene for the owner | `references/scene-and-handoff.md` |

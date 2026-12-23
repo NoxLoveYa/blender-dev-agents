@@ -71,13 +71,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # __file__ exis
 from kit import mesh_kit
 ```
 
-Checked headless. In the live Blender (MCP) `__file__` is not set for code sent through `execute_blender_code`; run the file with `exec(compile(open(p).read(), p, "exec"), {"__name__": "__main__", "__file__": p})` (the same pattern worked via `--python-expr`). Re-import after editing a kit module (`importlib.reload`), or restart the session.
+Checked headless. Each run is a fresh process, so an edited kit module is always read again: no `importlib.reload`.
 
 Follow the project's own layout if it has one (`tools/`, `scripts/`, `blender/`); the folders above are the default for a new project. Character builders (ring tables, hair shells, rigs) are in `blender-character-pipeline`.
 
 ## Rebuild loop
 
 1. Edit the table, not the mesh.
-2. Re-run the script (headless or `exec` in the live session): a `RESULT` line with the new numbers.
-3. Measure and `look` (`references/measure-and-check.md`).
+2. Re-run the script: a `RESULT` line with the new numbers.
+3. Measure, render the review views and open them (`references/measure-and-check.md`).
 4. Keep the digest in the report; if two runs with the same numbers differ, the script is not deterministic: find the cause before building on it.

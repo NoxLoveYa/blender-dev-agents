@@ -72,7 +72,7 @@ Tested: the engine, view transform, camera and resolution are back after the cal
 
 Directions (from subject to eye): front `(0,-1,0)`, back `(0,1,0)`, left `(-1,0,0)`, right `(1,0,0)`, top `(0,0,1)`, three-quarter `(1,-1,0.7)`. Add one `wire=True` pass for topology and one `STUDIO` pass for form. File names `<asset>_<view>.png`. Compare by pixels, not bytes (PNG metadata differs per run).
 
-Skip reference planes and guide objects when building `objs`. In the live Blender the MCP `look(mode="angles", views=[...], shading="wireframe")` does the same and restores its own changes; use the function above when the images must be files.
+Skip reference planes and guide objects when building `objs`.
 
 ## Traps
 

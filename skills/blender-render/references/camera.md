@@ -43,7 +43,7 @@ bpy.context.scene.camera = cam_obj
 ```
 
 - A Track To constraint does not change `rotation_euler`: read `matrix_world` (after `view_layer.update()`) if you need the real rotation.
-- `cam_obj.camera_fit_coords(depsgraph, [x, y, z, x, y, z, ...])` returns `(location, scale)` that fits flat world coordinates in frame: assign `location` for a perspective camera, `scale` to `ortho_scale` for an ortho one. Check with `look` before trusting.
+- `cam_obj.camera_fit_coords(depsgraph, [x, y, z, x, y, z, ...])` returns `(location, scale)` that fits flat world coordinates in frame: assign `location` for a perspective camera, `scale` to `ortho_scale` for an ortho one. Check with a small render before trusting.
 - `bpy_extras.object_utils.world_to_camera_view(scene, cam_obj, point)` gives (x, y, depth) in 0..1 frame coordinates: use it to assert a subject is inside the frame (`0 < x < 1`).
 - Rule of thumb (not tested here): characters fill 70 to 85 % of the frame height with headroom; a three-quarter view sits 30 to 45 deg off front, camera near chest height.
 - Clipping: `cam.clip_start` (0.1), `clip_end` (1000). Tiny props need `clip_start` 0.01; huge terrains need a larger `clip_end`.
@@ -70,6 +70,6 @@ Eevee also needs `eevee.bokeh_max_size` for large blur. Stylised and low-poly re
 
 - Camera inside geometry, or `clip_start` larger than the subject distance: blank render.
 - Scripted moves leave `matrix_world` stale until `bpy.context.view_layer.update()`.
-- `look(mode="camera")` shows the scene through `scene.camera` at the render aspect: use it before every render.
+- Before a long render, check the framing with a Workbench render at `resolution_percentage = 25` through `scene.camera`.
 
 Moving cameras (rigs, shake, focus pulls, cuts, turntables, baking a camera for export): `blender-animation/references/camera-animation.md`.

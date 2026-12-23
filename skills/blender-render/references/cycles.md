@@ -18,7 +18,7 @@ def gpu_setup(kind="OPTIX", with_cpu=False):
 
 - `cp.devices` lists one row per device **and per API**: an RTX card shows as CUDA and as OPTIX. Enable only the rows of `kind`, or the card is listed twice. Read the return value and say which devices are on.
 - Valid kinds depend on the build and cannot be read from `bl_rna` (empty list). Assign a bad value and read the TypeError text (this Windows build: NONE CUDA OPTIX HIP ONEAPI), or call `cp.get_devices_for_type("OPTIX")` to see what exists.
-- `--factory-startup` drops preferences, so the owner's GPU choice is not inherited. In the live Blender (MCP) setting `compute_device_type` changes the owner's preferences: say so, or avoid it and render headless.
+- `--factory-startup` drops preferences, so the owner's GPU choice is not inherited. Set it in the script as above, and never call `bpy.ops.wm.save_userpref()`: the owner's preferences stay as they are.
 - CLI shortcut: `blender -b f.blend -f 1 -- --cycles-device OPTIX` (CPU CUDA OPTIX HIP ONEAPI METAL; `OPTIX+CPU` adds the CPU). Verified with OPTIX.
 - HIP (AMD), oneAPI (Intel) and Metal setups use the same code; not run here (unverified). `cp.use_hiprt` (HIP-RT, default True), `cp.use_oneapirt`, `cp.metalrt` exist. OptiX wants a recent driver (575+, 5.2 notes, single source).
 - 5.0 dropped NVIDIA GPUs below compute capability sm_50 (5.0 release notes).

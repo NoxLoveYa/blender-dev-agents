@@ -87,7 +87,7 @@ Pairing and item APIs are in `zones-and-sim.md`. For simulation zones call `scen
 
 `$B` is the Blender executable (`BLENDER_EXE`, `blender` on PATH, or the OS default: `blender-scripting/references/headless.md`).
 
-Scripts live outside the repo; print compact lines (counts, bounding box) and grep them. Never load the user's file for a throwaway test. The Blender MCP works for the same API but keep builds in files so they replay.
+Scripts live outside the repo; print compact lines (counts, bounding box) and grep them. Never load the user's file for a throwaway test. Keep builds in files so they replay.
 
 ## Traps
 
