@@ -15,7 +15,10 @@ characters are `lowpoly-character`.
 
 ## Rules
 
-1. **Flat normals, no gradients.** Faceted look = `mesh.shade_flat()` on every mesh (verified in 5.3; Auto Smooth no
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
+1. **Flat normals, usually no gradients.** Faceted look = `mesh.shade_flat()` on every mesh (verified in 5.3; Auto Smooth no
    longer exists). One normal per face, colour per face.
 2. **One material, one palette.** All assets of a scene share one palette image or one vertex-colour setup; variants =
    swap the palette, not new textures. Image Texture `interpolation = 'Closest'`.

@@ -1,10 +1,12 @@
 # Body, clothes and props
 
+Values from a few stylised adults, for finding mistakes. Body type, limb thickness and fit come from the request and the picture.
+
 ## Body
 
-- **No stick limbs.** Upper arm thicker than the forearm, which bulges below the elbow and tapers to a thinner wrist (forearm / wrist >= 1.5); fuller thighs tapering to the knee (knee / thigh about 0.64); visible calves; ankles not too thin.
-- **A readable curve front and side:** chest -> under-bust -> waist -> high hip -> widest hip, with bust ahead of the waist and seat behind it in the side view. Keep it modest for a cozy game.
-- **Shoulders:** sloped about 23-24 deg from the neck base, rounded deltoid cap of 2-3 big facets, arm root low and in, a clean armpit fold (not a notch), upper arm hanging close to the bust side. See the traps in `proportions.md`.
+- **Limbs look like sticks and the design does not want that?** Upper arm thicker than the forearm, which bulges below the elbow and tapers to a thinner wrist (forearm / wrist >= 1.5); fuller thighs tapering to the knee (knee / thigh about 0.64); visible calves; ankles not too thin.
+- **A readable curve front and side (adult feminine figure):** chest -> under-bust -> waist -> high hip -> widest hip, with bust ahead of the waist and seat behind it in the side view. How strong the curve is follows the reference and the game's audience.
+- **Shoulders, natural type:** sloped about 23-24 deg from the neck base, rounded deltoid cap of 2-3 big facets, arm root low and in, a clean armpit fold (not a notch), upper arm hanging close to the bust side. See the traps in `proportions.md`.
 - **Hands and boots scale with the limbs.** Small hands read as paddles; the boot is often a charm point (chunky platform sole, toe-cap seam).
 - **Joint volume:** two rings per elbow and knee, outside of the bend pushed out by 5-8 mm.
 
@@ -14,7 +16,7 @@
 - **A layered piece that must stand off the body** (an open vest) may be a separate skinned object, weighted by copying the nearest body weights. Check its clearance under the arm (9 mm was too tight for arms-forward poses).
 - **Every clothing ring is also a UV strip row**: when the builder adds a ring, add it to the strip definitions.
 - **Hem against boot:** keep the trouser hem front >= 1 cm above the instep, or the boot pushes through the hem when the foot flexes.
-- **Outfit swap = a new pass with its own spec row**: pieces, palette hexes, the one allowed accent, and a modesty note. Write the hexes into the spec and into one table in the code.
+- **Outfit swap = a new pass with its own spec row**: pieces, palette hexes, accents, and the coverage the owner asked for. Write the hexes into the spec and into one table in the code.
 - **Y2K utility example:** cropped utility vest with chest pockets and flaps over a fitted short-sleeve baby tee, low-rise baggy cargo pants with thigh pockets and knee panels, platform boots with a thick sole, a 12-sided bucket hat. Browns #6B4A33 / #4A3222, greys #3A3B3F / #5A5C61, sole #2B2C30, gunmetal hardware, one muted orange accent #C2672F.
 
 ## Props

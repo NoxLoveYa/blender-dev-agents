@@ -33,7 +33,7 @@ Build the eye as stacked flat layers that read as a drawn eye from the front and
 
 | Layer | Build | Texture |
 |---|---|---|
-| Socket and white | Loop around the eye on the face, extrude inward and scale, final loop merged to a point (Merge > At Center); leave a ridge past the eyelids | Light grey, never pure white, shadow under the upper lid in a darker bluish grey |
+| Socket and white | Loop around the eye on the face, extrude inward and scale, final loop merged to a point (Merge > At Center); leave a ridge past the eyelids | Light grey rather than pure white, shadow under the upper lid in a darker bluish grey |
 | Shadow plane | A small plane with Subdivision, crease edges 100 percent (Shift+E, unverified), shaped like the lid shadow | Block colour |
 | Iris | Circle with Fill Type Triangle Fan, 32 vertices, origin at (0,0,0), rotated and scaled flat; extra loop for a dark chamfer outline; pull the centre vertex back along Y for a slight dent | Dark outline, three rings light, medium and dark, light to dark gradient top and bottom |
 | Highlights | A second small disc, 8 to 16 vertices, or 1 to 2 duplicates; pulled forward | White, unlit |
@@ -42,7 +42,7 @@ Build the eye as stacked flat layers that read as a drawn eye from the front and
 Notes:
 - A concave iris (circle scaled down and extruded inward in two steps) reads with more depth from 3/4 angles (2AM, single source). A flat eye texture works for Genshin-like.
 - Iris UV island is the biggest on the eye sheet; the rest are colour blocks and can stay small. Symmetric UVs, set up before the Mirror modifier is applied.
-- Eyes are unlit: use Emission, or Route A with a ramp that stays on the lit tone; the 5.3 route needs Diffuse Light set to a constant. Highlights always white.
+- Eyes are unlit: use Emission, or Route A with a ramp that stays on the lit tone; the 5.3 route needs Diffuse Light set to a constant. Highlights usually white.
 - Overlap: lashes and eyebrows that show through bangs need Material Properties > Settings > Render Method: Dithered (`surface_render_method = 'DITHERED'`, noisy but sorts) or Blended (`'BLENDED'`, smooth, sorts per object) (unverified which suits your shot).
 - No hull on eyes and mouth: exclude them with the Solidify vertex group.
 - Face expressions: swap UV offsets or textures per expression, or shape keys on the lid; keep symmetric faces asymmetric where it sells the expression.

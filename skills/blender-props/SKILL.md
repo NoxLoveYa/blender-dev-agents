@@ -14,6 +14,9 @@ Furniture, tools, weapons, containers, machines, vehicles. Style numbers: `blend
 
 ## Rules
 
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
 1. Scene Properties > Units > Metric. Model at real size, apply scale (Object > Apply > Scale) before any Bevel, Boolean or Solidify: their widths are in object units.
 2. Silhouette first. Block out in primitives, judge from the game's camera distance, add secondary cuts, then tertiary detail (screws, grooves) last or baked.
 3. Bevel width about 0.5 to 2% of the part's smallest side (single source), 2 to 3 segments, Limit Method Angle 30 degrees, Clamp Overlap on.

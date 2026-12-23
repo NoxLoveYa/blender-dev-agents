@@ -7,7 +7,7 @@ tutorial outlines (Techno V, blendera); low-poly rules are from `lowpoly-charact
 
 | Style | Approach | Usual range | Detail file |
 |---|---|---|---|
-| Low-poly / PSX | thick rounded clumps layered over an inner mass; a full volume, never a sheet or card strands | 200 to 600 tris | `lowpoly-character/references/head-face-hair.md` |
+| Low-poly / PSX | usually thick rounded clumps over an inner mass; cards, caps or blocks when the design has them | 200 to 600 tris | `lowpoly-character/references/head-face-hair.md` |
 | PS2-era | alpha-card strips, 256 px face | game range | `blender-style-retro` |
 | Anime / cel | modelled clump shells (path or subsurf-cube extrusions) or curve clumps, flat shading, shine mask | shell range | below and `blender-style-toon/references/anime-hair-eyes.md` |
 | Stylised, cartoon | sculpted or modelled shapes with a painted gradient; few big locks | style range | below |
@@ -62,5 +62,5 @@ Set the resolution first (`blender-style-realistic/references/hair-curves.md`), 
 ## 6. Checks
 
 - Triangle count per object and material (`blender-scripting`).
-- Hair never crosses the scalp or the neck; no gaps showing the skull from behind.
+- Check that hair does not cross the scalp or neck, and that no skull shows from behind unless the haircut has it.
 - Realistic: strand count, density and radius set for the shot distance; a straight-hair look at resolution 1 to 2.

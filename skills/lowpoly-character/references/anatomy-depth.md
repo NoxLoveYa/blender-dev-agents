@@ -1,7 +1,8 @@
 # Body depth: what the side view must show
 
 Use when no reference shows a part from the side, and as a check when one does. Fractions of the height H; "forward" is
-toward the face. Ranges come from measured stylised adults and general figure anatomy: pictures win over them.
+toward the face. Ranges come from measured stylised adults and general figure anatomy: the request and pictures win over them. Chibi, tube-limbed, blocky, child, heavy
+and creature designs have their own line; there, use the table as a list of places to look at.
 `blender-character-pipeline/scripts/clay_sheet.py` prints the outline and the calf check.
 
 ## The standing line

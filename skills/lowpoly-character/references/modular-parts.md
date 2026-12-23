@@ -23,7 +23,7 @@ part to it by bone name.
 ## Body regions and hiding
 
 - The body is **one skin mesh with skin everywhere**, including under clothes: if the clothes were painted zones of the
-  body, repaint those zones as skin before splitting.
+  body, repaint those zones as skin before splitting. Match the tone of the face, arms and legs, and look with every garment and the hair hidden.
 - Region borders sit on the rings nearest the bone heads (neck base, elbow, wrist, waist, knee, ankle), mirrored.
   Region ids 1 head ... 8 feet go into a second UV map (glTF `TEXCOORD_1`), every face at `(id + 0.5, 0.5)`, vertices split
   at the borders. Each garment lists the regions it `hides`; the shader collapses hidden regions (`hide_mask` bitfield).

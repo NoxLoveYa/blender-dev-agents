@@ -12,6 +12,9 @@ Lexicon ids: `handpainted`, `cartoon`, `clay`. Flat cel looks (anime, Wind Waker
 
 ## Rules
 
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
 1. **Say which look**, then follow its rules; they conflict. Hand-painted bakes light into the texture; cartoon keeps real lighting and sculpted volume; clay relies on bump and soft light.
 2. **Silhouette and shape first.** Every look is read from the outline: big simple forms, a few exaggerated ones, every edge placed on purpose.
 3. **Hand-painted**: the painted diffuse carries the light (AO, top-down lights, edge highlights, warm lights and cool shadows). Roughness near 1, specular IOR level near 0, no normal-map detail, no photo grunge. Textures 512 to 2,048; props 256 to 512.

@@ -16,6 +16,9 @@ approaches in `blender-characters`; bake, UV and PBR node detail in `blender-uv-
 
 ## Rules
 
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
 1. Real-world scale from the first step: metric, scale 1.0, adult 1.75 m, head about 0.23 m. SSS, hair width, bake
    distances and light falloff all depend on it.
 2. Reference photos before modelling, one comparison render per round (`references/lookdev.md`). Fix the three
@@ -59,8 +62,6 @@ Clothing was merged into `blender-characters` (one file for every style).
 AgX looks, EEVEE (`BLENDER_EEVEE`) properties.
 
 ## Learn more
-
-URLs are in `SOURCES.md`.
 
 - Realistic Character Workflow, Blender Studio (Julien Kaspar). Production method from the film Heist; text pages,
   free to read, advanced. https://studio.blender.org/training/realistic-human-research

@@ -15,6 +15,9 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 
 ## Rules
 
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
 1. **Era first.** Ask which console or game. Usual ranges differ ten times between PS1 and PS2; a PS2 character built on
    PS1 rules, or the reverse, reads as wrong.
 2. **Filter decides the era.** PS1 = nearest (Image Texture `interpolation = 'Closest'`). N64 = soft 3-point bilinear.
@@ -22,9 +25,9 @@ Lexicon ids: `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime`. Characters in these 
 3. **Light is painted or in vertex colours.** No PBR, no normal maps, no real-time shadows. Unlit (Emission) materials,
    `Standard` view.
 4. **Render small, upscale by whole numbers.** PS1 / N64 320x240, PS2 about 512x448 or 640x448. `filter_size = 0`,
-   1 sample, then nearest-neighbour x2 to x4. A smooth upscale ruins the look.
+   1 sample, then nearest-neighbour x2 to x4. A smooth upscale blurs the look.
 5. **Only PS1 jitters and warps.** Vertex snap and affine warp come from the PS1's integer 2D rasteriser. N64 and PS2
-   divide by depth per pixel (N64: a per-draw flag); adding jitter or warp to N64, PS2, DC, GC is wrong.
+   divide by depth per pixel (N64: a per-draw flag); jitter or warp on N64, PS2, DC, GC is not how they looked.
 6. **Textures are tiny and paletted-looking.** PS1 usually 64-128 px (up to 256, the console's page size), N64 usually under 4 KB (32x32 RGBA16 up to 64x64
    4-bit), PS2 64-256 px per piece, 512-1,024 for a modern atlas (ranges). Paint at final size.
 7. **Subdivide big faces near the camera** on PS1 only (the console clipped them).

@@ -23,7 +23,7 @@ A modelling and painting route for the `lowpoly-anime` look (`lowpoly-anime.md`)
 4. Delete head faces that sit under the hair: those triangles are never seen.
 5. Bun: a subdivided cube. Ears: flattened cylinders.
 
-A shell with a lip still shows its thin edge from the side and three-quarter views. Where the character must read as a full volume (`lowpoly-character`), treat the shell as the base for solid clumps (`lowpoly-character/references/head-face-hair.md`).
+A shell with a lip still shows its thin edge from the side and three-quarter views. Where the design wants full hair (`lowpoly-character`), treat the shell as the base for solid clumps (`lowpoly-character/references/head-face-hair.md`).
 
 ## UV and one material
 

@@ -73,6 +73,8 @@ if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; "timeout" } else { "exit
 - Parallel jobs: start each with its own log files, collect the PIDs, wait on each with a timeout. 3 parallel jobs started with `Start-Process` finished cleanly here; two started with `Start-Job` hung once (see `api-changes.md`). Cap at CPU cores - 2; never two GPU renders at once.
 - Stop only processes you started, by PID. Never stop by name: the owner's Blender has the same name.
 - Output: the log is long (shader and add-on messages). Send it to a file and grep `RESULT`, `Error`, `Traceback`.
+- Windows PowerShell 5.1: `2>&1` on `blender.exe` wraps each stderr line as a red `NativeCommandError`, even when the job works. Use `> build.log 2> build.err` and trust the exit code.
+- `PermissionError` on a file downloaded seconds ago is usually the antivirus scan: retry once after a few seconds before you change anything.
 - A job that needs a render result in another process: write a file, read the file. Do not share a `.blend` between a live session and a headless writer.
 
 ## One script, one purpose

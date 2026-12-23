@@ -39,7 +39,8 @@ for a in arms:
           "scale", tuple(round(s, 3) for s in a.matrix_world.to_scale()))
 for m in meshes:
     worst = max((len([g for g in v.groups if g.weight > 1e-4]) for v in m.data.vertices), default=0)
-    print("VERIFY", m.name, "groups", len(m.vertex_groups), "max influences", worst,
+    loose = sum(not any(g.weight > 1e-4 for g in v.groups) for v in m.data.vertices) if arms else 0
+    print("VERIFY", m.name, "groups", len(m.vertex_groups), "max influences", worst, "unweighted", loose,
           "shape keys", [k.name for k in m.data.shape_keys.key_blocks] if m.data.shape_keys else [])
 fps = bpy.context.scene.render.fps
 for act in bpy.data.actions:
@@ -56,7 +57,7 @@ Output from the test: `meshes ['Body'] tris 892`, bounds `(-0.3, -0.3, 0.0)` to 
 | Triangle count | Blender before export (`Triangulate` evaluated) | equal or within vertex-split noise (count triangles, not vertices: seams and hard edges split vertices) |
 | Bounds | Source dimensions | height and width equal within 1 mm; feet at z = 0 |
 | Bones | Deform bones only (`export_def_bones`) | count equals deform count (plus root if kept); no `ik_`, `pole_`, `MCH-` |
-| Influences | `check_rig` | at most 4 per vertex (engine limit) |
+| Influences | `check_rig` | at most 4 per vertex (engine limit); 0 unweighted on skinned meshes |
 | Clips | Action list | every expected name present, ranges and seconds as set |
 | Shape keys | Source key names | all present |
 | Materials | material names and texture sizes | as expected; no placeholder materials |

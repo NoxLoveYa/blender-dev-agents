@@ -10,6 +10,8 @@ metadata:
 
 Target: ranges and looks here are for a game and are recommendations, never caps. A render target (film, still) has no tri target: keep the look, subdivide and use SSS or volumes freely.
 
+A style id is a starting point. When the owner's words or picture differ from a row here, they win; mixing styles on request is fine.
+
 Meaning of every style id the hub and the style skills use. The how-to is in the family skill (`blender-style-retro`,
 `-lowpoly`, `-toon`, `-stylized`, `-realistic`) and the object skills. `?` = unverified estimate.
 
@@ -43,8 +45,8 @@ Full definition per id (references, usual ranges, shading, outline, render prese
 - Two ids fit: offer two or three, each with one game or film ("PS1 like Silent Hill, or PS2 like Shadow of the
   Colossus?"). "Retro" alone: psx, n64 or ps2. "Stylized" alone: handpainted, cartoon or toon. "Low poly" alone: lowpoly
   (flat, modern) or psx (textured, 90s).
-- One scene keeps one style id. Characters and environments may differ in tech, never in id (anime characters on
-  PBR-lit environments is the one accepted split).
+- One scene usually keeps one style id; anime characters on PBR-lit environments is a common split. Another mix is the owner's choice:
+  check that it looks planned (shared palette, light or outline).
 - Judge by a render beside the reference, not by settings.
 
 ## Objects (matrix: 17 rows, one per style id)
@@ -65,6 +67,7 @@ Columns: geometry and usual range, texture, shading / edges / render, what break
 ## Cross-style
 
 - `references/defaults.md`: units, view transform per style, texture filter, normals, low-res render, outlines.
+- `references/joins.md`: where parts meet (jaw, limbs, hair, clothes, props, buildings), what to decide and check in any style.
 - `references/mistakes.md`: what breaks each style, and what only looks like a style fault.
 
 ## Learn more

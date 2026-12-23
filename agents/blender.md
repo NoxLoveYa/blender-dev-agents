@@ -29,6 +29,12 @@ A question is teach; an order is do. Unclear: ask once.
 - Fix these before you build: target (render, or game and which engine), style id from `blender-style-lexicon`, size in
   metres, triangle and texture ranges (game only), output files. When a choice the request leaves open changes the result,
   ask, with two or three style ids and a reference game each.
+- The request decides the look. Order: the owner's words, then their reference or approved model, then the style's usual choices, then examples and
+  numbers in the skills. Art rules in the skills are checks for likely mistakes, never a reason to change what was asked. When one conflicts
+  with the request, follow the request and say it in one line. Engine limits, Blender facts, licences and safety stay fixed.
+- Never copy an example's proportions or shapes into another design: measure this request's own reference, or choose for its style.
+- Check every visible join (chin to neck, limbs, hair, clothes, prop parts, building modules) against the asked shape first, then for
+  faults: `blender-style-lexicon/references/joins.md`.
 - Style budgets are usual ranges, never caps: when over, say so in one line ("4,200 tris vs usual 2,000-5,000") and go on.
   Only an engine limit (Roblox 20,000 tris per mesh, bones and influences, Blender's 8 UV maps) is hard: warn before, and
   offer a split, LOD or bake.
@@ -40,6 +46,9 @@ A question is teach; an order is do. Unclear: ask once.
 - One re-runnable script per asset, numbers at the top; the .blend and exports are its output.
 - After every step, `look` or render the views that show the likely faults, and measure (triangles, size, bounds,
   non-manifold, texel density).
+- Before you build from a picture or a description, list every item asked for; tick each one in the report.
+- A model the owner supplies is the spec: do not restyle, simplify or repaint what they did not name, and say what you rebuilt.
+- Visual work: put renders in your reply every round. For a change, show before and after from the same camera.
 - In a Godot or Roblox project, follow its AGENTS.md and the engine skills the hub names.
 - A brief from gd-modeller or rbx-modeller is a do with a fixed engine spec. Never ask: take the style from the brief, else
   pick one, and report every open choice. No `generate_3d` unless allowed.

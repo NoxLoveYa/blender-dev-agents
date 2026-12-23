@@ -4,7 +4,7 @@ Blender 5.3. Edge-flow rules are from the Blender Studio character courses (summ
 Blender 5 retopology video outline, an anime-face video and Topology Guides. Face loops are visual work: nothing here
 needs a script; only the checks do.
 
-## 1. Loops that must exist (all styles with a moving face)
+## 1. Loops a moving face needs (painted or static faces can skip this)
 
 - Eyes: concentric rings around each eye, so the lids can open, close and squash.
 - Mouth: concentric rings around the lips, running into the cheeks; a ring around the muzzle for smile and pucker.
@@ -29,7 +29,8 @@ General drawing canon, not from our research (check against the owner's referenc
 - Anime and chibi: eyes bigger, lower on the face; nose and mouth small. Low-poly anime ratios measured from a real
   reference are in `lowpoly-character/references/head-face-hair.md`.
 
-Profile rules (nose, lips, chin steps, level underside): `lowpoly-character/references/head-face-hair.md`, "Head shape".
+Chin, jaw, under-chin and neck in any style: `lowpoly-character/references/face-and-jaw.md`. Typical low-poly anime profile:
+`lowpoly-character/references/head-face-hair.md`, "Head shape".
 
 ## 3. Per style family
 

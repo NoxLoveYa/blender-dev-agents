@@ -11,7 +11,7 @@ Worlds and characters from cubes: hard edges, flat colour, 16 px block tiles (Mi
 | Block texture | 16x16 px per tile (Minecraft) | lexicon (unverified) |
 | Character | 1,000-3,000 tris | lexicon (unverified) |
 | Minecraft-style person | head 8x8x8, body 8x12x4, each arm and leg 4x12x4 texels (32 high) on a 64x64 skin | widely documented; not re-checked |
-| Voxel size | pick one unit (0.1 m for characters, 1 m for blocks) and never mix | |
+| Voxel size | usually one unit (0.1 m for characters, 1 m for blocks); mixed sizes only when planned | |
 
 ## Route A: model in MagicaVoxel, import
 

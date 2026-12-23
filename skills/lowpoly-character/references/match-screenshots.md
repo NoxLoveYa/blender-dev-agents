@@ -26,7 +26,7 @@ behind the knee, where the arm hangs against the torso, how the nape hair kicks 
 
 ## 3. Order of work
 
-1. Blockout from the ledger. Clay sheet (`scripts/clay_sheet.py`). Fix the side view and the 3/4 before any detail.
+1. Blockout from the ledger. Clay sheet (`blender-character-pipeline/scripts/clay_sheet.py`). Fix the side view and the 3/4 before any detail.
 2. Head and hair in clay until they read without texture.
 3. Texture. 4. Rig, poses, export.
 

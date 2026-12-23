@@ -14,6 +14,9 @@ Terrain is `blender-terrain` (rock and scatter texturing: `blender-terrain/refer
 
 ## Rules
 
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
 1. Rock families from one base: 3 to 5 variants from a seed or a few meshes, then random scale (0.6 to 1.4), rotation and 10 to 30% sink into the ground. One rock copied ten times reads as a stamp.
 2. Scale cues in every shot: a 1.8 m human blockout, a door, a tree. Rocks 0.3 to 3 m, boulders larger; no scale cue means no sense of size.
 3. Usual ranges by style (lexicon; recommendations, never caps): PS1 rocks 10 to 30 tris, PS2 100 to 300, flat low-poly 100 to 500, realistic 5 to 20k with normal map and AO.

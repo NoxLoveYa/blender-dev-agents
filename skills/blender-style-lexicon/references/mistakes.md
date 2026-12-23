@@ -1,6 +1,7 @@
 # What breaks each style
 
-Check a finished asset against its style's line before you call it done. `(?)` = unverified. Fixes: the family style
+Check a finished asset against the request first, then against its style's line. An entry is a fault only when the owner did not ask for it.
+Where parts meet: `joins.md`. `(?)` = unverified. Fixes: the family style
 skill; the object-specific mistake is in the matrix file (`references/<object>.md`, last column).
 
 ## Breaks several styles
@@ -15,7 +16,7 @@ skill; the object-specific mistake is in the matrix file (`references/<object>.m
 - AgX on flat-colour styles: washed colours and hue shifts. Fix: `Standard` (checked in a Shader to RGB toon video).
 - Continuous 24 fps motion on spiderverse and clay. Fix: Stepped Interpolation F-curve modifier, step 2.
 - Inverted-hull outlines in Cycles: the whole body renders dark (checked). Use EEVEE, Freestyle or Line Art (`blender-style-toon/references/outlines.md`).
-- Mixing styles in one scene (a realistic tree beside a PS1 house): one scene keeps one style id.
+- Mixing styles in one scene by accident (a realistic tree beside a PS1 house).
 
 ## Per style
 

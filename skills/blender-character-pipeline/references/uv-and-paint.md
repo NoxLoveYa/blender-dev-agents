@@ -50,4 +50,7 @@ a flat fill looks like plastic.
 
 ## Checks
 
+`uv_overlap(ob)` from `scripts/paint_checks.py` must read 0.000 (clean atlases gave 0.0001 at most). When you copy colour from another surface, use its `nearest_facing`. Lines that go round a limb
+or the torso take the angle around the axis, not x, or they smear at the sides.
+
 `atlas_sheet` with every texture enlarged nearest and UVs drawn over it; texel size per atlas (body about 4-4.5 mm at 85 % fill was fine; above 5 mm, split the atlas); `face_128` render; a determinism check (rebuild twice, compare PNG hashes).

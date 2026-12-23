@@ -10,7 +10,7 @@ metadata:
 
 Target: game only; a render target never leaves Blender.
 
-The Blender side of every engine. The engine's import side lives with the engine (`godot-asset-pipeline`, `blender-model-brief`, `character-to-godot`, `character-to-roblox`). Rigs: `blender-rigging`; clips: `blender-animation`. Parameter names were read from the 5.3.1 operator RNA; confirm after a Blender update with `bpy.ops.export_scene.gltf.get_rna_type()`.
+The Blender side of every engine. The engine's import side lives with the engine (`character-to-godot`, `character-to-roblox`; `godot-asset-pipeline` or `blender-model-brief` when the project has them). Rigs: `blender-rigging`; clips: `blender-animation`. Parameter names were read from the 5.3.1 operator RNA; confirm after a Blender update with `bpy.ops.export_scene.gltf.get_rna_type()`.
 
 ## Rules
 

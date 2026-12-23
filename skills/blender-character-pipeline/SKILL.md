@@ -13,7 +13,7 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 
 1. **Builder scripts own the meshes.** Numbers live in named tables at the top (rings, offsets, palette hexes); every rebuild replaces the objects. Never hand-edit a generated mesh, or the next rebuild erases it.
 2. **Pipeline order:** `build(body+head)` -> `build_hair()` -> `build_props()` (pack, settle hair, hat, settle again) -> `uv_paint()` -> `build_rig()`. One entry point (`rebuild_all()`, `rebuild_rigged()`) runs it. Rig and weights are code too, because a rebuild drops weights.
-3. **Deterministic:** sort faces, fix seeds, no time stamps in data; two rebuilds give identical mesh hashes and PNG bytes. Check it each step.
+3. **Deterministic:** sort faces, fix seeds, no time stamps in data; two rebuilds give identical mesh hashes and PNG bytes. Check it each step. If only the bytes differ, compare sorted vertices, faces and pixels: storage order can change.
 4. **Shape before paint:** no UVs or texture until the clay sheet passes from the side, 3/4 and top.
 5. **Check numbers every round:** tris per object and slot, crossing counts (self, between objects, per shape-key state, per pose), landmark measurements. A visual check alone misses hidden crossings and drift.
 6. **Study refs never enter the work file.** Measure reference models in a headless Blender run or a separate `study.blend`.
@@ -33,5 +33,7 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 | Clay review sheet and side-profile numbers of any .blend / .glb: `scripts/clay_sheet.py` (usage in the file header) | run it after every shape change |
 | Camera solve and edge errors against one reference picture: `scripts/fit_view.py` | every reference view, 3/4 first |
 | Projected screenshots: colour for texels no picture shows (crown, sides) | `scripts/fill_unseen.py`; rules in `references/uv-and-paint.md` |
+| UV overlap share, colour lookup that ignores the inside of thin cloth: `scripts/paint_checks.py` | import it before any code-painted atlas |
+| Jaw ring to neck ring, direct or with extra rings: `scripts/chin_join.py` | shape and checks in `lowpoly-character/references/face-and-jaw.md` |
 | Hair from locks (dome, whorl, layers, swept fringe): `scripts/hair_locks.py` | import it; art rules in `lowpoly-character/references/head-face-hair.md` |
 | MCP habits, crashes, headless runs, review renders, cleaning the scene for the owner | `references/scene-and-mcp.md` |

@@ -4,6 +4,8 @@
 
 Measuring (ratios, landmark heights, face-feature boxes, lock counts, edge-flow and density) and looking. Never import a reference mesh into the deliverable's file, never trace or reuse its vertices, never sample its texture pixels. Measure in a separate study file or a headless Blender run. The deliverable is rebuilt from your own code and paint, so its licence is yours.
 
+Exception: a model the owner supplies as the **base** to fix or re-dress. Its licence must allow changes, and it carries over to the result: `fix-and-redress.md`.
+
 ## Storage
 
 - `refs/` for screenshots and owner images, `refs/models/<name>/` for downloaded study models, with the page text (licence) saved next to each download.

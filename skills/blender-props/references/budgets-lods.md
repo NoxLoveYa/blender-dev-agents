@@ -53,6 +53,6 @@ Naming (`_LOD0`, `_LOD1`) and how each engine picks them up: `blender-export` (`
 
 ## Style checks that drift out of range silently
 
-- Bevels everywhere on a PS1 prop: adds tris and breaks the faceted look; do not bevel voxel or PS1.
+- Bevels everywhere on a PS1 prop: adds tris and breaks the faceted look; voxel and PS1 usually have none.
 - Normal map on a style that is flat-lit: wasted texture memory.
 - Two materials where one palette atlas would do: extra draw calls.

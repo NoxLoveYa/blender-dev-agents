@@ -1,10 +1,12 @@
 # Head, face and hair
 
+Typical PSX / Y2K anime values, for finding mistakes. A different head, face or haircut in the request or picture is right as it is: measure that one.
+
 ## Head shape
 
-- **Round skull, full behind the ears**; a flat-ish face plane, gently sloped back below the nose; a small soft pointed chin; a jaw made of 3-4 big polygons; one-wedge ears. No modelled eyes or mouth. The nose may be a ~1 cm bump on one face-plane vertex, or painted.
+- **Usual for this look: round skull, full behind the ears**; a flat-ish face plane, gently sloped back below the nose; a small soft pointed chin; a jaw made of 3-4 big polygons; one-wedge ears; eyes and mouth usually painted. The nose may be a ~1 cm bump on one face-plane vertex, or painted.
 - **Front-view outline:** wide, near-vertical cheeks down to about mouth level, then a short turn into a small chin. A V that starts tapering at eye level reads as a long "mask"; one straight jaw facet per side reads as a hexagon.
-- **Side view:** the chin bottom sits at about the same height as the point where the back of the neck meets the skull (within 1 cm), so the underside of the head runs nearly level from chin to neck. A high nape plus a low chin reads as a wedge or "alien".
+- **Side view (human head):** the chin bottom sits at about the same height as the point where the back of the neck meets the skull (within 1 cm), so the underside of the head runs nearly level from chin to neck. A high nape plus a low chin reads as a wedge or "alien".
 - **Profile, top to bottom:** forehead nearly vertical; a dip at the eye line; the nose tip is the furthest point (0.06-0.10 of the head height
   ahead of the lips); lips, then a small dip, then the chin, each a little further back than the one above (chin 0.05-0.10 of the head
   height behind the lips). The underside runs back from the chin **nearly level** for about a quarter of the head height to the throat;
@@ -12,8 +14,9 @@
   hanging in front of the neck.
 - **Model the big face planes even when the features are painted:** eye sockets slightly in, a nose wedge of 3-4 faces, one lip step,
   cheek plane, chin. A smooth fine grid with a cone for a nose looks like a mask; 80-150 well-placed triangles beat 500 even ones.
-- **Visible neck:** 5-7 cm of skin between chin and collar from the front, thinner than the jaw, with the under-jaw plane readable in 3/4. Get it by lowering the collar / neck-base rings and dropping the shoulder top, not by growing the character.
-- **Join the head to the body at the neck** (one mesh, no seam for the collar or rig to hide), with the face faces on their own material slot so the face texture still swaps.
+- **Deciding, building and checking the jaw and neck** in any style: `face-and-jaw.md`.
+- **Visible neck, when the design has one:** for a 1.6 m character 5-7 cm of skin between chin and collar from the front, thinner than the jaw, with the under-jaw plane readable in 3/4. Get it by lowering the collar / neck-base rings and dropping the shoulder top, not by growing the character.
+- **Usually join the head to the body at the neck** (one mesh, no seam for the collar or rig to hide), with the face faces on their own material slot so the face texture still swaps.
 
 ## Face layout (ratios that read as anime; W = face width at the cheeks, L = eye line to chin)
 
@@ -31,7 +34,9 @@ Typical first-build errors: eyes half the size and too high, the mouth too low (
 
 **Face texture:** full width (not mirrored) at about 2.7 mm per texel, for example 128x64 for a 0.23-0.29 m head. Paint lashes on straight pixel rows and tilt the eye with UVs. Keep shadow on the face plane light (tones 0..+1); a dark band under the chin turns a soft V into a "muzzle" at full-body distance. Check the face at 128 px tall with nearest downscaling every round.
 
-## Hair: a full volume, not a sheet
+## Hair: full, clumped hair
+
+For designs with full hair. Short, thin, blocky, card or helmet hair follows the picture; use only the tests that fit it.
 
 **Fast route:** `blender-character-pipeline/scripts/hair_locks.py` builds closed locks that tile a dome (whorl, ridges, split tips, layers).
 
@@ -47,13 +52,10 @@ Typical first-build errors: eyes half the size and too high, the mouth too low (
 5. **Flow:** a swept fringe is 4-6 locks that all bend the same way, longest at the low side, the last one lifting off as a flick.
    Stray locks (ahoge) are thin closed blades rooted at the whorl, 2-3 in total.
 
-Spend about a third of the character's triangles on head and hair, not half: extra rows on a smooth dome add nothing.
-
 **Paint on hair:** dark at the whorl, one broken sheen band that jumps up and down from lock to lock, darker valleys, and the tips back to
 the mid tone. The band is a colour step in the texture; it follows each lock and never crosses it as a level ring.
 
-The owner's final rule (after four hair rounds): **hair must read as a full volume from every view, never as a
-sheet or curtain**. A single outer shell, however well shaped, shows its thin edge in side and 3/4 views and looks
+What one owner settled on after four hair rounds: **full volume from every view, not a sheet or curtain**. A single outer shell, however well shaped, shows its thin edge in side and 3/4 views and looks
 like a cape. Build:
 
 - **Thick rounded clumps with real depth front-to-back** (several cm, not a skin of one face), rounded cross-sections
@@ -63,13 +65,11 @@ like a cape. Build:
 - Clumps layered (inner under outer), tips kicking out a little for an irregular outline.
 - Usual range up to about 600 tris for long hair; it is the character's main charm point.
 
-Earlier stages that each failed, in order: skull-hugging cap with spikes ("flat"), flat single-polygon strand cards
-("each strand looks weird"), 13 narrow locks with stripy paint ("dreadlocks"), one smooth outer shell of 7 broad
-clumps (accepted for a while, then "a sheet, not a full thing").
+Rejected on the way: a skull-hugging cap with spikes ("flat"), flat strand cards ("weird"), 13 stripy locks ("dreadlocks"), one smooth shell ("a sheet").
 
 ### Hair: the shaped-mass details that still apply
 
-What failed, in order: thin skull-hugging cap + short spikes ("flat"); 26 flat single-polygon strand cards ("each strand looks weird"); 13 narrow locks with stripy paint ("dreadlocks"). What the owner accepted:
+What the owner accepted on that character:
 
 - **One closed outer shell** with a round dome that rises above and behind the skull (side view full and round), falling in one smooth straight curtain down the back.
 - **6-9 broad clumps** (1.5-2.5x a "lock" width) that overlap their neighbours so no gaps or scalp show, with flat facets and a slight crest; pointed tips that kick out a little for an irregular outline.

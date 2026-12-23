@@ -14,11 +14,14 @@ Lexicon ids: `anime`, `toon`, `ghibli`, `spiderverse`. Late-90s low-poly anime i
 
 ## Rules
 
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
 1. **Eevee only.** Engine `BLENDER_EEVEE`. Shader to RGB and the 5.3 light nodes do not work in Cycles (measured: flat colour and black). Cycles has only Toon BSDF.
 2. **View Transform Standard**, Look None. The default AgX greys flat colour.
-3. **Two or three tones with a hard step**: Color Ramp interpolation Constant, edge near 0.45 to 0.5. A Linear ramp is not toon. Shadow colour is a hue shift (violet or blue), never grey or black.
+3. **Two or three tones with a hard step**: Color Ramp interpolation Constant, edge near 0.45 to 0.5. A Linear ramp usually stops reading as toon. Shadow colour is usually a hue shift (violet or blue); plain grey or black tends to look dirty.
 4. **Pick one shading route** and say which: Shader to RGB (all of 4.x to 5.3, sees world light, lights are summed) or the 5.3 Light Evaluation chain (per-light, shadows on demand, no world light). Details in `cel-shading.md`.
-5. **The look is in the normals, not the shader.** Faces and bodies get proxy-transferred custom normals before any shader tuning. Never add geometry to fix a blotchy terminator.
+5. **The look is in the normals, not the shader.** Faces and bodies get proxy-transferred custom normals before any shader tuning. More geometry rarely fixes a blotchy terminator.
 6. **No self-shadow by default.** Anime games paint shadows into the texture and key one light per character. Add a Shadow Raycast or cast-shadow only where the shot needs it; set the character `visible_shadow` off.
 7. **Outline = inverted hull**: Solidify thickness 0.01 to 0.04 (scene units, about 1 to 2 percent of height), Flip normals on, Material Offset 1, outline material Backface Culling on. Eevee only: in Cycles the hull renders as a solid dark mesh.
 8. **Hand-drawn 2D feel = timing**: animate on twos (Stepped modifier, step 2, offset 1); never step the camera.

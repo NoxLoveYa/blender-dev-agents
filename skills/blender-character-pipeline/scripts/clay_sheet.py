@@ -1,9 +1,10 @@
 """Clay review sheet + side-profile numbers for a character (.blend, .glb or .fbx). Changes nothing.
 
-blender -b --factory-startup --python-exit-code 1 -P clay_sheet.py -- <model> <out.png> [arm_z=0.55]
+blender -b --factory-startup --python-exit-code 1 -P clay_sheet.py -- <model> <out.png> [chin=0.82] [hide=hair,collar]
 
-Model must stand on z = 0 and face -Y. The sheet has two rows: body (front, 3/4, side, back) and head (front, 3/4, side,
-back, top). Untextured grey shows what paint hides: tube legs, comb hair, holes at the crown, a visor fringe.
+chin = chin height / total height: frames the head, so set it for chibi or tall designs. hide = parts of object names to leave out of
+the pictures and numbers. Model must face -Y. Rows: body (front, 3/4, side, back), head (front, 3/4, side, back, top) and the jaw / neck
+join from low cameras (front, 3/4, side, 3/4 back, straight up). Judge them beside the reference: the numbers do not know your design. Untextured grey shows what paint hides: tube legs, comb hair, holes at the crown, a visor fringe.
 Numbers are in 0.001 of the height H; "fwd" is positive toward the face."""
 import bpy, sys, os, math, tempfile
 import numpy as np
@@ -12,6 +13,8 @@ from mathutils.bvhtree import BVHTree
 
 a = sys.argv[sys.argv.index("--") + 1:]
 src, out = os.path.abspath(a[0]), os.path.abspath(a[1])
+opt = dict(x.split("=", 1) for x in a[2:]); chin = float(opt.get("chin", .82)); hide = [h for h in opt.get("hide", "").lower().split(",") if h]
+assert 0 < chin < 1 and set(opt) <= {"chin", "hide"}, opt
 
 
 def load(p):
@@ -20,13 +23,14 @@ def load(p):
     else:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         (bpy.ops.import_scene.gltf if p.endswith((".glb", ".gltf")) else bpy.ops.import_scene.fbx)(filepath=p)
-    dg, V, F, n = bpy.context.evaluated_depsgraph_get(), [], [], 0
+    dg, V, F, n, zs = bpy.context.evaluated_depsgraph_get(), [], [], 0, []
     for o in bpy.context.scene.objects:
-        if o.type != "MESH" or o.hide_render or len(o.data.vertices) <= 42:  # 42 = the glTF importer's bone icosphere
+        if o.type != "MESH" or o.hide_render or (len(o.data.vertices) == 42 and o.name.startswith("Icosphere")):  # the glTF importer's bone shape
             continue
-        m = o.evaluated_get(dg).to_mesh(); m.calc_loop_triangles()
-        V.append(np.array([o.matrix_world @ v.co for v in m.vertices])); F.append(np.array([t.vertices for t in m.loop_triangles]) + n); n += len(m.vertices)
-    V = np.concatenate(V); lo, hi = V[:, 2].min(), V[:, 2].max()
+        m = o.evaluated_get(dg).to_mesh(); m.calc_loop_triangles(); co = np.array([o.matrix_world @ v.co for v in m.vertices]); zs += [co[:, 2].min(), co[:, 2].max()]
+        if any(h in o.name.lower() for h in hide): print("RESULT hidden", o.name); continue
+        V.append(co); F.append(np.array([t.vertices for t in m.loop_triangles]) + n); n += len(m.vertices)
+    V = np.concatenate(V); lo, hi = min(zs), max(zs)
     return (V - [0, 0, lo]) / (hi - lo), np.concatenate(F)
 
 
@@ -51,7 +55,7 @@ def row(z, x0, x1):
 
 print("RESULT height 1.0 = %d tris" % len(F))
 print("RESULT side outline (0.001 H, forward +): z, front, back, centre, depth")
-for name, x0, x1, zs in (("leg", .015, .085, np.arange(.12, .47, .03)), ("torso", 0, .03, np.arange(.52, .80, .03)), ("head", 0, .012, np.arange(.80, .99, .015))):
+for name, x0, x1, zs in (("leg", .015, .085, np.arange(.12, .47, .03)), ("torso", 0, .03, np.arange(.52, .80, .03)), ("head", 0, .012, np.linspace(chin - .02, .99, 13))):
     c = []
     for z in zs:
         r = row(float(z), x0, x1)
@@ -60,7 +64,7 @@ for name, x0, x1, zs in (("leg", .015, .085, np.arange(.12, .47, .03)), ("torso"
     if name == "leg" and c:
         mid = {round(float(z), 2): 500 * (f + b) for z, f, b in c}
         thigh = np.mean([v for z, v in mid.items() if .35 <= z <= .45]); calf = np.mean([v for z, v in mid.items() if .22 <= z <= .31])
-        print("RESULT CHECK calf centre is %.0f behind the thigh centre (standing leg: 12 to 28; under 8 reads as a tube)" % (thigh - calf))
+        print("RESULT CHECK calf centre is %.0f behind the thigh centre (natural standing adult: 12 to 28; under 8 reads as a tube; ignore it for chibi, blocky or tube-leg designs)" % (thigh - calf))
 
 # ---------- renders ----------
 sc.render.engine = "BLENDER_EEVEE"; sc.view_settings.view_transform = "Standard"
@@ -74,16 +78,19 @@ cam = bpy.data.objects.new("C", bpy.data.cameras.new("C")); sc.collection.object
 tmp = tempfile.mkdtemp()
 
 
-def shot(tz, scale, az, el, wpx, hpx):
+def shot(tz, scale, az, el, wpx, hpx, near=.01):
     A, E = math.radians(az), math.radians(el); v = Vector((math.sin(A) * math.cos(E), -math.cos(A) * math.cos(E), math.sin(E)))
-    cam.location = Vector((0, 0, tz)) + v * 3; cam.rotation_euler = (-v).to_track_quat("-Z", "Y").to_euler(); cam.data.ortho_scale = scale
+    cam.location = Vector((0, 0, tz)) + v * 3; cam.rotation_euler = (-v).to_track_quat("-Z", "Y").to_euler(); cam.data.ortho_scale = scale; cam.data.clip_start = near
     sun.rotation_euler = (cam.rotation_euler.to_matrix() @ Matrix.Rotation(math.radians(-35), 3, "X") @ Matrix.Rotation(math.radians(-30), 3, "Y")).to_euler()
     sc.render.resolution_x, sc.render.resolution_y = wpx, hpx; p = os.path.join(tmp, "s%d_%d_%d.png" % (tz * 1000, az, el)); sc.render.filepath = p; bpy.ops.render.render(write_still=True)
     im = bpy.data.images.load(p); px = np.empty(wpx * hpx * 4, "f"); im.pixels.foreach_get(px); return px.reshape(hpx, wpx, 4)
 
 
-body = np.concatenate([shot(.5, 1.04, az, 0, 500, 1000) for az in (0, 35, 90, 180)], 1)
-head = np.concatenate([shot(.905, .23, az, el, 400, 400) for az, el in ((0, 0), (35, 0), (90, 0), (180, 0), (0, 89))], 1)
-s = np.concatenate([head, body], 0)  # image rows run bottom-up, so the body ends on top
+wide = max(1.04, 4.2 * np.abs(V[:, :2]).max())  # wide designs and T-poses still fit
+body = np.concatenate([shot(.5, wide, az, 0, 500, 1000) for az in (0, 35, 90, 180)], 1)
+h = 1 - chin; up = V[V[:, 2] > chin]; size = max(h * 1.28, 2.1 * np.abs(up[:, :2]).max())  # wide heads and hats still fit
+head = np.concatenate([shot((1 + chin) / 2, size, az, el, 400, 400) for az, el in ((0, 0), (35, 0), (90, 0), (180, 0), (0, 89))], 1)
+join = np.concatenate([shot(chin + .1 * h, size * .8, az, el, 400, 400, near) for az, el, near in ((0, -30, .01), (35, -40, .01), (90, -30, .01), (145, -25, .01), (0, -75, 3 - .4 * h))], 1)  # the last one cuts the body away
+s = np.concatenate([join, head, body], 0)  # image rows run bottom-up, so the body ends on top
 im = bpy.data.images.new("sheet", s.shape[1], s.shape[0]); im.pixels.foreach_set(s.astype("f").ravel()); im.filepath_raw = out; im.file_format = "PNG"; im.save()
 print("RESULT sheet", out)

@@ -24,7 +24,9 @@ s = scene.render.image_settings
 s.file_format, s.color_mode, s.color_depth = "PNG", "BW", "16"
 img.save_render("hm16.png", scene=scene)                      # 16-bit grayscale, header says depth 16
 
-img_m = ...same with rgba[..., :3] = H (metres)...
+img_m = bpy.data.images.new("hm_m", nx, ny, alpha=False, float_buffer=True, is_data=True)
+rgba[..., :3] = H[..., None]                                  # metres, not 0-1
+img_m.pixels.foreach_set(rgba.ravel())
 s.file_format, s.color_mode, s.color_depth = "OPEN_EXR", "BW", "32"   # use "RGB" for Terrain3D
 img_m.save_render("hm32.exr", scene=scene)
 

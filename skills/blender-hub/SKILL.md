@@ -13,10 +13,17 @@ Routes only. Load skills by ID, four at most at a time, `references/` files only
 
 - **render**: film, short, trailer or still, shown from Blender. No tri target; live modifiers, procedural and
   Cycles-only shaders, control rigs, live physics.
-- **game** (name the engine): target ranges, applied modifiers, baked shaders, deform-only rigs, baked physics, export.
+- **game** (name the engine; none yet: neutral GLB + FBX, say so once): target ranges, applied modifiers, baked shaders, deform-only rigs, baked physics, export.
 - Render vs game table, 15-step conversion: `blender-export/references/render-vs-game.md`.
-- Style budgets (tris, textures, texel density, bones) are usual ranges, never caps: state a gap in one line, go
-  on. Only an "engine limit" is hard: warn, offer split, LOD or bake.
+- Style budgets are usual ranges, never caps. Only an "engine limit" is hard: warn, offer split, LOD or bake.
+
+## Rule order (all skills)
+
+1. Fixed: engine limits, Blender facts, licences, safety. 2. The owner's words. 3. Their reference or approved model. 4. The style's usual
+choices. 5. Examples and measured numbers.
+
+Art rules ("never", "always", ratios, counts) are levels 4 and 5: use them to find mistakes, not to overrule the request. A listed fault is a fault
+only when nobody asked for it. Joins between parts, any style: `blender-style-lexicon/references/joins.md`.
 
 ## Load order
 
@@ -79,14 +86,16 @@ Whole scene: `blender-environment`.
 | add-on, extension | `blender-addons` |
 | downloads, HDRI, licences | `blender-asset-libraries` |
 
-Engines (Godot, Roblox, Unity, Unreal, web): `blender-export`. A project's own asset-pipeline skill wins on engine
-contracts. A PS1 / Y2K-anime low-poly character: `lowpoly-character`, `blender-character-pipeline`, then
+Engines and web: `blender-export`. A project's own asset-pipeline skill wins on engine contracts. A PS1 / Y2K-anime low-poly character: `lowpoly-character`, `blender-character-pipeline`, then
 `character-to-godot` or `character-to-roblox`; they win over the general skills.
 
-**A character to rebuild from screenshots or concept art ("1:1", "as close as possible"), any low-poly look:** the same two skills,
-and read `lowpoly-character/references/match-screenshots.md` and `anatomy-depth.md` before the blockout.
+**Rebuild a character from screenshots or concept art ("1:1"):** the same two skills; before the blockout read
+`lowpoly-character/references/match-screenshots.md` and `lowpoly-character/references/anatomy-depth.md`.
+
+**Fix, split, make game-ready or re-dress a supplied character; another character on the same body:**
+`lowpoly-character/references/fix-and-redress.md` first, then `blender-character-pipeline`, `blender-rigging`, `blender-export`.
 
 Example, "a PS1 tree for Godot": game, psx, vegetation -> lexicon, `blender-style-retro`, `blender-vegetation`,
 `blender-scripting`, `blender-export`.
 
-Sources: `SOURCES.md`. Transcripts: `~/.config/opencode/blender-transcripts/` (`index.md`).
+Transcripts: `~/.config/opencode/blender-transcripts/` (`index.md`).

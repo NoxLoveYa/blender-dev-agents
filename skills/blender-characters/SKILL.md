@@ -17,6 +17,9 @@ shading: `blender-style-toon`. Rigs and weights: `blender-rigging`.
 
 ## Rules
 
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
 1. Ask style, target ranges (tris, textures, platform) and height first. Write them as a contract: `H`, heads tall, tri range (recommended, never a cap).
 2. Measure one primary reference into landmark ratios (method in `lowpoly-character/references/proportions.md`);
    a generic spec table makes stick figures.
@@ -40,17 +43,18 @@ shading: `blender-style-toon`. Rigs and weights: `blender-rigging`.
 | Heads tall per style, landmark fractions, measuring | `references/proportions.md` |
 | Blockout to base mesh: box-model, Skin modifier, voxel, Blender Studio base mesh, MPFB | `references/blockout-base-mesh.md` |
 | Head and face topology, loops, mouth interior, per-style face | `references/head-face.md` |
+| Chin, under-chin, jaw and neck: decide, build, check, any style | `lowpoly-character/references/face-and-jaw.md` |
+| All other joins between parts, any style | `blender-style-lexicon/references/joins.md` |
 | Hands and feet | `references/hands-feet.md` |
 | Clothing: modelled, Solidify, Cloth, weights, layering | `references/clothing.md` |
 | Swappable gear: clothes cut from the body, armour, hide-body shape keys | `references/gear-swap.md` |
 | Hair by style: shells, cards, curves, anime clumps | `references/hair.md` |
 | Eyes and mouth: rig-ready eyes, blink, jaw, shape keys | `references/eyes-mouth.md` |
 | Creatures and quadrupeds | `references/creatures.md` |
+| Fix, split or re-dress a supplied character | `lowpoly-character/references/fix-and-redress.md` |
 | Low-poly / PSX character art, builds as code | `lowpoly-character`, `blender-character-pipeline` |
 
 ## Learn more
-
-URLs are in `SOURCES.md`.
 
 - Stylized Character Workflow, Blender Studio (Julien Kaspar). Sculpt, retopo, UV and rig a stylised character; paid
   membership with free parts, intermediate. https://studio.blender.org/training/stylized-character-workflow/

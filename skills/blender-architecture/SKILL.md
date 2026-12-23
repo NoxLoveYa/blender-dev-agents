@@ -14,6 +14,9 @@ Buildings, rooms, kits of wall, floor and roof pieces. Props that fill rooms: `b
 
 ## Rules
 
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
 1. One footprint for the whole kit, in metres (start with 2 m or 4 m). Other pieces are multiples of it: a 2 m piece tiles with a 4 m room; a 3 m piece does not tile with a 4 m room. Skyrim's kits used 256 and 512 unit footprints (128 units about 2 m).
 2. Same pivot on every piece. Recommended: footprint minimum corner at floor level, so every placement is a whole number of grid steps. Check it in a script (`check_kit`, `references/modular-kit.md`).
 3. Build inside the footprint, never past it, with the wall set in from the edge so two pieces back to back do not double the thickness (a 0.125 m inset on a 3 m footprint is one workable example).

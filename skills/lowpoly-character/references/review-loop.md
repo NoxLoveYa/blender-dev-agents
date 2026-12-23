@@ -25,6 +25,8 @@
 
 ## Owner-feedback patterns (what they said -> what it meant)
 
+The numbers are from those characters. Take the pattern, then get your target from this owner's words and picture.
+
 | They said | Measurable fix |
 |---|---|
 | "head shape is wrong", "alien" | lower face too long (L/W 0.74 -> 0.60), wedge side profile, skull too small behind |
@@ -37,7 +39,15 @@
 | "looks like a doll / mannequin" | straight side view: calf not behind the thigh, arm on the torso centre line (`anatomy-depth.md`) |
 | "hair looks like a helmet" | even columns, no valleys, no second layer, visor fringe |
 | "less like an enderman" | thicker limbs, curves, primary-ref ratios |
+| "did you remake the face?", "too simple" | source face lost: restore its lids, nose, lips and chin depths and its own eye paint (`fix-and-redress.md`) |
+| "chin / jaw looks stuck on", folds under the jaw | compare chin, under-chin and neck with the reference from the side and below, then the mistake table in `face-and-jaw.md` |
+| "clothes too loose" | torso cloth 3-6 mm off the skin; volume only where the design has it |
+| "not Y2K", "you missed the ..." | write the item list from the picture and tick each one |
+| "too sporty", "covers too much" (underwear) | regular everyday cut, thin band and straps, no contrast trim |
 | "this broke the arm / shoulders" | flat shelf, arm root too far out, upper arm measured from the armpit |
+
+Screenshots of faults: render the same angle first, fix, then render it again. Standing views alone miss faults: add the step, reach and arms-out poses and
+a low camera. Open a render only after the job that writes it has ended, or you judge the old picture.
 
 When the owner sends an image, save it under `refs/owner_note_<topic>.png` and put it in every later compare sheet.
 

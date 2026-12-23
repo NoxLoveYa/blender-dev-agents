@@ -33,7 +33,7 @@ after Triangulate; 6-sided cylinder 20 tris.
    Displace modifier on a 20x20 grid), then flat shading; water is one flat plane with a slightly transparent colour.
 6. **Characters:** blocky limbs (4-6 sided), a big head, hands as mitts, faces as 2-3 shapes or a small texture. For
    PSX-style detail see `lowpoly-character`.
-7. **Flat shading everywhere:** `mesh.shade_flat()` (Mesh method, 5.3). Do not add bevel-and-smooth: it breaks the
+7. **Flat shading everywhere:** `mesh.shade_flat()` (Mesh method, 5.3). Bevel-and-smooth usually breaks the
    facets.
 8. **UVs to the palette** (`palette-texturing.md`): face colours are chosen by UV position, so no texture painting.
 

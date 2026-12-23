@@ -14,7 +14,10 @@ What a style changes on a tree is in `blender-style-lexicon/references/vegetatio
 
 ## Rules
 
-1. **Silhouette and canopy mass first.** Leaf detail is texture or cards, never modelled leaf by leaf (except realistic LOD0).
+Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
+words, reference and approved model win (rule order in `blender-hub`).
+
+1. **Silhouette and canopy mass first.** Leaf detail is usually texture or cards; leaves modelled one by one suit realistic LOD0, close-ups, or a design built on big leaves.
 2. **Usual range per tree by style (tris, trunk + canopy; recommendations, never caps):** PS1 20 to 60 (6-sided trunk, 3 to 5 crossed cards, 32 to 64 px, Closest); flat low-poly 100 to 600 (icosphere clusters, flat colour); toon / Ghibli 500 to 3,000; hand-painted 1,000 to 5,000; realistic game 5,000 to 20,000 at LOD0 plus LODs. Grass blade 2 to 16 tris, pivot at the root. Print tris after every build.
 3. **Cutout, not blend, for cards.** Alpha -> Math `ROUND` -> Principled Alpha, `mat.surface_render_method = 'DITHERED'`. The glTF exporter reads that chain as `MASK` (cutoff 0.5). `BLENDED` sorts wrongly and costs overdraw.
 4. **Stylized shading comes from normals**, not lights: transfer custom normals from a big proxy sphere (Data Transfer, Face Corner Data > Custom Normals) or set them in geometry nodes. Check: mean dot of normal and radial direction about 0.99. No auto smooth exists since 4.1.

@@ -1,6 +1,6 @@
 # Style: PSX / Y2K anime low poly
 
-The target look: few, large, flat polygons; long straight silhouette edges; all detail painted into tiny pixel textures; almost unlit. Reference models of the genre: evanciao's "neto" (540 tris, one 256x256 texture + 32x32 face textures) and leedoppo's 256-polygon #256fes models.
+Defaults for this one look; the owner's words and picture win over any count or "no" below. The usual look: few, large, flat polygons; long straight silhouette edges; all detail painted into tiny pixel textures; almost unlit. Reference models of the genre: evanciao's "neto" (540 tris, one 256x256 texture + 32x32 face textures) and leedoppo's 256-polygon #256fes models.
 
 ## Geometry
 
@@ -35,4 +35,4 @@ The target look: few, large, flat polygons; long straight silhouette edges; all 
 
 ## Materials
 
-Nearly unlit: in Blender, Principled with the texture as base colour and emission at about 0.7, specular 0, roughness 1. In the engine, unshaded or a very soft lit material, Nearest filter. No outlines, toon ramps or normal maps.
+Nearly unlit: in Blender, Principled with the texture as base colour and emission at about 0.7, specular 0, roughness 1. In the engine, unshaded or a very soft lit material, Nearest filter. Usually no outlines, toon ramps or normal maps.
