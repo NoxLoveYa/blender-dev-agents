@@ -34,7 +34,9 @@ words, reference and approved model win (rule order in `blender-hub`).
 7. Hair inflates widths: measure the skull and deltoids without it. Hair is a separate object and material slot.
 8. Clothes sit on the body: clearance, shared skeleton, weights copied then cleaned to 4 influences for games.
 9. Never import a study model into the deliverable; study refs are for measuring only.
-10. Stop for owner review after blockout (body and head) and before rigging; print counts and Dimensions each round.
+10. An open mouth keeps the closed mouth's width: at most 1.15 times, 1.20 for a wild grin, stacked keys included. Run
+    `scripts/mouth_width.py` on every face with expressions, fix, then compare renders (`references/eyes-mouth.md` section 4).
+11. Stop for owner review after blockout (body and head) and before rigging; print counts and Dimensions each round.
 
 ## Routing
 
@@ -49,7 +51,7 @@ words, reference and approved model win (rule order in `blender-hub`).
 | Clothing: modelled, Solidify, Cloth, weights, layering | `references/clothing.md` |
 | Swappable gear: clothes cut from the body, armour, hide-body shape keys | `references/gear-swap.md` |
 | Hair by style: shells, cards, curves, anime clumps | `references/hair.md` |
-| Eyes and mouth: rig-ready eyes, blink, jaw, shape keys | `references/eyes-mouth.md` |
+| Eyes and mouth: rig-ready eyes, blink, jaw, shape keys, expressions, open mouth too wide | `references/eyes-mouth.md` |
 | Creatures and quadrupeds | `references/creatures.md` |
 | Fix, split or re-dress a supplied character | `lowpoly-character/references/fix-and-redress.md` |
 | Low-poly / PSX character art, builds as code | `lowpoly-character`, `blender-character-pipeline` |

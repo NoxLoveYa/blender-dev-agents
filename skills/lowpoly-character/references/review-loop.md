@@ -30,6 +30,7 @@ The numbers are from those characters. Take the pattern, then get your target fr
 | They said | Measurable fix |
 |---|---|
 | "head shape is wrong", "alien" | lower face too long (L/W 0.74 -> 0.60), wedge side profile, skull too small behind |
+| "mouth is too wide compared to closed" | open mouth over 1.15 times the closed width, a key above 1.0 or stacked keys: `blender-characters/references/eyes-mouth.md` section 4 |
 | "face looks rough" | eyes about half size and too high, mouth too low, hexagonal jaw outline |
 | "chin too wide", "no visible neck" | chin width 0.47 W -> 0.32 W; chin-to-collar 1.5 cm -> 5.5 cm |
 | "chin at the height of the neck-head joint" (side sketch) | nape joint lowered to chin height (delta <= 1 cm) |

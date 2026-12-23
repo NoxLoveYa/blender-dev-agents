@@ -99,6 +99,7 @@ Low-poly faces swap a texture instead (`lowpoly-character`, `character-to-godot`
 ## Facial and body acting
 
 - Face: shape keys plus drivers (`blender-rigging/references/shape-keys-drivers.md`); keep the eyes leading the head by 2 to 3 frames.
+- Mouth: lower the smile keys while the mouth opens, or it gets wider than the closed mouth allows. Run `mouth_width.py` on the animated file (`blender-characters/references/eyes-mouth.md` section 4).
 - Body: weight shift and pantomime before dialogue; hold key poses at least 4 frames so the read lands.
 
 ## Learn more

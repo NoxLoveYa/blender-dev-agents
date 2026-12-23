@@ -45,4 +45,5 @@ Notes:
 - Eyes are unlit: use Emission, or Route A with a ramp that stays on the lit tone; the 5.3 route needs Diffuse Light set to a constant. Highlights usually white.
 - Overlap: lashes and eyebrows that show through bangs need Material Properties > Settings > Render Method: Dithered (`surface_render_method = 'DITHERED'`, noisy but sorts) or Blended (`'BLENDED'`, smooth, sorts per object) (unverified which suits your shot).
 - No hull on eyes and mouth: exclude them with the Solidify vertex group.
+- Open mouths: at most 1.15 times the closed width, 1.20 for a wild grin (`blender-characters/references/eyes-mouth.md` section 4).
 - Face expressions: swap UV offsets or textures per expression, or shape keys on the lid; keep symmetric faces asymmetric where it sells the expression.

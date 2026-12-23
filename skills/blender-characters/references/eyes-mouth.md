@@ -52,10 +52,33 @@ deeper from 3/4 views.
 - Low-poly: mouth is painted; texture swap per phoneme or mood with the face on its own material slot.
 - Keep teeth and tongue inside the head; lips never intersect them in the rest pose.
 
+### Open mouth versus closed mouth (check every face with expressions)
+
+Usual mistake, made on two characters in a row: the open mouth is far wider than the closed one, so it looks like another
+character's mouth. The owner rejected a grin at about 1.6 times the closed width and a laugh at 1.28.
+
+- **Width, corner to corner, against the closed mouth: 1.15 times at most; 1.20 for a deliberately wild grin.** "O" and "U" are
+  narrower than closed. Go wider only when the owner asks (rubber-hose cartoon, monster).
+- **Open down, not sideways.** Strength comes from height, raised corners, teeth or a fang, eyes and brows.
+- Three causes: a key above 1.0; a "wide" stretch on top; **keys that stack**: smile 1.0 + joy 0.5 + "A" 0.45 gave 1.28, though each looked
+  fine alone. Stock keys can be too wide on their own (VRoid `MTH_Fun` measured 1.22, `MTH_Joy` 1.20 to 1.26). Lower the smile while the jaw opens.
+- **Verify** after building the keys, and again on the file with the face animation (it reads every frame; exit code 1 = too wide):
+
+```
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 FILE.blend -P <blender-characters>/scripts/mouth_width.py -- --limit 1.15
+```
+
+- **Fix:** correct the mix or the curves in the build script, so that a rebuild keeps it. For a file with no script add `--fix NEW.blend`: it narrows
+  each wide key around the lips, lowers the widening keys on stacked frames, and saves a copy. Run the check on the copy.
+- Then look: closed, widest key and widest frame side by side from one front camera, and at 30 degrees. Cheek stays visible on both
+  sides; teeth, fangs and tongue stay inside the narrower lips. The script reads the mesh: a lip line painted past the slit
+  makes the closed mouth look wider than its number, and painted mouths must be measured on the render or the texture.
+
 ## 5. Checks
 
 - Blink at 100 percent closes the lids without poking through the cornea or the eyeball.
 - Aim constraint test at three targets: far left, centre, up.
+- Mouth width: `scripts/mouth_width.py` says ok on the keys and on every animated frame (section 4).
 - Jaw open 20 degrees: lips and chin deform cleanly, teeth not exposed through skin.
 - Export: glTF writes shape keys when `export_morph` is on (exporter property verified); keep key names unique
   (`blender-export`).
