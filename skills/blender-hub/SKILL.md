@@ -77,7 +77,7 @@ Whole scene: `blender-environment`.
 | UV, material, texture, bake | `blender-uv-texturing` |
 | rig, weights, shape keys, Rigify, Mixamo | `blender-rigging`, `blender-rigging/references/rig-routes.md` |
 | animation, walk cycle, NLA, camera move, prop in hand, Mixamo, mocap | `blender-animation` |
-| jiggle, spring bones, cloth, cape, physics, rigid body, bake sim | `blender-simulation` |
+| jiggle, skin impact, ripple, spring bones, cloth, cape, physics, rigid body, bake sim | `blender-simulation` |
 | render, Eevee, Cycles, light, camera, colour | `blender-render`; HDRI: `blender-asset-libraries/references/hdri-lighting.md` |
 | geometry nodes, procedural, scatter | `blender-geometry-nodes` |
 | headless, bpy, script | `blender-scripting` |

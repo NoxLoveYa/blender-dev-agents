@@ -16,7 +16,7 @@ Every source behind the `blender` agent and its skills, with a licence and terms
 | `link-only` | The terms restrict reuse (NC, ND, paid content, platform terms, no licence on a repository, user content under site terms). We link, and keep only uncopyrightable facts (a number, a name, a step order). |
 | `check` | Terms unclear or unreadable. The reason is in the publisher table; the maintainer decides. |
 
-Access method: pages were opened one at a time through a fetch tool, or search-engine snippets were read; nothing was crawled or bulk-downloaded. The one automated download is the YouTube caption text for 50 videos (see YouTube in the table and Terms notes).
+Access method: pages were opened one at a time through a fetch tool, or search-engine snippets were read; nothing was crawled or bulk-downloaded. The one automated download is the YouTube caption text for 51 videos (see YouTube in the table and Terms notes).
 
 ## Attribution
 
@@ -39,7 +39,7 @@ One row per publisher (or per group of small publishers). "Rows" counts the sour
 
 | Publisher | Domains (as used) | Licence / terms | Terms page | Verdict | Our use and notes | Rows |
 |---|---|---|---|---|---|---|
-| YouTube (videos, playlists, channels) | www.youtube.com | Each video is under its creator's copyright and the standard YouTube licence (unless the creator marks CC BY). YouTube Terms of Service forbid downloading content and access by automated means (robots, scrapers) without permission. | https://www.youtube.com/t/terms | link-only | We link videos, list their chapters and learn techniques; we publish no transcript, quote, frame or audio. For the videos listed under Videos with local transcripts the caption text was downloaded with an automated tool (youtube-transcript-api, yt-dlp) for private study only; those files stay local and gitignored. That download is not covered by an explicit permission, so the maintainer decides whether to keep doing it. | 93 |
+| YouTube (videos, playlists, channels) | www.youtube.com | Each video is under its creator's copyright and the standard YouTube licence (unless the creator marks CC BY). YouTube Terms of Service forbid downloading content and access by automated means (robots, scrapers) without permission. | https://www.youtube.com/t/terms | link-only | We link videos, list their chapters and learn techniques; we publish no transcript, quote, frame or audio. For the videos listed under Videos with local transcripts the caption text was downloaded with an automated tool (youtube-transcript-api, yt-dlp) for private study only; those files stay local and gitignored. That download is not covered by an explicit permission, so the maintainer decides whether to keep doing it. | 94 |
 | Blender Manual and Python API reference (docs.blender.org) | docs.blender.org | Manual: CC BY-SA 4.0 (page footer). Python API reference: copyright Blender Authors. | https://docs.blender.org/manual/en/latest/ | ok-attribution | Facts, settings and menu paths in our own wording, plus links. No adapted text. Attribution line below. | 67 |
 | Blender developer documentation and release notes (developer.blender.org) | developer.blender.org | Content is available under CC BY-SA 4.0 unless otherwise noted (page footer). | https://developer.blender.org/docs/ | ok-attribution | Version-change facts in our own wording, plus links. Attribution line below. | 36 |
 | Blender Studio (studio.blender.org) | studio.blender.org | Unless notified otherwise, all digital content (webpages, video, artwork, 3D data) is under CC BY 4.0. | https://studio.blender.org/terms-and-conditions/ | ok-attribution | Public course pages, chapter lists and blog posts only; facts in our own wording, plus links. Attribution line below. | 27 |
@@ -100,7 +100,7 @@ One row per publisher (or per group of small publishers). "Rows" counts the sour
 
 Where terms bar automated access, this is what we did:
 
-- **YouTube** (Terms of Service: no access by robots or scrapers without permission; no downloading of content). Caption text for 50 videos was fetched with youtube-transcript-api and yt-dlp, one request at a time (`tools/fetch_transcripts.py`). The files are local and gitignored; nothing from them is quoted or published. This is the one use that has no explicit permission; stopping it removes the transcripts from the agent's local search.
+- **YouTube** (Terms of Service: no access by robots or scrapers without permission; no downloading of content). Caption text for 51 videos was fetched with youtube-transcript-api and yt-dlp, one request at a time (`tools/fetch_transcripts.py`). The files are local and gitignored; nothing from them is quoted or published. This is the one use that has no explicit permission; stopping it removes the transcripts from the agent's local search.
 - **Third-party transcript and summary sites** (tubescript.cc, youtubetotranscript.com, glasp.co and similar) were opened for a few videos. Nothing from them is copied; they are not sources.
 - **80 Level**, **Reddit**, **Gumroad**, **Poly Pizza**, **Poly Haven**, **Roblox DevForum**, **Unity forums**: their terms bar scraping or automated extraction. We opened single pages (or read search snippets) one at a time, and kept only facts and links; no dataset, no bulk reading.
 - **Polycount**, **Sega Retro / Sonic Retro**, **Unity forums**: the sites answered a fetch with 403 or a bot check; where a snippet was used it is marked in the row type.
@@ -109,7 +109,7 @@ Where terms bar automated access, this is what we did:
 
 ## Source list by skill
 
-Used sources: 594 (56 publishers or publisher groups). Rows are deduplicated by URL (youtu.be and youtube.com forms, trailing slashes and tracking parameters merged). A source that feeds several skills appears once, under the skill that links it most, and lists all its skill files. Skill files read `skill/file`; `SKILL` is the skill's main file. Rows marked `(research for ...)` fed the writers' notes but are not linked from a shipped file.
+Used sources: 595 (56 publishers or publisher groups). Rows are deduplicated by URL (youtu.be and youtube.com forms, trailing slashes and tracking parameters merged). A source that feeds several skills appears once, under the skill that links it most, and lists all its skill files. Skill files read `skill/file`; `SKILL` is the skill's main file. Rows marked `(research for ...)` fed the writers' notes but are not linked from a shipped file.
 
 ### blender-addons (67)
 
@@ -553,11 +553,12 @@ Used sources: 594 (56 publishers or publisher groups). Rows are deduplicated by 
 | Python scripting | Zach Simms | https://www.zachsimms.com/3d/blender/python-scripting/ | article | temp_override replaced the dict override (single source); 5.0 to 5.2 breaks; Learn more | blender-scripting/SKILL | (c) the authors; no open licence | ok |
 | Here's Everything You Need To Get Started With Blender Scripting! | Mina Pêcheux | https://www.youtube.com/watch?v=aGsbOGK9Ia8 | video | Learn more: scripting basics | blender-scripting/SKILL | YouTube standard licence | link-only |
 
-### blender-simulation (35)
+### blender-simulation (36)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
 | Baking Physics manual | Blender Manual | https://docs.blender.org/manual/en/latest/physics/baking.html | doc | cache protected until Delete Bake; Cache protected until Delete Bake | blender-simulation/bake-for-export | CC BY-SA 4.0 | ok-attribution |
+| How to Add Jiggle and Impact Waves in Blender (SquishyFX Tutorial) | Auron3d | https://www.youtube.com/watch?v=VhgsM_fG4fk | video | effect choice, mask and modifier order, tuning order | blender-simulation/impact-waves | YouTube standard licence | link-only |
 | Index | Blender Authors | https://docs.blender.org/manual/en/latest/animation/drivers/index.html | doc | link (Learn more) | blender-simulation/interactive-procedural | CC BY-SA 4.0 | ok-attribution |
 | Simulation Zone manual | Blender Manual | https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/simulation_zone.html | doc | zone cache and bake; Input/output rules, cache | blender-simulation/bake-for-export | CC BY-SA 4.0 | ok-attribution |
 | Wiggle Bones | Hans_Xwh | https://extensions.blender.org/add-ons/wiggle-bones/ | add-on page (GPL-3.0+, source read and... | properties, bake behaviour, 1.1.2, 4.5+; Pinning, collision, bake | blender-addons/catalogue-rig-texture-pipeline, blender-simulation/SKILL, blender-simulation/spring-bones | GPL-3.0-or-later (add-on) | ok |
@@ -832,7 +833,7 @@ Used sources: 594 (56 publishers or publisher groups). Rows are deduplicated by 
 
 ## Videos with local transcripts
 
-The 50 videos below have their caption text stored locally (gitignored) and searchable by the agent on the local machine. The text is never quoted, copied or published here. Creator, title and length come from the index.
+The 51 videos below have their caption text stored locally (gitignored) and searchable by the agent on the local machine. The text is never quoted, copied or published here. Creator, title and length come from the index.
 
 | Creator | Title | URL | Length | Terms | Verdict |
 |---|---|---|---|---|---|
@@ -843,6 +844,7 @@ The 50 videos below have their caption text stored locally (gitignored) and sear
 | 2AM | This changed how I make eyes. / Blender Anime 3D | https://www.youtube.com/watch?v=zbAd8sP0Hdo | 6:02 | YouTube standard licence | link-only |
 | ALLO | ANIME in BLENDER! - Toon Shading Tutorial | https://www.youtube.com/watch?v=WcVwszxkUuA | 24:42 | YouTube standard licence | link-only |
 | AnimeXD channel | Tutorial Editing normals for shading anime blender 3 3 | https://www.youtube.com/watch?v=1puHJSkZy24 | 11:05 | YouTube standard licence | link-only |
+| Auron3d | How to Add Jiggle and Impact Waves in Blender / SquishyFX Tutorial | https://www.youtube.com/watch?v=VhgsM_fG4fk | 10:42 | YouTube standard licence | link-only |
 | Blender Secrets | Blender Secrets - Easy Toon Shader (Eevee) | https://www.youtube.com/watch?v=CQqONwef83s | 1:01 | YouTube standard licence | link-only |
 | Blender Secrets | How to do an inverted hull outline and what if it doesn't work? #Blender #b3D #Blender3D | https://www.youtube.com/watch?v=dybTdt9WXts | 4:55 | YouTube standard licence | link-only |
 | blendera | Blender For Beginners: Anime Hair | https://www.youtube.com/watch?v=JH0BFIwPAmQ | 24:38 | YouTube standard licence | link-only |

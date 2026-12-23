@@ -1,6 +1,6 @@
 ---
 name: blender-simulation
-description: "Secondary motion and physics in Blender 5.3 for characters and scenes: spring and jiggle bones (hair, tails, capes, body-part jiggle on a chest, belly or cheek bone), the Wiggle Bones add-on and a no-add-on spring baker, cloth (pinned capes and skirts), soft body, hair dynamics, rigid bodies, drivers and geometry-nodes simulation zones for reactive effects, baking every simulation for export (keys, shape keys, Alembic, vertex animation textures, flipbooks), what to simulate in Blender versus in the engine (Godot SpringBoneSimulator3D, VRM, Unity, Unreal, Roblox). Use for any jiggle, wiggle, cloth, physics, simulation or secondary-motion question or task."
+description: "Secondary motion and physics in Blender 5.3 for characters and scenes: spring and jiggle bones (hair, tails, capes, body-part jiggle on a chest, belly or cheek bone), the Wiggle Bones add-on and a no-add-on spring baker, cloth (pinned capes and skirts), soft body, skin impact (dent, bounce, travelling ripple after a hit), hair dynamics, rigid bodies, drivers and geometry-nodes simulation zones for reactive effects, baking every simulation for export (keys, shape keys, Alembic, vertex animation textures, flipbooks), what to simulate in Blender versus in the engine (Godot SpringBoneSimulator3D, VRM, Unity, Unreal, Roblox). Use for any jiggle, wiggle, cloth, physics, simulation or secondary-motion question or task."
 metadata:
   opencode/autoinvoke: false
   blender-dev-agents: true
@@ -32,6 +32,7 @@ Rigs and weights: `blender-rigging`. Keys, clips and props: `blender-animation`.
 | Wiggle Bones solvers and pinning, other spring add-ons | `references/spring-addon-compare.md` |
 | Cloth cape or skirt, soft body, hair dynamics, which to use | `references/cloth-softbody-hair.md` |
 | Cloth on a rigged character: order, pins, sewing, cache rules | `references/cloth-on-characters.md` |
+| Skin hit by a hand or object: dent, wobble, travelling ripple (built-in tools) | `references/impact-waves.md` |
 | Rigid body, constraints, bake to keys | `references/rigid-body.md` |
 | Bake for export: shape keys, Alembic, VAT, flipbook, order of work | `references/bake-for-export.md` |
 | Drivers, simulation zones, reactive effects, Blender versus engine | `references/interactive-procedural.md` |
