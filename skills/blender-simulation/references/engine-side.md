@@ -1,6 +1,6 @@
 # Secondary motion in the engine
 
-Engine facts come from each engine's docs or plugin pages read for this repo (links at the end); nothing here was run in an engine. Render target: this file does not apply. Game target: pick baked (`spring-bones.md`) or engine-simulated per chain.
+These chain settings come from engine docs, plugin pages and sample metadata. For an interactive patch with a tested Godot 4.8 modifier, see `references/godot-grab.md`. For a game, pick baked (`spring-bones.md`) or engine-simulated per chain.
 
 ## Baked or engine
 
@@ -31,6 +31,8 @@ Engine facts come from each engine's docs or plugin pages read for this repo (li
 - Our baker's frequency and damping ratio are not Godot's stiffness and drag: tune in the engine by eye.
 
 ## VRM, Unity
+
+VirtualCast's Seed-san sample has nine hair and wire chains, seven capsule colliders, one sphere and two collider groups. Only the longer hair tail and wire reference groups. Check which chains can actually reach an obstacle before assigning every collider to every chain. These are counts from the sample metadata, not simulation measurements.
 
 - **VRM 1.0** `VRMC_springBone`: per joint `stiffness`, `dragForce`, `gravityPower`, `gravityDir`, `hitRadius`, plus sphere and capsule collider groups. Godot's simulator is adapted from it. UniVRM runs it in Unity (MIT; it also works on non-VRM rigs: stiffness 1, gravity 0, drag 0.4 are its defaults).
 - **UnityChanSpringBone** (MIT) and **Automatic-DynamicBone** (MIT) are free; **Magica Cloth 2** is a paid Asset Store package (BoneCloth for chains, BoneSpring for localised spring motion such as a chest, MeshCloth for meshes; Unity 2022.3+; one licence per developer; no redistribution). A frequent cause of "it does not move" is Animator culling: use Always Animate while testing.

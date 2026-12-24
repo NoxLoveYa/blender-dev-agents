@@ -35,6 +35,8 @@ Rigs built as code for low-poly characters: `blender-character-pipeline/referenc
 | Weights: automatic, paint, limit, normalise, clean, mirror, transfer | `references/weights.md` |
 | Weight defects (neck, hips, knee, foot, toes, hat) and their fixes | `references/weight-fixes.md` |
 | Shape keys, drivers, corrective keys | `references/shape-keys-drivers.md` |
+| Sliders fail together, mixed shape correctives, headless grid check | `references/mixed-keys.md`, `scripts/sweep.py` |
+| Shape changes under a moving light or after GLB export | `blender-export/references/morph-shading.md` |
 | Deform-only game rig from a control rig (CGDive method, code) | `references/deform-rig-method.md` |
 | Game-rig checklist and the `check_rig` script | `references/game-rig-checklist.md` |
 | Roblox, Godot, Unity humanoid bone profiles and counts | `references/humanoid-bone-profiles.md` |

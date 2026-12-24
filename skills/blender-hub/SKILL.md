@@ -55,9 +55,9 @@ or a reason to overrule the owner.
 | beginner, interface, hotkeys, first course | `blender-basics` |
 | modelling, topology, modifiers, sculpt, joins | `blender-modeling` |
 | UV, material, texture, bake | `blender-uv-texturing` |
-| rig, weights, shape keys, Rigify, Mixamo | `blender-rigging` |
+| rig, weights, shape keys, slider combinations, correctives, Rigify, Mixamo | `blender-rigging` |
 | animation, walk cycle, NLA, camera move, mocap | `blender-animation` |
-| spring bones, cloth, physics, bake a sim | `blender-simulation` |
+| spring bones, grab and squeeze, contact deformation, cloth, physics, bake a sim | `blender-simulation` |
 | render, noise, flicker, slow, light, camera, colour, judging renders | `blender-render` (Cycles: ask first, its rule 3) |
 | geometry nodes, procedural, scatter | `blender-geometry-nodes` |
 | headless, bpy, script | `blender-scripting` |

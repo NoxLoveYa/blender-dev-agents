@@ -15,8 +15,8 @@ Rigs and weights: `blender-rigging`. Keys, clips and props: `blender-animation`.
 ## Rules
 
 1. **Step the frames in order from the start frame.** A sim jumped to a later frame shows rest or one step. Bake so jumps replay the same numbers.
-2. **For game characters, spring bones beat cloth and soft body:** cheap, loopable, bakeable, with an engine twin (`references/spring-bones.md`). A cape is cloth in a render, a bone chain in a game. Anime and cartoon want jiggle; PS1 and low-poly usually none.
-3. **Body-part jiggle is spring bones on a short bone** (`breast.L`, `belly`, `cheek.L`) under the body bone, weighted smoothly. Amplitude is bone length x angle: a lever that is too short barely moves.
+2. **For game characters, start with a spring chain for swing** (`references/spring-bones.md`). A cape may need cloth if it drapes across moving obstacles. Take the amount of motion from the brief and reference.
+3. **For a soft patch**, a short rotating bone gives roughly length times angle in radians at the tip for small angles. Use bounded translation on a deforming leaf for a direct grab. Use a corrective for a known compression shape.
 4. **Loops need warm-up:** run two periods before the keyed pass and key frame 49 equal to frame 1; the seam then measures 0.00000.
 5. **Cloth needs a pin group and a Collision body;** soft body needs gravity weight 0 for pure jiggle and goals above 0.
 6. **Bake before anything reads outside the sim** (`ptcache.bake`), then convert (`references/bake-for-export.md`). Delete the bake before changing settings.
@@ -33,6 +33,9 @@ Rigs and weights: `blender-rigging`. Keys, clips and props: `blender-animation`.
 | Cloth cape or skirt, soft body, hair dynamics, which to use | `references/cloth-softbody-hair.md` |
 | Cloth on a rigged character: order, pins, sewing, cache rules | `references/cloth-on-characters.md` |
 | Skin hit by a hand or object: dent, wobble, travelling ripple (built-in tools) | `references/impact-waves.md` |
+| Contact depth, moving dents, collision limits, spring tuning | `references/contact.md` |
+| Blender deformation cages, soft proxies, weight transfer | `blender-characters/references/moving-surface.md` |
+| Pick, drag, squeeze and release a skinned patch in Godot 4.8 | `references/godot-grab.md`, `scripts/handle.gd`, `scripts/zone.gd` |
 | Rigid body, constraints, bake to keys | `references/rigid-body.md` |
 | Bake for export: shape keys, Alembic, VAT, flipbook, order of work | `references/bake-for-export.md` |
 | Drivers, simulation zones, reactive effects, Blender versus engine | `references/interactive-procedural.md` |

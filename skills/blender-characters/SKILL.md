@@ -42,6 +42,8 @@ Blender and engine facts are fixed. Counts, sizes and ranges are starting points
 | Rebuild from screenshots or concept art | `match-screenshots.md`, `anatomy-depth.md` |
 | Blockout and base meshes | `blockout-base-mesh.md` |
 | Body from the side: calves, arms, feet | `anatomy-depth.md` |
+| Loops through bends, fitting clothes to sliders, contact and deformation cages | `references/moving-surface.md` |
+| A ridge appears only with two sliders together | `blender-rigging/references/mixed-keys.md` |
 | Head and face loops, mouth interior | `head-face.md` |
 | Chin, jaw, neck | `face-and-jaw.md` |
 | One measured anime head | `measured-anime-head.md` |

@@ -46,7 +46,7 @@ Test: a bone rotated 45 degrees gave `value = 0.5` after a depsgraph update (hea
 
 - Prefer **simple expressions** (`rot / radians(90)`, `var * 2`, `max`, `min`): Blender evaluates them without Python, so they keep working in files opened with script auto-run off `(manual behaviour, not run)`. The test above evaluated with `preferences.filepaths.use_scripts_auto_execute` False.
 - `SINGLE_PROP` reads any property by path, for example `pose.bones["forearm.L"].rotation_euler[0]` with `id_type = 'OBJECT'`.
-- Drivers do not reach engines; they are a Blender-side tool. To play a driver-driven key in an engine, key the shape key value directly in an action `(unverified in engines)`.
+- Drivers stay in Blender. For a fixed clip, bake the resulting values to an action on an export copy and remove the competing driver there. For live sliders, rebuild the dependency in the engine. Check the combined result (`references/mixed-keys.md`).
 - Angle drivers on Euler rotation flip at +-180 degrees; use `ROT_*` with `rotation_mode = 'AUTO'` or `ROTATION_DIFF` between two bones.
 
 ## Corrective keys

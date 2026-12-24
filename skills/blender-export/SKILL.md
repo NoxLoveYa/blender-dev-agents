@@ -29,6 +29,7 @@ The Blender side of every engine. The engine's import side lives with the projec
 | Task | Load |
 |---|---|
 | glTF 2.0 exporter settings, animation modes, materials, collection exporters | `references/gltf.md` |
+| Preserve mixed shape keys, morph normals and cel bands in GLB | `references/morph-shading.md` |
 | FBX exporter settings, scale and axes table, clips | `references/fbx.md` |
 | Godot 4: `.glb` vs `.blend`, import suffixes, shape-key rule | `references/godot.md` |
 | Roblox: FBX settings, limits, cages, one clip per file | `references/roblox.md` |

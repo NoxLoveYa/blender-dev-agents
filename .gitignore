@@ -2,6 +2,8 @@
 .venv/
 transcripts/
 __pycache__/
+skills/blender-simulation/scripts/.godot/
+skills/blender-simulation/scripts/*.gd.uid
 
 # local research notes, not published
 research/

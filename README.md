@@ -46,9 +46,9 @@ bone and influence limits, Blender's 8 UV maps) is hard: it warns first and offe
 | `blender-basics` | interface, hotkeys, preferences, files, version changes, learning paths, how to teach |
 | `blender-modeling` | edit tools, modifiers, topology, joins, sculpting, retopology, voxels, flat-colour low-poly, mesh checks |
 | `blender-uv-texturing` | UVs, materials, texture painting, palettes, baking, trims, external painters |
-| `blender-rigging` | armatures, Rigify, weights, shape keys, the game rig checklist |
+| `blender-rigging` | armatures, Rigify, weights, [mixed shape keys and mesh checker](skills/blender-rigging/references/mixed-keys.md), the game rig checklist |
 | `blender-animation` | keys, Graph Editor, actions, NLA, cycles, game clips, cameras, character craft, props in hands, stepped and low-rate animation, mocap libraries |
-| `blender-simulation` | spring and jiggle bones, cloth, soft body, rigid body, drivers, baking sims for export, engine-side springs |
+| `blender-simulation` | spring bones, cloth, soft body, rigid body, drivers, baking, [contact and interactive Godot handles](skills/blender-simulation/references/godot-grab.md) |
 | `blender-render` | Eevee, Cycles, Workbench, colour management, lighting, cameras, compositor, presets, judging a model from renders |
 | `blender-geometry-nodes` | fields, scatter, curves, procedural recipes, zones, export |
 | `blender-scripting` | headless runs, bpy patterns, builder scripts, checks, safety |
@@ -56,6 +56,16 @@ bone and influence limits, Blender's 8 UV maps) is hard: it warns first and offe
 | `blender-addons` | add-ons per task, free and paid, with 5.x compatibility |
 | `blender-asset-libraries` | HDRIs, textures and models, licences, Asset Browser, HDRI lighting, study references |
 | `blender-character-pipeline` | building a low-poly character as code: builder, UVs, paint, rig, export |
+
+The [surface guide](skills/blender-characters/references/moving-surface.md) covers weights, moving folds and garment fit.
+If a shape changes under cel lighting or after export, see [morph shading](skills/blender-export/references/morph-shading.md).
+The examples use synthetic checks. From the checkout with Blender 5.3 and the Godot 4.8 editor on PATH:
+
+```text
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python skills/blender-rigging/scripts/sweep_check.py
+godot --headless --path skills/blender-simulation/scripts --script res://zone_check.gd
+godot --headless --path skills/blender-simulation/scripts --script res://handle_check.gd
+```
 
 ## Install
 

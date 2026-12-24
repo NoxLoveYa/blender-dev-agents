@@ -16,7 +16,7 @@ Every source behind the `blender` agent and its skills, with a licence and terms
 | `link-only` | The terms restrict reuse (NC, ND, paid content, platform terms, no licence on a repository, user content under site terms). We link, and keep only uncopyrightable facts (a number, a name, a step order). |
 | `check` | Terms unclear or unreadable. The reason is in the publisher table; the maintainer decides. |
 
-Access method: pages were opened one at a time through a fetch tool, or search-engine snippets were read; nothing was crawled or bulk-downloaded. The one automated download is the YouTube caption text for 51 videos (see YouTube in the table and Terms notes).
+Access method: individual pages, search snippets and the sample files described below. The YouTube caption text for 51 videos is covered under YouTube in the table and Terms notes.
 
 ## Attribution
 
@@ -25,7 +25,7 @@ Facts and links from these CC BY and CC BY-SA sources are used in our own wordin
 - **Blender Manual** (docs.blender.org/manual), (c) Blender Authors, CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/. Used by the `Learn more` sections and by blender-asset-libraries, blender-geometry-nodes, blender-render, blender-lookdev, blender-modeling and others (see rows).
 - **Blender developer documentation and release notes** (developer.blender.org/docs), Blender Developers, CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/. Used for version changes in blender-basics, blender-geometry-nodes, blender-render, blender-scripting, blender-asset-libraries, blender-uv-texturing and blender-modeling.
 - **Blender Studio** training pages and blog (studio.blender.org), Blender Studio, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Used by blender-basics, blender-characters, blender-lookdev, blender-npr, blender-retro-render.
-- **Godot Engine documentation**, "Juan Linietsky, Ariel Manzur, and the Godot Engine community", CC BY 3.0: https://creativecommons.org/licenses/by/3.0/. Used by blender-export.
+- **Godot Engine documentation**, "Juan Linietsky, Ariel Manzur, and the Godot Engine community", CC BY 3.0: https://creativecommons.org/licenses/by/3.0/. Used by blender-export and blender-simulation.
 - **Roblox Creator Hub documentation**, Roblox Corporation, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Used by blender-export, blender-rigging.
 - **Rodrigo Copetti**, "PlayStation 2 / Dreamcast architecture" pages, CC BY 4.0; **Sega Retro** and **Sonic Retro** wiki pages, CC BY: used for hardware limits in blender-retro-render.
 - **N64brew Wiki** (n64brew.dev), CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/. Used for the RDP and Video Interface facts in blender-retro-render.
@@ -107,6 +107,18 @@ Where terms bar automated access, this is what we did:
 - **Polycount**, **Sega Retro / Sonic Retro**, **Unity forums**: the sites answered a fetch with 403 or a bot check; where a snippet was used it is marked in the row type.
 - **CMU Motion Capture Database** asks visitors not to crawl: we opened the landing page once and link it.
 - **extensions.blender.org**: the public index (`api/v1/extensions`) was read to confirm versions and licences; it is a public API.
+
+## Character deformation and interaction: additional sources
+
+The counts in the original publisher and skill tables below exclude this supplement. The scripts and fixtures are original. No sample files, research datasets or third-party code are included.
+
+- **blender-characters:** Julien Kaspar, Blender Studio, [Stylized Character Workflow: Base Meshes](https://studio.blender.org/training/stylized-character-workflow/base-meshes/) (CC0) and [Use of Base Meshes](https://studio.blender.org/training/realistic-human-research/use-of-base-meshes/) (CC BY 4.0, also listed below). Inspected source connectivity and UV layers with automatic scripts disabled. Attribution above applies to the realistic model.
+- **blender-characters:** Blender Manual, [Corrective Smooth](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/corrective_smooth.html), [Surface Deform](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/surface_deform.html), [Mesh Deform](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/mesh_deform.html), [Soft Body Goal](https://docs.blender.org/manual/en/latest/physics/soft_body/settings/goal.html) and [Armature](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/armature.html). Binding requirements, deformation and simulation controls. CC BY-SA 4.0, attribution above.
+- **blender-rigging:** Blender Manual, [relative keys](https://docs.blender.org/manual/en/latest/animation/shape_keys/introduction.html), [mix workflow](https://docs.blender.org/manual/en/latest/animation/shape_keys/workflow.html) and [driver inputs](https://docs.blender.org/manual/en/latest/animation/drivers/drivers_panel.html) (CC BY-SA 4.0, attribution above). Blender Python API, [BVHTree](https://docs.blender.org/api/current/mathutils.bvhtree.html), overlap API facts only.
+- **blender-npr and blender-export:** Blender Manual, [Blur Attribute](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/attribute/blur_attribute.html) and glTF exporter below (CC BY-SA 4.0). Khronos, [glTF morph targets](https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/Specification.adoc#morph-targets), and NVIDIA, [GPU Gems 3, chapter 14](https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-14-advanced-techniques-realistic-real-time-skin), link-only. Normal deltas, transformation order, reflected and scattered light.
+- **blender-simulation and blender-export:** Godot 4.8 [Camera3D](https://docs.godotengine.org/en/4.8/classes/class_camera3d.html), [Skeleton3D](https://docs.godotengine.org/en/4.8/classes/class_skeleton3d.html), [SkeletonModifier3D](https://docs.godotengine.org/en/4.8/classes/class_skeletonmodifier3d.html), [SpringBoneSimulator3D](https://docs.godotengine.org/en/4.8/classes/class_springbonesimulator3d.html), [MeshInstance3D](https://docs.godotengine.org/en/4.8/classes/class_meshinstance3d.html) and [spatial shaders](https://docs.godotengine.org/en/4.8/tutorials/shaders/shader_reference/spatial_shader.html). Ray space, evaluation order, blend shapes and normals. CC BY 3.0, attribution above.
+- **blender-simulation:** VirtualCast, Inc., [Seed-san](https://github.com/vrm-c/vrm-specification/tree/master/samples/Seed-san), VRM Public License 1.0 plus embedded conditions. Technical metadata only. Glenn Fiedler, [Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/), and Daniel Holden, [Spring-It-On](https://theorangeduck.com/page/spring-roll-call). Sampling and spring response. Link-only.
+- **Further reading for mixed keys and contact:** [SMPL](https://smpl.is.tue.mpg.de/) and [Dyna](https://dyna.is.tue.mpg.de/) distinguish shape, pose and dynamic effects. Deul and Bender, [Physically-Based Character Skinning](https://animation.rwth-aachen.de/media/papers/2013-VRIPHYS-PhysicallyBasedSkinning.pdf), and Romero et al., [Modeling and Estimation of Nonlinear Skin Mechanics for Animated Avatars](https://doi.org/10.1111/cgf.13913), on volume, contact and deformation over a pose. Link-only; the examples use no learned model.
 
 ## Source list by skill
 

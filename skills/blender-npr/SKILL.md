@@ -32,6 +32,7 @@ Solidify is applied: it is geometry, about doubles the triangles, and needs its 
 | Tone steps, rim, shine, tint maps; Shader to RGB or the 5.3 light nodes | `references/cel-shading.md` |
 | Outlines: hull, Line Art, Freestyle, compositor edge | `references/outlines.md` |
 | Clean light on a face or body: proxy normals, Normal Edit, SDF shadow map | `references/face-normals.md` |
+| Bands split during a morph, blurred normals, GLB shading differs | `blender-export/references/morph-shading.md` |
 | Hair clumps and shine, layered eyes and lashes | `references/hair-eyes.md` |
 | Painted backgrounds, paint strokes, hatching, Kuwahara | `references/paint-and-hatching.md` |
 | Halftone, animation on twos, colour offset, comic lines | `references/halftone-and-stepped.md` |
