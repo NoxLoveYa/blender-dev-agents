@@ -24,7 +24,7 @@ Furniture and props themselves: `blender-props`. Camera and grade: `blender-envi
 
 - Windows: a Sun or an HDRI outside, plus an Area light at each opening with Light Portal on (`light.cycles.is_portal = True`, verified) so the sampler finds the openings; the portal is invisible. Portal over the window opening, facing inward.
 - Lamps: Point, Spot or Area lights; light power in Blender watts is not physical watts, so set it by eye with the exposure fixed; warm colour about 2700 to 3200 K (Blackbody node or a warm colour).
-- Bounces: more add noise (manual), so raise Light Paths > Max Bounces only when stacked glass goes black or corners stay too dark. Small bright lamps cause fireflies: lower Clamping > Indirect a little.
+- Bounces: more add noise (manual), so raise Light Paths > Max Bounces only when stacked glass goes black or corners stay too dark. Small bright lamps cause fireflies: lower Clamping > Indirect a little, and compare the brightness with 0 (off): clamping removes real light.
 - Samples and denoiser: `CYCLES_DEFAULT` or the user's own (`blender-render/references/cycles.md`).
 
 ### EEVEE (5.x raytracing path)

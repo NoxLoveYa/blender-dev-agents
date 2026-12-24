@@ -34,8 +34,8 @@ in headless 5.3.1; photographic rules are general practice (marked). Camera, lig
 
 ## 4. Noise and time
 
-- Samples, threshold, denoiser: ask, or help choose (`blender-render/references/cycles.md`). Fireflies from small bright lights seen through
-  glass: widen the light, raise `blur_glossy`, or fix with a light portal.
+- Samples, threshold, denoiser: `blender-render/references/cycles.md` (ask first). Fireflies from small bright lights seen through
+  glass: widen the light or raise `blur_glossy`. A light portal helps only at a window or door opening.
 - Many 4K textures: Texture Cache (5.2) in render properties.
 
 ## 5. Checks

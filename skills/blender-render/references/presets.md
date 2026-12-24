@@ -34,7 +34,7 @@ WORKBENCH_STUDIO = {"render.engine": "BLENDER_WORKBENCH", "display.shading.light
                     "display.shading.show_shadows": True, "display.shading.shadow_intensity": 0.5,
                     "display.shading.show_cavity": True, "display.shading.cavity_type": "BOTH",
                     "display.shading.show_object_outline": True}
-# Cycles: Blender's shipped presets "Final" (sampling) and "Default" (light paths), plus three switches the manual advises
+# Blender's shipped presets "Final" (sampling) and "Default" (light paths), plus GPU denoising, animated seed and persistent data
 CYCLES_DEFAULT = {"render.engine": "CYCLES", "cycles.use_adaptive_sampling": True, "cycles.adaptive_threshold": 0.01,
                   "cycles.samples": 4096, "cycles.adaptive_min_samples": 0, "cycles.time_limit": 0.0,
                   "cycles.use_denoising": True, "cycles.denoiser": "OPENIMAGEDENOISE",
@@ -44,11 +44,34 @@ CYCLES_DEFAULT = {"render.engine": "CYCLES", "cycles.use_adaptive_sampling": Tru
                   "cycles.caustics_reflective": True, "cycles.caustics_refractive": True, "cycles.use_fast_gi": False,
                   "cycles.denoising_use_gpu": True, "cycles.use_animated_seed": True, "render.use_persistent_data": True}
 CYCLES_FASTER = {**CYCLES_DEFAULT, "cycles.samples": 256, "cycles.adaptive_threshold": 0.05}
-CYCLES_LOW_MEMORY = {"render.use_persistent_data": False, "cycles.tile_size": 512,       # apply after one of the two
-                     "cycles.debug_use_compact_bvh": True, "cycles.denoising_use_gpu": False}
+CYCLES_LOW_MEMORY = {"cycles.tile_size": 512, "render.use_persistent_data": False,  # only after an out-of-memory error
+                     "cycles.debug_use_compact_bvh": True, "cycles.denoising_use_gpu": False}  # compact BVH: not for OptiX
+
+import functools, time
+def quick_test(s, presets, frames, out, limit=60, total=600):       # presets: {"default": CYCLES_DEFAULT, ...}
+    png = {"render.image_settings.media_type": "IMAGE", "render.image_settings.file_format": "PNG"}   # even for a movie file
+    keys = [k for p in presets.values() for k in p] + ["cycles.samples", "cycles.time_limit", "render.filepath", *png,
+            "render.image_settings.color_mode", "render.image_settings.color_depth"]
+    old = {k: functools.reduce(getattr, k.split("."), s) for k in keys}
+    frame, start, done, slowest = s.frame_current, time.time(), [], limit
+    try:
+        apply(s, {**next(iter(presets.values())), **png, "cycles.samples": 1})
+        s.frame_set(frames[0]); bpy.ops.render.render()       # warm-up
+        for name, preset in presets.items():
+            for f in frames:
+                if time.time() - start > total - slowest:
+                    return done
+                apply(s, preset); s.cycles.time_limit = limit
+                s.frame_set(f); s.render.filepath = f"{out}/{name}_{f:04d}"
+                t = time.time(); bpy.ops.render.render(write_still=True)
+                done.append((name, f, round(time.time() - t, 1)))   # limit or more = unfinished
+                slowest = max(slowest, done[-1][2]); print(done[-1], flush=True)
+        return done
+    finally:
+        apply(s, old); s.frame_set(frame)
 ```
 
-The preset dicts hold the engine first, so `view_settings.*` entries applied afterwards are not reset. **Cycles:** start from `CYCLES_DEFAULT`, time a frame, then offer the user the change (`references/cycles.md`); their own preset wins. Set the GPU device first.
+The preset dicts hold the engine first, so `view_settings.*` entries applied afterwards are not reset. **Cycles:** `references/cycles.md` says what to ask and which preset; set the GPU device first. Run `quick_test` in its own process, do not save the file, and stop the process after 10 minutes: Cycles can run well past `limit`, and loading is outside it.
 
 ## By purpose
 
@@ -57,9 +80,9 @@ The preset dicts hold the engine first, so `view_settings.*` entries applied aft
 | Review sheet, silhouette, wireframe | `WORKBENCH_REVIEW` (+ `references/workbench-and-review.md`) | 512 square | 0.02 s |
 | Quick look, lighting check | `EEVEE_PREVIEW` | 50 % | 0.17 s at 480x270 |
 | Final still, stylised | `EEVEE_FINAL` | 100 % | 0.5 s at 1080p |
-| Final still, photoreal | `CYCLES_DEFAULT`, device GPU | 100 %, offer more | measure one frame |
+| Final still, photoreal | `CYCLES_DEFAULT`, device GPU | 100 % | see `references/cycles.md` |
 | Transparent cut-out, icon | any + `render.film_transparent=True`, PNG RGBA | 512 or 1024 | 0.25 s |
-| Turntable, animation | Eevee final, or `CYCLES_DEFAULT`; `render.use_persistent_data=True` | 1080p; short in Cycles: offer more | measure one frame, multiply |
+| Turntable, animation | Eevee final with `render.use_persistent_data=True`, or Cycles (`references/cycles.md`) | 1080p | measure one frame, multiply |
 | Product shot | `CYCLES_DEFAULT`, `view_transform='Khronos PBR Neutral'`, HDRI + strips | 2K | - |
 
 ## By style (apply after the engine preset)

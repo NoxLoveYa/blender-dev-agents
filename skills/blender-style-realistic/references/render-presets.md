@@ -5,7 +5,7 @@ Defaults were read in headless 5.3.1. Deeper render topics live in
 
 ## 1. Cycles (character or scene)
 
-Samples, threshold, denoiser and bounces: `CYCLES_DEFAULT`, then offer the user faster or better
+Samples, threshold, denoiser and bounces: ask first, then test or `CYCLES_DEFAULT`
 (`blender-render/references/cycles.md`, which also lists every default). The script sets only the look and the file.
 
 ```python
@@ -24,8 +24,8 @@ im.file_format = "PNG"; im.color_depth = "16"
   `use_auto_generate_texture_cache`) write `.tx` files into a `blender_tx/` folder: lower load time and memory with many
   4K to 8K textures. In Simplify, `cycles.texture_limit_render` caps textures in renders (`texture_limit`: viewport only).
 - 5.3: DLSS denoises the viewport only (NVIDIA, driver 620 or newer). Final renders use OIDN or OptiX.
-- Hair and eyes need more samples than skin: test a close-up of the strands and the cornea before the user settles on a
-  preset.
+- Hair and eyes need more samples than skin: use a close-up of the strands and the cornea as the hardest frame of the
+  quick test.
 
 ## 2. Colour management
 
@@ -54,6 +54,5 @@ im.file_format = "PNG"; im.color_depth = "16"
 
 ## Traps
 
-- An untouched scene has 4096 samples and can run very long: time one frame and tell the user the total first.
 - OptiX needs an NVIDIA GPU. Device selection (OptiX, HIP, oneAPI, Metal) is in `blender-render`.
 - Normal or roughness image left on sRGB: the look changes with the view transform too.

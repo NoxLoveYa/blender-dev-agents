@@ -10,7 +10,7 @@ UV layout, texel density and Cycles bake basics are in `blender-uv-texturing`; t
 4. Run:
 
 ```python
-sc = bpy.context.scene; sc.render.engine = 'CYCLES'
+sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 16      # default 4096
 sc.render.bake.normal_space = 'TANGENT'
 bpy.ops.object.bake(type='NORMAL', use_selected_to_active=True,
                     cage_extrusion=0.02, max_ray_distance=0.0,

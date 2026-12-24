@@ -32,7 +32,7 @@ words, reference and approved model win (rule order in `blender-hub`).
    Resolution 1 to 3 or hair costs about 15x more than in 4.5 (`references/hair-curves.md`). Default hair radius
    0.01 m is 2 cm thick: set the profile.
 7. Cornea: separate surface, Transmission 1, Roughness 0, IOR 1.376, shadow off (`references/eyes.md`).
-8. Colour: Cycles (`CYCLES_DEFAULT`, then ask: `blender-render`), AgX view (default), data maps Non-Color. Compare in the view transform the reference uses.
+8. Colour: AgX view (default), data maps Non-Color. Compare in the view transform the reference uses. Cycles settings: ask first (`blender-render`).
 9. Ranges are recommendations, not caps: hero game character 20k to 100k tris, textures 2K to 4K; film has no triangle
    target, 4K to 8K UDIM (`references/budgets.md`). Ask for the platform first.
 10. Stop for owner review after the design sculpt, after retopology, and before hair and final shading.
@@ -58,8 +58,8 @@ Clothing was merged into `blender-characters` (one file for every style).
 
 ## Render presets
 
-`references/render-presets.md`: curve shapes, AgX looks, file output, EEVEE (`BLENDER_EEVEE`) properties. Cycles quality
-comes from the user: `blender-render/references/cycles.md`.
+`references/render-presets.md`: curve shapes, AgX looks, file output, EEVEE (`BLENDER_EEVEE`) properties. Cycles samples
+and denoising: `blender-render/references/cycles.md`.
 
 ## Learn more
 

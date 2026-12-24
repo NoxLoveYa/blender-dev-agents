@@ -2,80 +2,92 @@
 
 Engine id `CYCLES`. Paths are on `scene.cycles` unless noted; checked in headless 5.3.1 (RTX 5080, OptiX).
 
-## Preset: start from Blender's own, then ask
+## Start: ask once, before the first render
 
-1. **Start:** a preset the user gave, else values in the .blend that differ from the defaults below (theirs: keep them), else `CYCLES_DEFAULT` (`references/presets.md`): the "Final" sampling and "Default" light path presets that ship with Blender, plus three switches the manual advises: denoise on the GPU, animated seed, persistent data.
-2. **Measure:** render the hardest frame at final size and time it. Total = seconds per frame x frames.
-3. **Ask once**, in one message, with those numbers:
+For a final render in Cycles; not for Eevee, review views, bakes or icons. One message, in the user's language:
 
-> I will render with Blender's documented default: up to 4096 samples, noise threshold 0.01, OIDN, [size], [fps]. Measured: [s] per frame x [frames] = about [total].
-> - **Keep it**
-> - **Faster, or for a weaker PC:** a little more noise for less time, about [total]
-> - **Better:** larger size or lower threshold, about [total]
-> - **Your own preset**
+> How shall I choose the render settings?
+> 1. **Optimise for this project:** I test a few single frames on your computer, 10 minutes at most, and show you the pictures and times. By when do you need the result?
+> 2. **Your preset:** give me the values or a file; I use them as they are.
+> 3. **Guide me:** three easy questions, then I choose.
+>
+> No preference: I use Blender's own high-quality preset.
 
-- A preset chosen once in a project is reused, not asked again: write it in the project's notes.
-- **Cannot ask (working from a brief):** the brief's settings, else step 1. Over 30 minutes: render test frames only, report the time and the choices.
+- Values in the .blend that differ from the defaults below: name them and offer them as choice 2.
+- **Their preset:** change nothing; time one frame, say the total and any problem (an animation without animated seed).
+- **No preference, "just render it":** `CYCLES_DEFAULT` (`references/presets.md`): render one frame for real and time it; total = seconds x frames. Over 30 minutes: say the total and start. Over 8 hours: first offer the quick test.
+- Write the choice in the project's notes and do not ask again there.
+- **Cannot ask (working from a brief):** the brief's settings, else `CYCLES_DEFAULT`. Total over 30 minutes: render the test frames only, report the time and the choices.
 
-## Let the length decide
+## Guide
 
-The total counts, not the frame. 90 frames at 60 s are 1.5 h; 1,800 frames at 60 s are 30 h.
+Read still or animation, frames, size and graphics card yourself. Ask the rest in one message:
 
-| Total with the default | Offer |
+> 1. What is it for? a) my best work, a big screen or print, b) the web or a phone, c) a draft
+> 2. How long may it render? a) an hour, b) a night, c) days
+> 3. Will you use the computer meanwhile? (That makes it slower.)
+
+1a: 1440p or 4K. 1b: 1080p. 1c: `CYCLES_FASTER` at 50 % size, no test. Then the quick test with the time from 2 (3 yes: low process priority, a third of the time spare); say the choice and the total in one plain sentence.
+
+## Quick test
+
+**At most 10 minutes**, all steps together. Under about 300 frames, one test frame is enough.
+
+1. Seconds allowed per frame = time available / frames (a night, 8 h, for 3,600 frames: 8 s). No time given: a night.
+2. Frames, at final size: the hardest (dark, small lights, glass, hair) and a usual one.
+3. Run `quick_test` (`references/presets.md`) with `CYCLES_FASTER`, then `CYCLES_DEFAULT`; `total` = what is left of the 10 minutes. A picture of 60 s or more is unfinished: count that preset as over 60 s, do not judge it. More than 60 s allowed (a still, a short clip): time one real default frame.
+4. Take the best that fits the seconds allowed:
+   - Default fits: keep it. Time left: larger size, then threshold .005.
+   - Only Faster fits: use it. Time left: 512, then 1024 samples, or for a film the flicker filter below.
+   - Neither: 128 samples, then `render.resolution_percentage` 75, then the shipped "Limited Global Illumination" light paths (they change the light: show it).
+5. Test the changed preset once. Show the same 100 % crop of each, with seconds and total. No visible difference: the faster one.
+6. Animation, two still close: 12 frames of each in motion, only if they fit in what is left. Stills hide shimmer.
+
+## Hints: try first, never trust
+
+From **one** dark scene with many small lights. Use one only once the quick test shows it.
+
+| Change | Seen there |
 |---|---|
-| Under 30 min (stills, short clips) | go **up**: larger size first (1440p to 4K is 2.25 times the pixels, about that much more time), then threshold .005 or .003 |
-| 30 min to one night | keep it; mention Faster |
-| Longer, or a weak PC | go **down** in the order below, one step at a time |
-
-1. `CYCLES_FASTER` (256 samples, .05), then 128 samples.
-2. Light paths: Blender's "Limited Global Illumination" values, caustics off. Changes the light: show it.
-3. `render.resolution_percentage` 75, or 24 fps for 30 (a fifth fewer frames).
-4. Little VRAM: add `CYCLES_LOW_MEMORY` (slower, but fits).
-
-## What each step costs
-
-Measured on **one scene**, so examples: a dark close-up, over a hundred small coloured lights under translucent plastic, slow camera, 2560x1440, RTX 5080 shared with other programs.
-
-| Samples, threshold, denoiser | Seconds per frame (3 views) | Seen |
-|---|---|---|
-| 512, .003, OIDN on GPU | 63 / 59 / 39 | cleanest |
-| 128, .003, OIDN on GPU | 16 / 11 / 9 | stills nearly the same |
-| 128, .05, OIDN on GPU | 15 / 8 / 7 | stills nearly the same |
-| 128, .05, OptiX | 5.7 (third view) | faint scratches |
-| 1 sample | 1.2 to 1.6 | the fixed cost of a frame |
-
-Against 128 at .05, 256 at .05 cut blotches 17 %; 128 at .01 only 7 %. Fast GI: 10 % faster, changes the look.
-
-**Test before any render over 30 minutes:** the three hardest moments (darkest, smallest lights, fastest change), one second each, in motion, at final size, two or three candidates with the post work. Stills hide shimmer. Time every step; the user picks.
+| Denoise on the GPU, not the CPU | 8 s a frame less, same picture |
+| Persistent data, animation | 0.2 s a frame less |
+| Threshold .01, not .05 (128 samples) | 51 % longer, 4 to 9 % less error |
+| 256, not 128 samples | small gain in a blind look |
+| 256 samples at .05, not 4096 at .01 | 9 s, not 44 to 112 s on hard frames |
+| OIDN, not OptiX | 0.1 s more, about 11 % less error |
+| Indirect clamp 10 (default) | removed real light: compare with 0 |
+| Not worth it | light tree off (no faster, much worse), bounces 6/2/2/6 (no gain), threshold .1 (dark patches) |
 
 ## Flicker
 
-Each frame has its own grain, and the denoiser turns it into slightly different edges: shimmer in motion. Fewer samples make it worse. Check `use_animated_seed` is True and `time_limit` 0, then either:
+The denoiser turns each frame's grain into slightly different edges: shimmer in motion. Check `use_animated_seed` is True and `time_limit` 0, then either:
 
-- **More samples** or a lower threshold: no extra tool, longer render.
-- **Fewer samples plus a flicker filter**, the substitute for a long film: https://github.com/NoxLoveYa/cycles-deflicker averages neighbouring frames, aligned by depth and camera. Blender 5.2+; tested on one machine only (5.3, Windows). It follows the camera only: sparks, rain and other small moving things can vanish, moving texture softens. Decide **before** the long render: it needs multilayer EXR with Depth (`view_layer.use_pass_z`) and the .blend for the cameras. Test it on one second first, with the fastest light change.
-- `bpy.ops.cycles.denoise_animation()` (untested): OptiX with memory of earlier frames. Needs denoiser `OPTIX`, multilayer EXR, Denoising Data and Vector passes, no motion blur. Returns FINISHED even after an error: check the files.
-
-Long jobs, pause and resume: `output-and-batch.md`.
+- **More samples** or a lower threshold: longer render.
+- **About 256 samples plus a flicker filter**, for a long film: https://github.com/NoxLoveYa/cycles-deflicker averages neighbouring frames, aligned by depth and camera. Blender 5.2+, tested on one machine (5.3, Windows). It follows the camera only: sparks, rain and small moving things can vanish, moving texture softens, so not for a turntable that spins the object. Perspective camera only; it drops the compositor's result (add glow and grade after) and all passes but colour and alpha. Decide **before** the long render: it needs multilayer EXR with Depth (`view_layer.use_pass_z`) and the .blend.
+- `bpy.ops.cycles.denoise_animation()` (untested): OptiX using earlier frames. Needs denoiser `OPTIX`, multilayer EXR, Denoising Data and Vector passes, no motion blur. Returns FINISHED even after an error: check the files.
 
 ## GPU device setup (every script, every run)
 
 ```python
 import bpy
-def gpu_setup(kind="OPTIX", with_cpu=False):
+def gpu_setup(with_cpu=False):
     cp = bpy.context.preferences.addons["cycles"].preferences
-    cp.compute_device_type = kind          # NONE CUDA OPTIX HIP ONEAPI (METAL on macOS)
     cp.refresh_devices()
-    for d in cp.devices:
-        d.use = d.type == kind or (with_cpu and d.type == "CPU")
-    bpy.context.scene.cycles.device = "GPU"
-    return [(d.name, d.type, d.use) for d in cp.devices]
+    for kind in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
+        if any(d.type == kind for d in cp.devices):
+            cp.compute_device_type = kind
+            for d in cp.devices:
+                d.use = d.type == kind or (with_cpu and d.type == "CPU")
+            bpy.context.scene.cycles.device = "GPU"
+            return kind, [d.name for d in cp.devices if d.use]
+    bpy.context.scene.cycles.device = "CPU"
+    return "CPU", []
 ```
 
-- A card has one row per API (CUDA and OPTIX): enable only `kind`. Report which devices are on. `cp.get_devices_for_type("OPTIX")` shows what exists.
+- Report what it returns. `CPU` means many times slower: say so before the render.
 - `--factory-startup` drops preferences, so set this in the script; never call `bpy.ops.wm.save_userpref()`.
-- CLI: `blender -b f.blend -f 1 -- --cycles-device OPTIX` (CPU CUDA OPTIX HIP ONEAPI METAL; `OPTIX+CPU` adds the CPU).
-- HIP, oneAPI and Metal use the same code (unverified). OptiX wants driver 575+ (single source); NVIDIA needs sm_50 or newer.
+- CLI: `-- --cycles-device OPTIX` (CPU CUDA HIP ONEAPI METAL; `OPTIX+CPU` adds the CPU).
+- HIP, oneAPI and Metal use the same code (unverified). OptiX wants driver 575+ (single source).
 
 ## Settings: default and effect
 
@@ -84,7 +96,7 @@ def gpu_setup(kind="OPTIX", with_cpu=False):
 | `samples` / `preview_samples` | 4096 / 1024 | cap per pixel; headless renders use `samples` |
 | `adaptive_threshold` | 0.01 | a pixel stops once this clean; manual range 0.1 to 0.001 |
 | `adaptive_min_samples` | 0 = automatic | 16 / threshold^0.3 (source): 40 at .05, 64 at .01, 92 at .003. A very low threshold under a low cap is just a fixed count |
-| `time_limit` (s) | 0 | stops on the clock, so noise varies between frames: one-off stills only |
+| `time_limit` (s) | 0 | stops on the clock, so noise varies between frames: tests only |
 | `denoiser` | `OPENIMAGEDENOISE` | OIDN: usually best quality (manual); `OPTIX`: NVIDIA only |
 | `denoising_input_passes` | `RGB_ALBEDO_NORMAL` | fewer passes can blur detail |
 | `denoising_prefilter`, `denoising_quality` | `ACCURATE`, `HIGH` | `NONE`: fastest, needs clean passes; `FAST`: blurrier |
@@ -93,19 +105,17 @@ def gpu_setup(kind="OPTIX", with_cpu=False):
 | `max_bounces` | 12 | more adds noise (manual): raise only when stacked glass goes black or corners stay too dark |
 | `diffuse_`, `glossy_`, `transmission_`, `volume_bounces` | 4, 4, 12, 0 | limits per kind |
 | `transparent_max_bounces` | 8 | layers of alpha cards |
-| `sample_clamp_indirect`, `_direct` | 10, 0 | lower: fewer fireflies, dimmer light |
+| `sample_clamp_indirect`, `_direct` | 10, 0 | lower: fewer fireflies, dimmer light; 0 = off |
 | `blur_glossy` | 1.0 | higher: fewer fireflies, softer reflections |
 | `caustics_reflective`, `_refractive` | True | a common source of noise |
 | `use_light_tree` | True | many lights: less noise, slower samples |
 | `use_fast_gi` | False | reduced quality (manual) |
 | `use_guiding` | False | CPU only; light through small openings |
 
-- Very light scene (one mesh, 1080p, 256 samples): 1.5 s without denoising, 4.0 with OIDN on the CPU, 1.6 on the GPU, 1.5 with OptiX.
-- Light through a window: an area light with `light.cycles.is_portal` over the opening cuts noise (general practice).
 - Film: `filter_width` 1.5; `render.film_transparent` gives alpha (glass stays opaque without `film_transparent_glass`).
 
 ## Memory and speed
 
-- `render.use_persistent_data` (False): keeps render data in memory between frames; faster animations, more memory.
-- Out of VRAM, in this order: `texture_limit_render` (with `render.use_simplify`), smaller `tile_size` (2048), persistent data off, GPU denoising off, `render.simplify_subdivision_render`, CPU last.
+- `render.use_persistent_data` (False): keeps data between frames: faster animations, more memory.
+- Out of memory error (not before one): `render.use_simplify` with `texture_limit_render`, then `CYCLES_LOW_MEMORY` one key at a time in its order, `render.simplify_subdivision_render`, CPU last.
 - Texture cache (5.2+): `render.use_texture_cache` (True). Volumes: step settings count only with `volume_biased` (5.0).

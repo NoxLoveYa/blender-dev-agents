@@ -79,7 +79,7 @@ Whole scene: `blender-environment`.
 | facial expressions, smile, grin, talking | `blender-characters/references/eyes-mouth.md` (mouth width check) |
 | animation, walk cycle, NLA, camera move, prop in hand, Mixamo, mocap | `blender-animation` |
 | jiggle, skin impact, ripple, spring bones, cloth, cape, physics, rigid body, bake sim | `blender-simulation` |
-| render (also "render this animation"), too slow, noise, flicker, Eevee, Cycles, light, camera, colour | `blender-render` (Cycles: Blender's default preset, then ask); HDRI: `blender-asset-libraries/references/hdri-lighting.md` |
+| render (also "render this animation"), too slow, noise, flicker, Eevee, Cycles, light, camera, colour | `blender-render` (Cycles: ask first, its rule 3); HDRI: `blender-asset-libraries/references/hdri-lighting.md` |
 | geometry nodes, procedural, scatter | `blender-geometry-nodes` |
 | headless, bpy, script | `blender-scripting` |
 | old tutorial or script breaks | `blender-scripting/references/api-changes.md`, `blender-render/references/changes-4x-to-53.md` |
