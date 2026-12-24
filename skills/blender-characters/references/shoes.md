@@ -18,9 +18,9 @@ Three things make a shoe read bulky. Longer alone did not fix it; all three move
 
 - A bare adult foot is about 15% of the height `(rule of thumb, a little less for women)`. A sneaker adds length; a raised heel shortens the
   footprint, but the boot at 12.5% read as a stub.
-- **Slim it by lengthening the toe, lowering the toe box and thinning the platform**, not by scaling the whole shoe. The heel stays under the ankle:
+- To slim a shoe, **lengthen the toe, lower the toe box and thin the platform**; do not scale the whole shoe. The heel stays under the ankle:
   new length goes forward.
-- "Chunky" is a thick sole and big panels on a long foot. It is not a short foot.
+- The approved chunky sneaker kept its thick sole and big panels; only the foot under them got longer.
 - Run `scripts/shoe_measure.py` on the plain shape **before** any lace or panel, and again at the end. Reference picture: measure it the same way
   from a true side view.
 - Look at a full side view at body scale, with the **whole toe in the picture**. A close-up that cropped the toe hid this fault for a whole round.
@@ -30,7 +30,7 @@ Three things make a shoe read bulky. Longer alone did not fix it; all three move
 
 | Look | Build |
 |---|---|
-| psx, lowpoly | part of the leg mesh, shared rings, painted detail: `blender-characters/references/anatomy-depth.md` (Feet and shoes) |
+| psx, lowpoly | its own shell over the bare foot, shaft to toe in one run of rings, painted detail: `blender-characters/references/anatomy-depth.md` (Feet and shoes) |
 | anime, toon, cartoon game | sections 3 and 4: a last, panels laid on it, modelled sole and laces. The two pairs used 7,400 and 9,300 tris |
 | realistic | same order, then sculpt creases and bake (`retopo-bake.md`) |
 | swappable shoe from the body's foot | `gear-swap.md` step 6, then check section 1: a scaled foot gives a fat shoe |

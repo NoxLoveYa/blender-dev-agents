@@ -52,7 +52,7 @@ From a few characters: take the pattern, measure your own reference.
 | "face looks rough" | eyes about half size and too high, mouth too low, hexagonal jaw outline |
 | "no visible neck", "chin too wide" | chin-to-collar 1.5 cm instead of 5.5; chin 0.47 of the head width instead of 0.32 |
 | "chin / jaw looks stuck on" | chin, under-chin and neck from the side and below: `blender-characters/references/face-and-jaw.md` |
-| "mouth is too wide compared to closed" | open mouth over 1.15 times the closed width: `blender-characters/references/eyes-mouth.md` |
+| "mouth is too wide compared to closed" | open mouth over 1.15 times the closed width (that owner took 1.20 for a wild grin): `blender-characters/references/eyes-mouth.md` |
 | "hair flat", "like a sheet", "like a helmet" | no depth, no second layer, even columns: `blender-characters/references/lowpoly-head-hair.md` |
 | "looks like a doll" | straight side view: `blender-characters/references/anatomy-depth.md` |
 | "did you remake the face?" | source face lost: `blender-characters/references/fix-and-redress.md` |

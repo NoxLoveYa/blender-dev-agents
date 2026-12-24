@@ -19,7 +19,12 @@ ob = max(obs, key=lambda o: len(o.data.shape_keys.key_blocks)); me = ob.data; K 
 def co(k): a = np.empty(n * 3); k.data.foreach_get("co", a); return a.reshape(-1, 3)
 
 
-base = co(K[0]); D = {k.name: co(k) - co(k.relative_key) for k in K[1:]}; size = np.ptp(base, 0).max()
+def mask(k):  # a key's vertex group scales its movement
+    g = ob.vertex_groups.get(k.vertex_group)
+    return 1. if g is None else np.array([next((e.weight for e in v.groups if e.group == g.index), 0.) for v in me.vertices])[:, None]
+
+
+base = co(K[0]); D = {k.name: (co(k) - co(k.relative_key)) * mask(k) for k in K[1:]}; size = np.ptp(base, 0).max()
 name = A.open or next((k for p in (r"(^|_)A$", r"jaw_?open", r"mouth_?open", r"^aa$|viseme_aa") for k in D if re.search(p, k, re.I)), None)
 if name not in D: sys.exit("name the open-mouth key with --open; keys: " + ", ".join(D))
 # lip line = vertices that touch another one while closed, are seen from the front, and part when the mouth opens
@@ -48,15 +53,22 @@ for k, d in D.items():
     if r > A.limit: bad.append(k)
     if r > A.limit and A.fix:
         c = base + d; g = np.array([tree_lip.find(q)[2] for q in base]); m = 1 - np.clip(g / (.6 * W), 0, 1); m = m * m * (3 - 2 * m); x0 = (c[lip, 0].max() + c[lip, 0].min()) / 2
-        s = (A.limit - .01) / r; dx = (c[:, 0] - x0) * (s - 1) * m; d[:, 0] += dx; a = co(K[k]); a[:, 0] += dx; K[k].data.foreach_set("co", a.ravel()); print("MOUTH fixed key", k, "-> %.2f" % (w(base + d) / W))
+        s = (A.limit - .01) / r; dx = (c[:, 0] - x0) * (s - 1) * m; d[:, 0] += dx; a = co(K[k].relative_key) + d; K[k].vertex_group = ""; K[k].data.foreach_set("co", a.ravel()); print("MOUTH fixed key", k, "-> %.2f" % (w(base + d) / W))
 for t in A.stack:
-    v = {k: float(x or 1) for k, _, x in (p.partition(":") for p in t.split(","))}; miss = [k for k in v if k not in D]
-    if miss: sys.exit("--stack: no key " + ", ".join(miss))
+    v = {}
+    for k, c, x in (p.partition(":") for p in t.split(",")):
+        if k not in D or k in v: sys.exit("--stack %s: %s key '%s'" % (t, "repeated" if k in v else "no", k))
+        try: v[k] = float(x) if c else 1.
+        except ValueError: v[k] = np.nan
+        if not np.isfinite(v[k]): sys.exit("--stack %s: '%s' needs a number" % (t, k))
     r = w(base + sum(D[k] * x for k, x in v.items())) / W; print("MOUTH stack %s  width %.2f%s" % (t, r, "  TOO WIDE" if r > A.limit else ""))
     if r > A.limit: bad.append(t)
 ad = me.shape_keys.animation_data
-if ad and (ad.action or ad.nla_tracks):
+driven = [k for k in D if ad and any(f.data_path == 'key_blocks["%s"].value' % bpy.utils.escape_identifier(k) for f in ad.drivers)]
+if driven and bpy.app.autoexec_fail: sys.exit("a Python driver was blocked (%s): bake the keys, or open a file you trust with --enable-autoexec" % bpy.app.autoexec_fail_message)
+if ad and (ad.action or ad.nla_tracks or driven):
     sc = bpy.context.scene; f0, f1 = map(int, ad.action.frame_range) if ad.action else (sc.frame_start, sc.frame_end); R = []
+    if ad.action and driven: f0, f1 = min(f0, sc.frame_start), max(f1, sc.frame_end)  # the driving bone moves on the scene range
     for f in range(f0, f1 + 1):
         sc.frame_set(f); E = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.shape_keys or me.shape_keys
         v = {k.name: k.value for k in E.key_blocks if k.name in D and abs(k.value) > 1e-4}; R.append((w(base + sum((D[k] * x for k, x in v.items()), np.zeros_like(base))) / W, f, v))
@@ -64,6 +76,8 @@ if ad and (ad.action or ad.nla_tracks):
     print("MOUTH frames %d-%d: widest %.2f at %d %s, %d frames over the limit" % (f0, f1, r, f, {k: round(x, 2) for k, x in v.items() if np.abs(D[k][lip]).max() > size * .002}, len(over))); bad += ["frame %d" % t[1] for t in over]
     if A.fix:
         mix = lambda v: w(base + sum((D[k] * x for k, x in v.items()), np.zeros_like(base))) / W; wide = [k for k in D if w(base + D[k]) > W * 1.01]
+        stuck = sorted({k for _, _, v in over for k in v if k in wide and k in driven})
+        if stuck: sys.exit("--fix cannot key driven shape keys, nothing saved; lower them in the driver: " + ", ".join(stuck))
         for _, f, v in over:
             lo, hi = 0., 1.
             for _ in range(20): m = (lo + hi) / 2; lo, hi = (m, hi) if mix({k: x * (m if k in wide else 1) for k, x in v.items()}) <= A.limit - .01 else (lo, m)

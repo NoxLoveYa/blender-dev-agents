@@ -10,7 +10,7 @@ When a later pass changes proportions, add a block at the end of the builder (`8
 
 **Every ring has its own centre in y (depth).** A leg, arm or torso table with one constant y is a tube. Write the y offsets from
 `blender-characters/references/anatomy-depth.md` or from the 3/4 view, front and back radius apart (`rf`, `rb`), not one radius.
-Parts that touch (bust and ribs, shoe and ankle, fingers and palm) share rings; pushing one closed part into another shows a crease,
+Parts that touch (bust and ribs, boot shaft and toe box, fingers and palm) share rings; pushing one closed part into another shows a crease,
 a gap from behind and hard shading.
 
 ## Clothes as their own objects

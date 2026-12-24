@@ -27,7 +27,8 @@ deeper from 3/4 views.
    and `up_axis = "UP_Z"` for a Blender-forward eye) or a rig aim bone with Damped Track. Verified constraint types:
    `TRACK_TO, DAMPED_TRACK, LOCKED_TRACK, COPY_ROTATION`. Details: `blender-rigging/references/shape-keys-drivers.md` (face rig basics).
 3. Parent each eye to the head bone (or to the head mesh with Armature deform) so they follow head motion.
-4. Pupil size: a shape key on the iris texture UV scale, or a driver on a texture Mapping node.
+4. Pupil size: a shape key that scales the modelled iris vertices, or for a painted iris a driver on the texture's Mapping node. Shape keys move
+   vertices, never UVs.
 5. Eyes slightly diverge at rest in real faces (Blender Studio); do not cross them in the rest pose.
 
 ## 3. Eyelids and blink
@@ -58,12 +59,13 @@ deeper from 3/4 views.
 Usual mistake, made on two characters in a row: the open mouth is far wider than the closed one, so it looks like another
 character's mouth. The owner rejected a grin at about 1.6 times the closed width and a laugh at 1.28.
 
-- **Width, corner to corner, against the closed mouth: 1.15 times at most; 1.20 for a deliberately wild grin.** "O" and "U" are
-  narrower than closed. Go wider only when the owner asks (rubber-hose cartoon, monster).
-- **Open down, not sideways.** Strength comes from height, raised corners, teeth or a fang, eyes and brows.
+- **That owner's limit, and the script's default:** corner to corner at most 1.15 times the closed width, 1.20 for a wild grin. Another
+  request (rubber hose, monster) sets its own: `--limit`.
+- To make a mouth bigger inside a width limit, move the lower lip and jaw down and the corners up, not out.
 - Three causes: a key above 1.0; a "wide" stretch on top; **keys that stack**: smile 1.0 + joy 0.5 + "A" 0.45 gave 1.28, though each looked
   fine alone. Stock keys can be too wide on their own (VRoid `MTH_Fun` measured 1.22, `MTH_Joy` 1.20 to 1.26). Lower the smile while the jaw opens.
-- **Verify** after building the keys, and again on the file with the face animation (it reads every frame; exit code 1 = too wide):
+- **Verify** after building the keys, and again on the file with the face animation (it reads every frame, driven keys on the scene's
+  range; exit code 1 = too wide):
 
 ```
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 FILE.blend -P <blender-characters>/scripts/mouth_width.py -- --limit 1.15

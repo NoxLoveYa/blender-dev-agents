@@ -36,7 +36,8 @@ forward, **calf back**, foot forward. Straight centre lines are the main reason 
 
 Length, width and toe height, or a shoe with modelled sole, panels and laces: `shoes.md`. For a low-poly shoe:
 
-- One mesh from shin to toe. The boot's shaft, instep and toe box share rings, so there is no lip where a shoe "block" starts.
+- One shell from shaft to toe, its own object over the bare foot (part of the leg only when the owner wants a single mesh, `clothing.md` section 0).
+  Shaft, instep and toe box share rings, so there is no lip where a shoe "block" starts.
 - Heels: the heel cup bulges **behind** the ankle line by about 0.02 H, the spike grows out of that cup and leans slightly forward.
   The instep is a steep, straight slope into the toe box.
 - Platform: the front sole stops at the ball of the foot and its rear face slants up into the arch. A box under the whole
