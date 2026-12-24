@@ -57,7 +57,7 @@ Same layout as `styles-retro-flat.md`. `(?)` = unverified estimate. How to build
 - **Usual range:** film: topology for subdivision, fewest clean quads, detail in sculpt; game-ready 10,000-50,000 (?);
   texture 1024-2048 (?).
 - **Shading:** Principled with soft roughness, toon ramp optional.
-- **Preset:** Cycles with the user's preset (`AgX` or `Standard`, untested here); or EEVEE final.
+- **Preset:** `CYCLES_DEFAULT` (`AgX` or `Standard`, untested here); or EEVEE final.
 
 ## clay
 - **Markers:** matte rounded surfaces, fingerprint-like bumps, seams between parts, low specular, soft wrap light,
@@ -74,11 +74,11 @@ Same layout as `styles-retro-flat.md`. `(?)` = unverified estimate. How to build
 - **Usual range:** hero LOD0 20,000-100,000 (outfit 35,000-75,000 in one vendor guide); prop 5,000-50,000 (?); tree
   5,000-20,000 at LOD0 plus LODs (`blender-vegetation`); 512 px/m typical, 1,024 hero; textures 2K-4K.
 - **Shading:** Base Color sRGB; Roughness, Metallic, Normal Non-Color; high-to-low bake (Cycles, Selected to Active).
-- **Preset:** EEVEE final, or Cycles with the user's preset, `AgX`.
+- **Preset:** EEVEE final, or `CYCLES_DEFAULT`, `AgX`.
 
 ## photoreal
 - **Markers:** path-traced light, physically accurate sky and materials, displacement, depth of field, scanned or 4K-8K
   textures, real-world scale. Archviz and film VFX.
 - **Usual range:** no polygon cap; 100,000+ scanned characters (?); film textures 4K-8K, UDIM tiles.
 - **Shading:** Principled, Random Walk (Skin) subsurface for skin, correct IOR, HDRI or Sky Texture.
-- **Preset:** Cycles with the user's preset, `AgX` (or `Khronos PBR Neutral` for product).
+- **Preset:** `CYCLES_DEFAULT`, `AgX` (or `Khronos PBR Neutral` for product).

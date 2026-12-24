@@ -517,6 +517,9 @@ Used sources: 595 (56 publishers or publisher groups). Rows are deduplicated by 
 | Khronos PBR Neutral tone mapper | Khronos Group | https://github.com/KhronosGroup/ToneMapping/tree/main/PBR_Neutral | specification and README | constants F90, Ks, Kd; Rec. 709 linear input | blender-render/colour-management | Apache-2.0 (repository licence per GitHub) | ok |
 | Reducing Noise (Cycles) | Blender Foundation | https://docs.blender.org/manual/en/5.3/render/cycles/optimizations/reducing_noise.html | doc | more bounces add noise, clamping, caustics | blender-render/cycles, blender-architecture/interiors | CC BY-SA 4.0 | ok-attribution |
 | Cycles integrator source | Blender Authors | https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/intern/cycles/scene/integrator.cpp | source code | formula of the automatic minimum samples | blender-render/cycles | Apache-2.0 | ok |
+| Performance (Cycles) | Blender Authors | https://docs.blender.org/manual/en/latest/render/cycles/render_settings/performance.html | doc | persistent data, tile size, memory presets | blender-render/cycles, blender-render/presets | CC BY-SA 4.0 | ok-attribution |
+| Rendering Animations | Blender Authors | https://docs.blender.org/manual/en/latest/render/output/animation.html | doc | one frame's time times the frame count; image sequence over movie | blender-render/cycles | CC BY-SA 4.0 | ok-attribution |
+| cycles-deflicker | NoxLoveYa | https://github.com/NoxLoveYa/cycles-deflicker | tool (ours, in development) | flicker filter for Cycles sequences | blender-render/cycles | MIT | ok |
 
 ### blender-rigging (21)
 

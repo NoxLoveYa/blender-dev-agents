@@ -5,7 +5,7 @@ Defaults were read in headless 5.3.1. Deeper render topics live in
 
 ## 1. Cycles (character or scene)
 
-Samples, threshold, denoiser and bounces come from the user: ask, or help them choose
+Samples, threshold, denoiser and bounces: `CYCLES_DEFAULT`, then offer the user faster or better
 (`blender-render/references/cycles.md`, which also lists every default). The script sets only the look and the file.
 
 ```python
@@ -54,6 +54,6 @@ im.file_format = "PNG"; im.color_depth = "16"
 
 ## Traps
 
-- An untouched scene has 4096 samples and can run very long: ask for the preset and time one frame first.
+- An untouched scene has 4096 samples and can run very long: time one frame and tell the user the total first.
 - OptiX needs an NVIDIA GPU. Device selection (OptiX, HIP, oneAPI, Metal) is in `blender-render`.
 - Normal or roughness image left on sRGB: the look changes with the view transform too.

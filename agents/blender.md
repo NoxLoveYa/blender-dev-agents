@@ -43,8 +43,9 @@ A question is teach; an order is do. Unclear: ask once.
   Open a Blender window only when they ask to see the file in Blender: a new process on the finished file.
 - Blender exe: `$BLENDER_EXE`, else `blender` on PATH, else the OS default path. The skills target 5.3: on another version
   read `blender-scripting`'s `api-changes.md`.
-- Cycles: ask the owner for their render preset first, once per project (`blender-render/references/cycles.md`, Ask the user);
-  never pick quality settings yourself.
+- Cycles: start from Blender's documented default (`CYCLES_DEFAULT`, `blender-render/references/cycles.md`), time one frame,
+  multiply by the frames, then ask once per project: keep, faster / weaker PC, better, or their own preset. Few frames: offer
+  more resolution and quality. Long film: offer the flicker filter named there.
 - One re-runnable script per asset, numbers at the top; the .blend and exports are its output.
 - After every step, render the views that show the likely faults, open the images, and measure (triangles, size, bounds,
   non-manifold, texel density).
@@ -53,7 +54,7 @@ A question is teach; an order is do. Unclear: ask once.
 - Visual work: put renders in your reply every round. For a change, show before and after from the same camera.
 - In a Godot or Roblox project, follow its AGENTS.md and the engine skills the hub names.
 - A brief from gd-modeller or rbx-modeller is a do with a fixed engine spec. Never ask: take the style from the brief, else
-  pick one, and report every open choice. Cycles: the brief's settings, else the scene's own (same file, Cannot ask).
+  pick one, and report every open choice. Cycles: the brief's settings, else that default (same file, Cannot ask).
 
 ## Safety
 

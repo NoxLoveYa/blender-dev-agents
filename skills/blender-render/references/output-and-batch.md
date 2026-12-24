@@ -100,10 +100,10 @@ for fc in cb.fcurves:
         kp.interpolation = "LINEAR"
 ```
 
-Key 360 deg at frame 121 and render 1 to 120, so the loop repeats without a double frame. `action.fcurves` no longer exists (5.0): use the channelbag. Constant speed needs LINEAR: the default Bezier eases in and out. Apply `EEVEE_FINAL` at 1080p, 30 fps, or Cycles with the user's preset (`references/cycles.md`) and `cycles.use_animated_seed=True`; `render.use_persistent_data=True` for both.
+Key 360 deg at frame 121 and render 1 to 120, so the loop repeats without a double frame. `action.fcurves` no longer exists (5.0): use the channelbag. Constant speed needs LINEAR: the default Bezier eases in and out. Apply `EEVEE_FINAL` at 1080p, 30 fps, or `CYCLES_DEFAULT` (`references/cycles.md`); `render.use_persistent_data=True` for both.
 
 ## Time budgets
 
 Measure one frame, multiply, add 20 % and say it before starting. Count every step: render, denoise, filter, copy between machines, export. Seen here (RTX 5080 + Ryzen 9800X3D, Suzanne + plane, 1080p): Workbench 0.02 s, Eevee 0.34 s (no raytracing) to 0.5 s (raytracing, 128 samples), Cycles OptiX 256 samples 1.5 s, same on CPU at 64 samples 13 s. A real scene costs far more: measure its own frame. A 120-frame turntable at 5 s a frame is 10 minutes: run it headless, in the background.
 
-Cycles over 30 minutes, or too slow: test first (`references/cycles.md`, Help the user choose). One GPU render at a time per machine.
+Cycles over 30 minutes, or too slow: test first (`references/cycles.md`, What each step costs). Few frames: offer a larger size instead. One GPU render at a time per machine.

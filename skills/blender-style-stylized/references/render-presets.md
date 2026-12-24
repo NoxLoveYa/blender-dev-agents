@@ -25,8 +25,8 @@ Khronos PBR Neutral compresses highlights only and leaves most base colours near
 |---|---|---|---|---|
 | Hand-painted | `BLENDER_EEVEE`, `eevee.taa_render_samples` 32 | Standard | One Sun key, strength 2 to 3, plus a coloured world fill; or unlit Emission | `eevee.use_raytracing` off; shadows on; Roughness 1 materials |
 | Cartoon 3D, game preview | `BLENDER_EEVEE`, 64 samples | AgX or Khronos PBR Neutral | Key, rim and soft fill (area lights), coloured world | Raytracing on for contact shadows, soft shadows |
-| Cartoon 3D, film | `CYCLES`, the user's preset (`blender-render/references/cycles.md`) | AgX | Key, rim, fill; HDRI as ambient | DOF mild; bright, saturated base colours |
-| Clay | `CYCLES`, the user's preset | AgX | One large softbox area light, soft bounce | Subsurface on; shallow DOF; bump from noise |
+| Cartoon 3D, film | `CYCLES`, `CYCLES_DEFAULT` (`blender-render/references/cycles.md`) | AgX | Key, rim, fill; HDRI as ambient | DOF mild; bright, saturated base colours |
+| Clay | `CYCLES_DEFAULT` | AgX | One large softbox area light, soft bounce | Subsurface on; shallow DOF; bump from noise |
 
 Engine ids: `BLENDER_EEVEE`, `BLENDER_WORKBENCH`, `CYCLES` (there is no separate Eevee Next id in 5.3).
 

@@ -1,7 +1,7 @@
 # Cross-style Blender defaults (5.3)
 
 Settings that hold whatever the style, then the per-style switches. Every property path below was run headless in
-Blender 5.3.1 unless marked (unverified). Settings of a whole render preset live in `blender-render/references/presets.md`: "EEVEE final" = `EEVEE_FINAL`, "Pixel / PSX" and "Toon / NPR" are its per-style rows (PSX / PS2, Toon / anime). Cycles has none: ask the user (`blender-render/references/cycles.md`).
+Blender 5.3.1 unless marked (unverified). Settings of a whole render preset live in `blender-render/references/presets.md`: "EEVEE final" = `EEVEE_FINAL`, "Pixel / PSX" and "Toon / NPR" are its per-style rows (PSX / PS2, Toon / anime). Cycles: `CYCLES_DEFAULT`, then ask the user (`blender-render/references/cycles.md`).
 
 ## Always
 

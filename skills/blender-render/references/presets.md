@@ -1,6 +1,6 @@
 # Render presets (5.3)
 
-Every dotted path below was applied to a 5.3.1 scene without error. Values are my starting points: `apply()` them, render, open the image, then tune. They are not Blender defaults; where a default is kept it is omitted.
+Every dotted path below was applied to a 5.3.1 scene without error. The Eevee and Workbench values are my starting points, not Blender defaults: `apply()` them, render, open the image, then tune.
 
 ```python
 import bpy
@@ -34,9 +34,21 @@ WORKBENCH_STUDIO = {"render.engine": "BLENDER_WORKBENCH", "display.shading.light
                     "display.shading.show_shadows": True, "display.shading.shadow_intensity": 0.5,
                     "display.shading.show_cavity": True, "display.shading.cavity_type": "BOTH",
                     "display.shading.show_object_outline": True}
+# Cycles: Blender's shipped presets "Final" (sampling) and "Default" (light paths), plus three switches the manual advises
+CYCLES_DEFAULT = {"render.engine": "CYCLES", "cycles.use_adaptive_sampling": True, "cycles.adaptive_threshold": 0.01,
+                  "cycles.samples": 4096, "cycles.adaptive_min_samples": 0, "cycles.time_limit": 0.0,
+                  "cycles.use_denoising": True, "cycles.denoiser": "OPENIMAGEDENOISE",
+                  "cycles.denoising_input_passes": "RGB_ALBEDO_NORMAL", "cycles.denoising_prefilter": "ACCURATE",
+                  "cycles.max_bounces": 12, "cycles.diffuse_bounces": 4, "cycles.glossy_bounces": 4,
+                  "cycles.transmission_bounces": 12, "cycles.volume_bounces": 0, "cycles.transparent_max_bounces": 8,
+                  "cycles.caustics_reflective": True, "cycles.caustics_refractive": True, "cycles.use_fast_gi": False,
+                  "cycles.denoising_use_gpu": True, "cycles.use_animated_seed": True, "render.use_persistent_data": True}
+CYCLES_FASTER = {**CYCLES_DEFAULT, "cycles.samples": 256, "cycles.adaptive_threshold": 0.05}
+CYCLES_LOW_MEMORY = {"render.use_persistent_data": False, "cycles.tile_size": 512,       # apply after one of the two
+                     "cycles.debug_use_compact_bvh": True, "cycles.denoising_use_gpu": False}
 ```
 
-The preset dicts hold the engine first, so `view_settings.*` entries applied afterwards are not reset. **Cycles has no preset here:** ask the user for theirs (`references/cycles.md`, Ask the user), write it as a dict and `apply()` it the same way.
+The preset dicts hold the engine first, so `view_settings.*` entries applied afterwards are not reset. **Cycles:** start from `CYCLES_DEFAULT`, time a frame, then offer the user the change (`references/cycles.md`); their own preset wins. Set the GPU device first.
 
 ## By purpose
 
@@ -45,23 +57,23 @@ The preset dicts hold the engine first, so `view_settings.*` entries applied aft
 | Review sheet, silhouette, wireframe | `WORKBENCH_REVIEW` (+ `references/workbench-and-review.md`) | 512 square | 0.02 s |
 | Quick look, lighting check | `EEVEE_PREVIEW` | 50 % | 0.17 s at 480x270 |
 | Final still, stylised | `EEVEE_FINAL` | 100 % | 0.5 s at 1080p |
-| Final still, photoreal | Cycles, the user's preset, device GPU | ask | measure one frame |
+| Final still, photoreal | `CYCLES_DEFAULT`, device GPU | 100 %, offer more | measure one frame |
 | Transparent cut-out, icon | any + `render.film_transparent=True`, PNG RGBA | 512 or 1024 | 0.25 s |
-| Turntable, animation | Eevee final, or Cycles with the user's preset; `render.use_persistent_data=True` | 1080p (Cycles: ask) | measure one frame, multiply |
-| Product shot | Cycles, the user's preset, `view_transform='Khronos PBR Neutral'`, HDRI + strips | 2K | - |
+| Turntable, animation | Eevee final, or `CYCLES_DEFAULT`; `render.use_persistent_data=True` | 1080p; short in Cycles: offer more | measure one frame, multiply |
+| Product shot | `CYCLES_DEFAULT`, `view_transform='Khronos PBR Neutral'`, HDRI + strips | 2K | - |
 
 ## By style (apply after the engine preset)
 
 | Style | Engine and extra | `view_settings` | Notes |
 |---|---|---|---|
-| Realistic / photoreal | Cycles, the user's preset, or `EEVEE_FINAL` | `AgX`, look `None` (try `'AgX - Base Contrast'`) | HDRI + Sun, DoF f/2.8 to 5.6, subtle Bloom effect |
-| Product | Cycles, the user's preset | `Khronos PBR Neutral` | `film_transparent` for cut-outs |
+| Realistic / photoreal | `CYCLES_DEFAULT`, or `EEVEE_FINAL` | `AgX`, look `None` (try `'AgX - Base Contrast'`) | HDRI + Sun, DoF f/2.8 to 5.6, subtle Bloom effect |
+| Product | `CYCLES_DEFAULT` | `Khronos PBR Neutral` | `film_transparent` for cut-outs |
 | Toon / anime | Eevee, `use_raytracing=False`, `shadow_ray_count=1`; outlines: `render.use_freestyle=True` and `view_layer.use_freestyle=True`, `render.line_thickness=1.0` | `Standard` | one Sun, `angle` near 0; Material Lighting nodes for banding (toon skill) |
 | Hand-painted / stylised | `EEVEE_FINAL` without raytracing, `shadow_ray_count=2` | `Standard` | painted colours must survive; soft fill, no heavy GI |
 | Low-poly flat | Eevee, `use_raytracing=False`, `taa_render_samples=64` | `Standard` | one Sun, world `color` as ambient, flat shading |
 | PSX / PS2 | Eevee, `use_shadows=False`, `use_raytracing=False`, `use_fast_gi=False`, `render.filter_size=0.0` | `Standard` | render 320x240 (PS1) or 640x480 (PS2); upscale by an integer factor with nearest sampling |
 | Pixel art / voxel | as PSX, ortho camera (`references/camera.md`) | `Standard` | resolution = final pixel size |
-| Clay | Cycles, the user's preset, grey diffuse override | `AgX` | one soft area light + AO feel |
+| Clay | `CYCLES_DEFAULT`, grey diffuse override | `AgX` | one soft area light + AO feel |
 
 Style-specific looks (shader trees, outline tricks) live in the style skills; this table only fixes engine, colour and sampling. These are starting values: compare the render against target screenshots of the style, not against the numbers.
 
