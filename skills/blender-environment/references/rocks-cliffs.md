@@ -2,19 +2,6 @@
 
 Props that are rocks (a gem, a single stone prop) also use `blender-props/references/organic-props.md`. Terrain-scale cliffs and scatter on terrain: `blender-terrain`.
 
-## By style (lexicon rows)
-
-| Style | Rock |
-|---|---|
-| PS1 | 10 to 30 tris, baked vertex AO, shared 64 px texture |
-| N64 / PS2 | low-poly with Gouraud / 100 to 300 tris, tiled texture |
-| Dreamcast / GameCube, toon | cel shading, no texture, outline |
-| Flat low-poly | faceted, flat colour per face, 100 to 500 tris |
-| Hand-painted | painted, no grunge, soft gradient |
-| Voxel | cube rock |
-| Realistic game | 5 to 20k tris, normal map, AO |
-| Photoreal | scanned or sculpted with displacement |
-
 ## Five routes
 
 ### 1. Model low-poly (hand)
@@ -74,12 +61,11 @@ A cliff is a large slab with relief at three scales: big masses, strata, cracks.
 
 ## Shading
 
-- Flat low-poly styles: Shade Flat, one colour per face via a palette texture or vertex colour.
-- Painted styles: soft diffuse gradient, painted AO.
-- Realistic: Image Texture with `projection 'BOX'` and `projection_blend` about 0.2 (triplanar, verified setting), `interpolation 'Closest'` for pixel styles; Normal + AO; slope mask for moss: Geometry (Normal) -> Vector Math(Dot Product with (0,0,1)) -> Map Range -> Mix (verified chain).
+- Facets: Shade Flat, one colour per face via a palette texture or vertex colour.
+- Tiled texture without UVs: Image Texture with `projection 'BOX'` and `projection_blend` about 0.2 (triplanar, verified setting), `interpolation 'Closest'` for hard texels; Normal + AO; slope mask for moss: Geometry (Normal) -> Vector Math(Dot Product with (0,0,1)) -> Map Range -> Mix (verified chain).
 - Procedural rock material (Jen S Abbott, a 4.0.2 written tutorial): Color Ramp between two greys (stops `#868686` and `#353535`); a second ramp on roughness (moving its white stop left raises roughness); relief from `Texture Coordinate (Object) -> two Noise Textures -> two Bump nodes chained`. True displacement needs Cycles: `Voronoi -> Displacement -> Material Output (Displacement)` and `material.displacement_method` `DISPLACEMENT` or `BOTH` (enum `BUMP`, `DISPLACEMENT`, `BOTH` verified; EEVEE behaviour not checked).
 - Geometry-nodes cliff extras (OmniKit, vendor blog, single source): after the Normal x Noise offset add a second Set Position driven by Voronoi; `Store Named Attribute` a float `cavity` for the material to read; Wave Texture bands along Z for strata. If a displaced mesh tears, `Mesh to Volume (Voxel Size, Interior Band Width) -> Volume to Mesh (Threshold)` rebuilds a closed surface (node sockets verified, result not tested).
-- Vertex-colour AO for retro looks: `mesh.color_attributes.new("AO", 'BYTE_COLOR', 'CORNER')` (verified) read by a Color Attribute node (layer_name property).
+- Vertex-colour AO: `mesh.color_attributes.new("AO", 'BYTE_COLOR', 'CORNER')` (verified) read by a Color Attribute node (layer_name property).
 
 ## Placement and game output
 

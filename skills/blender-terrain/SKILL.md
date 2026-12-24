@@ -10,7 +10,7 @@ metadata:
 
 Target: render may displace a dense mesh; game exports heightmaps and masks (`references/game-export.md`).
 
-What a style changes on terrain is in `blender-style-lexicon/references/terrain.md`; rocks, water and sky are in `blender-environment`; plants in `blender-vegetation`. Everything here was run in Blender 5.3.1 headless unless marked `(unverified)`.
+Rocks, water and sky are in `blender-environment`; plants in `blender-vegetation`. Everything here was run in Blender 5.3.1 headless unless marked `(unverified)`.
 
 ## Rules
 
@@ -34,7 +34,7 @@ What a style changes on terrain is in `blender-style-lexicon/references/terrain.
 | Heightmaps: bit depth, writing PNG16 / EXR / R16, Displace modifier, Cycles displacement, adaptive subdivision, units | `references/displacement-heightmaps.md` |
 | Sculpted terrain: base mesh, voxel remesh, Multires, brushes, sculpt to heightmap | `references/sculpted.md` |
 | Gaea and World Machine round trips | `references/external-generators.md` |
-| Texturing: slope / height blend, triplanar, splat maps, styles, scatter on terrain | `references/texturing.md` |
+| Texturing: slope / height blend, triplanar, splat maps, scatter on terrain | `references/texturing.md` |
 | Game export: Godot Terrain3D, Unity, Unreal, Roblox, chunks, LODs, collision | `references/game-export.md` |
 
 ## Learn more

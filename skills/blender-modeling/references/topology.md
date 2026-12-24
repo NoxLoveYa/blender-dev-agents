@@ -21,7 +21,7 @@ Topology = how vertices connect. It decides how the mesh shades, subdivides, def
 | Mouth, eyes | concentric rings (2 to 3) around the opening for stretch and blink |
 | Neck, waist, wrist, ankle | 2 loops each as a hinge |
 | Fingers | 2 loops at each knuckle (3 for a hero hand) |
-| Low-poly characters | 1 loop per joint can work; see `lowpoly-character` and `blender-characters` for per-style numbers |
+| Low-poly characters | 1 loop per joint can work; 2 rings per elbow and knee hold the shape better (`blender-characters/references/lowpoly-build.md`) |
 
 Quad grids deform with linear blend skinning, which collapses volume at 90 degrees: more loops cannot cure it; corrective shape keys do (`blender-rigging`).
 
@@ -43,9 +43,9 @@ Quad grids deform with linear blend skinning, which collapses volume at 90 degre
 | Architecture, large objects | 5,000 to 50,000 |
 | Foliage (bush, tree) | 300 to 3,000 |
 | PS1 character | about 300 to 1,500 |
-| PS2 character (owner's target) | about 2,000 to 5,000 (`blender-style-retro/references/ps2.md`) |
+| PS2 character | about 2,000 to 5,000 (`blender-retro-render/references/ps2.md`) |
 
-Source: VLGE asset guide and low-poly style notes (weak, vendor and forum figures); curved surfaces need about double the count of square designs. Plan the whole scene (about 100,000 viewed tris per frame as a PC target) and draw calls matter more than tris. Per-style numbers: `blender-style-lexicon`. Check tris with `mesh-checks.md`.
+Source: VLGE asset guide and low-poly style notes (weak, vendor and forum figures); curved surfaces need about double the count of square designs. Plan the whole scene (about 100,000 viewed tris per frame as a PC target) and draw calls matter more than tris. Props: `blender-props/references/budgets-lods.md`. Check tris with `mesh-checks.md`.
 
 ## Finding and fixing problems
 

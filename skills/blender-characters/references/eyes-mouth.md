@@ -1,16 +1,16 @@
 # Eyes and mouths ready for animation
 
 Blender 5.3. Property and operator names verified in headless 5.3.1. Realistic eye shading is in
-`blender-style-realistic/references/eyes.md`; anime eye looks in `blender-style-toon/references/anime-hair-eyes.md`.
+`blender-lookdev/references/eyes.md`; anime eye looks in `blender-npr/references/hair-eyes.md`.
 
-## 1. Eyes by style
+## 1. Eyes by build
 
-| Style | Build | Notes |
+| Character | Build | Notes |
 |---|---|---|
-| Low-poly / PSX | painted into the face texture; swap face textures for blinks and moods | `lowpoly-character/references/head-face-hair.md` |
+| Low-poly / PSX | painted into the face texture; swap face textures for blinks and moods | `blender-characters/references/lowpoly-head-hair.md` |
 | Anime, cel | flat texture or modelled concave iris | outline of the approach below |
 | Stylised / cartoon | big eyeball sphere (two hemisphere materials or a texture), lids as modelled shells | |
-| Realistic | eyeball + cornea + iris, real size 24 mm | `blender-style-realistic/references/eyes.md` |
+| Realistic | eyeball + cornea + iris, real size 24 mm | `blender-lookdev/references/eyes.md` |
 
 Anime eye outline (tutorial, single source): eyeball from a 32-vertex circle, rotated 90 degrees on Y, extruded, merged
 at the centre (Alt+M, At Center), extruded again; sclera light grey rather than pure white, shadow under the lash line a

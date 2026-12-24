@@ -2,15 +2,14 @@
 
 Verified in Blender 5.3.1 headless unless marked.
 
-## Canopy per style
+## Pick a canopy build
 
-| Style | Canopy | Texture | Shading |
-|---|---|---|---|
-| PS1 | 3 crossed cards (6 tris) up to 5, trunk 6 sides: whole tree 26 tris with caps | 32 to 64 px alpha 0/1, `Closest` | vertex colour light, no normals tricks |
-| Flat low-poly | 3 to 7 icosphere clusters (subdivisions 1 = 20 tris each) or cones | none, flat colour per cluster | flat shading, 2 to 3 greens |
-| Toon / Ghibli | 5 to 12 rounded clusters or many cards, 500 to 3,000 tris | painted leaf blob, soft or crisp edge | normals from a proxy sphere, then cel ramp |
-| Hand-painted | clusters with card fringe | 256 to 512 px painted masses, no grunge | proxy-sphere normals, soft light |
-| Realistic | alpha cards from an atlas, 2K | PBR leaf atlas | real normals, translucency |
+| Build | Geometry | Texture and normals |
+|---|---|---|
+| Crossed cards | 3 to 5 cards (6 to 10 tris) | 32 to 64 px alpha 0/1 with `Closest`, or a larger image with `Linear`; light in vertex colour |
+| Solid clusters | 3 to 7 icospheres (subdivisions 1 = 20 tris each) or cones | none, one colour per cluster, Shade Flat |
+| Rounded clusters, with or without a card fringe | 5 to 12 clusters, 500 to 5,000 tris | normals from a proxy sphere (below); painted or stepped shading |
+| Card canopy from an atlas | many cards, 2K atlas | proxy-sphere normals, or real normals with translucency |
 
 ## Alpha card material (cutout)
 
@@ -28,14 +27,14 @@ mat.surface_render_method = "DITHERED"        # items: DITHERED, BLENDED
 
 - `Texture alpha -> Math(ROUND) -> Alpha` exports to glTF as `alphaMode: MASK`. A plain alpha link exports as `BLEND` (read from the exporter source, not exported here). The alternative `X < cutoff -> 1 - X` chain exports with that cutoff (exporter source).
 - `mat.blend_method` and `mat.alpha_threshold` still exist as legacy properties; use `surface_render_method`.
-- Interpolation items: `Linear`, `Closest`, `Cubic`, `Smart`. Pixel styles use `Closest`.
+- Interpolation items: `Linear`, `Closest`, `Cubic`, `Smart`. `Closest` keeps hard texels.
 - Procedural alpha atlas (no downloaded assets): `img = bpy.data.images.new("leaf", 64, 64, alpha=True)`, fill a float32 array of shape (h, w, 4), `img.pixels.foreach_set(arr.ravel())`, `img.pack()`. Paint a blob, a clover of 3 to 5 lobes or a fringe; leave a 2 px transparent border so mip-maps do not bleed.
 
-## Crossed cards (PS1)
+## Crossed cards
 
 Three quads of 1.6 x 1.6 m rotated 0, 60 and 120 degrees about Z, built with `from_pydata`, UVs set with `mesh.uv_layers.new()` then `uv.data.foreach_set("uv", flat_list)` per corner (0,0 1,0 1,1 0,1). Verified: 12 verts, 6 tris, 12 UV loops. Join with the trunk (`bpy.ops.object.join()`) to get one object: 11 polys, 26 tris, 2.9 m tall. Add a `BYTE_COLOR` / `CORNER` colour attribute (`me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")`) for baked vertex light.
 
-## Clusters with normals from a sphere (toon, Ghibli, hand-painted)
+## Clusters with normals from a sphere
 
 Why: a cluster of lumps lit with its own normals looks like a bumpy cauliflower. Normals that all point away from the canopy centre give one soft, readable light side and shadow side.
 

@@ -9,7 +9,7 @@ Build the +X half only: start the torso from a cube cut to 8 around with the rin
 When a later pass changes proportions, add a block at the end of the builder (`8c`, `8e`, `09` ...) that replaces or remaps tables, and keep the earlier tables untouched, so every step stays reproducible. When remaps stack up, rewrite the affected tables natively in the new frame (hair was rewritten in 8c coordinates rather than scaled again).
 
 **Every ring has its own centre in y (depth).** A leg, arm or torso table with one constant y is a tube. Write the y offsets from
-`lowpoly-character/references/anatomy-depth.md` or from the 3/4 view, front and back radius apart (`rf`, `rb`), not one radius.
+`blender-characters/references/anatomy-depth.md` or from the 3/4 view, front and back radius apart (`rf`, `rb`), not one radius.
 Parts that touch (bust and ribs, shoe and ankle, fingers and palm) share rings; pushing one closed part into another shows a crease,
 a gap from behind and hard shading.
 

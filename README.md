@@ -4,11 +4,16 @@ An OpenCode / OpenChamber agent and skills for Blender 5.3. Pick `blender` in th
 language. Ask a question and it teaches: the idea, why it works, the menu paths and hotkeys, the usual trap, a small
 exercise and the best course for the topic. Give it an order and it builds with scripts in
 headless Blender (no window opens), shows you renders in the chat, and checks every step with a picture and with
-numbers. Any style: low-poly, PS1 / PS2, anime / toon, hand-painted, cartoon, realistic, voxel.
+numbers.
+
+The skills are about Blender: which tool, which setting, which trap. They do not decide how a thing should look. That comes from
+you and your references, or from a style pack such as
+[art-style-skills](https://github.com/NoxLoveYa/art-style-skills), which describes art styles for any tool. Each works without
+the other; with both installed, `blender-hub` loads `art-direction` when a request names a style.
 
 | Work | Agent | Model, effort |
 |------|-------|---------------|
-| Blender questions, lessons and hands-on work in any style | `blender` (primary and subagent, no subagents of its own) | Opus 5.6, high |
+| Blender questions, lessons and hands-on work | `blender` (primary and subagent, no subagents of its own) | Opus 5.6, high |
 
 The Godot and Roblox packs hand their Blender builds to this agent: `gd-modeller` and `rbx-modeller` write the engine
 spec (sizes, axes, limits, export format) and call `blender` as a subagent, then import and check the result in the
@@ -16,56 +21,52 @@ engine.
 
 ## Skills
 
-27 skills. The agent loads one small skill first, `blender-hub`, which maps the request to a target (render or game), a
-style, an object type and a task and names the few skills to load next. 24 skills set
-`metadata: opencode/autoinvoke: false` and load by ID, so they cost no context until loaded. The skill list shows 3:
-`blender-hub` and the 2 deep character skills (`lowpoly-character`, `blender-character-pipeline`), which other agents already used and keep seeing. Every skill of this repo carries
+23 skills. The agent loads one small skill first, `blender-hub`, which maps the request to a target (render or game), an
+object, a technique and a task and names the few skills to load next. 21 skills set
+`metadata: opencode/autoinvoke: false` and load by ID, so they cost no context until loaded. The skill list shows 2:
+`blender-hub` and `blender-character-pipeline`, which other agents already used and keep seeing. Every skill of this repo carries
 `metadata: blender-dev-agents: true`, the marker the installer uses to tell its own folders from yours.
 
-Budgets are recommendations: triangle counts, texture sizes, texel density and bone counts tied to a style are usual
-ranges. The agent states a gap in one line and goes on. Only a real engine limit (Roblox 20,000 triangles per mesh,
+Budgets are recommendations: triangle counts, texture sizes, texel density and bone counts are starting
+points. The agent states a gap in one line and goes on. Only a real engine limit (Roblox 20,000 triangles per mesh,
 bone and influence limits, Blender's 8 UV maps) is hard: it warns first and offers a split, LOD or bake.
 
 | Skill | What it holds |
 |---|---|
-| `blender-hub` | the router: style, object and task words to skill IDs, load order, worked examples |
-| `blender-style-lexicon` | what each style means: definitions, usual ranges, shading, render preset; per-object matrices |
-| `blender-style-retro` | PS1, N64, PS2, Dreamcast / GameCube, late-90s low-poly anime |
-| `blender-style-lowpoly` | flat low-poly, voxel, pixel-art 3D and HD-2D |
-| `blender-style-toon` | anime, toon, cel and NPR: shading, outlines, faces, hair, Ghibli-like, Spider-Verse-like |
-| `blender-style-stylized` | hand-painted, cartoon 3D, clay |
-| `blender-style-realistic` | realistic game assets, photoreal scenes, realistic characters |
-| `blender-characters` | characters and creatures in any style |
+| `blender-hub` | the router: look, object and task words to skill IDs, load order |
+| `blender-retro-render` | console-era rendering: vertex snap, affine warp, dither, texture formats, pixel-art 3D, HD-2D |
+| `blender-npr` | cel shading, outlines, face normals, painted textures, halftone, clay, flat renders |
+| `blender-lookdev` | physically based materials and scenes: skin, eyes, hair curves, PBR maps, comparing with photos |
+| `blender-characters` | characters and creatures: measuring, blockout, topology, faces, hair, clothes, shoes, low-poly and sculpted builds |
 | `blender-props` | props, hard surface, vehicles |
 | `blender-architecture` | buildings, interiors, modular kits |
 | `blender-vegetation` | trees, bushes, grass |
 | `blender-terrain` | A.N.T. Landscape, geometry-nodes terrain and erosion, heightmaps, Gaea / World Machine, terrain for engines |
 | `blender-environment` | rocks, cliffs, water, sky, set dressing |
 | `blender-basics` | interface, hotkeys, preferences, files, version changes, learning paths, how to teach |
-| `blender-modeling` | edit tools, modifiers, topology, sculpting, retopology, mesh checks |
-| `blender-uv-texturing` | UVs, materials, texture painting, baking, trims, external painters |
+| `blender-modeling` | edit tools, modifiers, topology, joins, sculpting, retopology, voxels, flat-colour low-poly, mesh checks |
+| `blender-uv-texturing` | UVs, materials, texture painting, palettes, baking, trims, external painters |
 | `blender-rigging` | armatures, Rigify, weights, shape keys, the game rig checklist |
-| `blender-animation` | keys, Graph Editor, actions, NLA, cycles, game clips, cameras, character craft, props in hands, animation per style, mocap libraries |
+| `blender-animation` | keys, Graph Editor, actions, NLA, cycles, game clips, cameras, character craft, props in hands, stepped and low-rate animation, mocap libraries |
 | `blender-simulation` | spring and jiggle bones, cloth, soft body, rigid body, drivers, baking sims for export, engine-side springs |
-| `blender-render` | Eevee, Cycles, Workbench, colour management, lighting, cameras, compositor, presets |
+| `blender-render` | Eevee, Cycles, Workbench, colour management, lighting, cameras, compositor, presets, judging a model from renders |
 | `blender-geometry-nodes` | fields, scatter, curves, procedural recipes, zones, export |
 | `blender-scripting` | headless runs, bpy patterns, builder scripts, checks, safety |
 | `blender-export` | glTF and FBX for Godot, Roblox, Unity, Unreal and the web; verify after export; render asset vs game asset |
 | `blender-addons` | add-ons per task, free and paid, with 5.x compatibility |
-| `blender-asset-libraries` | HDRIs, textures and models, licences, Asset Browser, HDRI lighting per style |
-| `lowpoly-character` | art direction for a low-poly PSX / anime character (from a finished character) |
-| `blender-character-pipeline` | building that character as code: builder, UVs, paint, rig, export |
+| `blender-asset-libraries` | HDRIs, textures and models, licences, Asset Browser, HDRI lighting, study references |
+| `blender-character-pipeline` | building a low-poly character as code: builder, UVs, paint, rig, export |
 
 ## Install
 
 ```powershell
 git clone https://github.com/NoxLoveYa/blender-dev-agents.git
 cd blender-dev-agents
-./install.ps1                    # check, then copy the agent and the 27 skills, for every project
+./install.ps1                    # check, then copy the agent and the 23 skills, for every project
 ./install.ps1 -WhatIf            # list every copy and removal, change nothing
 ./install.ps1 -Link              # the same, but each skill is a junction to this checkout (a git pull updates it)
 ./install.ps1 -Check             # only check the agent and skill files (sizes, links, frontmatter, valid YAML), install nothing
-./install.ps1 -Uninstall         # remove the agent, the 27 skills and the transcripts copy, and restore what the install backed up
+./install.ps1 -Uninstall         # remove the agent, the 23 skills and the transcripts copy, and restore what the install backed up
 ./install.ps1 -Target <folder>   # install into another OpenCode config folder (default ~/.config/opencode; relative and ~ paths work)
 ```
 
@@ -73,7 +74,7 @@ Everything goes into `~/.config/opencode/` (`agents/blender.md`, `skills/<name>/
 Blender work is not tied to one project. Run it again after a `git pull` (not needed with `-Link`).
 
 - A skill folder, junction, `blender-transcripts/` or `agents/blender.md` that is not from this repo (your own
-  `lowpoly-character`, an edited or other agent named `blender`) is moved to `backups/blender-dev-agents-<date-time>/`
+  `blender-props`, an edited or other agent named `blender`) is moved to `backups/blender-dev-agents-<date-time>/`
   before it is replaced. `-Uninstall` removes only what this repo installed (a skill is ours when the frontmatter
   carries the marker or it is a junction to this checkout, the agent when it equals the repo's file, the transcripts
   when they hold the `.blender-dev-agents` marker file), then moves the newest backup of each back, once (also when
@@ -83,6 +84,7 @@ Blender work is not tied to one project. Run it again after a `git pull` (not ne
 - When `skills/`, `agents/` or the target itself is a junction to another drive (dotfiles setups), the backups go to
   `blender-dev-agents-backups/` next to that real folder, because a backup is one rename on one drive. If that place
   cannot be written, the install stops before it changes anything.
+- Skills an older version shipped (the `blender-style-*` family, `lowpoly-character`) are removed on install.
 - Reinstalling replaces this repo's own copies without a backup: edit the repo, not the installed copy.
 - `-WhatIf` lists every step and changes nothing.
 

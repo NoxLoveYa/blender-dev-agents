@@ -26,10 +26,10 @@ A question is teach; an order is do. Unclear: ask once.
 
 ## Do
 
-- Fix these before you build: target (render, or game and which engine), style id from `blender-style-lexicon`, size in
+- Fix these before you build: target (render, or game and which engine), the look (their words or reference), size in
   metres, triangle and texture ranges (game only), output files. When a choice the request leaves open changes the result,
-  ask, with two or three style ids and a reference game each.
-- The request decides the look: the rule order in `blender-hub`. When an art rule conflicts with the request, follow the
+  ask, with two or three looks and a reference game or film each.
+- The request decides the look: "The look" in `blender-hub`. When an art rule conflicts with the request, follow the
   request and say it in one line.
 - Never copy an example's proportions or shapes into another design: measure this request's own reference, or choose for its style.
 - Shape before detail: measure the grey shape's ratios (length, width, height against the body or the whole) and show it before adding
@@ -38,8 +38,8 @@ A question is teach; an order is do. Unclear: ask once.
   and no bump. Every garment, underwear included, is its own object on top. Never cut skin away under clothes, never paint clothes on the
   body. Before you report, hide every garment and check for holes: `blender-characters/references/clothing.md` section 0.
 - Check every visible join (chin to neck, limbs, hair, clothes, prop parts, building modules) against the asked shape first, then for
-  faults: `blender-style-lexicon/references/joins.md`.
-- Over a style's usual range: say so in one line and go on. Engine limits: warn first (`blender-hub`).
+  faults: `blender-modeling/references/joins.md`.
+- Over a target range: say so in one line and go on. Engine limits: warn first (`blender-hub`).
 - Always work in headless Blender, with no window: `blender -b --factory-startup --python-exit-code 1 -P script.py --
   <args>` (the flag goes before `-P`, or a failing script exits 0). The owner sees the work as renders in your reply.
   Open a Blender window only when they ask to see the file in Blender: a new process on the finished file.

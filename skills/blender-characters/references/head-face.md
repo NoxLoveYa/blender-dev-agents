@@ -1,4 +1,4 @@
-# Head and face topology (any style)
+# Head and face topology
 
 Blender 5.3. Edge-flow rules are from the Blender Studio character courses (summarised in our research), a
 Blender 5 retopology video outline, an anime-face video and Topology Guides. Face loops are visual work: nothing here
@@ -19,7 +19,7 @@ Keep the top and bottom of the face symmetrical. A pole or triangle can be moved
 marked pole, or by ripping a loop in from the other side. Plan loops with a quick sketch on a reference image (Grease
 Pencil `(unverified)`) before you build.
 
-## 2. Face layout (rough canon, any style)
+## 2. Face layout (rough canon)
 
 General drawing canon, not from our research (check against the owner's reference):
 
@@ -27,23 +27,22 @@ General drawing canon, not from our research (check against the owner's referenc
 - One eye width between the eyes. The nose base about half way between the eye line and the chin. The mouth about
   one third from the nose to the chin. The ears run from the brow line to the nose base.
 - Anime and chibi: eyes bigger, lower on the face; nose and mouth small. Measured numbers: modern anime
-  `blender-style-toon/references/anime-head.md`, PSX / Y2K `lowpoly-character/references/head-face-hair.md`. They differ: do not mix them.
-- Measure any head in the same units with `scripts/head_compare.py` (`--target none` for a style without a table).
+  `blender-characters/references/measured-anime-head.md`, checks for a low-poly head `lowpoly-head-hair.md`.
+- Measure any head in the same units with `scripts/head_compare.py` (`--target anime` adds the one table it has).
 
-Chin, jaw, under-chin and neck in any style: `lowpoly-character/references/face-and-jaw.md`. Typical low-poly anime profile:
-`lowpoly-character/references/head-face-hair.md`, "Head shape".
+Chin, jaw, under-chin and neck: `face-and-jaw.md`.
 
-## 3. Per style family
+## 3. Pick a route
 
-| Style | Face approach | Where |
+| Build | Face approach | Where |
 |---|---|---|
-| Low-poly / PSX | flat face plane, painted eyes and mouth, 3 to 4 jaw polys, wedge ears | `lowpoly-character/references/head-face-hair.md` |
-| Anime / cel | proportions and profile from `blender-style-toon/references/anime-head.md`; few loops, face block-out 2 x 7 plus a 3 x 2 chin layout, face shadows from normals or shadow maps | `blender-style-toon/references/anime-face.md` |
+| Low-poly / PSX | flat face plane, painted eyes and mouth, 3 to 4 jaw polys, wedge ears | `blender-characters/references/lowpoly-head-hair.md` |
+| Anime / cel | proportions and profile from `blender-characters/references/measured-anime-head.md`; few loops, face block-out 2 x 7 plus a 3 x 2 chin layout, face shadows from normals or shadow maps | `blender-npr/references/face-normals.md` |
 | Stylised / cartoon | sculpt big shapes, retopo with the fewest quads, keep creases in the cage | Blender Studio Stylized Character Workflow |
-| Realistic | even quad base, the loops above, then maps for wrinkles | `blender-style-realistic/references/retopo-bake.md` |
+| Realistic | even quad base, the loops above, then maps for wrinkles | `blender-characters/references/retopo-bake.md` |
 
 - Anime 2 x 7 plus 3 x 2 layout: a video block-out with no subdivision, cube merged to one vertex, Mirror on Y, sculpt
-  by snapping to a guide sphere (Face Nearest). Source: 2AM face video (single source), details in `blender-style-toon/references/anime-face.md`.
+  by snapping to a guide sphere (Face Nearest). Source: 2AM face video (single source), details in `blender-npr/references/face-normals.md`.
 - Face mouth interior: a closed "mouth bag" (inside the lips) with teeth and tongue as separate meshes. In a Blender 5
   retopo video the eye and mouth bags are built right after the face and tested in sculpt mode (chapter list).
 - Teeth and tongue: keep as separate objects (hidden for closed-mouth styles) so the owner can swap them.
@@ -54,7 +53,7 @@ Chin, jaw, under-chin and neck in any style: `lowpoly-character/references/face-
 2. Sculpt-mode deformation test: grab and pull the face; loops should follow the muscles, not pinch.
 3. Poles in cheeks and the forehead are fine; poles in the mouth corners or eyelids are not.
 4. Check with the rig: jaw bone rotated 20 degrees, eye bones rotated; no crawling vertices.
-5. Print the quad and tri counts per object; compare with the style's usual range (`blender-style-lexicon`) and state the gap.
+5. Print the quad and tri counts per object; state the gap to the target.
 
 ## 5. Traps
 

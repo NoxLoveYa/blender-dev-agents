@@ -49,7 +49,7 @@ Reusable bolts, vents, handles, plates built once:
 3. Or Shift+D-link (Alt+D) copies of one mesh to share data.
 4. For the final single mesh: join or apply, merge by distance, re-run `prop_report`.
 5. Match bevel width and texel density across parts; one bevel width per asset family.
-6. Material per prop family, not per bolt. Colour ID with a Vertex Colour or a palette texture for low-poly styles.
+6. Material per prop family, not per bolt. Colour ID with a Vertex Colour or a palette texture.
 
 Licence: CC0 kits (Kenney, Poly Haven) can be kitbashed freely; check `blender-asset-libraries` before using anything else. Never trace or import a reference mesh into the deliverable.
 

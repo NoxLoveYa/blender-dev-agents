@@ -1,6 +1,6 @@
 # Baking (Blender 5.3, Cycles)
 
-Baking writes surface data (normal, AO, colour, roughness...) into an image or vertex colours. Only **Cycles** bakes (`scene.render.engine = 'CYCLES'`); EEVEE has no bake. The script and numbers below ran end to end in 5.3.1 headless (normal, AO and diffuse colour bakes returned FINISHED with sensible values). Character extrusion and ray-distance numbers: `blender-style-realistic/references/retopo-bake.md`.
+Baking writes surface data (normal, AO, colour, roughness...) into an image or vertex colours. Only **Cycles** bakes (`scene.render.engine = 'CYCLES'`); EEVEE has no bake. The script and numbers below ran end to end in 5.3.1 headless (normal, AO and diffuse colour bakes returned FINISHED with sensible values). Character extrusion and ray-distance numbers: `blender-characters/references/retopo-bake.md`.
 
 ## Bake types (`bpy.ops.object.bake(type=...)`, verified)
 

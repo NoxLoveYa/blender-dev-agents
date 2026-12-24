@@ -29,7 +29,8 @@ Where assets come from, what you may do with them, how to bring them into Blende
 | Which site, licence, API, 5.3 extension libraries, quality per need | `references/libraries.md` |
 | What a licence allows, credit lines, record template | `references/licences-and-credits.md` |
 | Asset Browser setup, catalogues, Link / Append / Pack, extension libraries, scripts | `references/asset-browser.md` |
-| HDRI world chain, orientation, sun matching, hide sky, toon and low-poly lighting | `references/hdri-lighting.md` |
+| HDRI world chain, orientation, sun matching, hide sky, light for flat and stepped shading | `references/hdri-lighting.md` |
+| Study references: what they may be used for, storage, free sources | `references/study-references.md` |
 | Which source first, import by script, scale, ground, inspect an import | `references/import-assets.md` |
 
 ## Learn more

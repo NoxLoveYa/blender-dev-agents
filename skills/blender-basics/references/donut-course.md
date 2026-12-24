@@ -24,7 +24,7 @@ Video IDs are YouTube `watch?v=` values. Parts 5, 7 and 8 chapter lists were not
 3. Most common blockers in part 1 and 2: no middle mouse (enable Emulate 3 Button Mouse), no numpad (`` ` `` pie), mesh looks faceted (Shade Smooth), `Ctrl+R` loop cut not appearing (cursor over a face of the mesh in Edit mode), mug opening deleted wrong faces (face select mode `3`).
 4. Save versions: `Ctrl+Alt+S` after each part (matches the course's save-with-number habit; see `files-and-data.md`).
 5. The course uses Poliigon texture downloads (free donut set at `https://poliigon.com/donut`); any CC0 PBR set works. Poly Haven is a free alternative.
-6. After the finale, route by goal: low-poly game assets, characters or environments go to the style skills; the homework plate and mug are good candidates to unwrap and bake.
+6. After the finale, route by goal: low-poly game assets, characters or environments each have their skill (`blender-hub`); the homework plate and mug are good candidates to unwrap and bake.
 
 ## Differences from the 4.0 edition
 

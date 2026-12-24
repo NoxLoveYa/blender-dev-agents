@@ -10,7 +10,7 @@ metadata:
 
 Target: render keeps modifiers live (Subdivision, Mirror, Bevel); game applies them, then checks tris, normals and non-manifold.
 
-Style-neutral technique, verified in Blender 5.3.1. Hard-surface workflow is in `blender-props`; what a style changes is in `blender-style-lexicon`; characters in `blender-characters` and `lowpoly-character`.
+Verified in Blender 5.3.1. Hard-surface workflow: `blender-props`; characters: `blender-characters`.
 
 ## Rules
 
@@ -36,6 +36,9 @@ Style-neutral technique, verified in Blender 5.3.1. Hard-surface workflow is in 
 | Smooth by Angle, sharp edges, custom normals, Weighted Normal, artifacts | `references/shading-and-normals.md` |
 | Sculpt brushes, symmetry, voxel remesh, dyntopo, multires, masks | `references/sculpting.md` |
 | Retopology: snapping, Poly Build, Shrinkwrap, QuadriFlow, density | `references/retopology.md` |
+| Joins between parts: what to check, which fix | `references/joins.md` |
+| Flat-colour low-poly kits, rock script | `references/flat-lowpoly.md` |
+| Voxels: import, mesh from code, Remesh blocks, merge faces | `references/voxel.md` |
 | Clean-up and checks by hand and by code (non-manifold, ngons, doubles, scale, tris) | `references/mesh-checks.md` |
 
 ## Learn more

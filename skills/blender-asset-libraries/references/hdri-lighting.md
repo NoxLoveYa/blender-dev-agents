@@ -1,6 +1,6 @@
-# HDRI lighting per style (Blender 5.3)
+# HDRI and world lighting (Blender 5.3)
 
-Node names, orientation rules and every pixel result below were measured in Blender 5.3.1 headless (Cycles, 8 samples, 16 to 32 px test renders, view transform Standard). Look and exposure of a final render: `blender-render`; style looks: the `blender-style-*` skills. Licence: Poly Haven HDRIs are CC0, so commercial use needs no credit (`licences-and-credits.md`).
+Node names, orientation rules and every pixel result below were measured in Blender 5.3.1 headless (Cycles, 8 samples, 16 to 32 px test renders, view transform Standard). Look and exposure of a final render: `blender-render`. Licence: Poly Haven HDRIs are CC0, so commercial use needs no credit (`licences-and-credits.md`).
 
 ## The world chain
 
@@ -63,25 +63,25 @@ The Mapping term of `az` was not tested separately (rotation 0 was); check by re
 
 `world.cycles_visibility` also has `diffuse, glossy, transmission, shadow, scatter`.
 
-## B. Toon, anime, cel
+## B. Light for stepped (cel) shading
 
 Goal: clean two-tone bands, no HDRI noise in the diffuse term.
 
 1. **Flat world, one key light**: World Color a soft neutral (for example 0.5, 0.5, 0.55), Strength 0.3 to 0.6 (starting range, tune by eye), a Sun lamp with an angle small enough for crisp shadows. Cel bands from Shader to RGB -> Color Ramp (Constant), or the Toon BSDF (`Color, Size, Smooth`).
 2. **HDRI only for reflections** (Cycles): `world.cycles_visibility.diffuse = False`. Measured: a white diffuse plane lit by a red HDRI went from red 1.0 to red 0.07; glossy reflections stay on. Combine with the Camera Is-Camera-Ray mix above to keep a flat backdrop.
-3. **Per-light shading in Eevee (5.3)**: nodes `Light Info` (Color, Power, Position), `Light Evaluation` (Position, Normal in; Factor, Mask, Direction, Distance out) and `Light Accumulation` (Diffuse Light, Diffuse Color, Glossy Light, ...) run your shader once per scene light; a result must end in Light Accumulation or the object renders black (video source). Whether the world HDRI enters that loop was not tested; assume the lamps drive the bands and the world only tints shadows. Details and presets: `blender-style-toon`.
+3. **Per-light shading in Eevee (5.3)**: nodes `Light Info` (Color, Power, Position), `Light Evaluation` (Position, Normal in; Factor, Mask, Direction, Distance out) and `Light Accumulation` (Diffuse Light, Diffuse Color, Glossy Light, ...) run your shader once per scene light; a result must end in Light Accumulation or the object renders black (video source). Whether the world HDRI enters that loop was not tested; assume the lamps drive the bands and the world only tints shadows. Details: `blender-npr/references/cel-shading.md`.
 4. Film Transparent off for a flat painted backdrop, on for compositing.
 
-## C. Low-poly, flat, retro
+## C. Light for flat colours and low resolution
 
 1. No HDRI. World Color one flat colour (the default world colour is 0.05 grey; set a palette colour), Strength 1.0; ambient light comes from that colour.
-2. A Sun lamp for shadows, small angle for crisp edges; Eevee is enough. Flat shading, limited palette (`blender-style-lowpoly`, `blender-style-retro`).
+2. A Sun lamp for shadows, small angle for crisp edges; Eevee is enough. Setups: `blender-npr/references/flat-render.md`, `blender-retro-render`.
 3. For an outdoor feeling without an image: Sky Texture node, `sky_type` one of `SINGLE_SCATTERING, MULTIPLE_SCATTERING, PREETHAM, HOSEK_WILKIE` (default MULTIPLE_SCATTERING), properties `sun_elevation` (default 0.262 rad), `sun_rotation`, `sun_size`, `sun_intensity`, `sun_disc`, `altitude`, `air_density`, `ozone_density`, `turbidity`, `ground_albedo`. A low `sun_elevation` gives long shadows.
-4. Game-bound palette art: keep the in-game lighting in mind; the Blender world is only for the review render.
+4. For a game the Blender world is only for the review render; judge colour under the engine's light.
 
-## D. Stylised painted (hand-painted, Ghibli-like)
+## D. Light for painted textures
 
-Soft HDRI at low Strength for fill plus one warm Sun; keep saturation in the textures, not in the light. Clouds and sky are painted cards or a gradient world (a Color Ramp on `Texture Coordinate > Generated` Z). Style details: `blender-style-stylized`.
+Soft HDRI at low Strength for fill plus one warm Sun; strong light hides painted shading. Sky as painted cards or a gradient world (a Color Ramp on `Texture Coordinate > Generated` Z). Textures: `blender-npr/references/painted-textures.md`.
 
 ## Checks
 

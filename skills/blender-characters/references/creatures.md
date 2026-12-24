@@ -9,7 +9,7 @@ mentions, marked as such. Treat this file as a checklist, not a method.
 1. Reference: real animal skeleton and gait videos for the species or the nearest animal; the shoulder blade (scapula)
    and pelvis positions matter more than the visible legs. Cat-like animals carry the shoulder well above the visible
    leg (forum answer, single source).
-2. Decide the style (realistic, stylised, low-poly) and read the style rule in `proportions.md`.
+2. Settle the level of detail and the proportions with the owner.
 3. Silhouette blockout with the Skin modifier or primitives (`blockout-base-mesh.md`), fixed height and length contract.
 4. Pose test: A-pose equivalent for animals is a standing pose with legs straight down and slightly apart.
 
@@ -31,7 +31,7 @@ mentions, marked as such. Treat this file as a checklist, not a method.
 - Face: muzzle rings around the mouth, eye rings, brow loop; a long muzzle needs more rings along its length for
   jaw opening. Check with `head-face.md`.
 - Wings, fins and crests: separate thin meshes parented to a bone chain, deformed by their own bones.
-- Low-poly: fewer loops, big flat facets; follow `lowpoly-character` rules 3 to 6.
+- Low-poly: fewer loops, big flat facets (`lowpoly-build.md`).
 
 ## 4. Rig and animation hand-off
 
@@ -44,7 +44,7 @@ mentions, marked as such. Treat this file as a checklist, not a method.
 
 - Silhouette reads at game distance; the species is recognisable in black.
 - Joint rotation test: legs through a full stride; no collapse at shoulder or hip.
-- Triangle target ranges from the style (`blender-style-lexicon`).
+- Triangles against the agreed target.
 - Owner review stops after blockout and before rig.
 
 ## Gaps

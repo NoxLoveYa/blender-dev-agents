@@ -1,13 +1,13 @@
 ---
 name: blender-character-pipeline
-description: "Build a low-poly game character in headless Blender as reproducible code: a ring-table builder (box-modelled torso, extruded limbs, mirror), head and hair-shell generators, props with socket origins, procedural straight-strip UVs and a layered pixel painter, fit shape keys with settle loops, a rig with procedural weights and sockets, crossing checks, review renders, glTF / FBX export, and handing the scene to the owner for hand edits. Blender 5.x quirks included. Use when an agent models, textures, rigs or exports a character or wearable in Blender, for Godot or Roblox; art targets come from lowpoly-character."
+description: "Build a low-poly game character in headless Blender as reproducible code: a ring-table builder (box-modelled torso, extruded limbs, mirror), head and hair-shell generators, props with socket origins, procedural straight-strip UVs and a layered pixel painter, fit shape keys with settle loops, a rig with procedural weights and sockets, crossing checks, review renders, glTF / FBX export, and handing the scene to the owner for hand edits. Blender 5.x quirks included. Use when an agent models, textures, rigs or exports a character or wearable in Blender, for Godot or Roblox."
 metadata:
   blender-dev-agents: true
 ---
 
 # Blender character pipeline (code-built, headless)
 
-Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textures, shape keys, rig and weights byte-identically. Hand edits are only for the very end, by the owner. Art rules come from `lowpoly-character`; engine export settings from `blender-export`.
+Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textures, shape keys, rig and weights byte-identically. Hand edits are only for the very end, by the owner. What it should look like comes from the owner's reference (measure it: `blender-characters/references/measure-reference.md`); engine export settings from `blender-export`.
 
 ## Rules
 
@@ -35,6 +35,6 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 | Camera solve and edge errors against one reference picture: `scripts/fit_view.py` | every reference view, 3/4 first |
 | Projected screenshots: colour for texels no picture shows (crown, sides) | `scripts/fill_unseen.py`; rules in `references/uv-and-paint.md` |
 | UV overlap share, colour lookup that ignores the inside of thin cloth: `scripts/paint_checks.py` | import it before any code-painted atlas |
-| Jaw ring to neck ring, direct or with extra rings: `scripts/chin_join.py` | shape and checks in `lowpoly-character/references/face-and-jaw.md` |
-| Hair from locks (dome, whorl, layers, swept fringe): `scripts/hair_locks.py` | import it; art rules in `lowpoly-character/references/head-face-hair.md` |
+| Jaw ring to neck ring, direct or with extra rings: `scripts/chin_join.py` | shape and checks in `blender-characters/references/face-and-jaw.md` |
+| Hair from locks (dome, whorl, layers, swept fringe): `scripts/hair_locks.py` | import it; art rules in `blender-characters/references/lowpoly-head-hair.md` |
 | Headless habits, scene setup, review renders, cleaning the scene for the owner | `references/scene-and-handoff.md` |

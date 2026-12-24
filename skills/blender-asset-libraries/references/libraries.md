@@ -60,4 +60,4 @@ Download into the project's asset cache (not into the git repo), check size agai
 - **Low-poly props and scenery**: Kenney, Quaternius, KayKit, Poly Pizza (check each licence); keep one family per scene so palettes match.
 - **Characters and animation**: Quaternius and KayKit rigs; Mixamo is a separate Adobe service with its own terms (not researched).
 - **Scans and heritage**: Sketchfab and Smithsonian: licence and rights vary; expect high triangle counts and texture sizes that need decimating and rebaking.
-- **Stylised (toon, anime, hand-painted)**: libraries rarely match; use CC0 geometry and repaint the textures (`blender-style-*`).
+- **Stylised (toon, anime, hand-painted)**: libraries rarely match; use CC0 geometry and repaint the textures.

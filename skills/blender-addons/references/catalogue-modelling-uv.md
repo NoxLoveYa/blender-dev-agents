@@ -26,7 +26,7 @@ Boolean in 5.3: the Mesh Boolean geometry node and the modifier both work; Blend
 | Quad Remesher | $109.90 Pro, $59.90 Indie (ex VAT, from 2026 research) | not verified for 5.x | Auto quad retopo, strong edge flow | Voxel Remesh, Quadriflow | https://exoside.com/quadremesher/quadremesher-buy/ |
 | PolyQuilt Fork, PolyTailor, TopoPot, Grimtopo Free, Bsurfaces GPL | free | ext: min 4.5, 4.5, 5.0, 4.2, 4.3 | Several free retopo tools; not tested here | Poly Build, Shrinkwrap | https://extensions.blender.org/ (search "retopology") |
 
-Low-poly game characters are retopologised by builder scripts or by hand per `lowpoly-character`; auto retopo is for sculpts and scans.
+Low-poly game characters are retopologised by builder scripts or by hand (`blender-characters/references/lowpoly-build.md`); auto retopo is for sculpts and scans.
 
 ## UV and texel density
 

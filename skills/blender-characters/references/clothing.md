@@ -71,7 +71,7 @@ Blender's Cloth modifier (`CLOTH`), defaults verified: `quality` 5, `mass` 0.3, 
 - Surface Deform modifier (`SURFACE_DEFORM`, properties `target, falloff, strength, use_sparse_bind`; bind before
   posing) makes accessories follow the main garment. Blender Studio used it for pockets and straps.
 - Put loops and proximity loops in the base garment where extra objects are attached (the "landmark" loops of
-  `blender-style-realistic/references/retopo-bake.md`).
+  `blender-characters/references/retopo-bake.md`).
 
 ## 5. Weights and rigging
 
@@ -84,15 +84,15 @@ Blender's Cloth modifier (`CLOTH`), defaults verified: `quality` 5, `mass` 0.3, 
 - Corrective shapes: Corrective Smooth modifier (`CORRECTIVE_SMOOTH`, `factor`, `iterations`, `rest_source`) cleans
   joint folds cheaply. Shape keys are positions, not rotations: lock the default shape before sculpting rotated shapes.
 - Optional, only against poke-through or to save fill: hide the body (never delete it) under clothes with a Mask modifier (`MASK`, `mode` `VERTEX_GROUP` or `ARMATURE`) driven by the garment's
-  vertex group; the low-poly route is in `lowpoly-character/references/modular-parts.md`.
+  vertex group; the low-poly route is in `blender-characters/references/modular-parts.md`.
 
 ## 6. Layering for games
 
 Gear that is swapped at run time (clothes cut from the body, armour, shape keys that hide the body under it): `gear-swap.md`.
 
 - Order inner to outer: body, underlayer, shirt, jacket. Each outer layer is offset by the clearance above.
-- Share one skeleton and one UV space per slot; one material per slot; vendor outfit ranges in
-  `blender-style-realistic/references/budgets.md` (35k to 75k per outfit, 4 to 7 draw calls).
+- Share one skeleton and one UV space per slot; one material per slot; vendor outfits for
+  realistic heroes run 35k to 75k triangles and 4 to 7 draw calls.
 - Never export a simulation; export the frozen mesh with weights.
 
 ## Traps

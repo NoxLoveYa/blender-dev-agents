@@ -8,7 +8,7 @@ Food, sacks, cushions, pots, fruit, gems, mushrooms, simple rocks as props. Hard
 |---|---|---|
 | Box-model + Subdivision | pots, cushions, bread, bottles | base 50 to 300 faces, Subsurf 1 to 2 levels in games (apply), 2 to 3 for renders |
 | Sculpt + bake or decimate | hero food, stylised sacks, realistic fabric folds | high 100k to millions, low 1k to 10k |
-| Low-poly blob | PS1 to flat low-poly styles | a few dozen to a few hundred tris |
+| Low-poly blob | few faces, flat or vertex colour | a few dozen to a few hundred tris |
 
 ## Box-model + Subdivision
 
@@ -16,7 +16,7 @@ Food, sacks, cushions, pots, fruit, gems, mushrooms, simple rocks as props. Hard
 2. Add Mirror (clip + merge) for symmetric props; model one half.
 3. Subdivision Surface: `levels` 1 to 2, `render_levels` 2 to 3, `use_limit_surface` on.
 4. Keep 4-sided faces; poles (5+ edges) go on flat areas. Add a loop near hard corners (or a `crease_edge` attribute) to keep a crisp edge.
-5. Shade Smooth. For flat low-poly styles Shade Flat after applying one subdivision level.
+5. Shade Smooth. For facets Shade Flat after applying one subdivision level.
 
 ## Sculpt route
 
@@ -43,14 +43,7 @@ bpy.ops.object.mode_set(mode='OBJECT'); o.data.shade_flat()
 
 Result: 84 tris, 44 verts. Subdivisions 1 gives about 20 tris before the cut. Randomize at 0.15 to 0.2 for subdivision 2, up to 0.4 for subdivision 1 (PolyMason). Keep Join Triangles off so faces stay flat. A rock that touches the ground at one point looks dropped: cut the base flat and sink it a little.
 
-## Texture and shading per style
-
-- PS1: vertex colours, 32 to 64 px texture, nearest filtering, 20 to 80 tris for a food blob.
-- Flat low-poly: palette texture or one colour per face, Shade Flat.
-- Stylised or hand-painted: painted diffuse, soft gradients baked in, no pore noise.
-- Realistic: subsurface on food and wax, roughness variation, normal map from the sculpt.
-
-Style specifics live in `blender-style-lexicon`; target ranges in `budgets-lods.md`.
+Food and wax: a little subsurface in Principled; roughness variation; a normal map from the sculpt for games. Target ranges: `budgets-lods.md`.
 
 ## Traps
 

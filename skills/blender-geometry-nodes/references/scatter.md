@@ -70,4 +70,4 @@ In headless Blender, `bpy.ops.object.modifier_add_node_group(asset_library_type=
 
 - A million realized vertices makes the viewport crawl. Keep scatter as instances, thin it in the viewport, realize at export. Instances export to glTF only if realized (see `bake-and-export.md`).
 - Density is per m2 of surface (80 points on 4 m2 at density 20), independent of mesh resolution. Subdivide the ground only when a painted mask needs the detail.
-- Grass for a toon look: see `blender-vegetation` for card and blade styles.
+- Grass cards and blades: `blender-vegetation/references/grass-groundcover.md`.

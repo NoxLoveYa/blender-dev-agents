@@ -36,7 +36,7 @@ Slab 0.15 to 0.3 m thick for upper floors; a plane + Solidify. Stairwell opening
 
 - Gable: a prism (box, then move the top edge loop up and in); overhang 0.3 to 0.5 m; pitch 30 to 45 degrees.
 - Hip: pyramid frustum; flat: slab with a parapet.
-- Tiles: Array of one tile along both axes, or a trim/tiling texture for games; low-poly styles: faceted planes with a vertex-colour ridge. Distant LODs drop tiles and bake the roof shading into a texture.
+- Tiles: Array of one tile along both axes, or a trim/tiling texture for games; few faces: faceted planes with a vertex-colour ridge. Distant LODs drop tiles and bake the roof shading into a texture.
 - Eaves, ridges and gutters: small separate pieces on the kit grid.
 
 ## Stairs (formula and array)
@@ -61,7 +61,7 @@ A flight from one step mesh (origin at the step's min corner) and an Array:
 ## Doors and windows as kit pieces
 
 - Door: frame + leaf; leaf origin at the hinge edge, leaf separate when it opens in game.
-- Window: frame, glass (transparent material, thin pane), sill. Glass in realistic styles uses Principled `Transmission Weight` and IOR 1.45; for games alpha-blended or alpha-hashed (`blender-uv-texturing`).
+- Window: frame, glass (transparent material, thin pane), sill. Real glass uses Principled `Transmission Weight` and IOR 1.45; for games alpha-blended or alpha-hashed (`blender-uv-texturing`).
 - Standardise one door frame across kits so doors and AI reuse everywhere (Burgess).
 
 ## Ruins and variation at shell level

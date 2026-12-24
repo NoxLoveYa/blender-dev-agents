@@ -1,18 +1,18 @@
 # Trunks and branches
 
-Verified in Blender 5.3.1 headless. Trunk sides per style: PS1 6, flat low-poly 5 to 6, toon 6 to 8, hand-painted 8 to 12, realistic 12 to 16 with a taper and root flare.
+Verified in Blender 5.3.1 headless. Trunk sides seen in practice: 5 to 6 for a faceted trunk, 6 to 12 when it is shaded smooth, 12 to 16 with a taper and root flare for close-ups.
 
 ## Which method
 
 | Method | Use when | Cost |
 |---|---|---|
-| bmesh cone (`create_cone`) | PS1 / low-poly single trunk | 20 tris at 6 sides with caps |
+| bmesh cone (`create_cone`) | a single trunk with few faces | 20 tris at 6 sides with caps |
 | Bevelled curve | one trunk with a bend and taper, quick | 6 verts per ring at `bevel_resolution = 0` |
 | Geometry-nodes curve to mesh | parametric trees, many variants | see `procedural-trees-gn.md` |
 | Skin modifier | branching skeleton made of edges, organic stylized trees | needs radius per vertex |
 | Sapling Tree Gen extension | realistic or stylized branching trees, presets | huge by default, must be cut down |
 
-## bmesh trunk (PS1, low-poly)
+## bmesh trunk
 
 ```python
 bm = bmesh.new()
@@ -21,7 +21,7 @@ bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=6,
 bmesh.ops.translate(bm, verts=bm.verts, vec=(0, 0, 0.8))   # base on z = 0
 ```
 
-Result: 12 verts, 8 faces, 20 tris. Drop the bottom cap for PS1 (a tree never shows its base): 16 tris (computed, not run). Pivot at the base, z up, one object per tree.
+Result: 12 verts, 8 faces, 20 tris. Drop the bottom cap when the base is never seen: 16 tris (computed, not run). Pivot at the base, z up, one object per tree.
 
 ## Bevelled curve
 

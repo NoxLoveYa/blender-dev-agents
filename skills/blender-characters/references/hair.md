@@ -1,20 +1,20 @@
-# Hair: pick the approach by style
+# Hair: pick the approach
 
 Blender 5.3. Geometry-node and curve facts verified in headless 5.3.1; method steps for anime hair are from two
-tutorial outlines (Techno V, blendera); low-poly rules are from `lowpoly-character`.
+tutorial outlines (Techno V, blendera).
 
 ## 1. Choose
 
-| Style | Approach | Usual range | Detail file |
+| Build | Approach | Usual range | Detail file |
 |---|---|---|---|
-| Low-poly / PSX | usually thick rounded clumps over an inner mass; cards, caps or blocks when the design has them | 200 to 600 tris | `lowpoly-character/references/head-face-hair.md` |
-| PS2-era | alpha-card strips, 256 px face | game range | `blender-style-retro` |
-| Anime / cel | modelled clump shells (path or subsurf-cube extrusions) or curve clumps, flat shading, shine mask | shell range | below and `blender-style-toon/references/anime-hair-eyes.md` |
-| Stylised, cartoon | sculpted or modelled shapes with a painted gradient; few big locks | style range | below |
+| Low-poly / PSX | usually thick rounded clumps over an inner mass; cards, caps or blocks when the design has them | 200 to 600 tris | `blender-characters/references/lowpoly-head-hair.md` |
+| PS2-era | alpha-card strips, 256 px face | game range | `blender-retro-render/references/ps2.md` |
+| Anime / cel | modelled clump shells (path or subsurf-cube extrusions) or curve clumps, flat shading, shine mask | shell range | below and `blender-npr/references/hair-eyes.md` |
+| Stylised, cartoon | sculpted or modelled shapes with a painted gradient; few big locks | - | below |
 | Realistic game | alpha hair cards on a skull cap, sometimes strands in cinematic cuts | engine range | below |
-| Realistic film | Hair Curves (strands) with the Principled Hair BSDF | strand count per shot | `blender-style-realistic/references/hair-curves.md` |
+| Realistic film | Hair Curves (strands) with the Principled Hair BSDF | strand count per shot | `blender-lookdev/references/hair-curves.md` |
 
-Clay tests for any clump hair (whorl, valleys, layers, fringe side view): `lowpoly-character/references/head-face-hair.md`; lock builder:
+Clay tests for any clump hair (whorl, valleys, layers, fringe side view): `blender-characters/references/lowpoly-head-hair.md`; lock builder:
 `blender-character-pipeline/scripts/hair_locks.py`.
 
 ## 2. Anime clump shells (tutorial outline)
@@ -25,8 +25,8 @@ Clay tests for any clump hair (whorl, valleys, layers, fringe side view): `lowpo
    (the video used a Round Cube primitive: not in core 5.3, only in the Extra Mesh Objects extension; Cube plus
    Subdivision does the same).
 3. Shift+N recalculates normals if faces look wrong `(standard keymap, unverified)`.
-4. Layer the clumps over an inner mass so it reads as a volume from every angle (`lowpoly-character` rule 5).
-5. Shine mask and shading: `blender-style-toon/references/anime-hair-eyes.md`.
+4. Layer the clumps over an inner mass so it reads as a volume from every angle.
+5. Shine mask and shading: `blender-npr/references/hair-eyes.md`.
 
 Curve-clump alternative: Add > Curves > Empty Hair, sculpt, drop Clump Hair Curves; untick `Existing Guide Map` if the clump
 settings wreck the hair, tune the guide mask. Convert to mesh when the engine needs triangles (section 4).
@@ -48,12 +48,12 @@ settings wreck the hair, tune the guide mask. Convert to mesh when the engine ne
 
 Converting hair to a mesh uses the curve `resolution` attribute: a missing attribute evaluates 12 points per segment.
 Tested: 2 curves with 6 points gave 122 vertices; after a `Set Spline Resolution` node (Resolution 2) they gave 22.
-Set the resolution first (`blender-style-realistic/references/hair-curves.md`), then
+Set the resolution first (`blender-lookdev/references/hair-curves.md`), then
 `bpy.ops.object.convert(target="MESH")`, then give the mesh thickness with Curve to Mesh and a profile.
 
-## 5. Placement rules (all styles)
+## 5. Placement rules (all builds)
 
-- The hair is a separate object with its own material slot so it can be swapped (`lowpoly-character/references/modular-parts.md`).
+- The hair is a separate object with its own material slot so it can be swapped (`blender-characters/references/modular-parts.md`).
 - Mirror around the body object, not the hair's own origin.
 - Hair width inflates head and shoulder measurements: measure the skull without it (`proportions.md`).
 - Hats and hair fight: keep a tuck shape key or a second hair set for hat-on (`blender-character-pipeline/references/props-keys-checks.md`).

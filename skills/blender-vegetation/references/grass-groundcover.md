@@ -2,15 +2,14 @@
 
 Verified in Blender 5.3.1 headless unless marked. Videos are marked (video, not run).
 
-## Per style
+## Pick a build
 
-| Style | Blade / tuft | Texture | Light |
-|---|---|---|---|
-| PS1 | 2 crossed cards per tuft | 32 to 64 px alpha 0/1 | vertex colour, no wind or a 2-frame sway |
-| Flat low-poly | faceted tuft, 3 to 6 tris | none | flat colour, vertex colour |
-| Toon / anime | single blade, about 16 tris, pivot at the root | none or a detail normal | cel ramp, normals from a plane (flat shading) |
-| Hand-painted | cards with painted shadow | painted | baked shadow in the texture |
-| Realistic | alpha cards or modelled blades, wind | PBR | real normals |
+| Build | Geometry | Shading |
+|---|---|---|
+| Crossed cards per tuft | 2 cards | 32 to 64 px alpha 0/1, light in vertex colour |
+| Faceted tuft | 3 to 6 tris | no texture, one colour |
+| Single blades | 3 to 16 tris, pivot at the root | normals copied from a plane, then a flat or stepped shader |
+| Cards from an atlas, or modelled blades | 2K atlas | real normals, translucency, wind |
 
 A blade for scatter: pivot at the root (z = 0), height 0.25 to 0.5 m, 2 sides so it shows from both faces, applied transforms (Ctrl+A > All Transforms). Test blade: 5 verts, 3 tris, 0.5 m. Toon blades: give them a flat-shaded look with a Data Transfer of custom normals from a plane (same modifier as in `leaves-canopy.md`, source = a flat plane), apply, delete the plane (video).
 

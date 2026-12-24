@@ -1,18 +1,16 @@
 # blender-dev-agents: design
 
-How the agent, the 27 skills and the installer fit together, and why. The original per-skill spec is kept as history in
+How the agent, the 23 skills and the installer fit together, and why. The original per-skill spec is kept as history in
 [history/skills-build-spec.md](history/skills-build-spec.md); the SKILL.md files are the truth.
 
 ## Summary
 
-- One agent, `blender`, `mode: primary`, no subagents. The Godot and Roblox modeller agents do not call it; they load
-  the same skills through `blender-hub`. One knowledge base, each pack keeps its own contracts.
-- Context economy through visibility: 27 skills; 24 set `metadata.opencode/autoinvoke: false` and load by ID when the
-  hub names them. The hub and the 2 deep character skills (`lowpoly-character`, `blender-character-pipeline`)
-  stay advertised, because other agents already use those 2. Outside
-  Blender work this costs about 450 tokens per step (3 descriptions), against about 4,200 if all 27 were advertised.
-- Styles are ids in `blender-style-lexicon` (17 ids in 5 families). The lexicon holds one row per style and one matrix
-  file per object type; the family style skill holds the how-to. A request loads style + object + task, never all.
+- One agent, `blender`, `mode: all`: the user picks it, or the Godot and Roblox modeller agents call it with a fixed
+  engine spec. It has no subagents of its own.
+- Context economy through visibility: 23 skills; 21 set `metadata.opencode/autoinvoke: false` and load by ID when the
+  hub names them. The hub and `blender-character-pipeline` stay advertised, because other agents already use the latter.
+- Technique and art direction are separate. These skills hold what Blender does; what a style looks like lives outside,
+  in the owner's references or a style pack (`art-style-skills`). See "Technique, not style".
 - Every skill carries `metadata: {blender-dev-agents: true}`, so the installer tells its own folders from others.
 - Global install, no submodule: Blender work is cross-project.
 - Sources: one public `SOURCES.md`; transcripts and the raw research notes stay local.
@@ -20,23 +18,23 @@ How the agent, the 27 skills and the installer fit together, and why. The origin
 
 ## Requirements and constraints
 
-1. A primary agent for any style (low-poly, PS1, PS2, anime, toon, hand-painted, cartoon, realistic, voxel) and any
+1. One agent that can build any look the owner asks for (low-poly, PS1, PS2, anime, toon, hand-painted, cartoon, realistic, voxel) and any
    object (characters, props, buildings, trees, rocks, terrain, water, sky), knowing render settings (Eevee, Cycles).
 2. Two behaviours: teach (pedagogical, in the user's language) and do (scripts in headless Blender 5.3,
    no window).
-3. Lazy loading: the prompt only routes, the hub only maps request to (style, object, task) to skills, each SKILL.md
+3. Lazy loading: the prompt only routes, the hub only maps request to (object, technique, task) to skills, each SKILL.md
    stays under 5 KB, references load on demand.
-4. A style lexicon: what each style means for every object type, loaded first, deeper per-style files on demand.
+4. No style rules in the skills: they give the tools for a look and its traps, never a verdict on the look.
 5. Terrain is a first-class skill. Add-ons (free and paid, 5.x compatibility) and asset libraries (HDRIs, textures,
-   models, licences, HDRI lighting per style) have their own skills.
+   models, licences, HDRI lighting) have their own skills.
 6. Single agent: no subagents of its own.
 7. Course transcripts and web research feed the skills; raw transcripts are never committed (public repo).
 8. A public `SOURCES.md` with a licence check per source, and a licence policy.
 9. The Godot and Roblox packs draw on this agent's skills for 3D work.
 10. Safety: never overwrite the user's open .blend without a copy, one Blender instance one job, look and render
     checks after building.
-11. Budgets are recommendations, never caps, in every style: triangle counts, texture sizes, texel density and bone
-    counts tied to a style are usual ranges. The agent states a gap in one line and goes on. Only a real engine or
+11. Budgets are recommendations, never caps: triangle counts, texture sizes, texel density and bone
+    counts are starting points. The agent states a gap in one line and goes on. Only a real engine or
     tool limit is hard (Roblox 20,000 tris per mesh, engine bone and influence limits, Blender's 8 UV maps): it is
     labelled "engine limit" in the skills, the agent warns before and offers a split, LOD or bake.
 
@@ -56,7 +54,7 @@ blender-dev-agents/
   docs/DESIGN.md            this file
   docs/AUTHORING.md         rules for writing or changing a skill
   docs/history/             superseded specs
-  skills/<id>/SKILL.md      27 skills; references/ per skill, loaded on demand
+  skills/<id>/SKILL.md      23 skills; references/ per skill, loaded on demand
   tools/                    fetch_transcripts.py, check_sources.py, requirements.txt, README.md
   research/                 raw research notes (local, gitignored)
   transcripts/              fetched transcripts (local, gitignored)
@@ -67,24 +65,18 @@ blender-dev-agents/
 
 Source of truth: `agents/blender.md`. Design decisions behind it:
 
-### Mode: primary, not all
+### Mode: all
 
-| | `mode: all` (callable by orchestrators) | `mode: primary` + modellers load the skills |
-|---|---|---|
-| Knowledge reuse | yes | yes, same skills |
-| Fit for briefs | poor: the prompt is built for a conversation (teach, ask the user), not for file ownership, plans and engine contracts | the engine packs' modellers keep their plan formats, import checks and permissions |
-| Routing | two agents fit "make a model"; orchestrators must choose | one modeller per pack |
-| Install coupling | both packs' allow lists and `-Check` must accept an agent they do not ship, and break when it is missing | none: a missing hub is a warning |
-| Context | listed in the subagent catalogue of every primary agent that may spawn subagents | none |
-
-`primary` is the choice. Revisit only if a pack wants a Blender worker with no engine contract.
+The user picks `blender` for lessons and hands-on work. `gd-modeller` and `rbx-modeller` call it as a subagent: they write
+the engine spec (sizes, axes, limits, export format), it builds, they import and check. A brief from them is a "do" without
+questions: open choices are made and reported.
 
 ### Teach and do
 
 - Mode pick: a question is teach, an order is do; unclear, ask once.
 - Teach: concept, why, steps with menu paths and default-keymap hotkeys, trap, one exercise, best video from the skill's
   Learn more section. No Blender changes unless asked for a demo.
-- Do: plan (style id, object, size, target ranges, materials, outputs, engine), build with re-runnable scripts, check
+- Do: plan (look, object, size, target ranges, materials, outputs, engine), build with re-runnable scripts, check
   each step with a review render plus measured numbers.
 
 ### Headless only
@@ -106,11 +98,11 @@ The executable is `$BLENDER_EXE`, else `blender` on PATH, else the OS default in
 
 ## Context economy
 
-1. The hub and the 2 deep character skills are advertised. The other 24 skills carry
+1. The hub and `blender-character-pipeline` are advertised. The other 21 skills carry
    `metadata: {opencode/autoinvoke: false}`. They load by ID through the skill tool.
-2. Load order (written in the hub): lexicon when a style matters, then the family style skill, then the object
-   skill, then task skills, `blender-scripting` before any build, `blender-export` last. At most four skills loaded
-   for one step; `references/` files only when the step needs them.
+2. Load order (written in the hub): object skill, technique skill (`blender-retro-render`, `blender-npr`,
+   `blender-lookdev`) when the look needs one, then task skills, `blender-scripting` before any build, `blender-export`
+   last. At most four skills loaded for one step; `references/` files only when the step needs them.
 3. Size limits: agent prompt at most 5,120 bytes; each SKILL.md at most 5,120 bytes (routing, rules, numbers); each
    reference at most 8,192 bytes, one topic. `install.ps1 -Check` warns past the limits.
 
@@ -120,48 +112,27 @@ Expected cost (1 KB is about 250 tokens; skills at their target sizes):
 |---|---|---|
 | Any non-Blender session, any project | hub description in the skill list | ~150 per step |
 | Teach: "how do I render on the GPU in Cycles?" | prompt, hub, `blender-render`, `cycles.md` | ~4.6k |
-| Teach: "how does a tree differ between PS1 and anime?" | prompt, hub, lexicon, `vegetation.md` matrix | ~4.7k |
-| Do: "a PS1 tree for Godot" | prompt, hub, lexicon + matrix, retro + `psx.md`, vegetation + `game-ready.md`, scripting + `headless.md`, export + `godot.md` | ~13k |
-| Do: "an anime character rigged for Roblox" (over the session) | the above pattern with toon (2 refs), characters, rigging, export + `roblox.md` | ~18k |
-| Everything (never) | 27 SKILL.md and about 200 references | ~200k |
+| Teach: "how do I get hard cel shadows?" | prompt, hub, `blender-npr`, `cel-shading.md` | ~5k |
+| Do: "a PS1 tree for Godot" | prompt, hub, retro-render + `psx.md`, vegetation + `game-ready.md`, scripting + `headless.md`, export + `godot.md` | ~12k |
+| Do: "an anime character rigged for Roblox" (over the session) | the above pattern with npr (2 refs), characters, rigging, export + `roblox.md` | ~18k |
 
-The 2 deep character skills are advertised in every session (about 300 tokens per step): other agents rely on seeing
-them.
+## Technique, not style
 
-## Style system
+Until December 2026 six `blender-style-*` skills and `lowpoly-character` mixed two things: what a style looks like, and how
+Blender makes it. The first half was written as rules, so one measured character or one game's habit overruled what the owner
+asked for. The first half moved out to its own pack, `art-style-skills`, which names no program and also serves illustration,
+web and UI work. The second half stayed here, filed by what the tool does:
 
-Seventeen lexicon ids (the "toon / cartoon" family splits into `toon` and `cartoon`):
-
-| Family skill | Style ids |
+| Skill | Holds |
 |---|---|
-| `blender-style-retro` | `psx`, `n64`, `ps2`, `dc-gc`, `lowpoly-anime` |
-| `blender-style-lowpoly` | `lowpoly`, `voxel`, `pixel-3d` |
-| `blender-style-toon` | `anime`, `toon`, `ghibli`, `spiderverse` |
-| `blender-style-stylized` | `handpainted`, `cartoon`, `clay` |
-| `blender-style-realistic` | `realistic-game`, `photoreal` |
+| `blender-retro-render` | what old hardware did and how to reproduce it; pixel-art 3D |
+| `blender-npr` | cel, outline, painted, printed, clay and flat rendering |
+| `blender-lookdev` | physically based materials and scenes |
+| `blender-characters`, `blender-modeling`, `blender-uv-texturing` | builds and measuring that belong to the object or task (anime head, low-poly character, joins, voxels, palettes) |
 
-Eight object ids: `character`, `prop`, `building`, `vegetation`, `rock`, `terrain`, `water`, `sky`.
-
-Where each fact lives (one owner per fact):
-
-- The lexicon SKILL.md: one row per style id (markers, reference games and films, usual ranges, texture size and
-  filtering, shading and outline, render preset name).
-- `blender-style-lexicon/references/<object>.md`: the style x object matrix for one object, one row per style id
-  (geometry and usual range, texture, shading, outlines, render, the mistake that breaks it). The cell is the summary.
-- The family style skill: how to make the look (shaders, textures, render preset values), per style id in
-  `references/<style-id>.md`, plus object files only where the style changes the technique (anime face and hair).
-- The object skill: style-neutral technique (how to build a tree), pointing back to the matrix for style changes.
-- Words the user writes ("PS1", "Genshin-like", "Pixar-like") map to ids in the hub, not in the lexicon.
-
-## The deep character skills
-
-| Skill | Role in the taxonomy |
-|---|---|
-| `lowpoly-character` | deep reference for `psx` / `lowpoly-anime` characters; routed from the hub and `blender-style-retro` |
-| `blender-character-pipeline` | the code-built character route; routed from `blender-characters`, `blender-rigging`, `blender-scripting` |
-
-They keep their names (no `blender-` prefix) because project notes and briefs outside this repo name them; with hidden
-skills, IDs only matter in routing tables.
+- The packs do not need each other. Only `blender-hub` mentions `art-direction`, and only for when it is installed.
+- Measured numbers stay when their source is named (one model, one game, one test render): they are data, not targets.
+- Look words the user writes ("PS1", "Genshin-like") map straight to technique skills in the hub.
 
 ## Sources, transcripts and licence
 
@@ -211,8 +182,8 @@ Windows PowerShell 5.1 and 7. Switches: `-Link`, `-Check`, `-Uninstall`, `-Targe
 
 1. Check (always): `agents/blender.md` has `description`, `mode`, `model`; every `skills/<id>/SKILL.md` has `name`
    equal to its folder, a `description` that is valid YAML (an unquoted one-line description may not hold `: `) and the
-   `blender-dev-agents: true` marker; the hub and the 2 deep skills have no `autoinvoke: false`, every other skill has
-   it; every skill of this repo is named in `blender-hub` (a hidden skill the hub does not name is unreachable), and
+   `blender-dev-agents: true` marker; the hub and `blender-character-pipeline` have no `autoinvoke: false`, every other
+   skill has it; every skill of this repo is named in `blender-hub` (a hidden skill the hub does not name is unreachable), and
    every `blender-*` ID the hub names exists. IDs of other packs (`godot-asset-pipeline`, `blender-model-brief`) are
    not checked. These fail the check. Warnings: SKILL.md or agent over 5 KB, a `references/*.md` named in a SKILL.md
    that does not exist. A path written as `<skill-id>/references/<file>.md` resolves from the `skills/` folder, a bare
@@ -233,9 +204,8 @@ skills (project skills win on the same ID) and go stale.
 ## Other packs
 
 No submodule: the skills install globally once, a submodule would install a second, drifting copy. The Godot and Roblox
-packs name `blender-hub` in their modeller prompts, load the skills it names, and warn when it is missing. Where a
-pack's own asset-pipeline skill and these skills differ on engine contracts, the pack wins. For Blender lessons or
-hands-on Blender sessions, the user picks the `blender` primary agent; it is not a subagent.
+packs hand Blender builds to the `blender` agent and warn when it or `blender-hub` is missing. Where a pack's own
+asset-pipeline skill and these skills differ on engine contracts, the pack wins.
 
 ## Risks
 

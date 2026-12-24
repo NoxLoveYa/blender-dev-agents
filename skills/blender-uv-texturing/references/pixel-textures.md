@@ -1,17 +1,17 @@
 # Pixel-art textures, pixel-snapped UVs, retro low-poly (Blender 5.3)
 
-For PS1 / PS2 / N64 and pixel-art 3D. Look rules per console are in `blender-style-retro` (era ranges, dither, vertex snap, render presets). This file covers the texture and UV mechanics.
+For PS1 / PS2 / N64 and pixel-art 3D. Console limits, dither and vertex snap: `blender-retro-render`. This file covers the texture and UV mechanics.
 
 ## Sizes and usual ranges (community defaults, recommendations, no single source)
 
 | Look | Texture | Notes |
 |---|---|---|
 | PS1 character or prop | 64 to 256 px, one shared atlas, few colours | PSX Retro Tools bakes everything to one atlas |
-| PS2 character | original pieces 64 to 256 px; modern one atlas 512 or less, 1,024 when needed (`blender-style-retro/references/textures.md`) | mid-poly geometry carries shape (phatboislumped) |
-| N64 | 32 to 64 px, 4 bpp style | see style skill |
+| PS2 character | original pieces 64 to 256 px; modern one atlas 512 or less, 1,024 when needed (`blender-retro-render/references/textures.md`) | mid-poly geometry carries shape (phatboislumped) |
+| N64 | 32 to 64 px, 4 bpp | `blender-retro-render/references/n64.md` |
 | Flat low-poly | 8 to 16 swatch palette | `trims-atlases-vertex-colour.md` |
 
-Texture sizes are powers of two. Keep colours few: palette first, then paint with it. Better-sourced per-era sizes: `blender-style-retro/references/textures.md` (wins where the two differ).
+Texture sizes are powers of two. Keep colours few: palette first, then paint with it. Better-sourced per-era sizes: `blender-retro-render/references/textures.md` (wins where the two differ).
 
 ## Filtering: Closest everywhere
 
@@ -51,16 +51,16 @@ Checks: `SpaceUVEditor.pixel_round_mode` (`DISABLED`, `CORNER`, `CENTER`; verifi
 2. Average Islands Scale, then scale the whole set so one pixel density is a whole number of texels per face.
 3. Pack with `margin_method='ADD'` and a margin of 1 to 2 px divided by the image size (e.g. 2 / 128 = 0.0156), rotation off. The 2.8-era tutorial value `margin 0.05` is a UV-space value: check against your texel size (single source, 2.8).
 4. Snap to pixels. Re-check the stretch overlay: pixel snapping moves vertices by up to half a texel.
-5. Padding of 1 to 2 px is enough with Closest and no mipmaps (`lowpoly-character` notes).
+5. Padding of 1 to 2 px is enough with Closest and no mipmaps.
 6. Face texture (characters): a front projection onto a 128 x 64 strip with the centre line at u = 0.5 and eye rows on pixel rows; tilt an eye by moving UV vertices a pixel or two (character pipeline).
-7. Painted PS2 faces (Kingdom Hearts / FFX look): select the face polygons, front view `Numpad 1`, `UV > Project from View` (`uv.project_from_view(orthographic=True)`), so the face is painted as drawn; give it about twice the texel density of the body (`blender-style-retro/references/ps2.md`).
+7. Painted PS2 faces (Kingdom Hearts / FFX look): select the face polygons, front view `Numpad 1`, `UV > Project from View` (`uv.project_from_view(orthographic=True)`), so the face is painted as drawn; give it about twice the texel density of the body (`blender-retro-render/references/ps2.md`).
 
 ## Painting pixels
 
 - Blender: Image Editor Paint mode with the **Paint Pixel Art** / **Erase Pixel Art** brushes (5.0; they work only in the Image Editor, not the 3D view), image 64 to 128 px, Closest interpolation, size 1 to 3 px, no soft brushes (`texture-painting.md`).
 - Aseprite (pixel art editor, paid / source-available; price unverified), Krita (free, has a pixel brush), GIMP: paint, export **PNG** (RGBA, no colour profile, no dithering unless wanted), then in Blender: Image > Reload (`image.reload`) after each save. Point the image at the file with a relative path so the reload sees updates.
 - Palette: pick a small palette (LOSPEC palettes such as bubblegum16 are used in the Wintermute tutorial, single source). Keep palette strips as the texture in a palette workflow.
-- Dithering: bake a Bayer or checker dither into the texture if needed; a render-time dither is the style skill's job.
+- Dithering: bake a Bayer or checker dither into the texture if needed; render-time dither: `blender-retro-render/references/textures.md`.
 - ArmorPaint 1.0 lists pixel-perfect painting as a requested future feature, not a current one (CGinterest, Oct 2026): not for pixel work yet.
 
 ## Transparency without blur
@@ -77,4 +77,4 @@ glTF: texture sampler settings (nearest) are an exporter and engine issue: check
 - Texture looks blurry in Eevee render but not in the viewport: Film Filter Size or Simplify Texture Limit.
 - Pixels uneven in size across a model: texel density differs; Average Islands Scale.
 - Islands shift half a pixel after snapping: use `pixel_round_mode='CORNER'` and snap again.
-- A pixel-art texture drawn at 1024 px "looks sharp but is huge": scale the image down; low resolution is the style.
+- A pixel-art texture drawn at 1024 px "looks sharp but is huge": scale the image down.

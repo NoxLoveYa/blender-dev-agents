@@ -2,7 +2,7 @@
 
 ## Texel density in one formula
 
-Texel density (px per metre) = texture size in pixels x sqrt(UV area / 3D area) of a face, with scale applied. Equal density across a model's islands keeps detail the same size everywhere. Texel size = 1000 / density in mm: 512 px/m is about 2 mm per pixel; 4.5 mm per pixel (lowpoly-character body) is about 222 px/m.
+Texel density (px per metre) = texture size in pixels x sqrt(UV area / 3D area) of a face, with scale applied. Equal density across a model's islands keeps detail the same size everywhere. Texel size = 1000 / density in mm: 512 px/m is about 2 mm per pixel; 4.5 mm per pixel is about 222 px/m.
 
 Verified function (a 2 m plane unwrapped to the full 1024 texture returned 512.0; scaled to 4 m it returned 256.0):
 
@@ -27,8 +27,8 @@ def texel_density(ob, px):
 | General props and environments | about 512 | game-industry guides, Crytek-style statement (secondary) |
 | Hero or close-up | 1,024 | same |
 | FPS AAA walls | 4096 px over 4 m = 1,024 | GameDev.net claim (single source) |
-| Low-poly stylised character, 128 to 256 px atlas | roughly 200 to 250 (4 to 5 mm per texel) | `lowpoly-character` and the character pipeline notes |
-| PS1 / PS2 pixel style | by the look: islands scaled so each texel is a visible square, atlas 64 to 256 px | `blender-style-retro` |
+| Low-poly stylised character, 128 to 256 px atlas | roughly 200 to 250 (4 to 5 mm per texel) | `blender-character-pipeline` |
+| PS1 / PS2 level | by eye: islands scaled so each texel is a visible square, atlas 64 to 256 px | `blender-retro-render` |
 
 Consistency across assets matters more than the number (Crytek). Higher density makes tiling textures repeat more. Texture size = density x length in metres, rounded to a power of two.
 

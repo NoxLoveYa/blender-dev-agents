@@ -30,9 +30,9 @@ Three things make a shoe read bulky. Longer alone did not fix it; all three move
 
 | Look | Build |
 |---|---|
-| psx, lowpoly | part of the leg mesh, shared rings, painted detail: `lowpoly-character/references/anatomy-depth.md` (Feet and shoes) |
+| psx, lowpoly | part of the leg mesh, shared rings, painted detail: `blender-characters/references/anatomy-depth.md` (Feet and shoes) |
 | anime, toon, cartoon game | sections 3 and 4: a last, panels laid on it, modelled sole and laces. The two pairs used 7,400 and 9,300 tris |
-| realistic | same order, then sculpt creases and bake (`blender-style-realistic`) |
+| realistic | same order, then sculpt creases and bake (`retopo-bake.md`) |
 | swappable shoe from the body's foot | `gear-swap.md` step 6, then check section 1: a scaled foot gives a fat shoe |
 
 ## 3. The last (the foot-shaped base)
@@ -84,7 +84,7 @@ Sizes for a 1.7 m character.
 |---|---|
 | Pull tab or heel panel comes through the trouser hem on tiptoe | lay it flat against the heel and end it under the panel's edge; moving it lower made it worse |
 | Hollow opening on a pointed foot | sock or lining tube |
-| Boot front comes through the hem when flexed | hem 1 cm clear of the instep (`lowpoly-character/references/body-clothes-props.md`) |
+| Boot front comes through the hem when flexed | hem 1 cm clear of the instep |
 | Strap sinks into the upper or floats | take its radius from the real surface, not from an ellipse |
 
 ## 6. Check

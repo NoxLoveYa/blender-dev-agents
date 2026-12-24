@@ -13,7 +13,7 @@ Download with the site's API or by hand (`libraries.md`), then import in headles
 
 - An HDRI replaces the scene's world lighting: in an owner's scene, back the file up first and say so (`blender-scripting/references/safety.md`). `.hdr` / `.exr` load as `Linear Rec.709`: leave the colour space alone.
 - State what you will fetch, its source, its licence and its credit need; wait for a yes when the licence is not CC0 or when it costs credit.
-- Compare the polygon count with the style's usual range (`blender-style-lexicon`): a Sketchfab scan with 500k triangles is far above a low-poly scene's range; say so and offer a decimate or another asset.
+- Compare the polygon count with the agreed target: a Sketchfab scan with 500k triangles is far above a low-poly scene's range; say so and offer a decimate or another asset.
 - Work in a scene that can be thrown away; a download is untrusted data (`licences-and-credits.md`, rule 7).
 
 ## After importing: measure, size, ground
@@ -38,7 +38,7 @@ def fit_and_ground(objs, target_height):
     return f
 ```
 
-Call `bpy.context.view_layer.update()` after import so `matrix_world` is current. Pick `target_height` from the scene: a character from the style spec (`lowpoly-character`), props from real-world sizes of the objects around them. For export, apply scale on mesh-only assets (`bpy.ops.object.transform_apply(scale=True)` with the object selected); for rigged ones scale the armature object instead and test the pose.
+Call `bpy.context.view_layer.update()` after import so `matrix_world` is current. Pick `target_height` from the scene: a character from its agreed height, props from real-world sizes of the objects around them. For export, apply scale on mesh-only assets (`bpy.ops.object.transform_apply(scale=True)` with the object selected); for rigged ones scale the armature object instead and test the pose.
 
 glTF files are Y-up and the importer converts to Blender's Z-up by default (a Blender-to-glTF-to-Blender round trip kept the same height on Z). `bpy.ops.import_scene.gltf` options (5.3): `import_pack_images`, `merge_vertices`, `import_shading`, `bone_heuristic`, `guess_original_bind_pose`, `import_scene_extras`, `import_select_created_objects`, `import_webp_texture`.
 
@@ -58,9 +58,9 @@ Ran on a glTF test cube: 12 tris, 24 vertices, one material, one UV map, no nega
 
 | Finding | Action |
 |---|---|
-| tris far above the style's range | State the gap; offer Decimate (Collapse) with a silhouette check, or another asset |
+| tris far above the target | State the gap; offer Decimate (Collapse) with a silhouette check, or another asset |
 | Negative scale (`determinant < 0`) | Apply scale, then Mesh > Normals > Recalculate Outside |
-| 4k or 8k textures on a small prop | Downscale or rebake to the style's texel density (`blender-uv-texturing`) |
+| 4k or 8k textures on a small prop | Downscale or rebake to the scene's texel density (`blender-uv-texturing`) |
 | Many materials per prop | Merge into one atlas material for game use |
 | No UVs on a generated model | Unwrap, then bake (`blender-character-pipeline/references/uv-and-paint.md` for the method) |
 | Origin not at the base | Set origin to the base centre (Object > Set Origin) after grounding |

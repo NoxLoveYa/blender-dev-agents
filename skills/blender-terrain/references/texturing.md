@@ -19,15 +19,12 @@ Node ids: `ShaderNodeAttribute` (`attribute_type = "GEOMETRY"`, `attribute_name`
 
 `Texture Coordinate.Object -> Mapping(Scale 0.05 = a 20 m tile) -> Image Texture(projection BOX, projection_blend 0.25, extension REPEAT)`. `projection` items: `FLAT`, `BOX`, `SPHERE`, `TUBE`; `extension`: `REPEAT`, `EXTEND`, `CLIP`, `MIRROR`; Mapping inputs: `Vector`, `Location`, `Rotation`, `Scale`. Use a different tile per layer (grass, rock, snow) and the slope / height masks above to mix them. Tile size, starting values: 2 to 4 m for close play, 10 to 20 m for aerial views.
 
-## Per style
+## Other routes
 
-| Style | Terrain texture |
-|---|---|
-| PS1 | 128 px tiles, vertex colour for large-scale colour, nearest filtering, grid subdivided by distance |
-| Flat low-poly | colour per face from slope / height bands, no textures; Planar dissolve for facets |
-| Toon / anime | flat colours + cel ramp, grass cards for the detail |
-| Hand-painted | 256 to 512 px painted tiles, painted slope variant, no grunge |
-| Realistic | 2 to 4K PBR tiles, 4 to 8 layers by splat map, displacement |
+- No textures: colour per face from the slope and height bands above, Planar dissolve for large facets.
+- Small tiles (128 px, `Closest`) with large-scale colour in vertex colour, the grid finer near the player.
+- Painted tiles of 256 to 512 px with their own slope variant.
+- PBR tiles of 2 to 4K, 4 to 8 layers by splat map, displacement in renders.
 
 ## Splat map for engines (computed from the height array)
 

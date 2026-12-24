@@ -10,12 +10,11 @@ metadata:
 
 Target: render may build one-off geometry; game builds a modular kit with trim sheets and a tris target range.
 
-Buildings, rooms, kits of wall, floor and roof pieces. Props that fill rooms: `blender-props`. Terrain around buildings: `blender-terrain`. Style target ranges: `blender-style-lexicon` (building row). UV, bake: `blender-uv-texturing`. Export: `blender-export`. Verified in Blender 5.3.1 unless marked `(unverified)`.
+Buildings, rooms, kits of wall, floor and roof pieces. Props that fill rooms: `blender-props`. Terrain around buildings: `blender-terrain`. UV, bake: `blender-uv-texturing`. Export: `blender-export`. Verified in Blender 5.3.1 unless marked `(unverified)`.
 
 ## Rules
 
-Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
-words, reference and approved model win (rule order in `blender-hub`).
+Blender and engine facts are fixed. Counts, sizes and ranges are starting points: the owner's words, their reference and the engine decide.
 
 1. One footprint for the whole kit, in metres (start with 2 m or 4 m). Other pieces are multiples of it: a 2 m piece tiles with a 4 m room; a 3 m piece does not tile with a 4 m room. Skyrim's kits used 256 and 512 unit footprints (128 units about 2 m).
 2. Same pivot on every piece. Recommended: footprint minimum corner at floor level, so every placement is a whole number of grid steps. Check it in a script (`check_kit`, `references/modular-kit.md`).
@@ -25,7 +24,7 @@ words, reference and approved model win (rule order in `blender-hub`).
 6. Trims and tiling materials over unique textures: one 1024 x 4096 trim sheet can serve a scene of corridor pieces. Keep texel density the same across pieces (512 px/m general, secondary source).
 7. Model the kit first as a grey box, test it in a scene (straight, corner, T, door, stairs, roof) and look for gaps before any detail.
 8. Procedural generators must match the kit: their module width and height equal the wall piece's.
-9. Style row first: PS1 boxes with vertex AO, low-poly flat panels in vertex colour, hand-painted modular textures, PBR modular 2 to 4K.
+9. Settle the surface route first, it changes the modelling: vertex colour or palette, one trim sheet, or full PBR tiles (`references/materials-trims.md`).
 
 ## Routing
 

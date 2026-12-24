@@ -1,6 +1,6 @@
 # Recipes (built and counted in Blender 5.3.1)
 
-Every recipe below was built by script and evaluated; the numbers are what came out. Tune sizes per style: low-poly style keeps the lowest counts, realistic adds subdivisions and bevels.
+Every recipe below was built by script and evaluated; the numbers are what came out. Tune counts to the job: fewest for faceted work, more subdivisions and bevels for close-ups.
 
 ## Rock
 

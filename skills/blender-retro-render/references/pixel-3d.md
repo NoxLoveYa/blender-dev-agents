@@ -1,0 +1,159 @@
+# Pixel-art 3D
+
+A 3D model rendered so it reads as pixel art: orthographic camera, tiny render, flat tones, a 1 px outline, a fixed
+palette. Used for sprites (isometric tiles, 8-direction characters) and for pixel-look 3D scenes. HD-2D (sprites in a
+3D diorama) is `hd-2d.md`.
+
+## Settings
+
+| Setting | Value |
+|---|---|
+| Camera | Orthographic; `ortho_scale` spans the **larger** side of the frame (measured: 10 over 320 px = 0.03125 m per pixel) |
+| Side view | rotation X 90, Z 0 |
+| Top-down 3/4 | X 60 |
+| Isometric 2:1 (game "isometric") | X 60, Z 45: ground tile = diamond twice as wide as tall (64x32) |
+| True isometric | X 54.7356 (= atan(sqrt 2)), Z 45 |
+| Resolution | the final sprite or screen size: 64x64 sprite, 320x180 scene |
+| Film filter | `filter_size = 0`, 1 sample, `Standard` view |
+| Light | one sun, no soft shadows, strong enough that tones separate |
+| Tones | 3-4 per material (stepped shading) |
+| Outline | 1 px, black or a dark tone of the material |
+| Palette | 16-32 colours, applied after the render |
+
+Camera angles per the MEKAI Games and Imersa guides; the true-isometric angle per Jen Abbott's tutorial and arithmetic.
+
+## Script (verified in 5.3.1)
+
+```python
+import bpy, math
+
+def pixel3d_preset(scene, res=(320, 180), ortho_scale=10.0):
+    r = scene.render
+    r.engine = 'BLENDER_EEVEE'
+    r.resolution_x, r.resolution_y, r.resolution_percentage = res[0], res[1], 100
+    r.filter_size = 0.0
+    r.dither_intensity = 0.0
+    scene.eevee.taa_render_samples = 1
+    scene.view_settings.view_transform = 'Standard'
+    cam = scene.camera.data
+    cam.type, cam.ortho_scale, cam.sensor_fit = 'ORTHO', ortho_scale, 'AUTO'
+    return ortho_scale / max(res)        # world units per pixel
+
+def snap_to_grid_in_camera_space(cam_obj, units_per_pixel):
+    """Snap the camera so its (right, up) coordinates are whole pixels; depth stays free.
+    Camera without a parent; call after every pan, before rendering."""
+    R = cam_obj.rotation_euler.to_matrix()
+    right, up = R.col[0], R.col[1]
+    p = cam_obj.location.copy()
+    for axis in (right, up):
+        d = p.dot(axis)
+        p += axis * (round(d / units_per_pixel) * units_per_pixel - d)
+    cam_obj.location = p
+    return p
+
+def hex_rgb(h):
+    h = h.lstrip('#')
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+def add_hull_outline(obj, thickness, hex_color="#000000"):
+    """Inverted-hull outline: second material slot + Solidify with flipped normals.
+    With an ortho camera `thickness = units_per_pixel` gives about one pixel."""
+    mat = bpy.data.materials.new(obj.name + "_outline")
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out, em = nt.nodes.new('ShaderNodeOutputMaterial'), nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = [c / 255 for c in hex_rgb(hex_color)] + [1]
+    nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+    mat.use_backface_culling = True
+    obj.data.materials.append(mat)
+    m = obj.modifiers.new("Outline", 'SOLIDIFY')
+    m.thickness, m.offset = -abs(thickness), 1.0
+    m.use_flip_normals = True
+    m.material_offset = len(obj.data.materials) - 1
+    return m
+
+def toon_material(name, hex_tones, stops):
+    """Diffuse -> Shader to RGB -> constant Color Ramp -> Emission. hex_tones dark..light,
+    stops: ascending thresholds between tones (len(hex_tones) - 1 values)."""
+    def lin(c):
+        c /= 255.0
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    mat = bpy.data.materials.new(name)
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out, em = nt.nodes.new('ShaderNodeOutputMaterial'), nt.nodes.new('ShaderNodeEmission')
+    dif, s2r = nt.nodes.new('ShaderNodeBsdfDiffuse'), nt.nodes.new('ShaderNodeShaderToRGB')
+    cr = nt.nodes.new('ShaderNodeValToRGB')
+    ramp = cr.color_ramp
+    ramp.interpolation = 'CONSTANT'
+    ramp.elements[0].position, ramp.elements[1].position = 0.0, stops[0]
+    for p in stops[1:]:
+        ramp.elements.new(p)
+    for e, h in zip(ramp.elements, hex_tones):
+        e.color = (*[lin(c) for c in hex_rgb(h)], 1.0)
+    L = nt.links
+    L.new(dif.outputs['BSDF'], s2r.inputs['Shader'])
+    L.new(s2r.outputs['Color'], cr.inputs['Fac'])
+    L.new(cr.outputs['Color'], em.inputs['Color'])
+    L.new(em.outputs['Emission'], out.inputs['Surface'])
+    return mat
+```
+
+Needs light in the scene (`blender-npr/references/flat-render.md` has `lowpoly_eevee`). Measured: a 4 m sphere at 0.03125 m/pixel is 128 px
+wide; a 2 m camera-aligned cube is 64 px; 3 of 4 toon tones came back as the exact hex (the fourth did not face the
+sun). The `toon_material` colour ramp elements are linear values; the script converts from sRGB hex.
+
+## Palette snap and direction sheets
+
+Needs `_load_bytes` and `_save_bytes` from `render-presets.md`.
+
+```python
+import numpy as np
+
+def snap_to_palette(path_in, path_out, hex_colors):
+    """Replace every pixel by the nearest palette colour (RGB distance on bytes)."""
+    px = _load_bytes(path_in)
+    pal = np.array([hex_rgb(h) for h in hex_colors], np.float32)
+    rgb = np.rint(px[:, :, :3] * 255)
+    d = ((rgb[:, :, None, :] - pal[None, None, :, :]) ** 2).sum(axis=3)
+    px[:, :, :3] = pal[d.argmin(axis=2)] / 255.0
+    _save_bytes(px, path_out)
+
+def render_directions(scene, pivot, out_dir, n=8, prefix="dir"):
+    """Turn `pivot` (an Empty parenting the model) in 360/n steps; camera and light stay fixed."""
+    import os
+    paths = []
+    for i in range(n):
+        pivot.rotation_euler[2] = math.radians(360.0 * i / n)
+        scene.render.filepath = os.path.join(out_dir, "%s_%d.png" % (prefix, i))
+        bpy.ops.render.render(write_still=True)
+        paths.append(scene.render.filepath)
+    return paths
+```
+
+`snap_to_palette` returned only palette colours (checked). Render with film transparent on and `RGBA` PNG for sprites
+(`scene.render.film_transparent`, `image_settings.color_mode = 'RGBA'`); the palette snap keeps alpha. 8 directions
+rendered 8 files (checked). Do not orbit the camera: rotating the model keeps the light on the same side of the sprite.
+
+## Other outline route
+
+Freestyle: `scene.render.use_freestyle = True`, `view_layer.use_freestyle = True`, `scene.render.line_thickness_mode =
+'ABSOLUTE'`, `line_thickness = 1.0`, line set linestyle colour. Rendered 198 black pixels on a test sphere at 160x120;
+the inverted hull rendered 260 on a sphere at 320x180. Hull is exact in orthographic views; Freestyle follows creases and silhouettes
+of the whole object (the two tests used different frame sizes, so the counts are not comparable). Details for either:
+`blender-npr/references/outlines.md`.
+
+## Alternative: render big, pixelate
+
+Compositor `Pixelate` (node `CompositorNodePixelate`, `Size` input) after a k-times render makes flat k x k blocks and
+differs from a true low-res render on about 2% of pixels (measured); code in
+`render-presets.md` (`pixelate_output`). The Blender Studio 4.2 article reports Pixelate
+anti-aliased in 4.2; 5.3 output was flat blocks.
+
+## Traps
+
+- **Pixel crawl:** a free-moving ortho camera shifts sub-pixel; snap its position each frame.
+- **Mixed pixel sizes:** a character rendered at 64 px next to a 128 px prop; one `units_per_pixel` for a scene.
+- **Filter or samples left on:** blurred edges and extra colours; check unique colours after the render.
+- **Colour management:** AgX or Filmic changes every palette colour; use `Standard`.
+- **Resizing with a smooth filter:** upscale by whole numbers with nearest (`upscale_nearest`).

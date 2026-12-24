@@ -8,7 +8,7 @@ metadata:
 
 # Render, lighting and colour
 
-Style presets live in the style skills; HDRI recipes in `blender-asset-libraries/references/hdri-lighting.md`; script traps in `blender-scripting/references/api-changes.md`. Checked in headless Blender 5.3.1 unless marked (unverified).
+Shader setups: `blender-npr`, `blender-retro-render`, `blender-lookdev`; HDRI recipes in `blender-asset-libraries/references/hdri-lighting.md`; script traps in `blender-scripting/references/api-changes.md`. Checked in headless Blender 5.3.1 unless marked (unverified).
 
 Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay in Blender; a game bakes or rebuilds them in the engine.
 
@@ -18,7 +18,7 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 2. **GPU first (Cycles).** `compute_device_type`, `refresh_devices()`, enable matching devices, `scene.cycles.device = 'GPU'`: in every script, `--factory-startup` keeps no preferences (`references/cycles.md`).
 3. **Cycles: ask first, once, in one message:** optimise the settings with a quick test, their own preset, or guidance. No preference: `CYCLES_DEFAULT`, Blender's own preset (`references/cycles.md`). EEVEE: 16 preview, 64 to 128 final.
 4. **OIDN runs on the CPU until `cycles.denoising_use_gpu` is on** (default False): that added 2.6 s to a 1.5 s 1080p GPU frame. On costs VRAM.
-5. **View transform per style.** AgX (default): photoreal. Khronos PBR Neutral: product colours stay true. Standard: toon, pixel, low-poly, hand-painted (painted colours unchanged). Filmic is legacy (still assignable). Looks belong to one view: read `look` back after switching.
+5. **View transform.** AgX (default): photoreal. Khronos PBR Neutral: product colours stay true. Standard: toon, pixel, low-poly, hand-painted (painted colours unchanged). Filmic is legacy (still assignable). Looks belong to one view: read `look` back after switching.
 6. **Compositor changed in 5.x:** no `scene.node_tree`, no Composite node; use `scene.compositor_effects` (`references/compositor.md`).
 7. **`image_settings.media_type` before `file_format`** (5.0).
 8. **A review or turntable render restores every setting it touched** and deletes its temporary camera (`references/workbench-and-review.md`).
@@ -40,7 +40,8 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 | Camera: lens, framing, DoF, ortho, iso angles, tracking | `references/camera.md` |
 | Compositor: effects stack, bloom, nodes, passes, File Output | `references/compositor.md` |
 | Scene Effects operators, order, toggles | `references/scene-effects.md` |
-| Preset dicts (Eevee, Workbench, Cycles), `quick_test` script, engine and view per style | `references/presets.md` |
+| Preset dicts (Eevee, Workbench, Cycles), `quick_test` script, engine and view per kind of shading |
+| Judge a model from renders: silhouette, value, line-up, compare sheets, feedback to numbers | `references/review-renders.md` | `references/presets.md` |
 | Formats, CLI renders, batch, pause and resume, turntable, movies, time budgets | `references/output-and-batch.md` |
 | Old tutorial or script fails: 4.2 to 5.3 render changes | `references/changes-4x-to-53.md` |
 

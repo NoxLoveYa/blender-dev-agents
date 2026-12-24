@@ -1,15 +1,15 @@
 # Blockout and base meshes
 
-Blender 5.3. Style-neutral routes from nothing to a base mesh. Properties and operators below were run headless in
+Blender 5.3. Routes from nothing to a base mesh. Properties and operators below were run headless in
 5.3.1 unless marked `(unverified)`.
 
 ## 1. Pick the route
 
-| Style / brief | Route | Next |
+| Brief | Route | Next |
 |---|---|---|
-| Low-poly, PSX, game-ready cheap | box-model, mirror, extrude limbs (code or by hand) | `lowpoly-character`, `blender-character-pipeline/references/builder.md` |
+| Low-poly, PSX, game-ready cheap | box-model, mirror, extrude limbs (code or by hand) | `lowpoly-build.md`, `blender-character-pipeline/references/builder.md` |
 | Stylised, cartoon, anime game | block with primitives or Skin modifier, sculpt, retopo | `head-face.md`, `blender-modeling` |
-| Realistic | free base mesh or MPFB, sculpt, retopo, bake | `blender-style-realistic/references/character-sculpt.md` |
+| Realistic | free base mesh or MPFB, sculpt, retopo, bake | `blender-characters/references/realistic-sculpt.md` |
 | Creature, odd anatomy | Skin modifier or voxel blockout | `creatures.md` |
 | Many background characters | MPFB, vary sliders, share rig | section 4 |
 
@@ -43,7 +43,7 @@ Blender 5.3. Style-neutral routes from nothing to a base mesh. Properties and op
 ## 4. Base meshes
 
 - **Blender Studio male base mesh** (`realistic_human_base.blend`, CC-BY, from the Heist production): quad-only, A-pose,
-  face sets. See `blender-style-realistic/references/character-sculpt.md` for the requirements list.
+  face sets. See `blender-characters/references/realistic-sculpt.md` for the requirements list.
 - **MPFB (MakeHuman for Blender)**: free Blender extension (GPL, version 2.0.18 in 2026, Blender 4.2 or newer),
   Add Mesh and Rigging categories. Builds a complete human (body, face, skin, eyes, hair, clothes, rig, weights) with
   sliders for age, weight, muscle, height and proportions. Assets are CC0 or CC-BY; the extension page says the
@@ -56,7 +56,7 @@ Blender 5.3. Style-neutral routes from nothing to a base mesh. Properties and op
   - Every character comes from the same base mesh: heads and bodies share topology, which suits crowds and shared
     rigs but not unusual proportions. It is not a photoreal scan library.
   - Check the asset licence of each pack you add (CC0 versus CC-BY credit lines) before shipping.
-- Do not import a game character's mesh as the base (licence). Study references measure only (`lowpoly-character`).
+- Do not import a game character's mesh as the base (licence). Study references measure only (`blender-asset-libraries/references/study-references.md`).
 
 ## 5. Checks before the next step
 

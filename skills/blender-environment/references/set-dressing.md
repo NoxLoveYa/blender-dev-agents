@@ -85,13 +85,6 @@ Output stays as instances (cheap, engines instance them) until you Realize Insta
 - Collection instances (`bpy.data.objects.new(name, None)` with `instance_type = 'COLLECTION'`, verified) for hand-placed groups.
 - Instancing keeps the file small; engines render hundreds of instances cheaply, but each distinct material adds a draw call: share one material or an atlas.
 
-## Per style
-
-- PS1: a few dozen billboards and 10 to 30 tri rocks; vertex-colour; fog hides pop-in.
-- Low-poly flat: faceted rocks and cones in 3 to 5 colours; palette; very low density with clear silhouettes.
-- Toon and painted: fewer, larger, cleaner shapes; painted gradients; outline.
-- Realistic: layered density, decals, ground cover; plan instance counts by LOD.
-
 ## Traps
 
 - Perfectly even spacing or identical rotation: reads as a pattern; add yaw and scale.

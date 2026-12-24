@@ -29,7 +29,7 @@ def add_light(kind, energy, loc, rot=(0, 0, 0), **props):
 | Outdoor | Sun 3 at 45 deg elevation, angle 0.0093; sky world (below) | a second Sun at strength 0.3 opposite as fill |
 | Three-point (subject about 2 m) | key Area 500 W, 3 m square, 6 m away, 55 deg above, 35 deg to the side; fill Area 150 W, 4 m square, opposite side; rim Spot 600 W behind, 60 deg cone | 500 / 150 / 600 W gave about 0.6 mean display value; 800 / 200 / 1000 W clipped in Standard |
 | Product | big Area (6 m) above and two strips (`size` 0.5, `size_y` 4) either side + HDRI at strength 0.3 | strips draw highlights on glossy edges |
-| Toon / flat | one Sun, `angle` near 0, no fill; world colour as ambient | shadows are the style: keep one light direction |
+| Toon / flat | one Sun, `angle` near 0, no fill; world colour as ambient | shadow edges are drawn by the light: keep one direction |
 | Low-poly | one Sun + world colour; no fill | world `color` (0.05..0.4 grey) is the ambient |
 
 ## Light linking and holdouts

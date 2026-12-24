@@ -1,6 +1,6 @@
 # Swappable gear: clothes, armour and hidden body parts
 
-Operators, enums and the two traps below ran on Blender 5.3.1 headless. The build order comes from a 2017 low-poly RPG series (Blender 2.7x), with its UI translated to 5.3 (Remove Doubles is now Merge by Distance, layers are collections, Blender Internal is gone). Cloth, shells and weights for realistic outfits: `clothing.md`. The low-poly code route: `lowpoly-character/references/modular-parts.md`.
+Operators, enums and the two traps below ran on Blender 5.3.1 headless. The build order comes from a 2017 low-poly RPG series (Blender 2.7x), with its UI translated to 5.3 (Remove Doubles is now Merge by Distance, layers are collections, Blender Internal is gone). Cloth, shells and weights for realistic outfits: `clothing.md`. The low-poly code route: `blender-characters/references/modular-parts.md`.
 
 ## Clothes cut from the body
 

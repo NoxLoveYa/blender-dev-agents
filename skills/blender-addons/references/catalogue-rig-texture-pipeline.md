@@ -38,14 +38,14 @@ Node Wrangler shortcuts (Ctrl+Shift+T for a PBR set, Ctrl+Shift+LMB to preview a
 | Add-on | Cost | 5.x status | Notes | Built-in alternative | Link |
 |---|---|---|---|---|---|
 | Low Poly Colorizer | free | ext: min 4.2 (v2.1.0) | Face-material painting, palette picker, game-engine export | Material slots per face, palette image | https://extensions.blender.org/add-ons/low-poly-colorizer/ |
-| PSX Retro Tools | free (itch.io zip) | 5.0 to 5.2 per research, 5.3 not confirmed | Vertex jitter, dither, texture bake for a PS1 look | Shader nodes, `blender-style-retro` | https://fawkek.itch.io/psx-retro-tools |
+| PSX Retro Tools | free (itch.io zip) | 5.0 to 5.2 per research, 5.3 not confirmed | Vertex jitter, dither, texture bake for a PS1 look | Shader nodes, `blender-retro-render` | https://fawkek.itch.io/psx-retro-tools |
 | CyclesTooner | free | ext: min 4.5 | Convert Eevee toon avatars to Toon BSDF for Cycles | Toon BSDF by hand | https://extensions.blender.org/ (search "tooner") |
-| Paper Anime Render Helper | free | ext: min 4.2 | Anime shading, outlines, highlights | `blender-style-toon` | https://extensions.blender.org/ (search "anime") |
+| Paper Anime Render Helper | free | ext: min 4.2 | Anime shading, outlines, highlights | `blender-npr` | https://extensions.blender.org/ (search "anime") |
 | Low Poly Palette | $6.99 | Page: 4.2 to 5.2 | See `catalogue-modelling-uv.md` | | |
-| Blender MagicaVoxel (VOX import) | free | ext: min 4.2 | Imports `.vox` models (`blender-style-lowpoly/references/voxel.md`; not run here) | Voxel mesh from code | https://extensions.blender.org/add-ons/blender-magicavoxel/ |
-| SDF face-shadow bakers (ReefSnax `blender-sdf-face-shadow-baker`, xht8723 `Anime-SDF-Gen`) | free (GitHub) | not checked for 5.3 (research) | Bake the anime face shadow map (`blender-style-toon/references/anime-face.md`) | Hand-built SDF chain | https://github.com/ReefSnax/blender-sdf-face-shadow-baker |
+| Blender MagicaVoxel (VOX import) | free | ext: min 4.2 | Imports `.vox` models (`blender-modeling/references/voxel.md`; not run here) | Voxel mesh from code | https://extensions.blender.org/add-ons/blender-magicavoxel/ |
+| SDF face-shadow bakers (ReefSnax `blender-sdf-face-shadow-baker`, xht8723 `Anime-SDF-Gen`) | free (GitHub) | not checked for 5.3 (research) | Bake the anime face shadow map (`blender-npr/references/face-normals.md`) | Hand-built SDF chain | https://github.com/ReefSnax/blender-sdf-face-shadow-baker |
 | Easy Custom Normals (Fondant) | $10 | 4.3 to 4.5 only (research) | Toon normal modifiers | Data Transfer from a proxy | https://fondanttools.gumroad.com/l/stylized-normals |
-| MANI NPR for Blender | $49.99 | tested on 5.2.2 by the vendor (research) | Anime / toon / comic toolkit, face normals, inverted hull | `blender-style-toon` | https://manisalguero.gumroad.com/l/mani-npr-blender |
+| MANI NPR for Blender | $49.99 | tested on 5.2.2 by the vendor (research) | Anime / toon / comic toolkit, face normals, inverted hull | `blender-npr` | https://manisalguero.gumroad.com/l/mani-npr-blender |
 
 ## Import and export
 

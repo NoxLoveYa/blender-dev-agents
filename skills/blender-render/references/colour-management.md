@@ -16,7 +16,7 @@ Properties > Render > Color Management. Python: `scene.view_settings`, `scene.di
 
 Khronos PBR Neutral (Khronos ToneMapping repository, https://github.com/KhronosGroup/ToneMapping/tree/main/PBR_Neutral): input is non-negative linear Rec. 709. Three constants set its behaviour: F90 = 0.04 (Fresnel reflection at normal incidence for IOR 1.5), Ks = 0.8 - F90 (where highlight compression starts) and Kd = 0.15 (how fast colour desaturates). Only highlights are compressed, so most base colours come out close to unchanged, which is why product colours survive; it does not map out-of-gamut colours. The enum name `'Khronos PBR Neutral'` was verified in 5.3.1 (listed next to AgX, Filmic, ACES and Standard).
 
-Switching view changes every colour in the render: compare two renders only under the same view. Rule of thumb: a style that paints its colours (toon, hand-painted, low-poly, PSX) renders with `Standard`; light-driven realism renders with AgX.
+Switching view changes every colour in the render: compare two renders only under the same view. Rule of thumb: work that paints its own colours (cel, painted, flat, low resolution) renders with `Standard`; light-driven realism renders with AgX.
 
 ## Looks
 
@@ -47,7 +47,7 @@ Each .blend has a scene-linear working space: `'Linear Rec.709'` (default), `'Li
 
 5.3 adds `colorspace_settings.interop_id` (e.g. `'srgb_rec709_display'`): code that must survive other OCIO configs compares `interop_id`, not the name. `image.alpha_mode` (`'STRAIGHT'`, `'PREMUL'`, ...) matters for transparent PNGs.
 
-Pixel-sharp textures also need the Image Texture node `interpolation = 'Closest'` (see the style skills).
+Pixel-sharp textures also need the Image Texture node `interpolation = 'Closest'` (`blender-uv-texturing/references/pixel-textures.md`).
 
 ## Output files
 
@@ -60,7 +60,7 @@ Pixel-sharp textures also need the Image Texture node `interpolation = 'Closest'
 
 - 5.0: working space, ACES 1.3 / 2.0 views, AgX HDR view, Rec.2100 and Display P3 displays, `BLENDER_OCIO` env var (5.0 release notes).
 - 5.3: the Sky Texture's sun disc lights the scene, so old scenes get brighter. Disable `sun_disc` on the node to restore the old look.
-- Old tutorials set `Filmic` plus `Medium High Contrast`; in 5.3 use AgX with a look, or Standard for flat styles.
+- Old tutorials set `Filmic` plus `Medium High Contrast`; in 5.3 use AgX with a look, or Standard for authored flat colours.
 
 ## Checks
 

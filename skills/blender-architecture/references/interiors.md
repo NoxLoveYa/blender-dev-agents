@@ -36,19 +36,14 @@ Furniture and props themselves: `blender-props`. Camera and grade: `blender-envi
 
 ### Game targets (baked lighting)
 
-- Bake AO and lightmaps in the engine, or bake lighting to vertex colours for retro styles; avoid per-pixel dynamic lights in PS1 looks (fake with vertex colour and a few lamp sprites).
+- Bake AO and lightmaps in the engine, or bake lighting to vertex colours when textures are few.
 - Keep interior light colours coherent: one warm key (lamps), one cool fill (window).
 
-## Style notes
-
-- PS1 and N64 rooms: box shells with vertex-colour shading and a 128 px modular texture; lights are painted.
-- Low-poly flat: palette colours, one soft light and one ambient colour; no HDRI.
-- Toon: a flat key, a rim, outlined edges; keep indoor colours saturated.
-- Realistic archviz: Cycles, real light power, filmic lens 18 to 28 mm at eye height 1.2 to 1.6 m (starting values; the render skill fixes the camera).
+For an archviz still: Cycles, real light power, lens 18 to 28 mm at eye height 1.2 to 1.6 m (starting values; camera: `blender-render`).
 
 ## Checks
 
-- Triangles per room against the style row; number of unique materials (one trim sheet material plus few uniques).
+- Triangles per room against the target; number of unique materials (one trim sheet material plus few uniques).
 - Light leaks at wall seams: overlap or extend the wall mesh behind the joint; add a trim cover.
 - Light baked once: after moving furniture, rebake.
 - Look through the camera and from a player view (eye height 1.6 m) before final.

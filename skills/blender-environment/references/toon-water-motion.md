@@ -1,4 +1,4 @@
-# Toon water motion: drivers, loops and held frames
+# Stylised water motion: drivers, loops and held frames
 
 Timing rules for animated stylised water. The shader chains (Voronoi lines, cel steps) are in `water.md`; this file only covers how to move them. Drivers checked headless on 5.3.1.
 

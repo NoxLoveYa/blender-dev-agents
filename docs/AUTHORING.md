@@ -1,7 +1,7 @@
 # Writing or changing a skill
 
 1. Shape: read the original spec in [history/skills-build-spec.md](history/skills-build-spec.md) ("Common shape") and
-   the finished skills `skills/lowpoly-character/` and `skills/blender-character-pipeline/` (a SKILL.md and one
+   the finished skills `skills/blender-npr/` and `skills/blender-character-pipeline/` (a SKILL.md and one
    reference) for quality bar and tone. Keep the frontmatter as it is (the two `metadata` lines included).
 2. Size: SKILL.md at most 5,120 bytes; each `references/*.md` at most 8,192 bytes, one topic each. You may rename,
    merge or split reference files; then update the skill's Routing section. `install.ps1 -Check` warns past the limits.
@@ -24,10 +24,12 @@
    published, with an English description around them. Use ASCII punctuation (no typographic quotes, dashes or
    arrows). Write non-ASCII text only with the write and edit tools, never PowerShell `Set-Content`, `Out-File` or `>`.
 9. One source of truth: 5.x Python API traps live only in `skills/blender-scripting/references/api-changes.md`; link to
-   it instead of repeating them. Budgets: the better-sourced number wins, and the lexicon follows the family and object
-   skills. Budgets are recommendations, never caps: write style numbers (tris, textures, texel density, bones) as
-   "usual range" or "target"; the agent reports a gap, it does not refuse. Only a real engine or tool limit (Roblox
+   it instead of repeating them. Budgets are recommendations, never caps: write counts (tris, textures, texel density,
+   bones) as "range" or "target" and say where they come from; the agent reports a gap, it does not refuse. Only a real engine or tool limit (Roblox
    20,000 tris per mesh, influence limits, Blender's 8 UV maps) is hard, written as "engine limit". Frontmatter keeps
    `blender-dev-agents: true` under `metadata` (the installer's ownership marker; `install.ps1 -Check` fails without
    it) and a one-line `description` in double quotes. Target axis: say where a rule differs between a render target
    (nothing leaves Blender) and a game target (an engine), in one line (hub, "Target: render or game").
+10. No art direction: say which tool gives a result, what it costs and where it fails; never say what a style must look like. Name a
+    look only as a word people search for ("cel shading") or as a fact about real hardware or a measured asset. The look comes from
+    the owner, their reference or an art-style skill; no skill here depends on one, and only `blender-hub` mentions one.

@@ -2,18 +2,15 @@
 
 Terrain-based rivers and lakes (carving, flow maps) belong to `blender-terrain`. This file: the water surface and its shading.
 
-## Per style (lexicon water row)
+## Routes
 
-| Style | Water |
+| Need | Route |
 |---|---|
-| PS1 | flat quad, UV-scrolling 32 to 64 px texture, blended |
-| N64 / PS2 | scrolling texture / translucent with env map |
-| Dreamcast / GameCube, toon | cel ripples, flat colour |
-| Flat low-poly | flat colour, faceted waves |
-| Hand-painted | painted foam blended with a texture (Sea of Thieves) |
-| Ghibli | painted reflection |
-| Realistic game | screen-space reflections, foam, normal maps |
-| Photoreal | path-traced, caustics |
+| Cheapest, engine friendly | flat quad, scrolling texture, vertex alpha at the shore |
+| Flat colour with ripples or foam lines | stepped shader (below) |
+| Facets | low `resolution` Ocean, Shade Flat |
+| Open sea | Ocean modifier, foam attribute |
+| Clear or deep water in a still | Cycles, Transmission Weight, volume absorption |
 
 ## Ocean modifier (5.3.1 identifiers)
 
@@ -44,7 +41,7 @@ Animation note: in Blender 5.x an Action no longer has `fcurves` directly (it us
 - Surface detail: two Noise Textures at different scales, moving in opposite directions, into Bump (or a Normal Map for games); wave height from the Ocean modifier.
 - Cycles: the same material gives refraction and caustics-like light; real caustics need many samples.
 
-## Stylised and toon water
+## Stepped and painted water shaders
 
 All verified node types: `ShaderNodeTexVoronoi`, `ShaderNodeMapRange`, `ShaderNodeMix`, `ShaderNodeTexNoise`, `ShaderNodeTexWave`, `ShaderNodeBump`, `ShaderNodeLayerWeight`, `ShaderNodeFresnel`, `ShaderNodeValToRGB`.
 
@@ -57,8 +54,8 @@ Chain for lines and sparkles (4D Voronoi; Jen S Abbott and SouthernShotty tutori
 - Toon Ocean: Ocean modifier with low `resolution` for a faceted look, Foam attribute -> Color Ramp, Add Shader.
 - Depth bands: two or three flat colours chosen by distance from the shore or ground: see below.
 - Flat low-poly: one Principled colour, `Roughness` 0.2, a few Wave modifier or Ocean low-res waves; faceted with Shade Flat.
-- PS1: a flat quad with a scrolling texture (animate the Mapping `Location`), vertex alpha at the shore.
-- Hand-painted: baked painted foam texture + Mapping offset animation.
+- Cheapest: a flat quad with a scrolling texture (animate the Mapping `Location`), vertex alpha at the shore.
+- Painted foam: a baked foam texture + Mapping offset animation.
 - Looks reuse: the Toon Water add-on (Superhive listing, Blender 4.5 to 5.2) does depth bands, foam rings and caustic lines through geometry nodes; it has no refraction or mirror reflection.
 
 ## Shore, depth and foam masks
@@ -88,4 +85,4 @@ Verified node and socket names: Geometry Proximity inputs `Geometry, Group ID, S
 - A large flat water plane with no vertex density: no waves and no shore mask.
 - Transmission in EEVEE without raytracing or screen refraction: opaque or black water.
 - Foam attribute name mismatch between modifier and shader.
-- Realistic water on a toon style, or toon on a realistic one: choose per style (`blender-style-lexicon`).
+- Water shaded unlike the rest of the scene: put both in one test render.

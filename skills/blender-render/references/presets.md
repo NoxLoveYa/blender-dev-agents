@@ -85,20 +85,20 @@ The preset dicts hold the engine first, so `view_settings.*` entries applied aft
 | Turntable, animation | Eevee final with `render.use_persistent_data=True`, or Cycles (`references/cycles.md`) | 1080p | measure one frame, multiply |
 | Product shot | `CYCLES_DEFAULT`, `view_transform='Khronos PBR Neutral'`, HDRI + strips | 2K | - |
 
-## By style (apply after the engine preset)
+## By kind of shading (apply after the engine preset)
 
-| Style | Engine and extra | `view_settings` | Notes |
+| Shading | Engine and extra | `view_settings` | Notes |
 |---|---|---|---|
 | Realistic / photoreal | `CYCLES_DEFAULT`, or `EEVEE_FINAL` | `AgX`, look `None` (try `'AgX - Base Contrast'`) | HDRI + Sun, DoF f/2.8 to 5.6, subtle Bloom effect |
 | Product | `CYCLES_DEFAULT` | `Khronos PBR Neutral` | `film_transparent` for cut-outs |
-| Toon / anime | Eevee, `use_raytracing=False`, `shadow_ray_count=1`; outlines: `render.use_freestyle=True` and `view_layer.use_freestyle=True`, `render.line_thickness=1.0` | `Standard` | one Sun, `angle` near 0; Material Lighting nodes for banding (toon skill) |
+| Toon / anime | Eevee, `use_raytracing=False`, `shadow_ray_count=1`; outlines: `render.use_freestyle=True` and `view_layer.use_freestyle=True`, `render.line_thickness=1.0` | `Standard` | one Sun, `angle` near 0; Material Lighting nodes for banding (`blender-npr`) |
 | Hand-painted / stylised | `EEVEE_FINAL` without raytracing, `shadow_ray_count=2` | `Standard` | painted colours must survive; soft fill, no heavy GI |
 | Low-poly flat | Eevee, `use_raytracing=False`, `taa_render_samples=64` | `Standard` | one Sun, world `color` as ambient, flat shading |
 | PSX / PS2 | Eevee, `use_shadows=False`, `use_raytracing=False`, `use_fast_gi=False`, `render.filter_size=0.0` | `Standard` | render 320x240 (PS1) or 640x480 (PS2); upscale by an integer factor with nearest sampling |
 | Pixel art / voxel | as PSX, ortho camera (`references/camera.md`) | `Standard` | resolution = final pixel size |
 | Clay | `CYCLES_DEFAULT`, grey diffuse override | `AgX` | one soft area light + AO feel |
 
-Style-specific looks (shader trees, outline tricks) live in the style skills; this table only fixes engine, colour and sampling. These are starting values: compare the render against target screenshots of the style, not against the numbers.
+This table only sets engine, colour and sampling; shader trees and outlines are in `blender-npr`, `blender-retro-render` and `blender-lookdev`. Starting values: compare the render with the owner's reference.
 
 ## Read back and report
 

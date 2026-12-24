@@ -1,6 +1,6 @@
 # Render asset or game asset
 
-A render asset never leaves Blender: film, short, trailer, still. A game asset is limited by the engine's GPU, memory and frame budget. Numbers marked `(secondary)` come from one guide each; per-style target ranges (recommendations, never caps) live in `blender-style-lexicon` and the family skills and win over them; a real engine limit is labelled "engine limit" and is the only hard number. Facts come from engine docs and manuals read for this repo; steps were checked in Blender 5.3.1 where the other skills say so. Export settings: `gltf.md`, `fbx.md`; checks: `verify.md`.
+A render asset never leaves Blender: film, short, trailer, still. A game asset is limited by the engine's GPU, memory and frame budget. Numbers marked `(secondary)` come from one guide each; triangle ranges (recommendations, never caps) live in the object skills; a real engine limit is labelled "engine limit" and is the only hard number. Facts come from engine docs and manuals read for this repo; steps were checked in Blender 5.3.1 where the other skills say so. Export settings: `gltf.md`, `fbx.md`; checks: `verify.md`.
 
 ## Differences
 

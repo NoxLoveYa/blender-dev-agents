@@ -3,7 +3,7 @@
 | Workflow | Use for | Core steps | Check |
 |---|---|---|---|
 | **Box (block-out + subdivide)** | characters, organic props, low-poly characters | primitive or cube > Mirror > loop cuts and extrusions > Subdivision Surface | silhouette from front, side, top |
-| **Poly (vertex-by-vertex / extrude)** | low-poly props, PS1 and PS2 assets, game characters | extrude edges and faces by hand, keep quads, small count | tris in the style's range, UV ready |
+| **Poly (vertex-by-vertex / extrude)** | low-poly props, game characters | extrude edges and faces by hand, keep quads, small count | tris in the target range, UV ready |
 | **Hard-surface (bevel, boolean, kit)** | machines, weapons, vehicles | blockout > Booleans / Bevel > Weighted Normal > clean | `blender-props` for the full workflow |
 | **Sculpt first, then retopo** | creatures, faces, anything where form matters more than count | block with Quad Sphere or voxel remesh > sculpt > retopologise > bake | `sculpting.md`, `retopology.md` |
 | **Curve / Skin** | tubes, cables, branches, tentacles, rails | Curve with bevel > convert to mesh; or Skin modifier on a vertex chain (`Ctrl+A` sizes each vertex) | `object.convert(target='MESH')` |
@@ -23,7 +23,7 @@ Rule: choose by the final triangle range. A game asset under about 2,000 triangl
 
 ## Box modelling a character (outline)
 
-Cube > Mirror X > extrude torso, arms, legs by `E` and `S` > loop cuts for joints (`Ctrl+R`) > Subdivision Surface level 1 to see the form > add detail loops only where bending or detail needs them > head as separate object or joined > check proportions with a reference (`lowpoly-character` has heads-tall tables for low-poly styles) > Shade Smooth by Angle > UV > rig.
+Cube > Mirror X > extrude torso, arms, legs by `E` and `S` > loop cuts for joints (`Ctrl+R`) > Subdivision Surface level 1 to see the form > add detail loops only where bending or detail needs them > head as separate object or joined > check proportions with a reference (`blender-characters/references/proportions.md`) > Shade Smooth by Angle > UV > rig.
 
 ## Low-poly prop (outline)
 

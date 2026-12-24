@@ -45,7 +45,7 @@ UV recipes inside the tree: planar box UVs from Position (Store FLOAT2 with `(Po
 - Set Material (or Set Material Index plus slots on the object) in the tree; instances keep their source materials through Realize Instances (standard behaviour, not re-tested).
 - Flat shading: Set Shade Smooth off; smooth with an angle limit: the `Smooth by Angle` Essentials asset after Realize. Auto Smooth no longer exists (4.1 and later).
 - Apply scale in the tree (Transform Geometry) so the exported object has scale 1 (clean engine import; `blender-export` has the per-engine scale rules).
-- Check the final triangle count with `len(mesh.loop_triangles)` after `mesh.calc_loop_triangles()`; compare with the style's usual range.
+- Check the final triangle count with `len(mesh.loop_triangles)` after `mesh.calc_loop_triangles()`; compare with the agreed target.
 
 ## When the engine should do the scattering
 

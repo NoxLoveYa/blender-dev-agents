@@ -64,4 +64,4 @@ Generated models (AI services; ask first, they can cost credits): `blender-asset
 | City_pro, TRZX Megacity | free, GPL | ext: min 5.1 | Procedural city generators; untested here | https://extensions.blender.org/ (search "city") |
 | Geometry Nodes Architecture Toolkit, Buildify | paid / free (research) | not checked | Modular building kits; module sizes must match your wall kit | see `blender-architecture` |
 
-Terrain, scatter and city tools output dense meshes; check triangle counts against the style's usual range before keeping them (a gap is reported, not a rejection).
+Terrain, scatter and city tools output dense meshes; check triangle counts against the target before keeping them (a gap is reported, not a rejection).

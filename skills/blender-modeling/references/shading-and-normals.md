@@ -48,7 +48,7 @@ Also: Object > Shade Smooth (`keep_sharp_edges` keeps marked edges), Shade Flat,
 
   Corner Angle weights by the angle at each corner, which a bevel does not make large: use Face Area (or Face Area With Angle) and weight 50 to 100 for flat panels. A thinner bevel gives smaller errors at every setting.
 - **Normal Edit** modifier: `mode` RADIAL (normals point away from a centre or object: sphere-like volumes) or DIRECTIONAL (all point at a target), `mix_mode` COPY / ADD / SUB / MUL, `mix_factor`. Cheap way to shade a head or a cloud of leaves as a sphere.
-- **Data Transfer** modifier: `use_loop_data`, `data_types_loops` CUSTOM_NORMAL, `loop_mapping` NEAREST_POLYNOR (or TOPOLOGY if the meshes match): copies shading from a proxy mesh. Used for foliage and stylised faces. Anime face normals: `blender-style-toon`.
+- **Data Transfer** modifier: `use_loop_data`, `data_types_loops` CUSTOM_NORMAL, `loop_mapping` NEAREST_POLYNOR (or TOPOLOGY if the meshes match): copies shading from a proxy mesh. Used for foliage and stylised faces. Face normals: `blender-npr/references/face-normals.md`.
 - Edit-mode normal tools (Mesh > Normals, `Alt+N`): Point Normals (`mesh.point_normals`, modes COORDINATES / MOUSE, `Alt+L`), Average Normals (`average_type` CUSTOM_NORMAL / FACE_AREA / CORNER_ANGLE), Smooth Normals, Set From Faces, Merge, Split, Copy / Paste / Add / Multiply / Reset (`mesh.normals_tools`). Clear custom normals: `mesh.customdata_custom_splitnormals_clear`.
 
 ## Recalculate and flip

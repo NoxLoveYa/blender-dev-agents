@@ -9,7 +9,7 @@ UV tools, texel density basics and baking steps: `blender-uv-texturing`. This fi
 | Tiling material (brick, plaster, stone) with object or UV mapping | big flat surfaces, floors, walls | repeats show; vary with a second large-scale noise |
 | Trim sheet | edges, frames, panels, pillars, mouldings | one material for the kit; planning effort |
 | Unique texture or paint | hero pieces, one-off props | memory and time |
-| Vertex colour or palette | PS1, low-poly flat, voxel | tiny, no UV work |
+| Vertex colour or palette | flat colours, few materials | tiny, no UV work |
 
 Trims texture many pieces from one sheet and cut memory and draw calls: all pieces sharing one material batch together (Zen UV docs, BitSoul). AAA environments use them heavily.
 
@@ -42,7 +42,7 @@ bm.to_mesh(o.data); bm.free()
 
 - Bevel node (`ShaderNodeBevel`, inputs `Radius, Normal`, `samples` 4) rounds hard edges in the shader without geometry; renders with Cycles, not in EEVEE (unverified here).
 - Edge wear mask: Geometry > Pointiness (output exists on `ShaderNodeNewGeometry`, Cycles) or Ambient Occlusion node (`ShaderNodeAmbientOcclusion`, inputs `Color, Distance, Normal`, `only_local`, `inside`) -> Color Ramp -> mix paint over base.
-- Game styles: bake AO into the texture or vertex colour; flat low-poly and PS1 use vertex-colour shading on boxes instead of shader wear.
+- Game: bake AO into the texture or vertex colour; with untextured boxes vertex colour replaces shader wear.
 
 ## Ruins and damage (verified)
 
@@ -53,17 +53,9 @@ bm.to_mesh(o.data); bm.free()
 - Overgrowth: a vegetation scatter on top faces with a slope mask (`blender-vegetation`), moss as a second material mask driven by a Normal-Z test (`blender-environment/references/set-dressing.md`).
 - Game target ranges: ruins add tris fast (the 354-tri wall); apply the stack, decimate dissolve and re-check `check_kit` only on pieces that still snap.
 
-## Per-style notes (building row of the lexicon)
-
-- PS1: box shells, modular 128 px texture, vertex-colour AO.
-- N64: boxes with fog; DC and GC: cel boxes with outline; PS2: modular 256 to 512 px.
-- Low-poly flat: boxes with vertex-colour panels, palette texture.
-- Hand-painted: painted modular textures; hero details painted, no grunge overlays.
-- Realistic game: modular 2 to 4K, trim sheets, decals; photoreal: scanned or detailed modular, displacement.
-
 ## Traps
 
 - Island crossing a strip boundary: bleeding and visible seams; leave a few pixels of padding between strips (common practice, number unverified).
-- Mipmaps bleeding between strips: pad strips and set the engine's mip bias; for pixel styles use Closest filtering.
+- Mipmaps bleeding between strips: pad strips and set the engine's mip bias; for hard texels use Closest filtering.
 - Tiling material stretched on a scaled piece: apply scale first.
 - Normal map from a trim baked without tangent space matching the engine: re-check in the engine (`blender-export`).

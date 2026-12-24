@@ -1,6 +1,6 @@
 # Sky, sun, clouds, fog
 
-HDRI files, licences and HDRI lighting per style: `blender-asset-libraries`. Render engines and colour management: `blender-render`.
+HDRI files, licences and HDRI lighting: `blender-asset-libraries`. Render engines and colour management: `blender-render`.
 
 ## Sky Texture node (5.3.1)
 
@@ -43,28 +43,17 @@ Outputs: `Color`; input: `Vector`. The read-only `sun_direction` stayed (0, 0, 1
 | Midday | 55 to 70 | white, harsh, short shadows |
 | Night | below 0 | moon as a faint blue Sun lamp, no sun disc (`sun_disc False`), stars via an image |
 
-## Styles
-
-| Style | Sky |
-|---|---|
-| PS1 | vertex-colour gradient dome; cloud sprites; linear fog colour matched to the horizon |
-| N64 / PS2 | skybox 512 to 1024 px; fog colour matches the sky |
-| Dreamcast / GameCube, toon | flat gradient, painted or cel clouds |
-| Flat low-poly | solid colour or gradient dome |
-| Hand-painted | painted saturated sky, soft clouds, bloom |
-| Ghibli | painted gradient, soft painted clouds (Lightning Boy) |
-| Spider-Verse | flat gradient with halftone |
-| Realistic game / photoreal | Sky Texture or HDRI, volumetric clouds |
+## Gradient and painted skies
 
 Gradient dome in Blender: world nodes `Texture Coordinate(Generated) -> Separate XYZ(Z) -> Color Ramp -> Background`. Dome meshes for engines: a UV sphere with a vertex-colour or texture gradient and flipped normals (`bpy.ops.mesh.flip_normals`).
 
-## Clouds: pick by style and engine
+## Clouds: pick by method and engine
 
-| Method | Style | Engine | Notes |
+| Method | Suits | Engine | Notes |
 |---|---|---|---|
-| Sprites or cards | PS1, N64, toon | any | alpha texture, billboard or a plane under the dome |
-| Plane with Noise -> Color Ramp -> Alpha | toon, stylised | EEVEE or Cycles | set the blend mode to alpha blend or hashed; cheap (Kitani, CGbox) |
-| Mesh clouds | cartoon, hand-painted | any | subdivided ico sphere + Displace (Voronoi, strength -0.5), Solidify for outline (CGbox) |
+| Sprites or cards | cheap, far away | any | alpha texture, billboard or a plane under the dome |
+| Plane with Noise -> Color Ramp -> Alpha | flat layers | EEVEE or Cycles | set the blend mode to alpha blend or hashed; cheap (Kitani, CGbox) |
+| Mesh clouds | solid shapes | any | subdivided ico sphere + Displace (Voronoi, strength -0.5), Solidify for outline (CGbox) |
 | Volume cube | realistic | Cycles best | Cube with Principled Volume or Volume Scatter and a Noise texture density (Kitani); EEVEE is cruder |
 | Mesh to Volume + Volume Displace | realistic, shaped clouds | Cycles | Volume object (Add > Volume > Empty), modifier Mesh to Volume on a cloud mesh, Volume Displace with a Clouds texture (Kitani, Inspire Mari); modifiers present in 5.3.1; settings unverified |
 | Volume Cube geometry node | procedural | Cycles/EEVEE | `GeometryNodeVolumeCube` inputs `Density, Background, Min, Max, Resolution X, Resolution Y, Resolution Z` (verified), density from Noise; heavier at high resolution (tenp-kukan) |
@@ -84,7 +73,7 @@ EEVEE volume settings (5.3.1 names): `volumetric_start` 0.1, `volumetric_end` 10
 
 Local fog: a cube with Volume Scatter (low density) around a valley or doorway, or a Principled Volume with a Z gradient for height fog. God rays: Sun lamp through a Volume Scatter fog in EEVEE with volumetric shadows, or Cycles.
 
-Mist pass (fade by depth without a volume): `world.mist_settings` (`use_mist`, `start`, `depth`, `height`, `intensity`, `falloff` `QUADRATIC`/`LINEAR`/`INVERSE_QUADRATIC`) and `view_layer.use_pass_mist = True`, then use it in the compositor (`blender-render`). Retro styles: linear fog in the engine, same colour as the horizon.
+Mist pass (fade by depth without a volume): `world.mist_settings` (`use_mist`, `start`, `depth`, `height`, `intensity`, `falloff` `QUADRATIC`/`LINEAR`/`INVERSE_QUADRATIC`) and `view_layer.use_pass_mist = True`, then use it in the compositor (`blender-render`). Games: linear fog in the engine, same colour as the horizon.
 
 Atmospheric perspective: distant objects lighter and bluer with lower contrast; build it with fog, not by painting each object.
 

@@ -50,8 +50,8 @@ Numbers are starting values (practice), tune by eye with a Viewer or a Color Ram
 ## Stylised procedural helpers
 
 - Posterise: `Color Ramp (Constant)` or `Map Range (STEPPED, Steps 4)`.
-- Toon ramps: `Shader to RGB` (EEVEE only) then Color Ramp: see `blender-style-toon`.
-- Hand-painted look: Noise (high Scale, low Detail) into Roughness and Bump; painted albedo from an image.
+- Stepped light: `Shader to RGB` (EEVEE only) then Color Ramp: `blender-npr/references/cel-shading.md`.
+- Subtle variation under painted albedo: Noise (high Scale, low Detail) into Roughness and Bump; painted albedo from an image.
 
 ## Bake before export
 

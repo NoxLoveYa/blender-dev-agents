@@ -22,7 +22,7 @@ Voxel size = real scale: a 1 km terrain at 0.5 m voxels is millions of verts. Sc
 - Sculpt mode: Tab menu or `bpy.ops.object.mode_set(mode="SCULPT")` (worked). Brushes are assets in 5.x (file `essentials_brushes-mesh_sculpt.blend`): Draw, Clay, Clay Strips, Clay Thumb, Grab, Snake Hook, Smooth, Relax Slide, Pinch/Magnify, Crease, Flatten/Contrast, Fill/Deepen, Scrape/Fill, Plateau, Layer, Inflate/Deflate, Mask, Blob, Pose, Boundary, Density, Trim and more (about 60 in the file, cloth and paint brushes included). Pick from the tool shelf or the brush selector (Shift+Space in the viewport is the quick access `(unverified)`).
 - Symmetry off for terrain: set `tool_settings.sculpt.use_symmetry_x/y/z` to False (properties exist; the defaults were not checked).
 - Form order: Grab and Clay Strips for mountains and valleys; Layer for plateaus and benches; Flatten for roads and pads; Smooth to remove noise; Crease for ravines; Pinch for ridge lines. Strength low, many strokes.
-- Stylized terrain: Plateau and Flatten with Smooth; low-poly styles: voxel remesh at a big voxel, then Decimate or Planar dissolve for facets.
+- Smooth shapes: Plateau and Flatten with Smooth. Facets: voxel remesh at a big voxel, then Decimate or Planar dissolve for facets.
 - Scale reference: place a 1.8 m human or a 3 m tree proxy before sculpting.
 
 ## From sculpt to heightmap (any mesh, not only a grid)

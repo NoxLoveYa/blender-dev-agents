@@ -76,7 +76,7 @@ Image Editor header mode `Paint` (`SpaceImageEditor.ui_mode = 'PAINT'`) paints d
 4. Do not smooth, blur or use Soft brushes; avoid anti-aliasing.
 5. See `pixel-textures.md` for the UV snapping and filtering rules.
 
-## Hand-painted style notes
+## One creator's route
 
 PS2-style characters in Blender use only built-in texture painting plus stencil from photo references, no Substance Painter (phatboislumped, video chapters: UV prep, finding references, painting, fixing imperfections; single source).
 

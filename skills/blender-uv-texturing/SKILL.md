@@ -21,7 +21,7 @@ Verified in Blender 5.3.1 headless. Modelling: `blender-modeling`; engine hand-o
 5. Colour spaces: Base Color and Emission sRGB; Roughness, Metallic, Normal, AO, Height, masks **Non-Color**.
 6. Normal maps: tangent space, OpenGL (green up). Triangulate the low mesh before baking.
 7. Bake only in Cycles: select high, then low (active), `use_selected_to_active`, `cage_extrusion` 0.01 to 0.1 (cage rules: `baking-cage-multires.md`), an unconnected Image Texture node set **active** in the low material, `margin_type` EXTEND for normals.
-8. Pixel looks: interpolation Closest in the node and in Texture Paint, 64 to 256 px, Viewport texture limit off, Nearest in the engine.
+8. Hard texels: interpolation Closest in the node and in Texture Paint, 64 to 256 px, Viewport texture limit off, Nearest in the engine.
 9. Procedural materials do not export: bake Diffuse (`pass_filter={'COLOR'}`), Roughness, Normal, AO to images.
 10. Painted or generated images are lost unless saved or packed: save them next to the project.
 
@@ -38,7 +38,7 @@ Verified in Blender 5.3.1 headless. Modelling: `blender-modeling`; engine hand-o
 | Paint masks, Pixel Art brush limit, 5.x brush facts | `references/texture-paint-masks-and-limits.md` |
 | Baking: settings, high to low, script, troubleshooting | `references/baking.md` |
 | Cage rules, Multires bake test, Pointiness | `references/baking-cage-multires.md` |
-| Palette textures, trim sheets, atlases, vertex colours (palette UV script: `blender-style-lowpoly/references/palette-texturing.md`; AO to vertex colour: `blender-style-retro/references/textures.md`) | `references/trims-atlases-vertex-colour.md` |
+| Palette textures, trim sheets, atlases, vertex colours (palette UV script: `blender-uv-texturing/references/palette-texturing.md`; AO to vertex colour: `blender-retro-render/references/textures.md`) | `references/trims-atlases-vertex-colour.md` |
 | Pixel art: Closest, pixel-snapped UVs, PS1 / PS2 textures | `references/pixel-textures.md` |
 | ArmorPaint, Substance, Krita, Aseprite round trips | `references/external-painters.md` |
 

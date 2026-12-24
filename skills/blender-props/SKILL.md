@@ -1,6 +1,6 @@
 ---
 name: blender-props
-description: "Props, hard-surface models and vehicles: blockout to final, bevels and support loops versus the bevel and weighted-normal modifiers, clean booleans, kitbashing, trim sheets, high-to-low baking for game props, LODs, origins and sockets, collision, and usual triangle ranges per style. Use for weapons, furniture, tools, containers, machines, vehicles and any hard-surface object."
+description: "Props, hard-surface models and vehicles: blockout to final, bevels and support loops versus the bevel and weighted-normal modifiers, clean booleans, kitbashing, trim sheets, high-to-low baking for game props, LODs, origins and sockets, collision, and triangle ranges. Use for weapons, furniture, tools, containers, machines, vehicles and any hard-surface object."
 metadata:
   opencode/autoinvoke: false
   blender-dev-agents: true
@@ -10,12 +10,11 @@ metadata:
 
 Target: render needs no LODs or collision; game uses target ranges, LODs and collision (`references/budgets-lods.md`).
 
-Furniture, tools, weapons, containers, machines, vehicles. Style numbers: `blender-style-lexicon`. UVs and bake setup: `blender-uv-texturing`. Engine export: `blender-export`. Modifier basics: `blender-modeling/references/modifiers.md`, `blender-modeling/references/edit-tools.md`; bake: `blender-uv-texturing/references/baking.md`. Everything below was run in Blender 5.3.1 unless marked `(unverified)`.
+Furniture, tools, weapons, containers, machines, vehicles. UVs and bake setup: `blender-uv-texturing`. Engine export: `blender-export`. Modifier basics: `blender-modeling/references/modifiers.md`, `blender-modeling/references/edit-tools.md`; bake: `blender-uv-texturing/references/baking.md`. Everything below was run in Blender 5.3.1 unless marked `(unverified)`.
 
 ## Rules
 
-Blender and engine facts below are fixed. Looks, shapes, counts and ranges are the usual choice for this look, used to check the work: the owner's
-words, reference and approved model win (rule order in `blender-hub`).
+Blender and engine facts are fixed. Counts, sizes and ranges are starting points: the owner's words, their reference and the engine decide.
 
 1. Scene Properties > Units > Metric. Model at real size, apply scale (Object > Apply > Scale) before any Bevel, Boolean or Solidify: their widths are in object units.
 2. Silhouette first. Block out in primitives, judge from the game's camera distance, add secondary cuts, then tertiary detail (screws, grooves) last or baked.
@@ -25,7 +24,7 @@ words, reference and approved model win (rule order in `blender-hub`).
 6. Cutters are wire-display, render-hidden objects, pushed past the surface, never coplanar. Exact solver unless it is too slow.
 7. Support loops are for subdivision renders only. Games use bevel plus normals ("mid-poly") or bake high to low.
 8. Origin where the engine pivots (base centre, hinge, socket). Location, rotation and scale clean before export. Moving parts are separate objects.
-9. Target range from the style row (`references/budgets-lods.md`); print tris after each stage and state any gap.
+9. Agree a target range (`references/budgets-lods.md`); print tris after each stage and state any gap.
 
 ## Routing
 
@@ -35,7 +34,7 @@ words, reference and approved model win (rule order in `blender-hub`).
 | Hard-surface stack, bevels, normals, support loops vs subdivision | `references/hard-surface.md` |
 | Booleans, cutters, clean-up, kitbash, instances | `references/booleans-kitbash.md` |
 | Soft props: sacks, food, cushions, pots | `references/organic-props.md` |
-| Triangle and texture target ranges and LODs per style | `references/budgets-lods.md` |
+| Triangle and texture target ranges, LODs | `references/budgets-lods.md` |
 | Game-ready: bake, trim sheet use, origin, sockets, collision | `references/game-ready.md` |
 | Vehicles: wheels, pivots, moving parts | `references/vehicles.md` |
 | Sword and shield: Curve-modifier blade, NURBS shield, emblem | `references/weapons-and-shields.md` |

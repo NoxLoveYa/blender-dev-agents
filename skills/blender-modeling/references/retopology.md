@@ -30,7 +30,7 @@ Retopology = a clean low mesh over a dense one (sculpt, scan, remesh). Needed wh
 
 - Faces and joints from `topology.md` (loops at joints, rings at eyes and mouth).
 - Silhouette first: count vertices needed to keep the outline at the planned camera distance, then fill the interior.
-- Target ranges by style: see `blender-style-lexicon`. Game props 100 to 5,000 triangles; characters PS1 300 to 1,500, PS2 2,000 to 5,000 (`blender-style-retro/references/ps2.md`), modern game 20,000 to 50,000 (vendor figures, weak).
+- Target ranges: game props 100 to 5,000 triangles; characters PS1 300 to 1,500, PS2 2,000 to 5,000 (`blender-retro-render/references/ps2.md`), modern game 20,000 to 50,000 (vendor figures, weak).
 - A QuadriFlow `target_faces` of 4000 is the operator default, not a recommendation.
 
 ## QuadriFlow in a script

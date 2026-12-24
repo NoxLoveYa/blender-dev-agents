@@ -8,7 +8,7 @@ metadata:
 
 # Blender basics and teaching
 
-Teaching, interface and file habits for Blender 5.3. Technique lives in `blender-modeling`, `blender-uv-texturing`, `blender-rigging`, `blender-render` (render settings), `blender-style-retro` (retro looks). Old tutorials: `blender-scripting/references/api-changes.md`. Keys were read from the 5.3.1 default keymap.
+Teaching, interface and file habits for Blender 5.3. Technique lives in `blender-modeling`, `blender-uv-texturing`, `blender-rigging`, `blender-render` (render settings), `blender-retro-render` (low-resolution looks). Old tutorials: `blender-scripting/references/api-changes.md`. Keys were read from the 5.3.1 default keymap.
 
 ## Rules
 

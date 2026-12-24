@@ -1,18 +1,18 @@
 # Hands and feet
 
 Blender 5.3. Topology facts from Topology Guides ("Modeling a Human Hand" and "Modeling a Human Foot", Johnson Martin,
-free articles) plus the low-poly rules already in `lowpoly-character`. Thin research area: no transcript read.
+free articles). Thin research area: no transcript read.
 
-## 1. By style
+## 1. By build
 
-| Style | Hand | Foot |
+| Build | Hand | Foot |
 |---|---|---|
-| Low-poly / PSX | mitten plus a separate thumb | small shoe or boot with a flat sole slab (`lowpoly-character/references/style-psx-anime.md`) |
+| Low-poly / PSX | mitten plus a separate thumb | small shoe or boot with a flat sole slab |
 | Chibi / mascot | mitten or 3-finger block, big, soft | rounded blob |
 | Stylised, cartoon | 4 fingers or 5 with thick fingers, few loops | boot or bare foot with simple toes |
 | Realistic | full anatomy: tendons, thumb pad, knuckles | malleolus bumps, tendons, toes |
 
-Shoes, boots, sneakers and heels, any style: `shoes.md`. Side view, relaxed hand, heels and platforms for low-poly bodies: `lowpoly-character/references/anatomy-depth.md`.
+Shoes, boots, sneakers and heels: `shoes.md`. Side view, relaxed hand, heels and platforms for low-poly bodies: `blender-characters/references/anatomy-depth.md`.
 
 ## 2. Realistic hand (Topology Guides method)
 
