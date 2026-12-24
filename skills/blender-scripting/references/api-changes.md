@@ -62,7 +62,7 @@ The single list of 5.x script traps: other skills link here instead of repeating
 
 - Python 3.13 (5.1+; 5.3.1 reports 3.13.13). `pip install bpy==5.3.1` needs CPython 3.13 exactly.
 - `gpu.init()` (5.2) before GPU queries with `-b`. New built-ins in 5.3: `OpenEXR`, `opentimelineio` (Notes). `constraints.new(type, name)` takes a `name` (Notes).
-- `cycles.denoising_use_gpu` defaults to False; GPU denoise added 2.6 s to a 1.5 s frame once (checked once in a render test).
+- `cycles.denoising_use_gpu` defaults to False: OIDN on the CPU added 2.6 s to a 1.5 s frame (one render test).
 
 ## Migrate an old script
 

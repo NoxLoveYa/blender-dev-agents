@@ -36,7 +36,7 @@ Check form with level 1 before anything else. Skin that fails under one soft key
 - Camera: `lens` 50 mm and `sensor_width` 36 mm by default. Portrait close-ups: 70 to 105 mm; full body: 35 to 50 mm
   (photography convention, not from our sources). Wide lenses distort a face; do not judge a face at 24 mm.
 - DOF: `cam.dof.use_dof`, `focus_object` (the eye), `aperture_fstop`. Focus on the nearest eye.
-- Cycles light paths: `blur_glossy` 1.0 and clamping defaults are in `render-presets.md`.
+- Cycles light paths: `blur_glossy` and clamping defaults are in `blender-render/references/cycles.md`.
 
 ## 4. What to compare
 

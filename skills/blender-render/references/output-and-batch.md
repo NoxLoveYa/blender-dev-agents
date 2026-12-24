@@ -23,7 +23,7 @@ Do not use `render.file_extension` to find movie outputs (it still read `.png` a
 - Animation of an image format writes `shot_0001.png ...`; a movie writes one file named `<name><start>-<end>.mp4` (checked: `mov_0001-0004.mp4`).
 - A still of one frame in a loop: `s.frame_set(f)`, set `render.filepath`, `bpy.ops.render.render(write_still=True)` (verified; names `pf_001.png`, `pf_003.png`).
 - `bpy.data.images["Render Result"].save_render(path)` writes the last render to a path of your choice.
-- `render.use_overwrite=False` + `render.use_placeholder=True` let several processes share a frame range (each skips frames that already have a file); concurrent use is (unverified).
+- `render.use_overwrite=False` + `render.use_placeholder=True` let several processes share a frame range (each skips frames that already have a file); concurrent use is (unverified). A killed process leaves an empty placeholder, and later runs skip that frame (source): delete the 0-byte files first.
 - Never overwrite the owner's renders: new folder or `_agent_<yyyymmdd-hhmmss>` suffix.
 
 ## Command line (flags run left to right)
@@ -35,7 +35,7 @@ $B = $env:BLENDER_EXE    # or 'blender' when it is on PATH
 # frame range as an animation
 & $B -b scene.blend -E BLENDER_EEVEE -s 1 -e 120 -o //renders/a_#### -a
 # settings tweak before rendering, abort with a code when the script fails
-& $B -b --factory-startup --python-exit-code 1 scene.blend --python-expr "import bpy; bpy.context.scene.cycles.samples=64" -f 1
+& $B -b --factory-startup --python-exit-code 1 scene.blend --python-expr "import bpy; bpy.context.scene.render.film_transparent=True" -f 1
 ```
 
 - `-o` before the .blend is lost (loading resets it); `-f` before `-o` renders to the old path. Order: file, engine, output, format, frame.
@@ -51,11 +51,36 @@ $B = $env:BLENDER_EXE    # or 'blender' when it is on PATH
 ```powershell
 $p = Start-Process $B -ArgumentList @('-b','scene.blend','-E','CYCLES','-o','//out/f_####','-f','1') `
      -PassThru -NoNewWindow -RedirectStandardOutput render.log -RedirectStandardError render.err
-$p | Wait-Process -Timeout 600
+$p | Wait-Process -Timeout 600        # short jobs only: this kills a longer render, see the next section
 if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }       # by PID, only your own
 ```
 
 `Start-Process -ArgumentList` splits an element at spaces (`'a b'` became two arguments): use `&` for arguments with spaces, or put quotes inside the string. Wait by PID with a timeout; never sleep more than 30 s in one call.
+
+## Long animation: pause and resume
+
+Render an image sequence, never a movie file: a stopped movie is lost, a stopped sequence loses one frame. Make the movie from the images afterwards.
+
+```python
+# blender -b scene.blend --python-exit-code 1 -P sequence.py       Cycles: add GPU setup and use_animated_seed (cycles.md)
+import bpy, os
+s = bpy.context.scene
+out = bpy.path.abspath("//renders/shot_v01/")                      # new settings = new folder
+os.makedirs(out, exist_ok=True)
+s.render.use_persistent_data = True
+ext = s.render.file_extension                                      # images only
+for f in range(s.frame_start, s.frame_end + 1, s.frame_step):
+    if os.path.exists(out + "STOP"):                               # pause: create this file; resume: delete it, rerun
+        break
+    done, tmp = f"{out}f_{f:04d}{ext}", f"{out}tmp_{f:04d}{ext}"
+    if os.path.exists(done):
+        continue
+    s.frame_set(f); s.render.filepath = tmp
+    bpy.ops.render.render(write_still=True)
+    os.replace(tmp, done)                                          # the real name only once the file is whole
+```
+
+Start it in the background without a timeout and count the finished files. Bake simulations first (skipped frames break live ones). Two machines: give each its own frame range.
 
 ## Turntable
 
@@ -75,10 +100,10 @@ for fc in cb.fcurves:
         kp.interpolation = "LINEAR"
 ```
 
-Key 360 deg at frame 121 and render 1 to 120, so the loop repeats without a double frame. `action.fcurves` no longer exists (5.0): use the channelbag. Constant speed needs LINEAR: the default Bezier eases in and out. Apply `EEVEE_FINAL` or `CYCLES_FINAL` with `render.use_persistent_data=True`, a fixed `cycles.seed`, 1080p, 30 fps.
+Key 360 deg at frame 121 and render 1 to 120, so the loop repeats without a double frame. `action.fcurves` no longer exists (5.0): use the channelbag. Constant speed needs LINEAR: the default Bezier eases in and out. Apply `EEVEE_FINAL` at 1080p, 30 fps, or Cycles with the user's preset (`references/cycles.md`) and `cycles.use_animated_seed=True`; `render.use_persistent_data=True` for both.
 
 ## Time budgets
 
-Measure one frame, multiply, add 20 % and say it before starting. Seen here (RTX 5080 + Ryzen 9800X3D, Suzanne + plane, 1080p): Workbench 0.02 s, Eevee 0.34 s (no raytracing) to 0.5 s (raytracing, 128 samples), Cycles OptiX 256 samples 1.5 s, same on CPU at 64 samples 13 s. A real scene costs far more: measure its own frame. A 120-frame turntable at 5 s a frame is 10 minutes: run it headless, in the background.
+Measure one frame, multiply, add 20 % and say it before starting. Count every step: render, denoise, filter, copy between machines, export. Seen here (RTX 5080 + Ryzen 9800X3D, Suzanne + plane, 1080p): Workbench 0.02 s, Eevee 0.34 s (no raytracing) to 0.5 s (raytracing, 128 samples), Cycles OptiX 256 samples 1.5 s, same on CPU at 64 samples 13 s. A real scene costs far more: measure its own frame. A 120-frame turntable at 5 s a frame is 10 minutes: run it headless, in the background.
 
-For long Cycles jobs set `cycles.time_limit` per frame or `adaptive_threshold`; one GPU render at a time per machine.
+Cycles over 30 minutes, or too slow: test first (`references/cycles.md`, Help the user choose). One GPU render at a time per machine.

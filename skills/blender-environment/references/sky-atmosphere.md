@@ -74,7 +74,7 @@ Material for volume clouds (verified sockets): Principled Volume inputs `Color, 
 
 EEVEE clouds look flat without light: turn on volumetric shadows (`scene.eevee.use_volumetric_shadows`) and light them from below and behind with a large area light; Cycles gives true multiple scattering (CGbox, Klala).
 
-Cycles volume quality: `scene.cycles.volume_max_steps` 1024 and `volume_step_rate` 1.0 are the defaults; reduce the step rate for speed.
+Cycles volume quality: `scene.cycles.volume_max_steps` (1024) and `volume_step_rate` (1.0) count only with `volume_biased` on (default off); a higher step rate is faster, a lower one more detailed (source).
 
 ## Fog and atmosphere
 

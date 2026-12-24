@@ -22,4 +22,4 @@ code: `lowpoly-character` + `blender-character-pipeline`.
 | cartoon | sculpt then retopo with the fewest quads; proportion sets the cartoon level | 1-2K, clean | soft Principled, optional ramp; Cycles or EEVEE | multires dependence; realistic proportions |
 | clay | smooth sculpt, rounded, 20,000-50,000 (?) | fingerprint bump, 1K (?) | matte, low specular, Subsurface 0.1-0.3 (?) | crisp specular; fine noise (reads as dirt) |
 | realistic-game | 20,000-100,000 LOD0; quad topology for deformation, FACS shape keys | 2-4K; Non-Color data maps | Principled, Random Walk (Skin) SSS, Cycles or EEVEE, AgX | wrong colour space on data maps; uniform roughness |
-| photoreal | 100,000+ sculpt, multires or displacement; hair curves | 4-8K or UDIM, scanned | Cycles final, AgX, real eye (iris ~12 mm, eyeball ~24 mm) | low samples; stylized shader in a real scene |
+| photoreal | 100,000+ sculpt, multires or displacement; hair curves | 4-8K or UDIM, scanned | Cycles, AgX, real eye (iris ~12 mm, eyeball ~24 mm) | visible noise; stylized shader in a real scene |

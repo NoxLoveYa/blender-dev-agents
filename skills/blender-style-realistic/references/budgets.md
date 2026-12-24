@@ -26,7 +26,7 @@ target engine or studio for the real numbers. Sources are weak where marked.
 - Texel density (px/cm) = texture pixels / UV-mapped length (cm). No standard; shot-dependent.
   Forum examples: about 19 to 20 px/cm on a head at 4K looks soft in close-ups; about 40 px/cm holds (weak source).
 - Check on the final render: pixels on screen / texture pixels on that UV area. Face first, then hands, then the rest.
-- Texture limit in Cycles: `cycles.texture_limit` (Simplify) downsamples. Keep it off for finals.
+- Texture limit in Cycles (Simplify): `cycles.texture_limit_render` shrinks textures in renders; off unless VRAM runs out.
 
 ## Hair and props
 

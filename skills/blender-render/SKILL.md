@@ -1,6 +1,6 @@
 ---
 name: blender-render
-description: "Rendering in Blender 5.3: Eevee, Cycles and Workbench settings with preview and final presets, GPU setup (OptiX, HIP, oneAPI, Metal), samples, denoising, light paths, colour management (AgX, Standard, Filmic, looks, exposure), lighting rigs and the world, cameras and lenses, the compositor, output formats and batch renders, turntables, review renders, render-time budgets. Use for any render, lighting, camera or colour question, and before any final or review render."
+description: "Rendering in Blender 5.3: Eevee, Cycles and Workbench settings, Eevee and Workbench presets, asking for or choosing the user's Cycles preset, rendering an animation, slow renders, noise and flicker, GPU setup (OptiX, HIP, oneAPI, Metal), samples, denoising, light paths, colour management (AgX, Standard, Filmic, looks, exposure), lighting rigs and the world, cameras and lenses, the compositor, output formats and batch renders, turntables, review renders, render-time budgets. Use for any render, lighting, camera or colour question, and before any final or review render."
 metadata:
   opencode/autoinvoke: false
   blender-dev-agents: true
@@ -16,8 +16,8 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 
 1. **Pick the engine by goal.** Workbench: review views, thumbnails. EEVEE: games, stylised, toon, approximate bounce light. Cycles: photoreal, glass, caustics, true GI. Ids: `BLENDER_WORKBENCH`, `BLENDER_EEVEE`, `CYCLES` (`BLENDER_EEVEE_NEXT` is rejected in 5.x).
 2. **GPU first (Cycles).** `compute_device_type`, `refresh_devices()`, enable matching devices, `scene.cycles.device = 'GPU'`: in every script, `--factory-startup` keeps no preferences (`references/cycles.md`).
-3. **Set samples yourself.** Cycles ships 4096 final / 1024 preview. Start: preview 32, final 256 (adaptive 0.01, denoise on). EEVEE: 16 preview, 64 to 128 final.
-4. **Turn on `cycles.denoising_use_gpu`** (default False): OIDN on the CPU added 2.6 s to a 1.5 s 1080p GPU frame.
+3. **Cycles: ask the user for their render preset** before rendering (`references/cycles.md`, Ask the user). No house values; an untouched scene has 4096 samples. EEVEE: 16 preview, 64 to 128 final.
+4. **OIDN runs on the CPU until `cycles.denoising_use_gpu` is on** (default False): that added 2.6 s to a 1.5 s 1080p GPU frame. On costs VRAM.
 5. **View transform per style.** AgX (default): photoreal. Khronos PBR Neutral: product colours stay true. Standard: toon, pixel, low-poly, hand-painted (painted colours unchanged). Filmic is legacy (still assignable). Looks belong to one view: read `look` back after switching.
 6. **Compositor changed in 5.x:** no `scene.node_tree`, no Composite node; use `scene.compositor_effects` (`references/compositor.md`).
 7. **`image_settings.media_type` before `file_format`** (5.0).
@@ -32,15 +32,16 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 |---|---|
 | Eevee: samples, raytracing, Fast GI, volumes, motion blur | `references/eevee.md` |
 | Eevee ray tracing choices, shadows, light probes | `references/eevee-shadows-probes.md` |
-| Cycles: GPU setup, samples, denoisers, light paths, timings | `references/cycles.md` |
+| Cycles: what to ask, GPU setup, every setting and its effect | `references/cycles.md` |
+| Render an animation in Cycles, too slow, noise, flicker, no preset | `references/cycles.md`, Help the user choose |
 | Workbench, review renders, ortho views, wireframe pass | `references/workbench-and-review.md` |
 | Colour: views, looks, exposure, working space, texture spaces | `references/colour-management.md` |
 | Lights, world, HDRI, sky, light linking, shadow catcher | `references/lighting.md` |
 | Camera: lens, framing, DoF, ortho, iso angles, tracking | `references/camera.md` |
 | Compositor: effects stack, bloom, nodes, passes, File Output | `references/compositor.md` |
 | Scene Effects operators, order, toggles | `references/scene-effects.md` |
-| Ready-made preset dicts per purpose and per style | `references/presets.md` |
-| Formats, CLI renders, batch, turntable, movies, time budgets | `references/output-and-batch.md` |
+| Eevee and Workbench preset dicts, engine and view per style | `references/presets.md` |
+| Formats, CLI renders, batch, pause and resume, turntable, movies, time budgets | `references/output-and-batch.md` |
 | Old tutorial or script fails: 4.2 to 5.3 render changes | `references/changes-4x-to-53.md` |
 
 ## Learn more

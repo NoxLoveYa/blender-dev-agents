@@ -1,44 +1,31 @@
 # Realistic render presets (Blender 5.3)
 
-Defaults were read in headless 5.3.1. The preset below was applied in 5.3.1 without error (our script). Our starting
-values are marked; deeper render topics live in `blender-render`.
+Defaults were read in headless 5.3.1. Deeper render topics live in
+`blender-render`.
 
-## 1. Cycles final (character or scene)
+## 1. Cycles (character or scene)
+
+Samples, threshold, denoiser and bounces come from the user: ask, or help them choose
+(`blender-render/references/cycles.md`, which also lists every default). The script sets only the look and the file.
 
 ```python
 import bpy
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"
-c = sc.cycles
-c.samples = 512                       # our start; Blender default is 4096
-c.use_adaptive_sampling = True; c.adaptive_threshold = 0.01
-c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"   # or "OPTIX" on NVIDIA
-c.denoising_input_passes = "RGB_ALBEDO_NORMAL"; c.denoising_prefilter = "ACCURATE"
-c.sample_clamp_indirect = 10.0; c.blur_glossy = 1.0
 sc.cycles_curves.shape = "THICK"      # close-up hair; "RIBBONS" for distance
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "None"
 sc.display_settings.display_device = "sRGB"
-sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_depth = "16"
+im = sc.render.image_settings
+im.media_type = "IMAGE"               # 5.0: before file_format
+im.file_format = "PNG"; im.color_depth = "16"
 ```
-
-| Setting | Property | Default | Note |
-|---|---|---|---|
-| Final samples | `cycles.samples` | 4096 | 256 to 1024 plus denoise is the usual range (ours) |
-| Preview samples | `cycles.preview_samples` | 1024 | |
-| Adaptive threshold | `cycles.adaptive_threshold` | 0.01 | lower = cleaner, slower |
-| Denoiser | `cycles.denoiser` | `OPENIMAGEDENOISE` | enum: `OPTIX`, `OPENIMAGEDENOISE` |
-| Denoise inputs | `denoising_input_passes` | `RGB_ALBEDO_NORMAL` | enum `RGB, RGB_ALBEDO, RGB_ALBEDO_NORMAL` |
-| Bounces | `max_bounces` | 12 | diffuse 4, glossy 4, transmission 12, transparent 8, volume 0 |
-| Clamp | `sample_clamp_direct / indirect` | 0 / 10 | indirect 10 kills fireflies; do not clamp direct |
-| Filter glossy | `blur_glossy` | 1.0 | caustics `caustics_reflective / refractive` on |
-| Pixel filter | `filter_width` | 1.5 | `pixel_filter_type` BLACKMAN_HARRIS |
-| Light tree | `use_light_tree` | exists | helps many lights `(effect unverified)` |
 
 - 5.2: Render > Performance > Texture Cache and Auto Generate (`scene.render.use_texture_cache`,
   `use_auto_generate_texture_cache`) write `.tx` files into a `blender_tx/` folder: lower load time and memory with many
-  4K to 8K textures. Also `cycles.texture_limit` and `texture_resolution` in Simplify.
-- 5.3: DLSS viewport denoiser on NVIDIA (driver 620 or newer). Final renders use OIDN or OptiX.
-- Hair and eyes need more samples than skin: raise to 1024 if strands or the cornea stay noisy after denoising.
+  4K to 8K textures. In Simplify, `cycles.texture_limit_render` caps textures in renders (`texture_limit`: viewport only).
+- 5.3: DLSS denoises the viewport only (NVIDIA, driver 620 or newer). Final renders use OIDN or OptiX.
+- Hair and eyes need more samples than skin: test a close-up of the strands and the cornea before the user settles on a
+  preset.
 
 ## 2. Colour management
 
@@ -67,6 +54,6 @@ sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_dep
 
 ## Traps
 
-- 4096 samples with a denoiser off left running for a still: very long renders. Cap samples and check the time budget.
+- An untouched scene has 4096 samples and can run very long: ask for the preset and time one frame first.
 - OptiX needs an NVIDIA GPU. Device selection (OptiX, HIP, oneAPI, Metal) is in `blender-render`.
 - Normal or roughness image left on sRGB: the look changes with the view transform too.

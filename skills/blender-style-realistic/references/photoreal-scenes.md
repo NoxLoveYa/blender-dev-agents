@@ -14,7 +14,7 @@ in headless 5.3.1; photographic rules are general practice (marked). Camera, lig
 5. Displacement for close-up surfaces: `material.displacement_method = "BOTH"` plus a Displacement node; adaptive
    subdivision is no longer experimental in 5.0 (`mod.use_adaptive_subdivision`, `adaptive_space`, `adaptive_pixel_size`
    and `adaptive_object_edge_length` verified on the Subdivision Surface modifier).
-6. Render in Cycles with AgX and a denoiser (`render-presets.md`), then adjust exposure, not light power.
+6. Render in Cycles with AgX (`render-presets.md`) and the user's preset (`blender-render/references/cycles.md`), then adjust exposure, not light power.
 
 ## 2. Light
 
@@ -34,7 +34,7 @@ in headless 5.3.1; photographic rules are general practice (marked). Camera, lig
 
 ## 4. Noise and time
 
-- Adaptive sampling on, a denoiser (OIDN or OptiX), clamp indirect 10. Fireflies from small bright lights seen through
+- Samples, threshold, denoiser: ask, or help choose (`blender-render/references/cycles.md`). Fireflies from small bright lights seen through
   glass: widen the light, raise `blur_glossy`, or fix with a light portal.
 - Many 4K textures: Texture Cache (5.2) in render properties.
 
