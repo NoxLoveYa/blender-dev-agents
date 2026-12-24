@@ -128,6 +128,7 @@ def _target(path, overwrite):
 
 def render_directions(scene, pivot, out_dir, n=8, prefix="dir", overwrite=False):
     """Turn `pivot` (an Empty parenting the model) in 360/n steps; camera and light stay fixed."""
+    out_dir = os.fspath(out_dir)
     if scene.render.image_settings.file_format != 'PNG' or scene.render.use_multiview or set("{}") & set(bpy.path.abspath(out_dir) + prefix):
         raise ValueError("needs PNG output, no multiview, no {templates} in the path")
     paths = [_target(os.path.join(out_dir, "%s_%d.png" % (prefix, i)), overwrite) for i in range(n)]
@@ -156,7 +157,7 @@ def pack_sheet(paths, path_out, columns=4, overwrite=False):
     _save_bytes(sheet, path_out)
 ```
 
-`snap_to_palette` returned only palette colours (checked). Render with film transparent on and `RGBA` PNG for sprites
+Render with film transparent on and `RGBA` PNG for sprites
 (`scene.render.film_transparent`, `image_settings.color_mode = 'RGBA'`); the palette snap keeps alpha. Snap each
 frame, then pack (checked: 8 frames, a 4 x 2 sheet, every cell equal to its frame). Turning the model, not the camera, keeps the light on one side.
 
