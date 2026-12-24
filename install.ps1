@@ -30,6 +30,7 @@ param(
     [string] $Target = (Join-Path $HOME ".config/opencode")
 )
 $ErrorActionPreference = "Stop"
+if ($Check -and $Uninstall) { throw "-Check and -Uninstall do not go together. Nothing was changed." }
 # One absolute path for every cmdlet and every .NET call (they resolve a relative path differently).
 $Target = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Target)
 $root = $PSScriptRoot
@@ -148,13 +149,22 @@ function Get-Frontmatter([string] $text) {
     if (-not $m.Success -or $m.Groups[1].Value -match '(?m)^[ \t]*```') { return $null }
     $m.Groups[1].Value
 }
-# True when `blender-dev-agents: true` is a direct child of the top-level metadata: mapping. The same words inside a block
-# text (description: |) or in a deeper mapping prove nothing.
+# True when `blender-dev-agents: true` is a direct child of the top-level metadata: mapping. Only the plain frontmatter this repo
+# writes counts: one `key: value` per line, quotes closed on the line. Block texts, flow mappings, deeper nesting and values
+# that run on are answered with no, so a foreign skill is never taken for ours.
 function Test-Marker([string] $head) {
-    $block = [regex]::Match($head, '(?m)^metadata:[ \t]*\n((?:[ \t]+\S.*(?:\n|\z)|[ \t]*\n)+)')
-    if (-not $block.Success) { return $false }
-    $indent = [regex]::Match($block.Groups[1].Value, '(?m)^([ \t]+)[^\s#]').Groups[1].Value
-    $block.Groups[1].Value -cmatch "(?m)^${indent}blender-dev-agents:[ \t]*true[ \t]*$"
+    $value = '(?:"(?:[^"\\]|\\.)*"|''(?:[^'']|'''')*''|[^\s"''\[\]{}|>&*!%@`#?,-][^\n]*)[ ]*'
+    $parent = ""; $indent = ""; $found = $false
+    foreach ($line in $head -split '\n') {
+        if ($line -match "^([\w.-]+):[ ]*$") { $parent = $Matches[1]; $indent = "" }
+        elseif ($line -match "^[\w.-]+:[ ]+$value$") { $parent = "" }
+        elseif ($parent -and $line -match "^([ ]+)([\w./-]+):[ ]+($value)$") {
+            if ($indent -and $indent -ne $Matches[1]) { return $false }
+            $indent = $Matches[1]
+            if ($parent -ceq "metadata" -and $Matches[2] -ceq "blender-dev-agents" -and $Matches[3].Trim() -ceq "true") { $found = $true }
+        } else { return $false }
+    }
+    $found
 }
 function Get-TextHash([string] $path) {
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -200,6 +210,7 @@ public static class BdaFs {
     foreach ($r in $rest) { $f = [IO.Path]::Combine($f, $r) }
     $f
 }
+function Test-Inside([string] $child, [string] $parent) { "$child\".StartsWith($parent.TrimEnd('\') + "\", [StringComparison]::OrdinalIgnoreCase) }
 # True when the path exists, a broken junction included (Test-Path says no to those).
 function Test-Entry([string] $path) { $null -ne (Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue) }
 function Test-Junction([string] $path) {
@@ -217,7 +228,13 @@ function Copy-Tree([string] $src, [string] $dst) {
 }
 function Copy-One([string] $src, [string] $dst) {
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst))
-    [IO.File]::Copy($src, $dst, $true)
+    # A new file takes the place of the old name: writing into the old one would also change every other hard link to it.
+    $new = "$dst.new-$([guid]::NewGuid().ToString('N'))"
+    try {
+        [IO.File]::Copy($src, $new)
+        if ([IO.File]::Exists($dst)) { [IO.File]::Delete($dst) }
+        [IO.File]::Move($new, $dst)
+    } finally { if ([IO.File]::Exists($new)) { [IO.File]::Delete($new) } }
 }
 # Moves a file, folder or junction (the junction itself, not its target). One rename on one volume, so it is whole or
 # not done; a failure throws before anything is deleted.
@@ -315,7 +332,10 @@ function Get-BackupBase([string] $parent) {
 }
 function Get-BackupDirs([string] $base) {
     if (-not [IO.Directory]::Exists($base)) { return @() }
-    @(Get-ChildItem -LiteralPath $base -Directory -Filter "blender-dev-agents-*" | Sort-Object Name -Descending)
+    # Only folders this script stamped: not a checkout that happens to be called blender-dev-agents-something, and no junction.
+    @(Get-ChildItem -LiteralPath $base -Directory -Filter "blender-dev-agents-*" | Where-Object {
+        $_.Name -match '^blender-dev-agents-\d{8}-\d{6}$' -and -not (Test-Junction $_.FullName) -and -not (Test-Inside (Get-FinalPath $root) (Get-FinalPath $_.FullName))
+    } | Sort-Object Name -Descending)
 }
 # The newest backup of a skill (or of the agent file, or of the transcripts) made by an earlier install.
 function Find-Backup([string] $relative, [string] $base) {
@@ -364,11 +384,11 @@ if (-not $Check) {
     foreach ($p in @($Target, [IO.Path]::GetDirectoryName($agentDest), $skillsDest) + $(if ((Test-Entry $transcriptsDest) -and -not (Test-Junction $transcriptsDest)) { $transcriptsDest })) {
         $real = Get-FinalPath $p
         if (-not $real) { throw "cannot resolve ${p} (a broken link?). Nothing was changed." }
-        if ("$real\".StartsWith("$here\", [StringComparison]::OrdinalIgnoreCase)) { throw "${p} lies inside this checkout (${here}): choose another target. Nothing was changed." }
+        if (Test-Inside $real $here) { throw "${p} lies inside this checkout (${here}): choose another target. Nothing was changed." }
     }
-    $realSkills = Get-FinalPath $skillsDest
-    foreach ($n in @($skillDirs.Name) + $retired) {
-        if ("$here\".StartsWith("$realSkills\$n\", [StringComparison]::OrdinalIgnoreCase)) { throw "this checkout lies inside ${skillsDest}\${n}, which the installer replaces: move the checkout. Nothing was changed." }
+    # Every real folder this script may delete as a whole.
+    foreach ($p in @(@($skillDirs.Name) + $retired | ForEach-Object { [IO.Path]::Combine($skillsDest, $_) }) + $transcriptsDest) {
+        if ((Test-Entry $p) -and -not (Test-Junction $p) -and (Test-Inside $here (Get-FinalPath $p))) { throw "this checkout lies inside ${p}, which the installer replaces: move the checkout. Nothing was changed." }
     }
 }
 

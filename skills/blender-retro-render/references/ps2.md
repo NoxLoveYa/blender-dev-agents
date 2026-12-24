@@ -22,7 +22,7 @@ Texture formats and blend functions: `ps2-gs-textures.md`.
 |---|---|---|
 | GTA San Andreas player / pedestrian | about 2,000 / 1,200 | 256x256 / 256x128, 8-bit |
 | Jak and Daxter, Jak | about 4,000 | |
-| MGS2 Snake / MGS3 Snake | 3,800 / 4,000-4,800 | |
+| MGS2 Snake / MGS3 Snake | 3,800 / about 4,400 polygons | |
 | Shadow of the Colossus hero | about 3,000 | |
 | Silent Hill 3 Heather / Douglas | 5,731 / 8,799 (one video says Heather is near 8,000) | |
 | Dragon Quest VIII hero | under 3,000 (video claim) | |

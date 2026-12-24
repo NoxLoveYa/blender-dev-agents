@@ -110,6 +110,7 @@ sun). Node and ramp colours are linear; `hex_linear` converts them.
 Needs `_load_bytes` and `_save_bytes` from `render-presets.md`.
 
 ```python
+import os
 import numpy as np
 
 def snap_to_palette(path_in, path_out, hex_colors):
@@ -121,24 +122,30 @@ def snap_to_palette(path_in, path_out, hex_colors):
     px[:, :, :3] = pal[d.argmin(axis=2)] / 255.0
     _save_bytes(px, path_out)
 
+def _target(path, overwrite):
+    path = bpy.path.abspath(path)             # Python does not know Blender's "//"
+    if os.path.exists(path) and not overwrite:
+        raise FileExistsError(path)
+    return path
+
 def render_directions(scene, pivot, out_dir, n=8, prefix="dir", overwrite=False):
     """Turn `pivot` (an Empty parenting the model) in 360/n steps; camera and light stay fixed."""
-    import os
-    paths = [os.path.join(out_dir, "%s_%d.png" % (prefix, i)) for i in range(n)]
-    if not overwrite and any(map(os.path.exists, paths)):
-        raise FileExistsError("frames already in %s: other prefix, or overwrite=True" % out_dir)
+    if scene.render.image_settings.file_format != 'PNG':
+        raise ValueError("set the scene output to PNG first")
+    paths = [_target(os.path.join(out_dir, "%s_%d.png" % (prefix, i)), overwrite) for i in range(n)]
     path, z = scene.render.filepath, pivot.rotation_euler[2]
     try:
         for i, p in enumerate(paths):
             pivot.rotation_euler[2] = z + math.radians(360.0 * i / n)
             scene.render.filepath = p
-            bpy.ops.render.render(write_still=True)
+            bpy.ops.render.render(write_still=True, scene=scene.name)
     finally:
         scene.render.filepath, pivot.rotation_euler[2] = path, z
     return paths
 
-def pack_sheet(paths, path_out, columns=4):
+def pack_sheet(paths, path_out, columns=4, overwrite=False):
     """Same-size frames -> one sheet, left to right, top row first."""
+    path_out = _target(path_out, overwrite)
     frames = [_load_bytes(p) for p in paths]
     h, w = frames[0].shape[:2]
     rows = -(-len(frames) // columns)
@@ -152,7 +159,7 @@ def pack_sheet(paths, path_out, columns=4):
 
 `snap_to_palette` returned only palette colours (checked). Render with film transparent on and `RGBA` PNG for sprites
 (`scene.render.film_transparent`, `image_settings.color_mode = 'RGBA'`); the palette snap keeps alpha. Snap each
-frame, then pack (checked: 8 frames, a 4 x 2 sheet, every cell equal to its frame). Do not orbit the camera: rotating the model keeps the light on the same side of the sprite.
+frame, then pack (checked: 8 frames, a 4 x 2 sheet, every cell equal to its frame). Turning the model, not the camera, keeps the light on one side.
 
 ## Other outline route
 
@@ -168,8 +175,8 @@ differs from a true low-res render on about 2% of pixels (measured); code in
 
 ## Traps
 
-- **Pixel crawl:** a free-moving ortho camera shifts sub-pixel; snap its position each frame.
-- **Mixed pixel sizes:** a character rendered at 64 px next to a 128 px prop; one `units_per_pixel` for a scene.
-- **Filter or samples left on:** blurred edges and extra colours; check unique colours after the render.
+- **Pixel crawl:** snap a moving ortho camera each frame.
+- **Mixed pixel sizes:** keep one `units_per_pixel` for a scene.
+- **Filter or samples left on:** blurred edges; count unique colours after the render.
 - **Colour management:** AgX or Filmic changes every palette colour; use `Standard`.
-- **Resizing with a smooth filter:** upscale by whole numbers with nearest (`upscale_nearest`).
+- **Smooth resizing:** upscale by whole numbers with `upscale_nearest`.
