@@ -2,7 +2,8 @@
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 FILE.blend -P mouth_width.py -- [--object Face] [--open MTH_A] [--limit 1.15] [--stack KEY:VALUE,KEY:VALUE] [--fix NEW.blend]
 Face mesh with modelled lips, front = -Y, relative shape keys. Exit code 1 when a key, a stack or a frame is over the limit.
 --stack (repeat it) measures keys played together, for mixes that only the engine will make; --fix does not change those.
---fix narrows each wide key around the lips and, on frames where keys stack too wide, lowers the widening keys; the opening stays. Then run the check on NEW.blend."""
+--fix narrows each wide key around the lips and, on frames where keys stack too wide, lowers the widening keys; the opening stays. A driven key gets
+its shape narrowed too, but its value belongs to the driver: if a stack is still too wide because of it, nothing is saved. Then run the check on NEW.blend."""
 import bpy, sys, re, argparse, numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -52,6 +53,8 @@ for k, d in D.items():
     if np.abs(d[lip]).max() > size * .002: print("MOUTH key %-22s width %.2f  height %5.1f mm%s" % (k, r, h(base + d) * 1000, "  TOO WIDE" if r > A.limit else ""))
     if r > A.limit: bad.append(k)
     if r > A.limit and A.fix:
+        dep = [q.name for q in K if q.relative_key == K[k] and q != K[k]]
+        if dep: sys.exit("--fix: %s is the reference of %s, narrowing it would change them; nothing saved, fix it in the build script" % (k, ", ".join(dep)))
         c = base + d; g = np.array([tree_lip.find(q)[2] for q in base]); m = 1 - np.clip(g / (.6 * W), 0, 1); m = m * m * (3 - 2 * m); x0 = (c[lip, 0].max() + c[lip, 0].min()) / 2
         s = (A.limit - .01) / r; dx = (c[:, 0] - x0) * (s - 1) * m; d[:, 0] += dx; a = co(K[k].relative_key) + d; K[k].vertex_group = ""; K[k].data.foreach_set("co", a.ravel()); print("MOUTH fixed key", k, "-> %.2f" % (w(base + d) / W))
 for t in A.stack:
@@ -68,7 +71,7 @@ driven = [k for k in D if ad and any(f.data_path == 'key_blocks["%s"].value' % b
 if driven and bpy.app.autoexec_fail: sys.exit("a Python driver was blocked (%s): bake the keys, or open a file you trust with --enable-autoexec" % bpy.app.autoexec_fail_message)
 if ad and (ad.action or ad.nla_tracks or driven):
     sc = bpy.context.scene; f0, f1 = map(int, ad.action.frame_range) if ad.action else (sc.frame_start, sc.frame_end); R = []
-    if ad.action and driven: f0, f1 = min(f0, sc.frame_start), max(f1, sc.frame_end)  # the driving bone moves on the scene range
+    if ad.action and (driven or ad.nla_tracks): f0, f1 = min(f0, sc.frame_start), max(f1, sc.frame_end)  # strips and driving bones play on the scene range
     for f in range(f0, f1 + 1):
         sc.frame_set(f); E = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.shape_keys or me.shape_keys
         v = {k.name: k.value for k in E.key_blocks if k.name in D and abs(k.value) > 1e-4}; R.append((w(base + sum((D[k] * x for k, x in v.items()), np.zeros_like(base))) / W, f, v))

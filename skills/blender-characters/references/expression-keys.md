@@ -37,7 +37,8 @@ add("F_Smug", face({"smile": (1, .3), "brow_up": (1, 0), "brow_down": (0, .5), "
 - Keep the mixes in one table in the build script, so a changed base key rebuilds every face.
 - Values above 1 or a sum of mouth keys are fine here, because the result is measured as one key.
 - **Smaller iris:** scale the iris and highlight vertices of each eye about that eye's own centre, in X and Z, inside the key.
-- **New rest face in the Basis** (a slight smile, lowered lids). Read the old Basis and all plain keys first, then write everything in one go:
+- **New rest face in the Basis** (a slight smile, lowered lids). Read the old Basis and all plain keys first, then write everything in one go. `D` already
+  includes each key's vertex group: clear `k.vertex_group` on every key you write back, or the mask counts twice.
   - Full faces: mix from the **old** Basis and store the finished coordinates. They replace the rest face; subtract nothing.
   - Layers: new Basis plus the layer's movement.
   - Plain keys that stay in use: new Basis plus the key's movement, minus the rest offset of the part **and side** it sets. Otherwise a smile lands on

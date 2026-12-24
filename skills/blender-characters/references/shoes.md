@@ -20,7 +20,7 @@ Three things make a shoe read bulky. Longer alone did not fix it; all three move
   footprint, but the boot at 12.5% read as a stub.
 - To slim a shoe, **lengthen the toe, lower the toe box and thin the platform**; do not scale the whole shoe. The heel stays under the ankle:
   new length goes forward.
-- The approved chunky sneaker kept its thick sole and big panels; only the foot under them got longer.
+- The approved chunky sneaker kept its panels and details; the last grew longer, the toe dropped and the platform got thinner.
 - Run `scripts/shoe_measure.py` on the plain shape **before** any lace or panel, and again at the end. Reference picture: measure it the same way
   from a true side view.
 - Look at a full side view at body scale, with the **whole toe in the picture**. A close-up that cropped the toe hid this fault for a whole round.

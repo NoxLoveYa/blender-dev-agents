@@ -59,8 +59,8 @@ deeper from 3/4 views.
 Usual mistake, made on two characters in a row: the open mouth is far wider than the closed one, so it looks like another
 character's mouth. The owner rejected a grin at about 1.6 times the closed width and a laugh at 1.28.
 
-- **That owner's limit, and the script's default:** corner to corner at most 1.15 times the closed width, 1.20 for a wild grin. Another
-  request (rubber hose, monster) sets its own: `--limit`.
+- **That owner's limit:** corner to corner at most 1.15 times the closed width (the script's default), 1.20 for a wild grin. `--limit` counts for
+  every key and stack of a run: run at 1.15, and accept only the wild grin above it, up to 1.20. Another request (rubber hose, monster) sets its own.
 - To make a mouth bigger inside a width limit, move the lower lip and jaw down and the corners up, not out.
 - Three causes: a key above 1.0; a "wide" stretch on top; **keys that stack**: smile 1.0 + joy 0.5 + "A" 0.45 gave 1.28, though each looked
   fine alone. Stock keys can be too wide on their own (VRoid `MTH_Fun` measured 1.22, `MTH_Joy` 1.20 to 1.26). Lower the smile while the jaw opens.
