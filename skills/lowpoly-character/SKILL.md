@@ -25,6 +25,7 @@ shape here and in `references/`; for another style, take the method and leave th
 9. **Study references are for measuring only.** Never import, trace or sample one into the deliverable; keep downloads git-ignored (`references/references-and-licences.md`). A model the owner supplies as the base is different: `references/fix-and-redress.md`.
 10. **Depth is where rebuilds fail.** A front view that matches proves nothing about the side. Judge every shape in untextured clay from the side, 3/4 and top (`blender-character-pipeline/scripts/clay_sheet.py`) before you paint. See `references/anatomy-depth.md`.
 11. **The owner's eye wins.** When the owner names a problem ("chin too wide", "no neck", "hair flat"), restate it as a measurable target, write it into the style spec as an owner decision, and check it with a number and a picture.
+12. **Complete plain body, clothes on top.** One closed skin-coloured body, hands and feet included, no explicit texture or bump; every garment, underwear included, is its own object (`blender-characters/references/clothing.md` section 0). The triangle ranges above still cover body plus clothes; say in one line when the hidden skin takes it over.
 
 ## Routing
 
@@ -38,11 +39,11 @@ shape here and in `references/`; for another style, take the method and leave th
 | **Chin, under-chin, jaw, neck and face relief: decide, build, check (any style)** | `references/face-and-jaw.md` |
 | Every other join (armpit, wrist, hip, ankle, ears, rims) | `blender-style-lexicon/references/joins.md` |
 | Head shape, face layout ratios, chin and neck, hair shell construction, hat and pack fits | `references/head-face-hair.md` |
-| Body curves, shoulders, clothes as body surface, outfits, props and sockets | `references/body-clothes-props.md` |
+| Body curves, shoulders, clothes as layers, outfits, props and sockets | `references/body-clothes-props.md` |
 | Review sheets, compare layouts, what to measure each round, feedback patterns | `references/review-loop.md` |
 | Finding study models, licences, what may be downloaded and kept | `references/references-and-licences.md` |
 | Making the character customisable: slots on one skeleton, body regions, garment layering, shade map + tint mask with headroom, face / scalp / prop masks, catalogue | `references/modular-parts.md` |
 
 ## Step order that worked (12 steps)
 
-Setup with ref planes and locked blockout guides -> base body (box-modelled, limbs extruded, mirrored) -> head joined at the neck -> hair -> clothes as body surface -> props with origins at their sockets -> UVs and textures -> measured rework passes (face, body ratios, shoulders, hair) -> outfit -> rig and sockets with test poses -> export and engine check -> clean the scene for the owner to hand-edit. Stop for owner review after body + head, and before rig.
+Setup with ref planes and locked blockout guides -> base body (box-modelled, limbs extruded, mirrored) -> head joined at the neck -> hair -> clothes as separate layers -> props with origins at their sockets -> UVs and textures -> measured rework passes (face, body ratios, shoulders, hair) -> outfit -> rig and sockets with test poses -> export and engine check -> clean the scene for the owner to hand-edit. Stop for owner review after body + head, and before rig.

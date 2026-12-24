@@ -13,9 +13,9 @@ When a later pass changes proportions, add a block at the end of the builder (`8
 Parts that touch (bust and ribs, shoe and ankle, fingers and palm) share rings; pushing one closed part into another shows a crease,
 a gap from behind and hard shading.
 
-## Clothes in the same mesh
+## Clothes as their own objects
 
-Assign clothing material slots by ring names (`CLOTH_ZONES` -> `assign_materials()`): every face takes its slot from its vertices' rings. Flares are explicit rings (hem flare plus an inside ring where the skin or boot starts). Raised pockets and ledges are small extra rings or quads. A layered piece that must stand off the body (an open vest) is a separate object built by its own function.
+The body stays whole and skin-coloured. Pick a garment's faces by ring names (`CLOTH_ZONES`), **copy** them into the garment object, push them out 1.5-3 mm, turn the hem in and copy the weights. Flares are explicit rings (hem flare plus an inside ring that turns back to the skin). Only when the owner asks for a single mesh: give the body faces clothing material slots instead (`assign_materials()`). Raised pockets and ledges are small extra rings or quads. A piece that stands off the body (an open vest) is built by its own function.
 
 ## Blender 5.x bmesh quirk
 

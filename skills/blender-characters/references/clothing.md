@@ -3,11 +3,31 @@
 Blender 5.3. Property names and defaults verified headless in 5.3.1; method notes from Blender Studio (Project Heist
 realistic workflow, via research). Marvelous Designer or CLO round trips were not researched `(unverified)`.
 
+## 0. Complete body first, clothes as layers
+
+The owner opens the file and hides the clothes. Holes, painted clothes and missing feet all show then.
+
+- **Body:** one closed mesh, 0 open edges, 1 island (the head may be its own object: overlap it at the neck). Hands, feet and everything under
+  the clothes are modelled. Build bare feet to fit inside the shoes, not a stump that ends at the ankle.
+- **Body texture:** skin colour, at most a soft blush and light shading lines. No explicit texture, no bump or normal detail of anatomy: bare,
+  it is a smooth mannequin. No clothes, no nail polish, no cloth shadows; keep a baked cloth shadow in its own mask that can be switched off.
+- **Layers:** each garment is its own object that can be hidden alone: underwear, stockings, gloves, top, bottoms, jacket, shoes, accessories.
+- **Tight layers** (underwear, stockings, gloves): copy the body faces, cut on the exact hem line, lift 1.5-2 mm along the normal, turn a rim in.
+  They reuse the body's UV layout and weights, so they bend like the skin.
+- **Hiding skin under clothes** is a switch, never a cut: a Mask modifier, a hide key or the engine's region mask. Say what it saves.
+- **Exceptions:** the owner asks for a single mesh, or supplies a model built that way. Say so in the report.
+- **Check:** count open edges and islands; render with all garments but the underwear hidden, front, side, back and feet; test every tight layer for
+  skin coming through in every clip, not only at rest.
+- **Skin tears through a tight layer in a pose, though both have the same weights?** The weights change too fast there: the surface shears past
+  90 degrees and the layer turns inside out. Widen the blend (measured on one adult: hips to thigh needed about 11 cm across, a 5 cm blend tore;
+  thumb to palm needed 3 cm, a hard switch folded). More clearance does not fix it.
+
 ## 1. Choose the method
 
 | Method | Use when | Cost |
 |---|---|---|
-| Clothes as body surface (painted or extruded onto the body mesh) | low-poly, PSX, chibi | cheapest; see `lowpoly-character/references/body-clothes-props.md` |
+| Tight layer (copy of the body faces, lifted 1.5-2 mm) | underwear, stockings, gloves, leggings, low-poly shirts | cheap; bends like the skin |
+| Clothes as body surface (painted or extruded onto the body mesh) | only when the owner asks for a single mesh | cheapest, but there is no body under it |
 | Modelled shell (separate mesh, hand-built) | stylised and anime games, hard clothes (armour, coats) | medium; best control |
 | Solidify or Shrinkwrap shell | tight clothes: shirts, leggings, gloves, boots | cheap, fast, fits any body variant; a boot made from the foot comes out short and fat: check it with `shoes.md` |
 | Cloth simulation (drape, then freeze) | loose, flowing fabric; capes; realistic stills | slow, needs tuning, folds can look fake |
@@ -20,7 +40,7 @@ wrinkles; other areas stay flat and get folds from movement. Folds follow refere
 
 ## 2. Fitted shell (Shrinkwrap plus Solidify)
 
-1. Duplicate the body surface that the garment covers, separate it, delete the rest.
+1. Duplicate the body object and, **in the copy**, keep only the surface the garment covers. The body itself stays whole.
 2. Shrinkwrap modifier (`SHRINKWRAP`): `wrap_method = "NEAREST_SURFACEPOINT"` (or `PROJECT`), `wrap_mode =
    "OUTSIDE_SURFACE"` or `"ABOVE_SURFACE"` (all values verified), `offset` = clearance in metres.
 3. Solidify modifier (`SOLIDIFY`): `thickness` (default 0.01 m), `offset` (default -1, inward), `use_rim = True`,
@@ -63,7 +83,7 @@ Blender's Cloth modifier (`CLOTH`), defaults verified: `quality` 5, `mass` 0.3, 
   `vertex_group_limit_total(limit=4)` then `vertex_group_normalize_all` for game rigs.
 - Corrective shapes: Corrective Smooth modifier (`CORRECTIVE_SMOOTH`, `factor`, `iterations`, `rest_source`) cleans
   joint folds cheaply. Shape keys are positions, not rotations: lock the default shape before sculpting rotated shapes.
-- Hide the body under clothes with a Mask modifier (`MASK`, `mode` `VERTEX_GROUP` or `ARMATURE`) driven by the garment's
+- Optional, only against poke-through or to save fill: hide the body (never delete it) under clothes with a Mask modifier (`MASK`, `mode` `VERTEX_GROUP` or `ARMATURE`) driven by the garment's
   vertex group; the low-poly route is in `lowpoly-character/references/modular-parts.md`.
 
 ## 6. Layering for games

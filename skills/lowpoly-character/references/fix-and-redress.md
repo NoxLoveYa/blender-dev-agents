@@ -47,8 +47,7 @@ ship the credit line in a file next to the export. Numbers below come from one 1
 - Settle cut and coverage in one question, with a default: **regular everyday cut**, a classic bra with thin band and slim straps, mid-rise briefs.
   Full-coverage sets with contrast trim read as sportswear; high waists read as too covering.
 - Take the colour from the outfit, one small detail at most. Pale colours flash under a skirt, dark ones do not.
-- **Painted into the body texture:** cannot clip, bends with the body, 0 triangles, but cannot be removed or swapped. **Separate mesh:** the
-  reverse. Say which one you chose.
+- **Always a separate mesh**, a copy of the body faces lifted 1.5-2 mm; never painted into the body texture, which stays plain skin.
 - Draw edges and seams from the angle around the body, not from x: x-based lines smear into blotches at the sides.
 - Check dressed from every side, then the step pose from low cameras.
 

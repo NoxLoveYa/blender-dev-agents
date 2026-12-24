@@ -32,7 +32,9 @@ words, reference and approved model win (rule order in `blender-hub`).
 6. Eyes, mouth and hands are rig parts: origin at the eyeball centre, mouth bag and jaw plan, even finger loops,
    A-pose rest (`references/eyes-mouth.md`).
 7. Hair inflates widths: measure the skull and deltoids without it. Hair is a separate object and material slot.
-8. Clothes sit on the body: clearance, shared skeleton, weights copied then cleaned to 4 influences for games.
+8. **The body is complete and plain** (owner's rule, any style, render or game): one closed mesh with hands and feet, skin colour only, no
+   explicit texture or bump. Clothes are separate layers on top, underwear included; nothing is cut out of the body or painted on it
+   (`references/clothing.md` section 0). Clothes sit on the body: clearance, shared skeleton, weights copied then cleaned to 4 influences for games.
 9. Never import a study model into the deliverable; study refs are for measuring only.
 10. An open mouth keeps the closed mouth's width: at most 1.15 times, 1.20 for a wild grin, stacked keys included. Run
     `scripts/mouth_width.py` on every face with expressions, fix, then compare renders (`references/eyes-mouth.md` section 4).

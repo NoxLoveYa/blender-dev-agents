@@ -12,7 +12,7 @@ Values from a few stylised adults, for finding mistakes. Body type, limb thickne
 
 ## Clothes
 
-- **Clothes the character never takes off are the body surface**: give body faces clothing material slots and add flares, collars and pockets as geometry, instead of layering a duplicate shell over skin. Delete skin fully hidden under clothes only if it leaves no hole.
+- **The body is complete under the clothes, always** (owner's rule): one closed skin-coloured mesh, hands and feet included, no clothes painted on it and no skin deleted. Clothes are separate objects, also those the character never takes off; a tight one is a copy of the body faces lifted 1.5-3 mm, with flares, collars and pockets added to the copy. Details and the check: `blender-characters/references/clothing.md` section 0.
 - **A layered piece that must stand off the body** (an open vest) may be a separate skinned object, weighted by copying the nearest body weights. Check its clearance under the arm (9 mm was too tight for arms-forward poses).
 - **Every clothing ring is also a UV strip row**: when the builder adds a ring, add it to the strip definitions.
 - **Hem against boot:** keep the trouser hem front >= 1 cm above the instep, or the boot pushes through the hem when the foot flexes.

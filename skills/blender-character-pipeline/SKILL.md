@@ -11,8 +11,9 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 
 ## Rules
 
+0. **The body is one closed mesh in plain skin colour, hands and feet included; every garment is its own object** (`blender-characters/references/clothing.md` section 0). Assert 0 open edges in the build script.
 1. **Builder scripts own the meshes.** Numbers live in named tables at the top (rings, offsets, palette hexes); every rebuild replaces the objects. Never hand-edit a generated mesh, or the next rebuild erases it.
-2. **Pipeline order:** `build(body+head)` -> `build_hair()` -> `build_props()` (pack, settle hair, hat, settle again) -> `uv_paint()` -> `build_rig()`. One entry point (`rebuild_all()`, `rebuild_rigged()`) runs it. Rig and weights are code too, because a rebuild drops weights.
+2. **Pipeline order:** `build(body+head)` -> garments, each its own object -> `build_hair()` -> `build_props()` (pack, settle hair, hat, settle again) -> `uv_paint()` -> `build_rig()`. One entry point (`rebuild_all()`, `rebuild_rigged()`) runs it. Rig and weights are code too, because a rebuild drops weights.
 3. **Deterministic:** sort faces, fix seeds, no time stamps in data; two rebuilds give identical mesh hashes and PNG bytes. Check it each step. If only the bytes differ, compare sorted vertices, faces and pixels: storage order can change.
 4. **Shape before paint:** no UVs or texture until the clay sheet passes from the side, 3/4 and top.
 5. **Check numbers every round:** tris per object and slot, crossing counts (self, between objects, per shape-key state, per pose), landmark measurements. A visual check alone misses hidden crossings and drift.

@@ -67,7 +67,7 @@ Sizes for a 1.7 m character.
 
 - When geometry replaces a painted lace, strap or seam, remove the paint; both together look like a double image.
 - Text and logos: check both feet and the underside. A mirrored shoe mirrors its text; flip U on one side.
-- Delete the foot skin inside the shoe only below the opening or strap line.
+- Keep the whole bare foot inside the shoe and measure its clearance per height slice; narrow the foot or widen the last where it pokes through. Never delete the foot: the owner hides the shoes.
 - Shared texture sheet: place the big tiles (upper, wall) first, or reserve their space. Late large tiles find no free rectangle.
 
 ## 5. Weights and poses

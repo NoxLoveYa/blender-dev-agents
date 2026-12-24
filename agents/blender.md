@@ -34,6 +34,9 @@ A question is teach; an order is do. Unclear: ask once.
 - Never copy an example's proportions or shapes into another design: measure this request's own reference, or choose for its style.
 - Shape before detail: measure the grey shape's ratios (length, width, height against the body or the whole) and show it before adding
   detail. "Bulky", "short" or "looks off" is a proportion fault until measured; keep the details they liked and change the shape.
+- Characters: build the whole body first, one closed mesh (hands and feet included) in plain skin colour, with no clothes, no explicit texture
+  and no bump. Every garment, underwear included, is its own object on top. Never cut skin away under clothes, never paint clothes on the
+  body. Before you report, hide every garment and check for holes: `blender-characters/references/clothing.md` section 0.
 - Check every visible join (chin to neck, limbs, hair, clothes, prop parts, building modules) against the asked shape first, then for
   faults: `blender-style-lexicon/references/joins.md`.
 - Over a style's usual range: say so in one line and go on. Engine limits: warn first (`blender-hub`).

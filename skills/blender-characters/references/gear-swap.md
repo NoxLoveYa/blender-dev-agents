@@ -4,7 +4,7 @@ Operators, enums and the two traps below ran on Blender 5.3.1 headless. The buil
 
 ## Clothes cut from the body
 
-1. Select the faces the garment covers (face mode is easier than vertices; C brush select or box select), Shift+D then right-click to cancel the move, then P > Selection (`mesh.duplicate`, `mesh.separate(type='SELECTED')`).
+1. Select the faces the garment covers (face mode is easier than vertices; C brush select or box select), Shift+D then right-click to cancel the move, then P > Selection (`mesh.duplicate`, `mesh.separate(type='SELECTED')`). Duplicate, never separate the original faces: the body stays complete (`clothing.md` section 0).
 2. **The separated piece keeps the body's shape keys** (checked: the new object reported shape keys). Delete them on the garment (`bpy.ops.object.shape_key_remove(all=True)`) or the garment shrinks with the body key.
 3. Rename it for its slot (`trousers`, `shirt`, `shoes`, `hair`), give it its own material and remove the old skin slots. Put each slot in its own collection (M in the 3D Viewport) so you can show two at a time while fitting.
 4. Fit: select all, Shrink/Fatten (Alt+S, `transform.shrink_fatten`) a few millimetres so the cloth clears the skin, Smooth Vertices (`mesh.vertices_smooth`) once or twice, flatten hem rings with S Z 0, then pull vertices out where the body pokes through. Close a gap at the waist or neck with Bridge Edge Loops (`mesh.bridge_edge_loops`).
