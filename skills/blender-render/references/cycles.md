@@ -63,7 +63,7 @@ From **one** dark scene with many small lights. Use one only once the quick test
 The denoiser turns each frame's grain into slightly different edges: shimmer in motion. Check `use_animated_seed` is True and `time_limit` 0, then either:
 
 - **More samples** or a lower threshold: longer render.
-- **About 256 samples plus a flicker filter**, for a long film: https://github.com/NoxLoveYa/cycles-deflicker averages neighbouring frames, aligned by depth and camera. Blender 5.2+, tested on one machine (5.3, Windows). It follows the camera only: sparks, rain and small moving things can vanish, moving texture softens, so not for a turntable that spins the object. Perspective camera only; it drops the compositor's result (add glow and grade after) and all passes but colour and alpha. Decide **before** the long render: it needs multilayer EXR with Depth (`view_layer.use_pass_z`) and the .blend.
+- **About 256 samples plus a flicker filter**, for a long film: https://github.com/NoxLoveYa/cycles-deflicker averages neighbouring frames. Blender 5.2+, tested on one machine (5.3, Windows). Moving things need the Vector pass (`use_pass_vector`, motion blur off), else they smear or vanish; they keep most of their grain (little gain on a turntable). Not followed: reflections, glass, shadows, fluids. Perspective camera only; drops compositing (glow and grade after) and all passes but colour and alpha. Set **before** the long render: multilayer EXR, Depth (`view_layer.use_pass_z`); keep the .blend.
 - `bpy.ops.cycles.denoise_animation()` (untested): OptiX using earlier frames. Needs denoiser `OPTIX`, multilayer EXR, Denoising Data and Vector passes, no motion blur. Returns FINISHED even after an error: check the files.
 
 ## GPU device setup (every script, every run)
