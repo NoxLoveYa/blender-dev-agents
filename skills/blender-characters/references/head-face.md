@@ -26,8 +26,9 @@ General drawing canon, not from our research (check against the owner's referenc
 - The eye line sits about half way down the head for a realistic skull (hair adds height above it).
 - One eye width between the eyes. The nose base about half way between the eye line and the chin. The mouth about
   one third from the nose to the chin. The ears run from the brow line to the nose base.
-- Anime and chibi: eyes bigger, lower on the face; nose and mouth small. Low-poly anime ratios measured from a real
-  reference are in `lowpoly-character/references/head-face-hair.md`.
+- Anime and chibi: eyes bigger, lower on the face; nose and mouth small. Measured numbers: modern anime
+  `blender-style-toon/references/anime-head.md`, PSX / Y2K `lowpoly-character/references/head-face-hair.md`. They differ: do not mix them.
+- Measure any head in the same units with `scripts/head_compare.py` (`--target none` for a style without a table).
 
 Chin, jaw, under-chin and neck in any style: `lowpoly-character/references/face-and-jaw.md`. Typical low-poly anime profile:
 `lowpoly-character/references/head-face-hair.md`, "Head shape".
@@ -37,7 +38,7 @@ Chin, jaw, under-chin and neck in any style: `lowpoly-character/references/face-
 | Style | Face approach | Where |
 |---|---|---|
 | Low-poly / PSX | flat face plane, painted eyes and mouth, 3 to 4 jaw polys, wedge ears | `lowpoly-character/references/head-face-hair.md` |
-| Anime / cel | few loops, face block-out 2 x 7 plus a 3 x 2 chin layout, face shadows from normals or shadow maps | `blender-style-toon/references/anime-face.md` |
+| Anime / cel | proportions and profile from `blender-style-toon/references/anime-head.md`; few loops, face block-out 2 x 7 plus a 3 x 2 chin layout, face shadows from normals or shadow maps | `blender-style-toon/references/anime-face.md` |
 | Stylised / cartoon | sculpt big shapes, retopo with the fewest quads, keep creases in the cage | Blender Studio Stylized Character Workflow |
 | Realistic | even quad base, the loops above, then maps for wrinkles | `blender-style-realistic/references/retopo-bake.md` |
 

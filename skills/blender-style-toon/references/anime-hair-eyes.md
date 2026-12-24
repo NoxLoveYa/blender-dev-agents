@@ -1,6 +1,6 @@
 # Anime hair and eyes
 
-Operator, enum and node names checked in Blender 5.3.1 headless (`t2.py`, `t9.py`); menu paths and brush behaviour from tutorials are marked (unverified). For the base head and face topology see `blender-characters`; for low-poly hair shells see `lowpoly-character/references/head-face-hair.md`.
+Operator, enum and node names checked in Blender 5.3.1 headless (`t2.py`, `t9.py`); menu paths and brush behaviour from tutorials are marked (unverified). Where the eyes sit and how big they are: `anime-head.md`. For the base head and face topology see `blender-characters`; for low-poly hair shells see `lowpoly-character/references/head-face-hair.md`.
 
 ## Hair shapes
 

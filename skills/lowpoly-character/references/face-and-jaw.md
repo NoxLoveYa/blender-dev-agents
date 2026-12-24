@@ -29,7 +29,7 @@ General craft knowledge, not measurements.
 | psx, n64, lowpoly | few planes, hard jaw edge, under-chin of a few faces; a separate head piece is fine on a segmented model |
 | voxel | box head on the body or on a small neck box, no slope |
 | chibi, many toon designs | round underside, tiny or no neck: do not force a jaw line into it |
-| anime | small chin, clean jaw line, simple under-chin; the shadow shape matters more than the mesh detail |
+| anime | small chin, clean jaw line, simple under-chin; proportions first (`blender-style-toon/references/anime-head.md`), then the shadow shape |
 | handpainted, cartoon | large clear planes or one exaggerated shape, softened edge |
 | realistic | rounded jawbone, soft skin under the chin, neck muscles, loops for speech |
 | creature, robot | follow its own anatomy or construction |

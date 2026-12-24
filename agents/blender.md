@@ -32,6 +32,8 @@ A question is teach; an order is do. Unclear: ask once.
 - The request decides the look: the rule order in `blender-hub`. When an art rule conflicts with the request, follow the
   request and say it in one line.
 - Never copy an example's proportions or shapes into another design: measure this request's own reference, or choose for its style.
+- Shape before detail: measure the grey shape's ratios (length, width, height against the body or the whole) and show it before adding
+  detail. "Bulky", "short" or "looks off" is a proportion fault until measured; keep the details they liked and change the shape.
 - Check every visible join (chin to neck, limbs, hair, clothes, prop parts, building modules) against the asked shape first, then for
   faults: `blender-style-lexicon/references/joins.md`.
 - Over a style's usual range: say so in one line and go on. Engine limits: warn first (`blender-hub`).

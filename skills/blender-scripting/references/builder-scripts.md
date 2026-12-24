@@ -54,6 +54,7 @@ if __name__ == "__main__":
 6. **Save numbered copies** per step (`<name>_<NN>_<step>.blend`) next to the working file; the build script writes a new copy, never over the owner's file.
 7. **No operators when data will do**; if an operator is needed, wrap it in `temp_override` and check its result set.
 8. **The generated .blend is disposable**: tell the owner that re-running the script overwrites hand edits to generated objects (put hand-made work in other collections).
+9. **A saved scene from an earlier step is reused only when it is newer than the model and the script** (`os.path.getmtime`). A film script that reused it whenever it existed rendered 288 frames of the old model and exited 0. After a run, check the date of every output file.
 
 ## Shared kit
 

@@ -41,6 +41,8 @@ General figure-drawing canon (not from our research; verify against the owner's 
 - Arm span about equals H; the wrist hangs near the crotch; the arm is about 3 heads long (fingertip to shoulder).
 - Anime adult example (measured on a reference, `lowpoly-character`): crotch 0.493, knee 0.344, shoulder line 0.828.
   Anime legs are longer and the knee higher than the realistic canon.
+- Foot length, bare: about 0.15 of H `(rule of thumb)`. Shoe length, width and toe height: `shoes.md`.
+- Anime head itself (width, depth, eye, nose and mouth levels): `blender-style-toon/references/anime-head.md`.
 - Stylised: scale the head up, shorten the legs, enlarge hands and feet; keep the silhouette readable at game distance.
 
 ## 3. How to block with the numbers

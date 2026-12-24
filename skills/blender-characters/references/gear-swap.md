@@ -9,7 +9,7 @@ Operators, enums and the two traps below ran on Blender 5.3.1 headless. The buil
 3. Rename it for its slot (`trousers`, `shirt`, `shoes`, `hair`), give it its own material and remove the old skin slots. Put each slot in its own collection (M in the 3D Viewport) so you can show two at a time while fitting.
 4. Fit: select all, Shrink/Fatten (Alt+S, `transform.shrink_fatten`) a few millimetres so the cloth clears the skin, Smooth Vertices (`mesh.vertices_smooth`) once or twice, flatten hem rings with S Z 0, then pull vertices out where the body pokes through. Close a gap at the waist or neck with Bridge Edge Loops (`mesh.bridge_edge_loops`).
 5. Hair: box select the top of the head, duplicate and separate, apply the Mirror modifier so the hair can be asymmetrical, then add Solidify for thickness.
-6. Shoes: duplicate the foot, scale up, flatten the sole (S Z 0) and lower it a little so feet do not poke through.
+6. Shoes: duplicate the foot, scale up, flatten the sole (S Z 0) and lower it a little so feet do not poke through. Scaling makes it fat: lengthen the toe and check the ratios in `shoes.md`.
 
 ## Weights and the movement test
 

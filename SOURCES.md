@@ -55,6 +55,7 @@ One row per publisher (or per group of small publishers). "Rows" counts the sour
 | Unreal Engine forums (forums.unrealengine.com) | forums.unrealengine.com | Forum posts are user content under Epic's terms, which bar derivative works of Epic's licensed products. | https://forums.unrealengine.com/tos | link-only | One-line facts from single threads, linked. | 2 |
 | Roblox Creator Hub documentation (create.roblox.com) | create.roblox.com | Creator documentation prose is CC BY 4.0 and code samples are MIT (creator-docs repository). | https://github.com/Roblox/creator-docs | ok-attribution | Export requirements, limits and import steps in our own wording, plus links. Attribution line below. | 8 |
 | Roblox Developer Forum (devforum.roblox.com) | devforum.roblox.com | Terms bar automated access (scrapers, crawlers) for machine-learning use and restrict reuse of user content. | https://devforum.roblox.com/tos | link-only | Cited thread only; one-line fact, linked. | 1 |
+| X (x.com) | x.com | Posts stay the author's; the terms bar scraping without consent. | https://x.com/en/tos | link-only | One post and its replies; order of work and measured numbers in our own wording, no pictures or video published. | 1 |
 | Poly Haven (polyhaven.com, api.polyhaven.com) | api.polyhaven.com, polyhaven.com | All assets CC0. The site Terms of Service forbid web scraping or data mining without express permission; the public API asks for a descriptive User-Agent. | https://polyhaven.com/license | ok | We read the licence page and the API documentation and use no assets. The API URLs in skills are documentation examples for the user's own calls, not something we scraped. | 9 |
 | ambientCG (docs.ambientcg.com) | docs.ambientcg.com | All assets CC0 1.0; credit appreciated, not required. | https://docs.ambientcg.com/license/ | ok | Licence facts and credit text only. | 1 |
 | Kenney (kenney.nl) | kenney.nl | Game assets are public domain (CC0); attribution not required. | https://kenney.nl/support | ok | Licence facts only. | 2 |
@@ -730,10 +731,11 @@ Used sources: 595 (56 publishers or publisher groups). Rows are deduplicated by 
 | Blender 5 Toon Shader Tutorial - Fast, Clean, Stylized NPR | Motion Slickness | https://www.youtube.com/watch?v=aZAqFJKMtjs | video | Standard plus high contrast, rim by Layer Weight Facing | blender-style-toon/cel-shading, blender-style-stylized/render-presets | YouTube standard licence | link-only |
 | Making WoW Style Textures / Painter, UE5 & Blender Devlog | Pete Dimitrov | https://www.youtube.com/watch?v=-HH4y1anvys | video | WoW-style painting, AO, oversized PBR base trick, low-contrast base | blender-style-stylized/SKILL | YouTube standard licence | link-only |
 
-### blender-style-toon (28)
+### blender-style-toon (29)
 
 | Title / page | Creator | URL | Type | What we took | Skill files | Terms | Verdict |
 |---|---|---|---|---|---|---|---|
+| Anime head modelling study (post and replies) | saruda_ken | https://x.com/saruda_ken/status/2135931018913948128 | post | Order of work for a head; proportions we measured from the shown views | blender-style-toon/anime-head | (c) the author; X terms bar scraping | link-only |
 | Anime SDF Gen | ReefSnax, xht8723 | https://github.com/xht8723/Anime-SDF-Gen | add-on page (digest) | SDF baking tools | blender-style-toon/anime-face | no licence file | link-only |
 | Ben Ayers - Recreating the Genshin Impact Shader | Ben Ayers | https://bjayers.com/blog/9oOD/blender-npr-recreating-the-genshin-impact-shader | article | Genshin outline recipe, no self-shadow, artificial SSS | blender-style-toon/outlines, blender-style-toon/cel-shading | (c) the authors; no open licence | ok |
 | 3 Ways to do OUTLINES in 3D - [EEVEE] Blender Tutorial | XippoArt | https://www.youtube.com/watch?v=3RhGY9U4z8A | video (digest) | Line Art silhouette and interior, Simplify, Freestyle pixels | blender-style-toon/outlines | YouTube standard licence | link-only |

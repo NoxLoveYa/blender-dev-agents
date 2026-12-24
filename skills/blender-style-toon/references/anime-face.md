@@ -1,5 +1,7 @@
 # Anime face: custom normals, face shadow map (SDF)
 
+Shading only. Fix the shape first: `anime-head.md`. Clean normals do not save a head with wrong proportions.
+
 Verified in Blender 5.3.1 headless (`t6.py`, `t7.py`, `t8.py`) unless marked. A cel shader on stock normals gives a blobby terminator across the cheek and nose. Fix it with normals (any light angle, works on the whole body) or with a face shadow map (robust, face only, one light height). Guilty Gear Xrd edited the normals on every major feature and said the face "looks clean from any light angle".
 
 ## Custom normals

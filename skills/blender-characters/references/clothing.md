@@ -9,7 +9,7 @@ realistic workflow, via research). Marvelous Designer or CLO round trips were no
 |---|---|---|
 | Clothes as body surface (painted or extruded onto the body mesh) | low-poly, PSX, chibi | cheapest; see `lowpoly-character/references/body-clothes-props.md` |
 | Modelled shell (separate mesh, hand-built) | stylised and anime games, hard clothes (armour, coats) | medium; best control |
-| Solidify or Shrinkwrap shell | tight clothes: shirts, leggings, gloves, boots | cheap, fast, fits any body variant |
+| Solidify or Shrinkwrap shell | tight clothes: shirts, leggings, gloves, boots | cheap, fast, fits any body variant; a boot made from the foot comes out short and fat: check it with `shoes.md` |
 | Cloth simulation (drape, then freeze) | loose, flowing fabric; capes; realistic stills | slow, needs tuning, folds can look fake |
 | Sculpted clothes plus corrective shapes | film-quality realistic animation | high effort, art-directable |
 

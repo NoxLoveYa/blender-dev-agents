@@ -7,7 +7,7 @@ Values from a few stylised adults, for finding mistakes. Body type, limb thickne
 - **Limbs look like sticks and the design does not want that?** Upper arm thicker than the forearm, which bulges below the elbow and tapers to a thinner wrist (forearm / wrist >= 1.5); fuller thighs tapering to the knee (knee / thigh about 0.64); visible calves; ankles not too thin.
 - **A readable curve front and side (adult feminine figure):** chest -> under-bust -> waist -> high hip -> widest hip, with bust ahead of the waist and seat behind it in the side view. How strong the curve is follows the reference and the game's audience.
 - **Shoulders, natural type:** sloped about 23-24 deg from the neck base, rounded deltoid cap of 2-3 big facets, arm root low and in, a clean armpit fold (not a notch), upper arm hanging close to the bust side. See the traps in `proportions.md`.
-- **Hands and boots scale with the limbs.** Small hands read as paddles; the boot is often a charm point (chunky platform sole, toe-cap seam).
+- **Hands and boots scale with the limbs.** Small hands read as paddles; the boot is often a charm point (chunky platform sole, toe-cap seam). Chunky means a thick sole on a long foot; ratios in `blender-characters/references/shoes.md`.
 - **Joint volume:** two rings per elbow and knee, outside of the bend pushed out by 5-8 mm.
 
 ## Clothes

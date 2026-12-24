@@ -1,6 +1,7 @@
 # Head, face and hair
 
 Typical PSX / Y2K anime values, for finding mistakes. A different head, face or haircut in the request or picture is right as it is: measure that one.
+A modern anime / VTuber-like head tapers from above the eyes and has other levels: `blender-style-toon/references/anime-head.md`.
 
 ## Head shape
 

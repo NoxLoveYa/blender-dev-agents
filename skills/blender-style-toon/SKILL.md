@@ -1,6 +1,6 @@
 ---
 name: blender-style-toon
-description: "Anime, toon and NPR looks in Blender 5.3: cel shading (Shader to RGB, colour ramps, the 5.3 toon and material-lighting nodes), outlines (inverted hull, Line Art, Freestyle, compositor), face normal editing and face shadows, anime hair and eyes, Ghibli-like painterly scenes, Spider-Verse-like 2D look with stepped animation, NPR foliage, and render and colour settings for NPR. Use when the owner names anime, toon, cel-shaded, NPR, Ghibli, Genshin, Guilty Gear, Wind Waker or Spider-Verse looks."
+description: "Anime, toon and NPR looks in Blender 5.3: cel shading (Shader to RGB, colour ramps, the 5.3 toon and material-lighting nodes), outlines (inverted hull, Line Art, Freestyle, compositor), anime head and face proportions, face normal editing and face shadows, anime hair and eyes, Ghibli-like painterly scenes, Spider-Verse-like 2D look with stepped animation, NPR foliage, and render and colour settings for NPR. Use when the owner names anime, toon, cel-shaded, NPR, Ghibli, Genshin, Guilty Gear, Wind Waker or Spider-Verse looks."
 metadata:
   opencode/autoinvoke: false
   blender-dev-agents: true
@@ -26,6 +26,7 @@ words, reference and approved model win (rule order in `blender-hub`).
 7. **Outline = inverted hull**: Solidify thickness 0.01 to 0.04 (scene units, about 1 to 2 percent of height), Flip normals on, Material Offset 1, outline material Backface Culling on. Eevee only: in Cycles the hull renders as a solid dark mesh.
 8. **Hand-drawn 2D feel = timing**: animate on twos (Stepped modifier, step 2, offset 1); never step the camera.
 9. **Look at a flat-colour render** (no AgX, one key light) before adding rim, specular or texture detail.
+10. **An anime head starts from measured numbers**, front, then side, then 45 degrees, bald and grey, before paint and hair: `references/anime-head.md`.
 
 ## Routing
 
@@ -33,6 +34,7 @@ words, reference and approved model win (rule order in `blender-hub`).
 |---|---|
 | Cel shading: Shader to RGB, ramps, 5.3 Light Accumulation chain, rim, specular | `references/cel-shading.md` |
 | Outlines: inverted hull, Line Art, Freestyle, compositor | `references/outlines.md` |
+| **Head and face shape: proportions, profile, mouth, order of work, checks** | `references/anime-head.md` |
 | Face: custom normals from a proxy, Normal Edit, face shadow map (SDF) | `references/anime-face.md` |
 | Hair shapes and shine, eyes and lashes | `references/anime-hair-eyes.md` |
 | Ghibli-like painterly scenes, hatching, paint shaders | `references/ghibli-painterly.md` |

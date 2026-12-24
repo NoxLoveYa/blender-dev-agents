@@ -76,6 +76,8 @@ Whole scene: `blender-environment`.
 | modelling, topology, modifiers, sculpt | `blender-modeling` |
 | UV, material, texture, bake | `blender-uv-texturing` |
 | rig, weights, shape keys, Rigify, Mixamo | `blender-rigging`, `blender-rigging/references/rig-routes.md` |
+| anime head or face looks wrong, face proportions | `blender-style-toon/references/anime-head.md` |
+| shoes, boots, sneakers, heels; shoes look bulky or short | `blender-characters/references/shoes.md` |
 | facial expressions, smile, grin, talking | `blender-characters/references/eyes-mouth.md` (mouth width check) |
 | animation, walk cycle, NLA, camera move, prop in hand, Mixamo, mocap | `blender-animation` |
 | jiggle, skin impact, ripple, spring bones, cloth, cape, physics, rigid body, bake sim | `blender-simulation` |

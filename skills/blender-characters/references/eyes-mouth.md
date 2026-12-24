@@ -70,6 +70,9 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 FILE.blend 
 
 - **Fix:** correct the mix or the curves in the build script, so that a rebuild keeps it. For a file with no script add `--fix NEW.blend`: it narrows
   each wide key around the lips, lowers the widening keys on stacked frames, and saves a copy. Run the check on the copy.
+- **Narrowing alone changes the shape:** a smile turns into a heart, an "A" into a V. Also lower the rise of corners and upper lip to about half, and let the sides
+  of the lower lip drop nearly as far as its middle, so it stays a U. Skin, teeth, fangs and tongue get the same change.
+- Measure corner to corner, not twice the distance to the middle: a lopsided smirk hides its width on one side.
 - Then look: closed, widest key and widest frame side by side from one front camera, and at 30 degrees. Cheek stays visible on both
   sides; teeth, fangs and tongue stay inside the narrower lips. The script reads the mesh: a lip line painted past the slit
   makes the closed mouth look wider than its number, and painted mouths must be measured on the render or the texture.

@@ -34,6 +34,8 @@ forward, **calf back**, foot forward. Straight centre lines are the main reason 
 
 ## Feet and shoes
 
+Length, width and toe height, or a shoe with modelled sole, panels and laces: `blender-characters/references/shoes.md`. For a low-poly shoe:
+
 - One mesh from shin to toe. The boot's shaft, instep and toe box share rings, so there is no lip where a shoe "block" starts.
 - Heels: the heel cup bulges **behind** the ankle line by about 0.02 H, the spike grows out of that cup and leans slightly forward.
   The instep is a steep, straight slope into the toe box.

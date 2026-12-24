@@ -36,7 +36,11 @@ words, reference and approved model win (rule order in `blender-hub`).
 9. Never import a study model into the deliverable; study refs are for measuring only.
 10. An open mouth keeps the closed mouth's width: at most 1.15 times, 1.20 for a wild grin, stacked keys included. Run
     `scripts/mouth_width.py` on every face with expressions, fix, then compare renders (`references/eyes-mouth.md` section 4).
-11. Stop for owner review after blockout (body and head) and before rigging; print counts and Dimensions each round.
+11. Head before the rest: settle outline, profile and 45 degree view on a bald grey head, measured (`scripts/head_compare.py`), and show it alone.
+    A face the owner rejects is usually a proportion fault, not a paint fault.
+12. Shoes: length, width and toe height before any lace or panel, measured (`scripts/shoe_measure.py`). Short with a tall toe reads bulky however good
+    the detail is (`references/shoes.md`).
+13. Stop for owner review after blockout (body and head) and before rigging; print counts and Dimensions each round.
 
 ## Routing
 
@@ -45,9 +49,11 @@ words, reference and approved model win (rule order in `blender-hub`).
 | Heads tall per style, landmark fractions, measuring | `references/proportions.md` |
 | Blockout to base mesh: box-model, Skin modifier, voxel, Blender Studio base mesh, MPFB | `references/blockout-base-mesh.md` |
 | Head and face topology, loops, mouth interior, per-style face | `references/head-face.md` |
+| Modern anime head: measured proportions, profile, order of work | `blender-style-toon/references/anime-head.md` |
 | Chin, under-chin, jaw and neck: decide, build, check, any style | `lowpoly-character/references/face-and-jaw.md` |
 | All other joins between parts, any style | `blender-style-lexicon/references/joins.md` |
-| Hands and feet | `references/hands-feet.md` |
+| Hands and bare feet | `references/hands-feet.md` |
+| Shoes, boots, sneakers, heels: proportions, build, weights, poses | `references/shoes.md` |
 | Clothing: modelled, Solidify, Cloth, weights, layering | `references/clothing.md` |
 | Swappable gear: clothes cut from the body, armour, hide-body shape keys | `references/gear-swap.md` |
 | Hair by style: shells, cards, curves, anime clumps | `references/hair.md` |

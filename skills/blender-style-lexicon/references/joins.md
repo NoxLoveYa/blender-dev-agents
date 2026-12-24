@@ -33,7 +33,7 @@ If the request and the picture leave a join open, choose what fits the style and
 |---|---|---|
 | Head | chin and jaw to under-chin to neck, ear to skull, hair to scalp, lids to eyeball | `lowpoly-character/references/face-and-jaw.md` for the jaw |
 | Body | neck to shoulders, armpit, elbow, wrist to hand, hip and seat to thigh, knee, ankle to foot | notch at the armpit, tube stuck on a flat end, limb goes thin when bent |
-| Clothes | rims at neck, wrist, waist, hem; sleeve to body; strap to body; boot to trouser | gap to the skin, skin poking through, edge with no thickness |
+| Clothes | rims at neck, wrist, waist, hem; sleeve to body; strap to body; boot to trouser (`blender-characters/references/shoes.md`) | gap to the skin, skin poking through, edge with no thickness |
 | Creature | muzzle to skull, horn, wing and tail roots | root looks glued on |
 | Prop, vehicle | handle to head, leg to top, wheel to arch, lid to box | parts float or sink with no contact; same-plane flicker |
 | Building | wall to roof, corner, module to module, opening, wall to ground | gap or doubled wall, texture jump at the seam |
