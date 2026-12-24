@@ -1,7 +1,7 @@
 # Pixel-art 3D
 
-A 3D model rendered so it reads as pixel art: orthographic camera, tiny render, flat tones, a 1 px outline, a fixed
-palette. Used for sprites (isometric tiles, 8-direction characters) and for pixel-look 3D scenes. HD-2D (sprites in a
+A 3D model rendered as pixel art: orthographic camera, tiny render, flat tones, a 1 px outline, a fixed
+palette. For sprites (isometric tiles, 8-direction characters) and for pixel-look 3D scenes. HD-2D (sprites in a
 3D diorama) is `hd-2d.md`.
 
 ## Settings
@@ -19,8 +19,6 @@ palette. Used for sprites (isometric tiles, 8-direction characters) and for pixe
 | Tones | 3-4 per material (stepped shading) |
 | Outline | 1 px, black or a dark tone of the material |
 | Palette | 16-32 colours, applied after the render |
-
-Angles: MEKAI Games and Imersa guides; true isometric by arithmetic.
 
 ## Script (verified in 5.3.1)
 
@@ -130,15 +128,16 @@ def _target(path, overwrite):
 
 def render_directions(scene, pivot, out_dir, n=8, prefix="dir", overwrite=False):
     """Turn `pivot` (an Empty parenting the model) in 360/n steps; camera and light stay fixed."""
-    if scene.render.image_settings.file_format != 'PNG':
-        raise ValueError("set the scene output to PNG first")
+    if scene.render.image_settings.file_format != 'PNG' or scene.render.use_multiview or set("{}") & set(bpy.path.abspath(out_dir) + prefix):
+        raise ValueError("needs PNG output, no multiview, no {templates} in the path")
     paths = [_target(os.path.join(out_dir, "%s_%d.png" % (prefix, i)), overwrite) for i in range(n)]
     path, z = scene.render.filepath, pivot.rotation_euler[2]
     try:
         for i, p in enumerate(paths):
             pivot.rotation_euler[2] = z + math.radians(360.0 * i / n)
             scene.render.filepath = p
-            bpy.ops.render.render(write_still=True, scene=scene.name)
+            with bpy.context.temp_override(scene=scene):   # scene=name copies the active scene's frame
+                bpy.ops.render.render(write_still=True)
     finally:
         scene.render.filepath, pivot.rotation_euler[2] = path, z
     return paths
@@ -169,14 +168,13 @@ orthographic views. Details: `blender-npr/references/outlines.md`.
 
 ## Alternative: render big, pixelate
 
-Compositor `Pixelate` (node `CompositorNodePixelate`, `Size` input) after a k-times render makes flat k x k blocks and
-differs from a true low-res render on about 2% of pixels (measured); code in
-`render-presets.md` (`pixelate_output`). 
+Compositor `Pixelate` after a k-times render makes flat k x k blocks, about 2% of pixels off a true low-res render (measured): `pixelate_output` in
+`render-presets.md`.
 
 ## Traps
 
 - **Pixel crawl:** snap a moving ortho camera each frame.
 - **Mixed pixel sizes:** keep one `units_per_pixel` for a scene.
-- **Filter or samples left on:** blurred edges; count unique colours after the render.
-- **Colour management:** AgX or Filmic changes every palette colour; use `Standard`.
+- **Filter or samples left on:** blurred edges; count unique colours.
+- **Colour management:** AgX or Filmic changes every colour; use `Standard`.
 - **Smooth resizing:** upscale by whole numbers with `upscale_nearest`.

@@ -26,7 +26,7 @@ Texture formats and blend functions: `ps2-gs-textures.md`.
 | Shadow of the Colossus hero | about 3,000 | |
 | Silent Hill 3 Heather / Douglas | 5,731 / 8,799 (one video says Heather is near 8,000) | |
 | Dragon Quest VIII hero | under 3,000 (video claim) | |
-| SotC colossi | 15,900-20,800 | 23-26 textures, nearly all 64x64 or 128x128 |
+| SotC colossi, 16 bodies without extra parts | 12 of them 15,900-21,300, the rest 6,300-12,200 | 11-29 textures, nearly all 64x64 or 128x128 |
 | Gran Turismo 3 / 4 cars | 2,000-4,000 / 2,000-5,000 | |
 
 Creators' working ranges: characters 1,500-4,500 (ikamu64, GameCube / PS2 / Xbox), under about 10,000 for close-up heroes (WUSHIN).
