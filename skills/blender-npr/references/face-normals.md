@@ -2,6 +2,8 @@
 
 Shading only: clean normals do not save a head with wrong proportions, so check the shape first (`blender-characters`).
 
+First rule out the rest: one light, shadows off, plain material. A blotch that stays comes from normals or topology.
+
 Verified in Blender 5.3.1 headless unless marked. A cel shader on stock normals gives a blobby terminator across the cheek and nose. Fix it with normals (any light angle, works on the whole body) or with a face shadow map (robust, face only, one light height). Guilty Gear Xrd edited the normals on every major feature and said the face "looks clean from any light angle".
 
 ## Custom normals

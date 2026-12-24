@@ -17,7 +17,7 @@ Source for the cause column: Pikuma's article (see SKILL.md). Dither table: the 
 ## Limits and measured models
 
 - Output 320x240 by default; 256x240, 512x240 and 640x480 also exist. Texture page 256x256, palettes of 16 or 256 colours, or 15-bit direct.
-- Transparency is a 1-bit cut-out, or additive; there is no soft alpha.
+- Transparency: a cut-out, or one of four fixed blends of back B and front F: B/2 + F/2, B + F, B - F, B + F/4 (psx-spx GPU page). There is no per-texel soft alpha.
 - About 3,000-9,000 textured polygons per frame (Jaybee's overview). Heroes: Spyro 411, Leon in RE2 732 (same overview); a fan rip of Mega Man Legends' hero has 486 (single source).
 
 Crash Bandicoot (Andy Gavin's blog posts): the hero is 512 polygons, textured only for spots and shoelaces; most characters use untextured polygons with corner (vertex) colours, because polygons a few pixels wide look better shaded than textured and it saves texture memory. Frame counts they give: over 1,800 polygons per frame in Crash 1, about 3,100 in Crash 2. https://blog.mascherato.com/2011/02/04/making-crash-bandicoot-part-3/ , https://all-things-andy-gavin.com/2011/02/16/crash-bandicoot-an-outsiders-perspective-part-8

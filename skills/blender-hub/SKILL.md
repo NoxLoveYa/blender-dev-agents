@@ -7,7 +7,7 @@ metadata:
 
 # Blender hub (router)
 
-Routes only. Load skills by ID, four at most at a time, `references/` files only when needed.
+Routes only. Load skills by ID, four at most at a time (this hub and `art-direction` not counted), `references/` files only when needed.
 
 ## Target: render or game (ask when unclear)
 
@@ -17,7 +17,7 @@ Routes only. Load skills by ID, four at most at a time, `references/` files only
 ## The look
 
 These skills say how Blender does a thing, not how it should look. The look comes from the owner's words, their reference or approved model. When a
-style is named or open and `art-direction` is installed (a separate pack), load it too: it describes styles, this pack builds them.
+style is named or open and `art-direction` is installed (a separate pack), load it too: it describes styles, this pack builds them. A pure repair (broken rig, export error, slow render) needs no look step.
 
 Fixed: engine limits (warn, offer split, LOD or bake), Blender facts, licences, safety. Counts, ratios and examples are starting points, never caps
 or a reason to overrule the owner.
@@ -26,12 +26,12 @@ or a reason to overrule the owner.
 
 | Words | Load |
 |---|---|
-| PS1, N64, PS2, Dreamcast, GameCube, "retro 3D", pixel-art 3D, HD-2D | `blender-retro-render` |
-| anime, cel, toon, outlines, comic, halftone, painterly, hand-painted textures, clay, flat unlit | `blender-npr` |
+| PS1, N64, PS2, Dreamcast, GameCube, "retro 3D", Silent Hill, MGS3, pixel-art 3D, HD-2D | `blender-retro-render` |
+| anime, Ghibli, cel, toon, outlines, comic, halftone, painterly, hand-painted textures, clay, flat unlit | `blender-npr` |
 | realistic, photoreal, PBR, archviz, skin, strand hair | `blender-lookdev` |
 | flat low-poly kits; voxels | `blender-modeling/references/flat-lowpoly.md`; `blender-modeling/references/voxel.md` |
 | one palette image for many models | `blender-uv-texturing/references/palette-texturing.md` |
-| cartoon film character | `blender-characters/references/cartoon-build.md`, then `blender-npr` or `blender-lookdev` |
+| cartoon film character, Pixar-like | `blender-characters/references/cartoon-build.md`, then `blender-npr` or `blender-lookdev` |
 
 ## Object
 
@@ -69,6 +69,9 @@ or a reason to overrule the owner.
 Order: object, technique, task; `blender-scripting` before any build; `blender-export` last (game only). A project's own asset-pipeline skill
 wins on engine contracts.
 
-Example, "a PS1 tree for Godot": game; `blender-vegetation`, `blender-retro-render`, `blender-scripting`, then `blender-export`.
+"A PS1 tree for Godot": game; `blender-vegetation`, `blender-retro-render`, `blender-scripting`, then `blender-export`.
+
+"A Ghibli-style house for Unity", with both packs: first the look (`art-direction` and the pages it names) ending in a brief of a few lines: shapes,
+palette, light, what it is not. Then build: `blender-architecture`, `blender-npr`, `blender-scripting`, comparing renders with the brief. Last `blender-export`.
 
 Transcripts: `~/.config/opencode/blender-transcripts/` (`index.md`).

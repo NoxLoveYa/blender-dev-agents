@@ -25,7 +25,7 @@ Older method (Kristof Dedene, 2.8): a hair particle system rendered as Strips on
 - Leaf cards with alpha (Mix Shader of Emission or cel and Transparent, `Image.Alpha` as factor); Render Method Dithered.
 - Clump the shading: transfer custom normals from a sphere or blob to the canopy so leaves read as one rounded mass with one terminator, not leaf noise (standard technique; Data Transfer with `POLYINTERP_NEAREST`) (unverified here).
 - Painted shadow masses in the canopy texture; the cel step then adds one light/shadow split.
-- Trunks: cel base, a few painted cracks, no normal maps.
+- Trunks: cel base with painted cracks. A normal map breaks the cel step into speckles; test it before you keep it.
 
 ## Sky and clouds
 
@@ -40,5 +40,5 @@ Flat colour with a cel highlight and painted foam; see `blender-environment` for
 ## Checklist
 
 - The painted shadows and the scene light agree on one direction.
-- Foliage normals are transferred, not smoothed by angle.
-- Hull outlines on foliage turn into noise; leave foliage out of the hull.
+- Canopies that should read as one mass have transferred normals; smoothing by angle does not do that.
+- A hull on single leaves turns into noise: leave them out, or outline a simple canopy shape.

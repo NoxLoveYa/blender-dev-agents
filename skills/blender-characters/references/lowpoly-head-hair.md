@@ -25,17 +25,15 @@ For full hair. For short, thin, blocky or card hair use only the tests that fit.
 
 **Fast route:** `blender-character-pipeline/scripts/hair_locks.py` builds closed locks that tile a dome (whorl, ridges, split tips, layers).
 
-**Read the clay, five tests.** Each of these failed on a rebuild that looked fine with its texture on:
+**Read the clay, five views.** Compare each with the reference; the faults named here showed on one long, swept haircut that looked fine with its texture on:
 
-1. **Top view:** locks run from one off-centre whorl to a scalloped rim. No hole, no ring of cut-off ends, no jagged crossings.
-2. **Back view:** every lock is a ridge with a V valley on both sides (valley 8-15 % of the lock's width or deeper). Even columns with
-   straight horizontal rows read as a helmet or a lampshade. Vary the widths by a third and the tip heights by 10-15 %.
-3. **Layers:** the upper layer ends in separate points at about the ear or jaw. Under it a second, narrower layer comes out at the nape,
-   hugs the neck, then **kicks outward** at the tips. A nape layer that hangs straight down melts into the back.
-4. **Side view:** the fringe rises from the whorl, bulges forward by 1-2 cm, then **curves back in** so the tips almost touch the brow.
-   A fringe that ends at its furthest point forward is a cap visor. The back of the head is the deepest part, at eye height.
-5. **Flow:** a swept fringe is 4-6 locks that all bend the same way, longest at the low side, the last one lifting off as a flick.
-   Stray locks (ahoge) are thin closed blades rooted at the whorl, 2-3 in total.
+1. **Top:** do the locks run from the reference's whorl or parting to the rim? A hole, a ring of cut-off ends or jagged crossings are build faults in any design.
+2. **Back:** does each lock read as a ridge with a valley beside it? A valley of 8-15 % of the lock's width read at game distance. Even columns with
+   straight rows read as a helmet; uneven widths and tip heights break that up.
+3. **Layers:** if the reference has a nape layer, give it its own mesh layer and its own tip direction; hanging straight down it melts into the back.
+4. **Side:** where is the fringe furthest forward, and where do the tips land? One that ends at its furthest point reads as a cap visor.
+   Compare the depth of the back of the head at eye height too.
+5. **Flow:** direction, longest lock and flicks come from the reference. Stray locks are thin closed blades rooted at the whorl.
 
 **Sheen band:** a colour step in the texture that follows each lock; a level ring across all locks looks like a stripe.
 
@@ -52,5 +50,5 @@ For full hair. For short, thin, blocky or card hair use only the tests that fit.
 ## Hats, packs and hair
 
 - **Fit by shape keys, not by moving hair:** `hair_tuck` flattens what pokes through the hat; `hair_pack` lifts and drapes the back over a backpack. Both default to 0 in the export; the engine drives them when the hat or pack socket holds an item. Build each key with a settle loop (move crossing vertices until the crossing count is 0, inner vertices paired with their outer partners) and check hair x prop and hair x body with each key at 0 and 1.
-- **Without the pack** the hair must lie close to the back (3-12 mm), not hang where the pack would be.
+- **Look at it without the pack too:** hair left hanging where the pack would be floats. Close to the back meant a 3-12 mm gap here.
 - A new hat needs its own `hair_tuck`; the key is fitted to one hat shape.

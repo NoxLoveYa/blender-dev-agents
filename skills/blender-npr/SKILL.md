@@ -11,7 +11,8 @@ metadata:
 How to get a non-photoreal result out of Blender 5.3. What the picture should look like comes from the user, their reference, or an
 art-style skill if one is loaded; this skill only says which tool produces it and where that tool fails.
 
-Target: a render uses these setups as they are. **None of the shaders, hulls or line modifiers exports**: for a game, bake the result to a texture or rebuild it in the engine.
+Target: a render uses these setups as they are. For a game, **node shaders, Line Art and Freestyle do not export**: bake the look to a texture or rebuild it in the engine. An inverted hull does export once
+Solidify is applied: it is geometry, about doubles the triangles, and needs its own material with backface culling in the engine.
 
 ## Facts that decide the setup
 
@@ -19,9 +20,9 @@ Target: a render uses these setups as they are. **None of the shaders, hulls or 
 2. **View transform.** A new scene uses AgX, which shifts and greys authored colours. `Standard` shows the colour you typed (numbers in `references/render-presets.md`).
 3. **Tone steps** come from a Color Ramp set to Constant; Linear gives a soft gradient. One stop per tone.
 4. **Two shading routes.** Shader to RGB: every version, sees world light, sums all lights before the step. The 5.3 Light Evaluation chain: per light, shadows on demand, no world light. Use one per material.
-5. **A blotchy shadow edge is a normals problem**, not a shader or density problem. Transfer clean normals first.
+5. **A blotchy shadow edge** is usually normals, but cast shadows, a second light or the texture can do it too. Look at one light, shadows off, plain material: what stays is normals or topology. Then transfer clean normals.
 6. **Inverted hull:** Solidify with Flip Normals and a material offset, outline material with Backface Culling on. EEVEE only; in Cycles it covers the model in black.
-7. **Stepped motion:** the Stepped F-curve modifier, on the character and not on the camera.
+7. **Stepped motion:** the Stepped F-curve modifier, on the character. Keep the camera smooth unless the shot wants it stepped as well.
 8. Test on a flat grey or single-colour material with one light before you add rim, shine or texture. Faults are visible there.
 
 ## Routing

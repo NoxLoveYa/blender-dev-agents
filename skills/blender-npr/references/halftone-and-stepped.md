@@ -43,7 +43,7 @@ for fc in cb.fcurves:
 
 - **Line Art** in Grease Pencil gives the most control (`outlines.md`): separate Grease Pencil objects per element (character, bridge, vehicle) so each gets its own thickness, with Tint, Offset, Length, Thickness and Noise modifiers (`GREASE_PENCIL_NOISE`, `GREASE_PENCIL_OFFSET`, `GREASE_PENCIL_LENGTH`, `GREASE_PENCIL_THICKNESS`, `GREASE_PENCIL_TINT`) and lowered opacity for an organic line.
 - Freestyle outlines everything evenly and has little per-object control.
-- 5.0 rewrote Grease Pencil (v3, node-based modifiers). 5.0 added render-time motion blur for Grease Pencil (not shown in the viewport); 5.2 made Delaunay the default fill and added Fill Strokes on Line Art.
+- 4.3 rewrote Grease Pencil (v3). 5.0 added render-time motion blur for Grease Pencil (not shown in the viewport); 5.2 made Delaunay the default fill and added Fill Strokes on Line Art.
 - Keep one layer for outlines on top, colour in the middle, base at the bottom, all materials lit (not unlit) so the drawing still reacts to light. Avoid painting hard shadows into the model if the light will move.
 
 ## 4. Compositor (unverified chains)

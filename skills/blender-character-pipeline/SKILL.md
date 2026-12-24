@@ -36,5 +36,5 @@ Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textur
 | Projected screenshots: colour for texels no picture shows (crown, sides) | `scripts/fill_unseen.py`; rules in `references/uv-and-paint.md` |
 | UV overlap share, colour lookup that ignores the inside of thin cloth: `scripts/paint_checks.py` | import it before any code-painted atlas |
 | Jaw ring to neck ring, direct or with extra rings: `scripts/chin_join.py` | shape and checks in `blender-characters/references/face-and-jaw.md` |
-| Hair from locks (dome, whorl, layers, swept fringe): `scripts/hair_locks.py` | import it; art rules in `blender-characters/references/lowpoly-head-hair.md` |
+| Hair from locks (dome, whorl, layers, swept fringe): `scripts/hair_locks.py` | import it; construction and fit checks in `blender-characters/references/lowpoly-head-hair.md` |
 | Headless habits, scene setup, review renders, cleaning the scene for the owner | `references/scene-and-handoff.md` |

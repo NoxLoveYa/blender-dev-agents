@@ -4,7 +4,7 @@
 
 | Era | Texture sizes | Colour model | Alpha |
 |---|---|---|---|
-| PS1 | 64-128, page limit 256x256 | 16 or 256-colour palettes or 15-bit; 5 bits per channel after dither | 1-bit cut-out, additive |
+| PS1 | 64-128, page limit 256x256 | 16 or 256-colour palettes or 15-bit; 5 bits per channel after dither | cut-out, or four fixed blends (`psx.md`) |
 | N64 | 32x32 to 64x64 (see `n64.md`) | 4 / 8-bit palettes or RGBA16 (5/5/5/1) | 1-bit |
 | PS2 | many pieces of 64-256 per model; modern one-atlas recreation 512 or less, 1,024 when needed (`ps2.md`) | 8-bit palettes common, 16-bit colour in some games | smooth alpha for hair and leaves |
 | DC / GC | 128-256 | RGB565 / RGB5A3 / DXT1 | 1-4 bit |

@@ -20,7 +20,7 @@ palette. Used for sprites (isometric tiles, 8-direction characters) and for pixe
 | Outline | 1 px, black or a dark tone of the material |
 | Palette | 16-32 colours, applied after the render |
 
-Camera angles per the MEKAI Games and Imersa guides; the true-isometric angle per Jen Abbott's tutorial and arithmetic.
+Angles: MEKAI Games and Imersa guides; true isometric by arithmetic.
 
 ## Script (verified in 5.3.1)
 
@@ -55,6 +55,11 @@ def hex_rgb(h):
     h = h.lstrip('#')
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
+def hex_linear(h):
+    """sRGB hex -> linear RGBA for a node or ramp colour."""
+    f = [c / 255 for c in hex_rgb(h)]
+    return [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in f] + [1.0]
+
 def add_hull_outline(obj, thickness, hex_color="#000000"):
     """Inverted-hull outline: second material slot + Solidify with flipped normals.
     With an ortho camera `thickness = units_per_pixel` gives about one pixel."""
@@ -62,7 +67,7 @@ def add_hull_outline(obj, thickness, hex_color="#000000"):
     nt = mat.node_tree
     nt.nodes.clear()
     out, em = nt.nodes.new('ShaderNodeOutputMaterial'), nt.nodes.new('ShaderNodeEmission')
-    em.inputs['Color'].default_value = [c / 255 for c in hex_rgb(hex_color)] + [1]
+    em.inputs['Color'].default_value = hex_linear(hex_color)
     nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
     mat.use_backface_culling = True
     obj.data.materials.append(mat)
@@ -75,9 +80,6 @@ def add_hull_outline(obj, thickness, hex_color="#000000"):
 def toon_material(name, hex_tones, stops):
     """Diffuse -> Shader to RGB -> constant Color Ramp -> Emission. hex_tones dark..light,
     stops: ascending thresholds between tones (len(hex_tones) - 1 values)."""
-    def lin(c):
-        c /= 255.0
-        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
     mat = bpy.data.materials.new(name)
     nt = mat.node_tree
     nt.nodes.clear()
@@ -90,7 +92,7 @@ def toon_material(name, hex_tones, stops):
     for p in stops[1:]:
         ramp.elements.new(p)
     for e, h in zip(ramp.elements, hex_tones):
-        e.color = (*[lin(c) for c in hex_rgb(h)], 1.0)
+        e.color = hex_linear(h)
     L = nt.links
     L.new(dif.outputs['BSDF'], s2r.inputs['Shader'])
     L.new(s2r.outputs['Color'], cr.inputs['Fac'])
@@ -101,7 +103,7 @@ def toon_material(name, hex_tones, stops):
 
 Needs light in the scene (`blender-npr/references/flat-render.md` has `lowpoly_eevee`). Measured: a 4 m sphere at 0.03125 m/pixel is 128 px
 wide; a 2 m camera-aligned cube is 64 px; 3 of 4 toon tones came back as the exact hex (the fourth did not face the
-sun). The `toon_material` colour ramp elements are linear values; the script converts from sRGB hex.
+sun). Node and ramp colours are linear; `hex_linear` converts them.
 
 ## Palette snap and direction sheets
 
@@ -119,36 +121,50 @@ def snap_to_palette(path_in, path_out, hex_colors):
     px[:, :, :3] = pal[d.argmin(axis=2)] / 255.0
     _save_bytes(px, path_out)
 
-def render_directions(scene, pivot, out_dir, n=8, prefix="dir"):
+def render_directions(scene, pivot, out_dir, n=8, prefix="dir", overwrite=False):
     """Turn `pivot` (an Empty parenting the model) in 360/n steps; camera and light stay fixed."""
     import os
-    paths = []
-    for i in range(n):
-        pivot.rotation_euler[2] = math.radians(360.0 * i / n)
-        scene.render.filepath = os.path.join(out_dir, "%s_%d.png" % (prefix, i))
-        bpy.ops.render.render(write_still=True)
-        paths.append(scene.render.filepath)
+    paths = [os.path.join(out_dir, "%s_%d.png" % (prefix, i)) for i in range(n)]
+    if not overwrite and any(map(os.path.exists, paths)):
+        raise FileExistsError("frames already in %s: other prefix, or overwrite=True" % out_dir)
+    path, z = scene.render.filepath, pivot.rotation_euler[2]
+    try:
+        for i, p in enumerate(paths):
+            pivot.rotation_euler[2] = z + math.radians(360.0 * i / n)
+            scene.render.filepath = p
+            bpy.ops.render.render(write_still=True)
+    finally:
+        scene.render.filepath, pivot.rotation_euler[2] = path, z
     return paths
+
+def pack_sheet(paths, path_out, columns=4):
+    """Same-size frames -> one sheet, left to right, top row first."""
+    frames = [_load_bytes(p) for p in paths]
+    h, w = frames[0].shape[:2]
+    rows = -(-len(frames) // columns)
+    sheet = np.zeros((rows * h, columns * w, 4), np.float32)
+    for i, px in enumerate(frames):
+        r, c = divmod(i, columns)
+        y = (rows - 1 - r) * h                 # image rows run bottom-up
+        sheet[y:y + h, c * w:(c + 1) * w] = px
+    _save_bytes(sheet, path_out)
 ```
 
 `snap_to_palette` returned only palette colours (checked). Render with film transparent on and `RGBA` PNG for sprites
-(`scene.render.film_transparent`, `image_settings.color_mode = 'RGBA'`); the palette snap keeps alpha. 8 directions
-rendered 8 files (checked). Do not orbit the camera: rotating the model keeps the light on the same side of the sprite.
+(`scene.render.film_transparent`, `image_settings.color_mode = 'RGBA'`); the palette snap keeps alpha. Snap each
+frame, then pack (checked: 8 frames, a 4 x 2 sheet, every cell equal to its frame). Do not orbit the camera: rotating the model keeps the light on the same side of the sprite.
 
 ## Other outline route
 
 Freestyle: `scene.render.use_freestyle = True`, `view_layer.use_freestyle = True`, `scene.render.line_thickness_mode =
-'ABSOLUTE'`, `line_thickness = 1.0`, line set linestyle colour. Rendered 198 black pixels on a test sphere at 160x120;
-the inverted hull rendered 260 on a sphere at 320x180. Hull is exact in orthographic views; Freestyle follows creases and silhouettes
-of the whole object (the two tests used different frame sizes, so the counts are not comparable). Details for either:
-`blender-npr/references/outlines.md`.
+'ABSOLUTE'`, `line_thickness = 1.0`, line set linestyle colour. It follows creases and silhouettes of the whole object; the hull is exact in
+orthographic views. Details: `blender-npr/references/outlines.md`.
 
 ## Alternative: render big, pixelate
 
 Compositor `Pixelate` (node `CompositorNodePixelate`, `Size` input) after a k-times render makes flat k x k blocks and
 differs from a true low-res render on about 2% of pixels (measured); code in
-`render-presets.md` (`pixelate_output`). The Blender Studio 4.2 article reports Pixelate
-anti-aliased in 4.2; 5.3 output was flat blocks.
+`render-presets.md` (`pixelate_output`). 
 
 ## Traps
 

@@ -11,7 +11,7 @@ Verified in Blender 5.3.1 headless unless marked.
 | Freestyle | Final render only, Eevee and Cycles | Thin pixel-exact lines, edge marks, per-lineset colour | No viewport preview; width is in pixels, so set the resolution first; little control per object |
 | Compositor (Z or Normal pass -> edge filter) | Final render | Uniform width in screen space | Width fixed in pixels, ignores material colour (unverified chain) |
 
-Lines that must run live or in a game: hull. Inner lines, hand-drawn wobble or per-object control in a render: Line Art. Even pixel-exact lines: Freestyle.
+Lines that must run live or in a game: hull (for an export apply Solidify and cull backfaces in the engine material, or build it in an engine shader). Inner lines, hand-drawn wobble or per-object control in a render: Line Art. Even pixel-exact lines: Freestyle.
 
 ## Inverted hull
 
@@ -33,10 +33,10 @@ Traps:
 - Solidify offsets along **geometric** vertex normals. Edited custom normals (face proxy transfer) do **not** move the hull (measured), so face normal editing does not break the outline. Guilty Gear Xrd stores a separate normal set for its hull for the same reason.
 - Several materials: put an outline slot after each surface slot and use Material Offset to point at it, or join a ready "solidify outline" object (Lightning Boy shader 2.0 uses offset -1 so each outline reads the slot above it) (single source). A forgotten slot makes the hull take the next surface material.
 - Thin parts (glasses, hair tips) and eyes: add them to a vertex group and assign it to Solidify's Vertex Group (`vertex_group`, `invert_vertex_group`, `thickness_vertex_group` for the minimum factor). `thickness_clamp` limits the width on sharp corners; try `use_quality_normals` (High Quality Normals: more even thickness, slower; property verified) if the hull has gaps.
-- **Dark specks at mouth corners and eyelids in expressions**: the hull is pushed through the folded skin. Give the face its own hull object and delete its faces around the lips, mouth corners and lids. That hull object needs only the shell: Solidify also writes a copy of the original skin, which lies exactly on the face and flickers through it; delete it (measured on two characters).
+- **Dark specks at mouth corners and eyelids in expressions**: the hull is pushed through the folded skin. Give the face its own hull object and delete its faces around the lips, mouth corners and lids. Keep only the shell there: Solidify also writes a copy of the skin, which flickers through the face (measured on two characters).
 - Interior overlaps (helmet on head) cause hull lines through the mesh: fix geometry or exclude with the vertex group.
 - Thickness is in object space: apply scale (`Ctrl+A > Scale`) or the width differs per part.
-- Width by distance: a world-unit hull gets thinner on screen as the camera moves away. That is correct for close-ups; for constant screen width use Freestyle or a compositor edge.
+- A world-unit hull gets thinner on screen as the camera moves away; for constant screen width use Freestyle or a compositor edge.
 - Light-reactive width (Lightning Boy Part 2): drive the hull's colour or a mix factor by light intensity so lines thicken near lamps (single source).
 - Cycles: the hull needs a different trick (a Transparent/Emission mix by Geometry.Backfacing and Light Path.Is Camera Ray) (single source, dybTdt9WXts, unverified in 5.3).
 
@@ -60,7 +60,7 @@ lam.radius = 0.03                                        # default 0.0025 vanish
   - Crease angle priority: object Line Art crease override, then the mesh auto smooth angle, then the modifier's `crease_threshold`.
 - Per object: Object Properties > Line Art, `object.lineart.usage` (INHERIT, INCLUDE, OCCLUSION_ONLY, EXCLUDE, INTERSECTION_ONLY, NO_INTERSECTION, FORCE_INTERSECTION). Per material: `material.lineart`.
 - Variation: Noise (`GREASE_PENCIL_NOISE`), Thickness, Offset, Length, Tint modifiers for wobble and tapered strokes.
-- 5.0 rewrote Grease Pencil (v3); old GP2 tutorials and scripts break. 5.2 added Fill Strokes on Line Art.
+- 4.3 rewrote Grease Pencil (v3); older tutorials and scripts break. 5.2 added Fill Strokes on Line Art.
 
 ## Freestyle
 

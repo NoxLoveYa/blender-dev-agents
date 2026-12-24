@@ -19,7 +19,7 @@ Principled: Base Color a muted, slightly desaturated tone, Roughness 0.65, Subsu
 - Real displacement (Cycles) gives true silhouette wobble: Displacement node (`ShaderNodeDisplacement`, inputs Height, Midlevel, Scale, Normal) plus the material's displacement method set to Displacement and Bump (setting name unverified); keep it subtle. One artwork thread used subsurface plus subtle true displacement alongside bump (single source).
 - SSS: `Subsurface Weight` 0.1 to 0.2 softens shadow edges; raise Scale only for thin parts; Radius slightly warmer than the base colour. Subsurface is rendered with Cycles; Eevee approximates it (unverified for 5.3).
 - Add small lumps with a Displace modifier or sculpt; make the object slightly asymmetric on purpose.
-- Joints: build a character from separate clay pieces (limbs, head, hat) with small overlaps and a little dent where they press together.
+- Joints: pressed-together clay is a surface effect. Keep the body one closed mesh and sculpt or bump a crease and a small dent where limb and torso would meet; hat, hair and clothes are their own pieces with a small overlap.
 
 ## Stop-motion timing
 

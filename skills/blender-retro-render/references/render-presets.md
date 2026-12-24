@@ -85,7 +85,7 @@ def _load_bytes(path):
 
 def _save_bytes(px, path):
     h, w = px.shape[:2]
-    out = bpy.data.images.new("psx_out", w, h)
+    out = bpy.data.images.new("psx_out", w, h, alpha=True)
     out.colorspace_settings.name = 'Non-Color'
     out.pixels = px.ravel().tolist()
     out.filepath_raw, out.file_format = path, 'PNG'

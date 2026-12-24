@@ -20,7 +20,7 @@ A modelling and painting route: chunky body, details painted into one 1,024 px t
 1. In Edit Mode select the scalp faces, Shift+D, then P > Selection to separate them.
 2. Alt+S (`transform.shrink_fatten`) pushes the shell out from the head.
 3. Add Solidify with **Only Rim** (`use_rim_only`): checked on a 3 x 3 grid, it gave 21 faces (the surface plus the border wall) against 30 for normal Solidify, so the open edge gets a lip and no second surface. Apply it, then fill the gaps by hand.
-4. Delete head faces that sit under the hair: those triangles are never seen.
+4. Keep the head closed under the shell: another haircut, a hat or a hair key can bare the scalp, and the body stays complete.
 5. Bun: a subdivided cube. Ears: flattened cylinders.
 
 A shell with a lip still shows its thin edge from the side and three-quarter views. Where the design wants full hair, treat the shell as the base for solid clumps (`blender-characters/references/lowpoly-head-hair.md`).

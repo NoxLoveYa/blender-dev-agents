@@ -47,7 +47,6 @@ $notSkills = @("blender-dev-agents", "blender-transcripts", "blender-model-brief
 # Ownership: every skill of this repo carries `blender-dev-agents: true` under metadata, in the frontmatter only.
 # `opencode/autoinvoke: false` is a generic OpenCode key and proves nothing: a skill with only that is not ours
 # (it is backed up, which costs nothing).
-$markerRx = '(?m)^[ \t]+blender-dev-agents:[ \t]*true[ \t]*$'
 $hiddenRx = '(?m)^[ \t]+opencode/autoinvoke:[ \t]*false[ \t]*$'
 # Marker file inside the installed transcripts folder: only a folder holding it is deleted by this script.
 $transcriptsMarker = ".blender-dev-agents"
@@ -148,6 +147,14 @@ function Get-Frontmatter([string] $text) {
     $m = [regex]::Match($text, '(?s)^---\n(?:(.*?)\n)??---[ \t]*(\n|$)')
     if (-not $m.Success -or $m.Groups[1].Value -match '(?m)^[ \t]*```') { return $null }
     $m.Groups[1].Value
+}
+# True when `blender-dev-agents: true` is a direct child of the top-level metadata: mapping. The same words inside a block
+# text (description: |) or in a deeper mapping prove nothing.
+function Test-Marker([string] $head) {
+    $block = [regex]::Match($head, '(?m)^metadata:[ \t]*\n((?:[ \t]+\S.*(?:\n|\z)|[ \t]*\n)+)')
+    if (-not $block.Success) { return $false }
+    $indent = [regex]::Match($block.Groups[1].Value, '(?m)^([ \t]+)[^\s#]').Groups[1].Value
+    $block.Groups[1].Value -cmatch "(?m)^${indent}blender-dev-agents:[ \t]*true[ \t]*$"
 }
 function Get-TextHash([string] $path) {
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -264,11 +271,13 @@ function Test-OurSkill([string] $path, [string] $id) {
     $file = [IO.Path]::Combine($path, "SKILL.md")
     if (-not [IO.File]::Exists($file)) { return $false }
     $head = Get-Frontmatter (Read-Text $file)
-    if ($head -and ($head -match $markerRx)) { return $true }
+    if ($head -and (Test-Marker $head)) { return $true }
     $knownSkillHashes -contains (Get-TextHash $file)
 }
 # The agent file is ours when it equals the repo's copy or a committed older version; an edited copy is the user's.
+# A link is the user's: hashing or copying would go through it to the file behind.
 function Test-OurAgent([string] $path) {
+    if (Test-Junction $path) { return $false }
     $h = Get-TextHash $path
     ($h -eq (Get-TextHash $agentFile)) -or ($knownAgentHashes -contains $h)
 }
@@ -349,6 +358,20 @@ function Remove-Ours([string] $path, [string] $label, [string] $old) {
     "  removed $label, restored $old"
 }
 
+# A target inside this checkout, directly or through a link, would delete the source: stop before any change.
+if (-not $Check) {
+    $here = Get-FinalPath $root
+    foreach ($p in @($Target, [IO.Path]::GetDirectoryName($agentDest), $skillsDest) + $(if ((Test-Entry $transcriptsDest) -and -not (Test-Junction $transcriptsDest)) { $transcriptsDest })) {
+        $real = Get-FinalPath $p
+        if (-not $real) { throw "cannot resolve ${p} (a broken link?). Nothing was changed." }
+        if ("$real\".StartsWith("$here\", [StringComparison]::OrdinalIgnoreCase)) { throw "${p} lies inside this checkout (${here}): choose another target. Nothing was changed." }
+    }
+    $realSkills = Get-FinalPath $skillsDest
+    foreach ($n in @($skillDirs.Name) + $retired) {
+        if ("$here\".StartsWith("$realSkills\$n\", [StringComparison]::OrdinalIgnoreCase)) { throw "this checkout lies inside ${skillsDest}\${n}, which the installer replaces: move the checkout. Nothing was changed." }
+    }
+}
+
 if ($Uninstall) {
     "uninstall from $Target$(if ($dry) { ' (dry run)' })"
     # A backup is moved back, so each one is restored once. A path that is already gone gets its backup back too
@@ -404,7 +427,7 @@ foreach ($dir in $skillDirs) {
     $name = [regex]::Match($head, '(?m)^name:[ \t]*"?([^"\n]*?)"?[ \t]*$').Groups[1].Value
     if ($name -ne $id) { $problems += "skills/${id}/SKILL.md: name is '$name', not '$id'" }
     Test-DescriptionYaml $head "skills/${id}/SKILL.md" ([ref] $problems)
-    if ($head -notmatch $markerRx) { $problems += "skills/${id}/SKILL.md: missing 'blender-dev-agents: true' under metadata (the installer's ownership marker)" }
+    if (-not (Test-Marker $head)) { $problems += "skills/${id}/SKILL.md: missing 'blender-dev-agents: true' under metadata (the installer's ownership marker)" }
     $hidden = $head -match $hiddenRx
     if ($advertised -notcontains $id -and -not $hidden) { $problems += "skills/${id}/SKILL.md: missing 'opencode/autoinvoke: false' under metadata" }
     if ($advertised -contains $id -and $hidden) { $problems += "skills/${id}/SKILL.md: must stay advertised (no autoinvoke: false): the hub and the skill other agents already use" }
@@ -452,8 +475,9 @@ if ($Check) { return }
 foreach ($b in @($agentBase, $skillsBase, $transcriptsBase) | Where-Object { $_ -ne [IO.Path]::Combine($Target, "backups") } | Select-Object -Unique) {
     "  backups for a folder on another drive go to $b"
     if ($dry) { continue }
-    $probe = [IO.Path]::Combine([IO.Path]::GetDirectoryName($b), ".bda-probe-$PID")
-    try { [IO.File]::Create($probe).Dispose(); [IO.File]::Delete($probe) }
+    $probe = [IO.Path]::Combine([IO.Path]::GetDirectoryName($b), ".bda-probe-$([guid]::NewGuid().ToString('N'))")
+    # CreateNew never opens a file that is already there.
+    try { [IO.File]::Open($probe, [IO.FileMode]::CreateNew).Dispose(); [IO.File]::Delete($probe) }
     catch { throw "cannot back up: a folder of $Target is a junction to another drive and ${b} (next to its real location) cannot be written: $($_.Exception.Message). Nothing was changed; make that place writable or install into a target on one drive." }
 }
 $stampName = "blender-dev-agents-$stamp"
