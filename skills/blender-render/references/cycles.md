@@ -53,7 +53,7 @@ Against 128 at .05, 256 at .05 cut blotches 17 %; 128 at .01 only 7 %. Fast GI: 
 Each frame has its own grain, and the denoiser turns it into slightly different edges: shimmer in motion. Fewer samples make it worse. Check `use_animated_seed` is True and `time_limit` 0, then either:
 
 - **More samples** or a lower threshold: no extra tool, longer render.
-- **Fewer samples plus a flicker filter**, the substitute for a long film: https://github.com/NoxLoveYa/cycles-deflicker averages neighbouring frames, aligned by depth and camera. In development (December 2026): if the link does not open, it is not public yet, so use more samples. Decide **before** the long render: it needs multilayer EXR with Depth (`view_layer.use_pass_z`) and each frame's camera. Test it on one second first, with the fastest light change.
+- **Fewer samples plus a flicker filter**, the substitute for a long film: https://github.com/NoxLoveYa/cycles-deflicker averages neighbouring frames, aligned by depth and camera. Blender 5.2+; tested on one machine only (5.3, Windows). It follows the camera only: sparks, rain and other small moving things can vanish, moving texture softens. Decide **before** the long render: it needs multilayer EXR with Depth (`view_layer.use_pass_z`) and the .blend for the cameras. Test it on one second first, with the fastest light change.
 - `bpy.ops.cycles.denoise_animation()` (untested): OptiX with memory of earlier frames. Needs denoiser `OPTIX`, multilayer EXR, Denoising Data and Vector passes, no motion blur. Returns FINISHED even after an error: check the files.
 
 Long jobs, pause and resume: `output-and-batch.md`.
