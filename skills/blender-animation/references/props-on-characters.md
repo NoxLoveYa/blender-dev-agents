@@ -1,6 +1,6 @@
 # Props on characters
 
-Checked headless on 5.3.1 unless marked. Prop modelling and origins: `blender-props`. Engine sockets: `character-to-godot` (Socket mounts), `character-to-roblox` (accessories, Tool), `blender-export/references/unreal.md`.
+Checked headless on 5.3.1 unless marked. Prop modelling and origins: `blender-props`. Unreal sockets: `blender-export/references/unreal.md`.
 
 ## Pick a method
 
@@ -59,7 +59,7 @@ root > spine > hand.R > socket.R > Rifle [mesh]
 root > spine > hat_socket                          (an Empty parented to the spine bone)
 ```
 
-The socket bone survived `export_def_bones=True` because something hangs on it. Prop origin at the grip, transforms applied. Engine side: Godot reads the joint as a `BoneAttachment3D` target (`character-to-godot`), Roblox maps sockets to Attachments (`character-to-roblox/references/r15-avatar.md`), Unreal uses `SOCKET_` names (`blender-export/references/unreal.md`).
+The socket bone survived `export_def_bones=True` because something hangs on it. Prop origin at the grip, transforms applied. Engine side: Godot reads the joint as a `BoneAttachment3D` target, Roblox maps sockets to Attachments, Unreal uses `SOCKET_` names (`blender-export/references/unreal.md`).
 
 ## Animate both
 

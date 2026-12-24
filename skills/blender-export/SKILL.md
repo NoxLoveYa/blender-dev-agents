@@ -1,6 +1,6 @@
 ---
 name: blender-export
-description: "Export from Blender 5.3 to game engines and the web: glTF 2.0 and FBX settings, axes, units and scale, applying transforms, origins, naming and engine import suffixes, materials that survive export and baking procedural ones, LODs and collision meshes, animations and shape keys, per-engine recipes for Godot 4, Roblox, Unity and Unreal, and a verify-after-export check. Use whenever a model leaves Blender; rigged characters also load character-to-godot or character-to-roblox."
+description: "Export from Blender 5.3 to game engines and the web: glTF 2.0 and FBX settings, axes, units and scale, applying transforms, origins, naming and engine import suffixes, materials that survive export and baking procedural ones, LODs and collision meshes, animations and shape keys, per-engine recipes for Godot 4, Roblox, Unity and Unreal, and a verify-after-export check. Use whenever a model leaves Blender."
 metadata:
   opencode/autoinvoke: false
   blender-dev-agents: true
@@ -10,7 +10,7 @@ metadata:
 
 Target: game only; a render target never leaves Blender.
 
-The Blender side of every engine. The engine's import side lives with the engine (`character-to-godot`, `character-to-roblox`; `godot-asset-pipeline` or `blender-model-brief` when the project has them). Rigs: `blender-rigging`; clips: `blender-animation`. Parameter names were read from the 5.3.1 operator RNA; confirm after a Blender update with `bpy.ops.export_scene.gltf.get_rna_type()`.
+The Blender side of every engine. The engine's import side lives with the project (its own asset-pipeline skill or `blender-model-brief`, when it has one). Rigs: `blender-rigging`; clips: `blender-animation`. Parameter names were read from the 5.3.1 operator RNA; confirm after a Blender update with `bpy.ops.export_scene.gltf.get_rna_type()`.
 
 ## Rules
 
@@ -41,7 +41,7 @@ The Blender side of every engine. The engine's import side lives with the engine
 | Geometry-nodes output (unrealized instances vanish), attributes, vertex colours | `blender-geometry-nodes/references/bake-and-export.md` |
 | Simulations (cloth, rigid body, spring bones) to export: keys, shape keys, Alembic, VAT | `blender-simulation/references/bake-for-export.md` |
 | OBJ, STL, PLY (`wm.obj_export`, `wm.stl_export`, `wm.ply_export`) | `blender-scripting/references/api-changes.md` |
-| Rigged low-poly characters to Godot or Roblox | `blender-character-pipeline/references/export.md`, `character-to-godot`, `character-to-roblox` |
+| Rigged low-poly characters to Godot or Roblox | `blender-character-pipeline/references/export.md`, then `references/godot.md` or `references/roblox.md` |
 
 ## Learn more
 

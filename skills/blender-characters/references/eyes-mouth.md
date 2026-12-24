@@ -7,7 +7,7 @@ Blender 5.3. Property and operator names verified in headless 5.3.1. Realistic e
 
 | Style | Build | Notes |
 |---|---|---|
-| Low-poly / PSX | painted into the face texture; swap face textures for blinks and moods | `character-to-godot` (face swaps) |
+| Low-poly / PSX | painted into the face texture; swap face textures for blinks and moods | `lowpoly-character/references/head-face-hair.md` |
 | Anime, cel | flat texture or modelled concave iris | outline of the approach below |
 | Stylised / cartoon | big eyeball sphere (two hemisphere materials or a texture), lids as modelled shells | |
 | Realistic | eyeball + cornea + iris, real size 24 mm | `blender-style-realistic/references/eyes.md` |

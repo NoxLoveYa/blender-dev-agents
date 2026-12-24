@@ -39,7 +39,7 @@ Time-based engines (Godot, Unity, glTF players) wrap by time, so keep the last k
 
 | Engine | Clips from Blender | Loop flag | Notes |
 |---|---|---|---|
-| Godot 4 (glTF) | one glTF holds all clips; NLA mode names them after tracks (verified), Actions mode after actions | Name the clip starting or ending with `loop` or `cycle` (`walk-loop`); no hyphen is needed (Godot docs) | Single-frame pose actions only carry moving tracks: enable `animation/import_rest_as_RESET` or reset bones before play (`character-to-godot`) |
+| Godot 4 (glTF) | one glTF holds all clips; NLA mode names them after tracks (verified), Actions mode after actions | Name the clip starting or ending with `loop` or `cycle` (`walk-loop`); no hyphen is needed (Godot docs) | Single-frame pose actions only carry moving tracks: enable `animation/import_rest_as_RESET` or reset bones before play |
 | Unity (FBX) | takes in one FBX; names come from actions or NLA strips | Set Loop Time per clip in the Animation tab of the importer (engine side) | Humanoid avatar maps the rig; see `blender-export/references/unity.md` |
 | Unreal (FBX) | Epic's skeletal-mesh page says only one animation per skeletal mesh imports from one FBX, so export one FBX per clip | Set in the animation asset | `blender-export/references/unreal.md` |
 | Roblox (FBX) | Roblox's specification says only a single animation track exports with a mesh, so one export per clip | Set in the animation editor or script | `blender-export/references/roblox.md` |

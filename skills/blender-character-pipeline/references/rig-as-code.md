@@ -2,7 +2,7 @@
 
 ## Armature
 
-`build_rig()` creates the armature from a table of bone heads / tails measured from the built mesh (pivots from the ring centres: shoulder joint, elbow ring pair midpoint, wrist, crotch, knee pair, ankle; head pivot at the neck-skull joint; `HairRoot` at the hair centre). Rest pose = the modelled pose (arms down). Clean rolls: each deform bone's Z axis to the front (-Y in Blender), Foot / Toes Z up. Use the engine's humanoid names (Godot: Hips, Spine, Chest, UpperChest, Neck, Head, Left/RightShoulder, UpperArm, LowerArm, Hand, ThumbProximal, UpperLeg, LowerLeg, Foot, Toes; Roblox avatar bodies need the R15 hierarchy instead, see `character-to-roblox`).
+`build_rig()` creates the armature from a table of bone heads / tails measured from the built mesh (pivots from the ring centres: shoulder joint, elbow ring pair midpoint, wrist, crotch, knee pair, ankle; head pivot at the neck-skull joint; `HairRoot` at the hair centre). Rest pose = the modelled pose (arms down). Clean rolls: each deform bone's Z axis to the front (-Y in Blender), Foot / Toes Z up. Use the engine's humanoid names (Godot: Hips, Spine, Chest, UpperChest, Neck, Head, Left/RightShoulder, UpperArm, LowerArm, Hand, ThumbProximal, UpperLeg, LowerLeg, Foot, Toes; Roblox avatar bodies need the R15 hierarchy instead, see `blender-rigging/references/humanoid-bone-profiles.md`).
 
 Sockets are child bones with deform off and zero roll, +Y pointing "out" (HatSocket under Head at the crown; FaceSocket at eye height on the face plane; BackSocket under UpperChest behind the shoulder blades; ToolSocket under RightHand inside the grip; NameplateAnchor 0.12 m above the hat top). Orient ToolSocket so the tool mounts with an identity transform.
 

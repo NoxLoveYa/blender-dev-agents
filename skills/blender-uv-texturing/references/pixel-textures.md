@@ -18,7 +18,7 @@ Texture sizes are powers of two. Keep colours few: palette first, then paint wit
 1. Image Texture node `interpolation = 'Closest'` (enum verified: `Linear`, `Closest`, `Cubic`, `Smart`).
 2. Texture Paint: `tool_settings.image_paint.interpolation = 'CLOSEST'` so strokes show square pixels.
 3. Viewport: Preferences > System > `gl_texture_limit` = `CLAMP_OFF` (default) so images are not downscaled; Anisotropic Filtering irrelevant for Closest. Cycles: Render > Simplify > Textures limit must stay off (`scene.render.use_simplify`, `scene.cycles.texture_limit` and `texture_limit_render`; property names verified, "off" value is `'OFF'` (unverified)). `scene.render.anisotropic_filter` exists for the render.
-4. Engine side: Nearest filter, no mipmaps, no anisotropic. Godot: `texture_filter = Nearest`; set on the material or Project Settings (see `character-to-godot`). The pixel look dies if the engine filters.
+4. Engine side: Nearest filter, no mipmaps, no anisotropic. Godot: `texture_filter = Nearest`; set on the material or Project Settings. The pixel look dies if the engine filters.
 5. Render output: upscale with nearest-neighbour; Film Filter Size (`scene.render.filter_size`, default 1.5 px, verified) lower or 0 gives harder pixels (research note: the effect is unverified).
 6. View transform `Standard` for flat colours (`blender-render`).
 
@@ -69,7 +69,7 @@ Alpha cut-outs (fences, leaves): image Alpha into Principled Alpha with `Math(GR
 
 ## Exports
 
-glTF: texture sampler settings (nearest) are an exporter and engine issue: check the engine's import. Embedded textures keep the PNG; relative paths for FBX. For Roblox and Godot specifics: `character-to-godot`, `character-to-roblox`, `blender-export`.
+glTF: texture sampler settings (nearest) are an exporter and engine issue: check the engine's import. Embedded textures keep the PNG; relative paths for FBX. For Roblox and Godot specifics: `blender-export`.
 
 ## Traps
 

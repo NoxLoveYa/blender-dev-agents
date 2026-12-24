@@ -1,7 +1,7 @@
 # Modular characters: swappable slots on one skeleton
 
-How a finished character becomes customisable parts (example from one game project). The engine
-side is in `character-to-godot`; the build side in `blender-character-pipeline` (`blender-character-pipeline/references/parts-split.md`).
+How a finished character becomes customisable parts (example from one game project). The build
+side is in `blender-character-pipeline` (`blender-character-pipeline/references/parts-split.md`).
 
 ## Slots
 

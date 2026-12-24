@@ -11,8 +11,8 @@ metadata:
 Target: render has no tri target (hair curves, SSS, a control rig are fine); game uses target ranges, hair cards and a deform rig.
 
 Style-neutral technique. Low-poly / PSX characters built as code: `lowpoly-character` (art rules, measuring, review
-loop) and `blender-character-pipeline` (builder scripts, UVs, rig as code, export); engines: `character-to-godot`,
-`character-to-roblox`. Realistic sculpt, skin, eyes and hair curves: `blender-style-realistic`. Anime face, outlines and
+loop) and `blender-character-pipeline` (builder scripts, UVs, rig as code, export); engines:
+`blender-export`. Realistic sculpt, skin, eyes and hair curves: `blender-style-realistic`. Anime face, outlines and
 shading: `blender-style-toon`. Rigs and weights: `blender-rigging`.
 
 ## Rules

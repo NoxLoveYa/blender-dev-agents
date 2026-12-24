@@ -38,9 +38,9 @@ $skillsRoot = Join-Path $root "skills"
 $transcripts = Join-Path $root "transcripts"
 $hub = "blender-hub"
 # Skills of this repo that other agents already used before it existed: they stay advertised (no autoinvoke: false).
-$advertised = @($hub, "lowpoly-character", "blender-character-pipeline", "character-to-godot", "character-to-roblox")
+$advertised = @($hub, "lowpoly-character", "blender-character-pipeline")
 # Skills an older version of this repo shipped and no longer does: removed on install.
-$retired = @()
+$retired = @("character-to-godot", "character-to-roblox")
 # blender-* words that are not skill IDs (repo, folder and tool names); other packs' IDs are not checked either.
 $notSkills = @("blender-dev-agents", "blender-transcripts", "blender-model-brief")
 # Ownership: every skill of this repo carries `blender-dev-agents: true` under metadata, in the frontmatter only.
@@ -69,6 +69,7 @@ DCBA05F7EF93485259FC5EB7DAA13B5B76865D30AA9AF3821BCC7DDAC31DC861 # 2d76414
 027C9A2804EBF8DB10B16627445118BF860346ECE4CE45063F63BB31FB7EC2BA # 8cc0ea1
 A0894C7E68D5563CC9EEB3484D4448F3C988B332C6BBC73683AD4C15D76EEC2B # 5394907
 ED46165747271D462B86216F65DEE48BF16F9F8A099CB4077E84E01692831B15 # f481c32
+1F6F9D1A358666A3E80662969D417442E54302455F06BEB4D4FAFFBB70949117 # deba295
 '@
 # The same for skills/<id>/SKILL.md from before the ownership marker (commits up to f19b94c): those installs carry no
 # marker, so a skill whose SKILL.md equals one of these is ours. Later versions are recognised by the marker.
@@ -404,7 +405,7 @@ foreach ($dir in $skillDirs) {
     if ($head -notmatch $markerRx) { $problems += "skills/${id}/SKILL.md: missing 'blender-dev-agents: true' under metadata (the installer's ownership marker)" }
     $hidden = $head -match $hiddenRx
     if ($advertised -notcontains $id -and -not $hidden) { $problems += "skills/${id}/SKILL.md: missing 'opencode/autoinvoke: false' under metadata" }
-    if ($advertised -contains $id -and $hidden) { $problems += "skills/${id}/SKILL.md: must stay advertised (no autoinvoke: false): the hub and the four skills other agents already use" }
+    if ($advertised -contains $id -and $hidden) { $problems += "skills/${id}/SKILL.md: must stay advertised (no autoinvoke: false): the hub and the two skills other agents already use" }
     if ((Get-Item -LiteralPath $file).Length -gt 5120) { $warnings += "skills/${id}/SKILL.md is over 5 KB" }
     # references/<file>.md named in the text: <skill-id>/references/x.md resolves from skills/, a bare one from this skill.
     $seen = @{}

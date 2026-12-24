@@ -1,6 +1,6 @@
 # Godot 4 (Blender side)
 
-Godot recommends glTF 2.0 (Godot docs, 4.8 pages read). Engine import, runtime checks and socket mounts live in `character-to-godot`. Settings names below are from the 5.3.1 exporter.
+Godot recommends glTF 2.0 (Godot docs, 4.8 pages read). Settings names below are from the 5.3.1 exporter.
 
 ## Route
 
@@ -44,11 +44,11 @@ For collision, add the helper mesh to the same collection: `crate` plus `crate-c
 
 - Humanoid bone names for Godot's retargeting (`SkeletonProfileHumanoid`): `Hips`, `Spine`, `Chest`, `UpperChest`, `Neck`, `Head`, `LeftShoulder`, `LeftUpperArm`, `LeftLowerArm`, `LeftHand`, `LeftUpperLeg`, `LeftLowerLeg`, `LeftFoot`, `LeftToes` (pipeline names used in `blender-character-pipeline/references/rig-as-code.md`); engine-side BoneMap can also map other names.
 - Sockets: a non-deform child bone exported with `export_def_bones=False` (so deform-only is off), or a named empty (an empty becomes a `Node3D` in glTF; the `-colonly` empty shapes apply to Collada only).
-- Single-frame pose actions only carry moving tracks; see `character-to-godot` for `import_rest_as_RESET`.
+- Single-frame pose actions only carry moving tracks; enable `animation/import_rest_as_RESET` on import.
 
 ## Checks
 
-1. Export, then verify headless (`verify.md`) and load in Godot with the runtime glTF check in `character-to-godot` (never `--import` against an open editor).
+1. Export, then verify headless (`verify.md`) and load the glTF at runtime in a headless Godot run (never `--import` against an open editor).
 2. 1 m cube = 1 unit; character feet on y = 0.
 3. Clip names with `loop` show Loop on in the Animation panel; blend shapes list under the MeshInstance3D.
 
@@ -56,5 +56,5 @@ For collision, add the helper mesh to the same collection: `crate` plus `crate-c
 
 - A `.blend` in the project with Blender missing: the file shows "no importer"; set the path or export glb.
 - Leave `export_yup=True`; a Z-up glb arrives lying on its back.
-- Non-deform socket bones plus blend shapes: Godot's docs warn of incorrect shading. Our character pipeline exports with `export_def_bones=False` for the sockets and checked the blend shapes in Godot (`character-to-godot`); still compare normals of shape-keyed meshes in the engine, and use empties for sockets if they look wrong.
+- Non-deform socket bones plus blend shapes: Godot's docs warn of incorrect shading. Our character pipeline exports with `export_def_bones=False` for the sockets and checked the blend shapes in Godot; still compare normals of shape-keyed meshes in the engine, and use empties for sockets if they look wrong.
 - Material names must be unique per look; Godot keys external materials by name.

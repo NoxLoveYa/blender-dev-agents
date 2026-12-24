@@ -27,7 +27,7 @@ Engine facts come from each engine's docs or plugin pages read for this repo (li
 - A chain whose end bone equals the root needs the end bone extended (`extend_end_bone`) to wiggle. Per-joint values come from a `Curve`, or switch on individual configuration.
 - Collisions: `SpringBoneCollisionSphere3D`, `...Capsule3D`, `...Plane3D`, children of the simulator, optionally tied to a bone (`bone_name`, `position_offset`). A collision that is not a child does nothing.
 - Do not scale the skeleton or the simulator. Call `reset()` after `AnimationPlayer.play()` without a fade or when the character teleports.
-- `external_force` and `mutable_bone_axes` are in the stable (4.8) docs. Drag: the greater the value the more wiggle is suppressed. Full options and retargeting: `character-to-godot/references/retarget-and-springs.md`.
+- `external_force` and `mutable_bone_axes` are in the stable (4.8) docs. Drag: the greater the value the more wiggle is suppressed.
 - Our baker's frequency and damping ratio are not Godot's stiffness and drag: tune in the engine by eye.
 
 ## VRM, Unity

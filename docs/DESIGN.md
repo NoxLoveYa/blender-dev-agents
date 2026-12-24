@@ -1,16 +1,16 @@
 # blender-dev-agents: design
 
-How the agent, the 29 skills and the installer fit together, and why. The original per-skill spec is kept as history in
+How the agent, the 27 skills and the installer fit together, and why. The original per-skill spec is kept as history in
 [history/skills-build-spec.md](history/skills-build-spec.md); the SKILL.md files are the truth.
 
 ## Summary
 
 - One agent, `blender`, `mode: primary`, no subagents. The Godot and Roblox modeller agents do not call it; they load
   the same skills through `blender-hub`. One knowledge base, each pack keeps its own contracts.
-- Context economy through visibility: 29 skills; 24 set `metadata.opencode/autoinvoke: false` and load by ID when the
-  hub names them. The hub and the 4 deep character skills (`lowpoly-character`, `blender-character-pipeline`,
-  `character-to-godot`, `character-to-roblox`) stay advertised, because other agents already use those 4. Outside
-  Blender work this costs about 750 tokens per step (5 descriptions), against about 4,500 if all 29 were advertised.
+- Context economy through visibility: 27 skills; 24 set `metadata.opencode/autoinvoke: false` and load by ID when the
+  hub names them. The hub and the 2 deep character skills (`lowpoly-character`, `blender-character-pipeline`)
+  stay advertised, because other agents already use those 2. Outside
+  Blender work this costs about 450 tokens per step (3 descriptions), against about 4,200 if all 27 were advertised.
 - Styles are ids in `blender-style-lexicon` (17 ids in 5 families). The lexicon holds one row per style and one matrix
   file per object type; the family style skill holds the how-to. A request loads style + object + task, never all.
 - Every skill carries `metadata: {blender-dev-agents: true}`, so the installer tells its own folders from others.
@@ -56,7 +56,7 @@ blender-dev-agents/
   docs/DESIGN.md            this file
   docs/AUTHORING.md         rules for writing or changing a skill
   docs/history/             superseded specs
-  skills/<id>/SKILL.md      29 skills; references/ per skill, loaded on demand
+  skills/<id>/SKILL.md      27 skills; references/ per skill, loaded on demand
   tools/                    fetch_transcripts.py, check_sources.py, requirements.txt, README.md
   research/                 raw research notes (local, gitignored)
   transcripts/              fetched transcripts (local, gitignored)
@@ -106,7 +106,7 @@ The executable is `$BLENDER_EXE`, else `blender` on PATH, else the OS default in
 
 ## Context economy
 
-1. The hub and the 4 deep character skills are advertised. The other 24 skills carry
+1. The hub and the 2 deep character skills are advertised. The other 24 skills carry
    `metadata: {opencode/autoinvoke: false}`. They load by ID through the skill tool.
 2. Load order (written in the hub): lexicon when a style matters, then the family style skill, then the object
    skill, then task skills, `blender-scripting` before any build, `blender-export` last. At most four skills loaded
@@ -122,10 +122,10 @@ Expected cost (1 KB is about 250 tokens; skills at their target sizes):
 | Teach: "how do I render on the GPU in Cycles?" | prompt, hub, `blender-render`, `cycles.md` | ~4.6k |
 | Teach: "how does a tree differ between PS1 and anime?" | prompt, hub, lexicon, `vegetation.md` matrix | ~4.7k |
 | Do: "a PS1 tree for Godot" | prompt, hub, lexicon + matrix, retro + `psx.md`, vegetation + `game-ready.md`, scripting + `headless.md`, export + `godot.md` | ~13k |
-| Do: "an anime character rigged for Roblox" (over the session) | the above pattern with toon (2 refs), characters, rigging, `character-to-roblox` | ~18k |
-| Everything (never) | 29 SKILL.md and about 200 references | ~200k |
+| Do: "an anime character rigged for Roblox" (over the session) | the above pattern with toon (2 refs), characters, rigging, export + `roblox.md` | ~18k |
+| Everything (never) | 27 SKILL.md and about 200 references | ~200k |
 
-The 4 deep character skills are advertised in every session (about 600 tokens per step): other agents rely on seeing
+The 2 deep character skills are advertised in every session (about 300 tokens per step): other agents rely on seeing
 them.
 
 ## Style system
@@ -159,12 +159,9 @@ Where each fact lives (one owner per fact):
 |---|---|
 | `lowpoly-character` | deep reference for `psx` / `lowpoly-anime` characters; routed from the hub and `blender-style-retro` |
 | `blender-character-pipeline` | the code-built character route; routed from `blender-characters`, `blender-rigging`, `blender-scripting` |
-| `character-to-godot` | rigged characters into Godot; routed from `blender-export` and the hub |
-| `character-to-roblox` | rigged characters into Roblox; routed from `blender-export` and the hub |
 
 They keep their names (no `blender-` prefix) because project notes and briefs outside this repo name them; with hidden
-skills, IDs only matter in routing tables. The two engine skills keep their bodies under 5 KB by moving detail into one
-`references/` file each.
+skills, IDs only matter in routing tables.
 
 ## Sources, transcripts and licence
 
@@ -214,7 +211,7 @@ Windows PowerShell 5.1 and 7. Switches: `-Link`, `-Check`, `-Uninstall`, `-Targe
 
 1. Check (always): `agents/blender.md` has `description`, `mode`, `model`; every `skills/<id>/SKILL.md` has `name`
    equal to its folder, a `description` that is valid YAML (an unquoted one-line description may not hold `: `) and the
-   `blender-dev-agents: true` marker; the hub and the 4 deep skills have no `autoinvoke: false`, every other skill has
+   `blender-dev-agents: true` marker; the hub and the 2 deep skills have no `autoinvoke: false`, every other skill has
    it; every skill of this repo is named in `blender-hub` (a hidden skill the hub does not name is unreachable), and
    every `blender-*` ID the hub names exists. IDs of other packs (`godot-asset-pipeline`, `blender-model-brief`) are
    not checked. These fail the check. Warnings: SKILL.md or agent over 5 KB, a `references/*.md` named in a SKILL.md
@@ -222,8 +219,8 @@ Windows PowerShell 5.1 and 7. Switches: `-Link`, `-Check`, `-Uninstall`, `-Targe
    `references/<file>.md` from the skill's own folder. `-Check` stops here.
 2. Agent: copy `agents/blender.md` to `~/.config/opencode/agents/blender.md`.
 3. Skills: for each `skills/<id>`, replace `~/.config/opencode/skills/<id>` (a junction as a junction, so the target
-   survives) with a copy, or with `-Link` a junction to the checkout. Skills an older version shipped are removed (a
-   `$retired` list, empty today).
+   survives) with a copy, or with `-Link` a junction to the checkout. Skills an older version shipped are removed (the
+   `$retired` list).
 4. Transcripts: when `transcripts/` exists, mirror it to `~/.config/opencode/blender-transcripts/`; else print how to
    fetch them.
 5. Environment checks, warnings only: Blender at `$BLENDER_EXE`, on PATH or at an OS default path; a server named `blender` in

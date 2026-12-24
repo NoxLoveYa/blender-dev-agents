@@ -90,7 +90,7 @@ Whole scene: `blender-environment`.
 | downloads, HDRI, licences | `blender-asset-libraries` |
 
 Engines and web: `blender-export`. A project's own asset-pipeline skill wins on engine contracts. A PS1 / Y2K-anime low-poly character: `lowpoly-character`, `blender-character-pipeline`, then
-`character-to-godot` or `character-to-roblox`; they win over the general skills.
+`blender-export`; the first two win over the general skills.
 
 **Rebuild a character from screenshots or concept art ("1:1"):** the same two skills; before the blockout read
 `lowpoly-character/references/match-screenshots.md` and `lowpoly-character/references/anatomy-depth.md`.

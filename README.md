@@ -16,11 +16,10 @@ engine.
 
 ## Skills
 
-29 skills. The agent loads one small skill first, `blender-hub`, which maps the request to a target (render or game), a
+27 skills. The agent loads one small skill first, `blender-hub`, which maps the request to a target (render or game), a
 style, an object type and a task and names the few skills to load next. 24 skills set
-`metadata: opencode/autoinvoke: false` and load by ID, so they cost no context until loaded. The skill list shows 5:
-`blender-hub` and the 4 deep character skills (`lowpoly-character`, `blender-character-pipeline`, `character-to-godot`,
-`character-to-roblox`), which other agents already used and keep seeing. Every skill of this repo carries
+`metadata: opencode/autoinvoke: false` and load by ID, so they cost no context until loaded. The skill list shows 3:
+`blender-hub` and the 2 deep character skills (`lowpoly-character`, `blender-character-pipeline`), which other agents already used and keep seeing. Every skill of this repo carries
 `metadata: blender-dev-agents: true`, the marker the installer uses to tell its own folders from yours.
 
 Budgets are recommendations: triangle counts, texture sizes, texel density and bone counts tied to a style are usual
@@ -56,19 +55,17 @@ bone and influence limits, Blender's 8 UV maps) is hard: it warns first and offe
 | `blender-asset-libraries` | HDRIs, textures and models, licences, Asset Browser, HDRI lighting per style |
 | `lowpoly-character` | art direction for a low-poly PSX / anime character (from a finished character) |
 | `blender-character-pipeline` | building that character as code: builder, UVs, paint, rig, export |
-| `character-to-godot` | that character into Godot 4 |
-| `character-to-roblox` | that character into Roblox |
 
 ## Install
 
 ```powershell
 git clone https://github.com/NoxLoveYa/blender-dev-agents.git
 cd blender-dev-agents
-./install.ps1                    # check, then copy the agent and the 29 skills, for every project
+./install.ps1                    # check, then copy the agent and the 27 skills, for every project
 ./install.ps1 -WhatIf            # list every copy and removal, change nothing
 ./install.ps1 -Link              # the same, but each skill is a junction to this checkout (a git pull updates it)
 ./install.ps1 -Check             # only check the agent and skill files (sizes, links, frontmatter, valid YAML), install nothing
-./install.ps1 -Uninstall         # remove the agent, the 29 skills and the transcripts copy, and restore what the install backed up
+./install.ps1 -Uninstall         # remove the agent, the 27 skills and the transcripts copy, and restore what the install backed up
 ./install.ps1 -Target <folder>   # install into another OpenCode config folder (default ~/.config/opencode; relative and ~ paths work)
 ```
 

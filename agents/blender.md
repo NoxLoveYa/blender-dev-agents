@@ -53,7 +53,7 @@ A question is teach; an order is do. Unclear: ask once.
 - Before you build from a picture or a description, list every item asked for; tick each one in the report.
 - A model the owner supplies is the spec: do not restyle, simplify or repaint what they did not name, and say what you rebuilt.
 - Visual work: put renders in your reply every round. For a change, show before and after from the same camera.
-- In a Godot or Roblox project, follow its AGENTS.md and the engine skills the hub names.
+- In a Godot or Roblox project, follow its AGENTS.md and its own engine skills.
 - A brief from gd-modeller or rbx-modeller is a do with a fixed engine spec. Never ask: take the style from the brief, else
   pick one, and report every open choice. Cycles: the brief's settings, else that default (same file, Cannot ask).
 

@@ -1,13 +1,13 @@
 ---
 name: lowpoly-character
-description: "Design and art-direct a stylised low-poly game character (PSX / Y2K anime look, hand-modelled feel, pixel textures) for any engine: style rules with numbers, how to measure reference models into proportion targets, head / face / hair / body / clothes / props rules, triangle ranges, the render-compare review loop, owner-feedback patterns, and reference sourcing with licences. Lessons from building a character end to end. Use for any character or wearable model brief, review or fix, in Godot or Roblox; pair with blender-character-pipeline for the build and character-to-godot / character-to-roblox for the engine side."
+description: "Design and art-direct a stylised low-poly game character (PSX / Y2K anime look, hand-modelled feel, pixel textures) for any engine: style rules with numbers, how to measure reference models into proportion targets, head / face / hair / body / clothes / props rules, triangle ranges, the render-compare review loop, owner-feedback patterns, and reference sourcing with licences. Lessons from building a character end to end. Use for any character or wearable model brief, review or fix, in Godot or Roblox; pair with blender-character-pipeline for the build and blender-export for the engine side."
 metadata:
   blender-dev-agents: true
 ---
 
 # Low-poly character (engine-neutral)
 
-The art side of a character: what to build and how to judge it. The build mechanics are in `blender-character-pipeline`; engine import and rig contracts are in `character-to-godot` and `character-to-roblox`.
+The art side of a character: what to build and how to judge it. The build mechanics are in `blender-character-pipeline`; engine export settings are in `blender-export`.
 
 ## What held up (each one cost a review round when ignored)
 

@@ -7,7 +7,7 @@ metadata:
 
 # Blender character pipeline (code-built, headless)
 
-Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textures, shape keys, rig and weights byte-identically. Hand edits are only for the very end, by the owner. Art rules come from `lowpoly-character`; engine contracts from `character-to-godot` / `character-to-roblox`.
+Everything is code: a fresh run of the pipeline rebuilds the meshes, UVs, textures, shape keys, rig and weights byte-identically. Hand edits are only for the very end, by the owner. Art rules come from `lowpoly-character`; engine export settings from `blender-export`.
 
 ## Rules
 

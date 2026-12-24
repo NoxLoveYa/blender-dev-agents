@@ -1,6 +1,6 @@
 # Roblox (Blender side)
 
-Facts from Roblox Creator Hub pages read in 2026-12 (modeling specifications, export settings); re-check the specification pages before publishing. Character rules, R15 bodies, cages, accessories and Tools: `character-to-roblox`. Verified numbers come from our tests on 5.3.1.
+Facts from Roblox Creator Hub pages read in 2026-12 (modeling specifications, export settings); re-check the specification pages before publishing. Verified numbers come from our tests on 5.3.1.
 
 ## FBX settings (Roblox page, then tested)
 
@@ -8,7 +8,7 @@ Facts from Roblox Creator Hub pages read in 2026-12 (modeling specifications, ex
 2. Transform > Apply Scalings **FBX Unit Scale** (`apply_scale_options='FBX_SCALE_UNITS'`). Leave `global_scale` 1.0: the test wrote node scale 0.01 for `global_scale` 0.01 with this option (a 1 cm cube), so the page's screenshot caption "Scale .01" only fits other scaling options `(not tested in Studio)`.
 3. Armature > **Add Leaf Bones** off (`add_leaf_bones=False`).
 4. **Bake Animation** off unless the asset has keyframes (walk cycle, facial) (`bake_anim`).
-5. Axes: Blender defaults `-Z` forward, `Y` up (`character-to-roblox` says Roblox characters face +Z and stand on +Y; export a test and compare).
+5. Axes: Blender defaults `-Z` forward, `Y` up (Roblox characters face +Z and stand on +Y; export a test and compare).
 6. If scaling is still wrong on import, see Roblox's "Blender FBX scaling" page; test with a 1 m cube.
 
 ```python
@@ -17,7 +17,7 @@ bpy.ops.export_scene.fbx(filepath=path, use_selection=True, object_types={'ARMAT
     path_mode='COPY', embed_textures=True, axis_forward='-Z', axis_up='Y')
 ```
 
-glTF: Studio also imports `.gltf` / `.glb` with rigs, skinning, animation and cages; each primitive becomes a child MeshPart (`character-to-roblox`). `export_def_bones=True`, `export_yup=True`, `export_influence_nb=4`.
+glTF: Studio also imports `.gltf` / `.glb` with rigs, skinning, animation and cages; each primitive becomes a child MeshPart. `export_def_bones=True`, `export_yup=True`, `export_influence_nb=4`.
 
 ## Geometry and rig rules (Roblox specifications)
 
@@ -29,7 +29,7 @@ glTF: Studio also imports `.gltf` / `.glb` with rigs, skinning, animation and ca
 
 ## Textures and materials
 
-- Roblox supports colour textures and PBR (`SurfaceAppearance`); pixel-sharp look needs `ResamplerMode = Pixelated` (`character-to-roblox`). One material per mesh: split meshes by material.
+- Roblox supports colour textures and PBR (`SurfaceAppearance`); pixel-sharp look needs `ResamplerMode = Pixelated`. One material per mesh: split meshes by material.
 - Base colour only exports as a texture reference; embed with `COPY` + `embed_textures`.
 
 ## Collision and LODs

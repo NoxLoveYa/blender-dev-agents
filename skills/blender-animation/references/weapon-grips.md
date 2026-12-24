@@ -1,6 +1,6 @@
 # Held weapons: hold bones, grip layers, combat clips
 
-Bone parenting, `Action.copy` and curve removal checked on Blender 5.3.1 headless; the layering code is in `nla-layering.md`. The workflow follows a 2018 sword-and-shield tutorial series (Blender 2.7x) with its UI steps translated to 5.3; UI keys below were not run. Props that change hands (Child Of): `props-on-characters.md`. Modelling the sword and shield: `blender-props/references/weapons-and-shields.md`. Engine sockets: `character-to-godot`, `character-to-roblox`.
+Bone parenting, `Action.copy` and curve removal checked on Blender 5.3.1 headless; the layering code is in `nla-layering.md`. The workflow follows a 2018 sword-and-shield tutorial series (Blender 2.7x) with its UI steps translated to 5.3; UI keys below were not run. Props that change hands (Child Of): `props-on-characters.md`. Modelling the sword and shield: `blender-props/references/weapons-and-shields.md`.
 
 ## Hold bones
 

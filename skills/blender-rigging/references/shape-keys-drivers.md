@@ -27,7 +27,7 @@ k.vertex_group = "face"    # limits the key to a vertex group
 - glTF: `export_morph=True` (default), `export_morph_normal=True`, `export_morph_tangent=False`; keys become morph targets with their names (`extras.targetNames`). Sparse accessors are on by default (`export_try_sparse_sk`).
 - Godot needs `export_def_bones=True` when a mesh has blend shapes, otherwise shading is wrong (Godot docs). It drops socket bones: the character pipeline keeps `False` and checks in Godot (`blender-character-pipeline/references/export.md`).
 - FBX exports them as blend shapes; Unity needs Import BlendShapes on.
-- Roblox has no generic blend-shape import (see `character-to-roblox`).
+- Roblox has no generic blend-shape import.
 
 ## Drivers (shape key or property follows a bone)
 
@@ -71,4 +71,4 @@ Verified headless: an `eye.L` bone with a `DAMPED_TRACK` constraint (`target` = 
 
 ## Fit keys for wearables
 
-The character pipeline uses fit keys (`hair_tuck`, `hair_pack`) that the engine switches by name when a hat or backpack is worn. See `blender-character-pipeline/references/props-keys-checks.md` and `character-to-godot`.
+The character pipeline uses fit keys (`hair_tuck`, `hair_pack`) that the engine switches by name when a hat or backpack is worn. See `blender-character-pipeline/references/props-keys-checks.md`.

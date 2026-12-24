@@ -94,7 +94,7 @@ for t, shape in cues:                                 # [(0.25, "B"), (0.40, "C"
 # then set every key CONSTANT: frame 8 read B, 12 read C, 20 read D with no blend between shapes
 ```
 
-Low-poly faces swap a texture instead (`lowpoly-character`, `character-to-godot`). Shape keys export as glTF morph targets (`blender-export/references/godot.md`).
+Low-poly faces swap a texture instead (`lowpoly-character`). Shape keys export as glTF morph targets (`blender-export/references/godot.md`).
 
 ## Facial and body acting
 

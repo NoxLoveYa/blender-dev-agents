@@ -19,7 +19,7 @@ Operators, enums and the two traps below ran on Blender 5.3.1 headless. The buil
 
 ## Hide the body under the gear with a shape key
 
-Equipping an item sets a shape key value to 1 (in an engine: `set_blend_shape_value`, `character-to-godot`); the key shrinks the body part under the item so it cannot poke through. One key per slot: `hide_torso`, `hide_legs`, `hide_arms`.
+Equipping an item sets a shape key value to 1 (in Godot: `set_blend_shape_value`); the key shrinks the body part under the item so it cannot poke through. One key per slot: `hide_torso`, `hide_legs`, `hide_arms`.
 
 ```python
 vg = body.vertex_groups["under_gear"]                       # weight 1 on the region to shrink

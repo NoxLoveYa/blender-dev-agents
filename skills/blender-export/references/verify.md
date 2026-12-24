@@ -63,7 +63,7 @@ Output from the test: `meshes ['Body'] tris 892`, bounds `(-0.3, -0.3, 0.0)` to 
 | Materials | material names and texture sizes | as expected; no placeholder materials |
 | Root | armature scale 1, root at origin | yes |
 
-Write the numbers to a reference JSON next to the export (bone heads in Y-up, tris per object) so the **engine-side** check can compare the same file: `blender-character-pipeline/references/export.md`, `character-to-godot` for the Godot runtime check.
+Write the numbers to a reference JSON next to the export (bone heads in Y-up, tris per object) so the **engine-side** check can compare the same file: `blender-character-pipeline/references/export.md`.
 
 ## Traps
 

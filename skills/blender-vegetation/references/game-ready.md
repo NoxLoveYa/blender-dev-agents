@@ -1,6 +1,6 @@
 # Game-ready vegetation
 
-Verified in Blender 5.3.1 headless unless marked. Engine import details live in `blender-export`, `character-to-godot`, `character-to-roblox`.
+Verified in Blender 5.3.1 headless unless marked. Engine import details live in `blender-export`.
 
 ## Numbers measured here
 
