@@ -37,7 +37,7 @@ A run differs from a walk by an airborne frame where both feet are off the groun
 
 - **Knee pop:** a straight leg at the passing or up pose pops; raise the passing foot a little and key a small bend on the frames around it (frames 8 and 11 in the 24 frame layout).
 - **Toes:** slightly up at contact, trailing (floppy) on the down pose, bent back on the passing pose, straight again by the up pose. In a run keep them at or below the ground until the airborne frame.
-- **Foot placed flat** within 2 or 3 frames of contact; check the feet never go through the floor: print the lowest point of the evaluated shoe mesh on every frame, the bones alone hide it.
+- **Foot placed flat** within 2 or 3 frames of contact; check the feet never go through the floor: print the lowest point of the evaluated shoe mesh on every frame, the bones alone hide it. Pivots for heel-up and toe-up: `blender-characters/references/shoes.md` section 5.
 - **Hands:** a small rotation at the start and the mirror at the end; let them trail behind the arm on the backswing with an extra key.
 - **Foot slides** on the IK control's X (and Y) channel: remove every key between the first and the last, then key again only where needed:
 

@@ -38,6 +38,7 @@ deeper from 3/4 views.
   relative_key, vertex_group, interpolation`; `shape_key_mirror(use_topology=...)` flips a key to the other side (sculpt one side, mirror the key). Add a Basis key first.
 - Name keys by action: `blink_L`, `blink_R`, `brow_up`, `jaw_open`, `smile`, `frown`, plus visemes `A`, `E`, `O`, `M`,
   `F` (viseme set is a common convention, unsourced).
+- Finished expressions mixed from these keys, one side at a time, and layers on top: `expression-keys.md`.
 - Realistic facial deformation (Blender Studio): the FACS action units were grouped into 6 shapes (Stretched, Sneer and
   Funnel, Smile, Closed, Frown, Compressed) with bone weights as masks; rotational deformations like eye movement
   and head turns are better done with bones.
@@ -68,6 +69,7 @@ character's mouth. The owner rejected a grin at about 1.6 times the closed width
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 FILE.blend -P <blender-characters>/scripts/mouth_width.py -- --limit 1.15
 ```
 
+- No animation in the file yet: name the stacks that will be played, `--stack smile:1,joy:.5,A:.45` (repeat the option).
 - **Fix:** correct the mix or the curves in the build script, so that a rebuild keeps it. For a file with no script add `--fix NEW.blend`: it narrows
   each wide key around the lips, lowers the widening keys on stacked frames, and saves a copy. Run the check on the copy.
 - **Narrowing alone changes the shape:** a smile turns into a heart, an "A" into a V. Also lower the rise of corners and upper lip to about half, and let the sides

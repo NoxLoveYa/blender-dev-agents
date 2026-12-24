@@ -1,13 +1,14 @@
 """Mouth width of every shape key and every animated frame, against the closed mouth. Reads only, unless --fix names a new file to save.
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 FILE.blend -P mouth_width.py -- [--object Face] [--open MTH_A] [--limit 1.15] [--fix NEW.blend]
-Face mesh with modelled lips, front = -Y, relative shape keys. Exit code 1 when a key or a frame is over the limit.
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 FILE.blend -P mouth_width.py -- [--object Face] [--open MTH_A] [--limit 1.15] [--stack KEY:VALUE,KEY:VALUE] [--fix NEW.blend]
+Face mesh with modelled lips, front = -Y, relative shape keys. Exit code 1 when a key, a stack or a frame is over the limit.
+--stack (repeat it) measures keys played together, for mixes that only the engine will make; --fix does not change those.
 --fix narrows each wide key around the lips and, on frames where keys stack too wide, lowers the widening keys; the opening stays. Then run the check on NEW.blend."""
 import bpy, sys, re, argparse, numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
-ap = argparse.ArgumentParser(); ap.add_argument("--object"); ap.add_argument("--open"); ap.add_argument("--limit", type=float, default=1.15); ap.add_argument("--fix")
+ap = argparse.ArgumentParser(); ap.add_argument("--object"); ap.add_argument("--open"); ap.add_argument("--limit", type=float, default=1.15); ap.add_argument("--fix"); ap.add_argument("--stack", action="append", default=[])
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 if A.fix and bpy.path.abspath(A.fix).lower().replace('\\', '/') == bpy.data.filepath.lower().replace('\\', '/'): sys.exit('--fix needs a new file name')
 obs = [o for o in bpy.data.objects if o.type == "MESH" and o.data.shape_keys and (not A.object or o.name == A.object)]
@@ -48,6 +49,11 @@ for k, d in D.items():
     if r > A.limit and A.fix:
         c = base + d; g = np.array([tree_lip.find(q)[2] for q in base]); m = 1 - np.clip(g / (.6 * W), 0, 1); m = m * m * (3 - 2 * m); x0 = (c[lip, 0].max() + c[lip, 0].min()) / 2
         s = (A.limit - .01) / r; dx = (c[:, 0] - x0) * (s - 1) * m; d[:, 0] += dx; a = co(K[k]); a[:, 0] += dx; K[k].data.foreach_set("co", a.ravel()); print("MOUTH fixed key", k, "-> %.2f" % (w(base + d) / W))
+for t in A.stack:
+    v = {k: float(x or 1) for k, _, x in (p.partition(":") for p in t.split(","))}; miss = [k for k in v if k not in D]
+    if miss: sys.exit("--stack: no key " + ", ".join(miss))
+    r = w(base + sum(D[k] * x for k, x in v.items())) / W; print("MOUTH stack %s  width %.2f%s" % (t, r, "  TOO WIDE" if r > A.limit else ""))
+    if r > A.limit: bad.append(t)
 ad = me.shape_keys.animation_data
 if ad and (ad.action or ad.nla_tracks):
     sc = bpy.context.scene; f0, f1 = map(int, ad.action.frame_range) if ad.action else (sc.frame_start, sc.frame_end); R = []

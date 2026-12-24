@@ -27,7 +27,8 @@ Blender and engine facts are fixed. Counts, sizes and ranges are starting points
    bump. Clothes are separate layers on top, underwear included; nothing is cut out of the body or painted on it (`references/clothing.md`
    section 0). Weights are copied, then cleaned to 4 influences for games.
 8. Never import a study model into the deliverable; it is for measuring only.
-9. An open mouth keeps the closed width: at most 1.15 times, 1.20 for a wild grin, stacked keys included. Run `scripts/mouth_width.py`.
+9. An open mouth keeps the closed width (owner's rule; another request wins): at most 1.15 times, 1.20 for a wild grin, stacked keys included. Run
+   `scripts/mouth_width.py`.
 10. Head first: outline, profile and 45 degree view on a bald grey head, measured (`scripts/head_compare.py`), shown alone. A rejected face is
     usually a proportion fault.
 11. Shoes: length, width and toe height before any detail (`scripts/shoe_measure.py`).
@@ -44,7 +45,7 @@ Blender and engine facts are fixed. Counts, sizes and ranges are starting points
 | Head and face loops, mouth interior | `head-face.md` |
 | Chin, jaw, neck | `face-and-jaw.md` |
 | One measured anime head | `measured-anime-head.md` |
-| Eyes, mouth, blink, expressions | `eyes-mouth.md` |
+| Eyes, mouth, blink; designed expressions, layers, fangs, tongue | `eyes-mouth.md`; `expression-keys.md` |
 | Hair: choose, clumps, cards | `hair.md` |
 | Low-poly head, face texture, clumped hair | `lowpoly-head-hair.md` |
 | Low-poly character by hand | `lowpoly-build.md` |

@@ -67,7 +67,7 @@ Verified headless: an `eye.L` bone with a `DAMPED_TRACK` constraint (`target` = 
 - **Eye aim:** one `look` empty (or bone) in front of the face, a `DAMPED_TRACK` on each eye bone (bone Y along the pupil direction), eye bones parented to the head. A rigid eyeball is parented to its bone; a skinned eye is weighted 1.0 to it. New bones deform by default: untick `use_deform` on bones that only aim (the look target).
 - **Jaw:** a `jaw` bone parented to the head, tail toward the chin; it weights the lower teeth, tongue and chin. Rotate X only, with a limit-rotation constraint (about 0 to 25 degrees, a starting value). Drive a `mouth_open` key from the same angle (driver above) so lips follow.
 - **Mouth keys stack:** smile + open + vowel add their widths. Check with `mouth_width.py` (`blender-characters/references/eyes-mouth.md` section 4).
-- **Face keys:** blink (L and R apart), smile, frown, brow up, mouth open, vowel shapes; each key moves only its region (`vertex_group`) and starts at 0. Keys export as morph targets: see `blender-export/references/godot.md` when the mesh also has socket bones. Painted-face characters swap a face texture instead (`blender-character-pipeline`).
+- **Face keys:** blink (L and R apart), smile, frown, brow up, mouth open, vowel shapes; each key moves only its region (`vertex_group`) and starts at 0. Whole designed faces as one key: `blender-characters/references/expression-keys.md`. Keys export as morph targets: see `blender-export/references/godot.md` when the mesh also has socket bones. Painted-face characters swap a face texture instead (`blender-character-pipeline`).
 
 ## Fit keys for wearables
 
