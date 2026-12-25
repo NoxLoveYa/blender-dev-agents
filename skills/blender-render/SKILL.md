@@ -17,6 +17,7 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 1. **Pick the engine by goal.** Workbench: review views, thumbnails. EEVEE: games, stylised, toon, approximate bounce light. Cycles: photoreal, glass, caustics, true GI. Ids: `BLENDER_WORKBENCH`, `BLENDER_EEVEE`, `CYCLES` (`BLENDER_EEVEE_NEXT` is rejected in 5.x).
 2. **GPU first (Cycles).** `compute_device_type`, `refresh_devices()`, enable matching devices, `scene.cycles.device = 'GPU'`: in every script, `--factory-startup` keeps no preferences (`references/cycles.md`).
 3. **Cycles: ask first, once, in one message:** optimise the settings with a quick test, their own preset, or guidance. No preference: `CYCLES_DEFAULT`, Blender's own preset (`references/cycles.md`). EEVEE: 16 preview, 64 to 128 final.
+   **Animation: decide about flicker before the long render** and say how (`references/flicker.md`). A filter add-on is only a suggestion: use it if the user says yes for this project.
 4. **OIDN runs on the CPU until `cycles.denoising_use_gpu` is on** (default False): that added 2.6 s to a 1.5 s 1080p GPU frame. On costs VRAM.
 5. **View transform.** AgX (default): photoreal. Khronos PBR Neutral: product colours stay true. Standard: toon, pixel, low-poly, hand-painted (painted colours unchanged). Filmic is legacy (still assignable). Looks belong to one view: read `look` back after switching.
 6. **Compositor changed in 5.x:** no `scene.node_tree`, no Composite node; use `scene.compositor_effects` (`references/compositor.md`).
@@ -33,15 +34,16 @@ Target: render-only looks (Shader to RGB, light nodes, Cycles-only nodes) stay i
 | Eevee: samples, raytracing, Fast GI, volumes, motion blur | `references/eevee.md` |
 | Eevee ray tracing choices, shadows, light probes | `references/eevee-shadows-probes.md` |
 | Cycles: what to ask, guidance, quick test, hints, GPU setup, every setting | `references/cycles.md` |
-| Animation in Cycles, too slow, weak PC, noise, flicker | `references/cycles.md`, Quick test and Flicker |
+| Cycles too slow, weak PC, noise | `references/cycles.md`, Quick test |
+| Animation in Cycles, flicker | `references/flicker.md` |
 | Workbench, review renders, ortho views, wireframe pass | `references/workbench-and-review.md` |
 | Colour: views, looks, exposure, working space, texture spaces | `references/colour-management.md` |
 | Lights, world, HDRI, sky, light linking, shadow catcher | `references/lighting.md` |
 | Camera: lens, framing, DoF, ortho, iso angles, tracking | `references/camera.md` |
 | Compositor: effects stack, bloom, nodes, passes, File Output | `references/compositor.md` |
 | Scene Effects operators, order, toggles | `references/scene-effects.md` |
-| Preset dicts (Eevee, Workbench, Cycles), `quick_test` script, engine and view per kind of shading |
-| Judge a model from renders: silhouette, value, line-up, compare sheets, feedback to numbers | `references/review-renders.md` | `references/presets.md` |
+| Preset dicts (Eevee, Workbench, Cycles), `quick_test` script, engine and view per kind of shading | `references/presets.md` |
+| Judge a model from renders: silhouette, value, line-up, compare sheets, feedback to numbers | `references/review-renders.md` |
 | Formats, CLI renders, batch, pause and resume, turntable, movies, time budgets | `references/output-and-batch.md` |
 | Old tutorial or script fails: 4.2 to 5.3 render changes | `references/changes-4x-to-53.md` |
 

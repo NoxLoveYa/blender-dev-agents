@@ -532,7 +532,7 @@ Used sources: 595 (56 publishers or publisher groups). Rows are deduplicated by 
 | Cycles integrator source | Blender Authors | https://projects.blender.org/blender/blender/src/branch/blender-v5.3-release/intern/cycles/scene/integrator.cpp | source code | formula of the automatic minimum samples | blender-render/cycles | Apache-2.0 | ok |
 | Performance (Cycles) | Blender Authors | https://docs.blender.org/manual/en/latest/render/cycles/render_settings/performance.html | doc | persistent data, tile size, memory presets | blender-render/cycles, blender-render/presets | CC BY-SA 4.0 | ok-attribution |
 | Rendering Animations | Blender Authors | https://docs.blender.org/manual/en/latest/render/output/animation.html | doc | one frame's time times the frame count; image sequence over movie | blender-render/cycles | CC BY-SA 4.0 | ok-attribution |
-| cycles-deflicker | NoxLoveYa | https://github.com/NoxLoveYa/cycles-deflicker | tool (ours, 0.2.0) | flicker filter for Cycles sequences | blender-render/cycles | MIT | ok |
+| cycles-deflicker | NoxLoveYa | https://github.com/NoxLoveYa/cycles-deflicker | tool (ours, 0.2.0) | flicker filter for Cycles sequences | blender-render/flicker | MIT | ok |
 
 ### blender-rigging (21)
 

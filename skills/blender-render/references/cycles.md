@@ -38,7 +38,7 @@ Read still or animation, frames, size and graphics card yourself. Ask the rest i
 3. Run `quick_test` (`references/presets.md`) with `CYCLES_FASTER`, then `CYCLES_DEFAULT`; `total` = what is left of the 10 minutes. A picture of 60 s or more is unfinished: count that preset as over 60 s, do not judge it. More than 60 s allowed (a still, a short clip): time one real default frame.
 4. Take the best that fits the seconds allowed:
    - Default fits: keep it. Time left: larger size, then threshold .005.
-   - Only Faster fits: use it. Time left: 512, then 1024 samples, or for a film the flicker filter below.
+   - Only Faster fits: use it. Time left: 512, then 1024 samples. A film: `references/flicker.md`.
    - Neither: 128 samples, then `render.resolution_percentage` 75, then the shipped "Limited Global Illumination" light paths (they change the light: show it).
 5. Test the changed preset once. Show the same 100 % crop of each, with seconds and total. No visible difference: the faster one.
 6. Animation, two still close: 12 frames of each in motion, only if they fit in what is left. Stills hide shimmer.
@@ -60,11 +60,7 @@ From **one** dark scene with many small lights. Use one only once the quick test
 
 ## Flicker
 
-The denoiser turns each frame's grain into slightly different edges: shimmer in motion. Check `use_animated_seed` is True and `time_limit` 0, then either:
-
-- **More samples** or a lower threshold: longer render.
-- **About 256 samples plus a flicker filter**, for a long film: https://github.com/NoxLoveYa/cycles-deflicker averages neighbouring frames. Blender 5.2+, tested on one machine (5.3, Windows). Moving things need the Vector pass (`use_pass_vector`, motion blur off), else they smear or vanish; they keep most of their grain (little gain on a turntable). Not followed: reflections, glass, shadows, fluids. Perspective camera only; drops compositing (glow and grade after) and all passes but colour and alpha. Set **before** the long render: multilayer EXR, Depth (`view_layer.use_pass_z`); keep the .blend.
-- `bpy.ops.cycles.denoise_animation()` (untested): OptiX using earlier frames. Needs denoiser `OPTIX`, multilayer EXR, Denoising Data and Vector passes, no motion blur. Returns FINISHED even after an error: check the files.
+Animations: decide before the long render, `references/flicker.md`.
 
 ## GPU device setup (every script, every run)
 
@@ -101,7 +97,7 @@ def gpu_setup(with_cpu=False):
 | `denoising_input_passes` | `RGB_ALBEDO_NORMAL` | fewer passes can blur detail |
 | `denoising_prefilter`, `denoising_quality` | `ACCURATE`, `HIGH` | `NONE`: fastest, needs clean passes; `FAST`: blurrier |
 | `denoising_use_gpu` | **False** | True: much faster, more VRAM |
-| `use_animated_seed` | **False** | True for every animation |
+| `use_animated_seed` | **False** | True for animations, except stop motion (`references/flicker.md`) |
 | `max_bounces` | 12 | more adds noise (manual): raise only when stacked glass goes black or corners stay too dark |
 | `diffuse_`, `glossy_`, `transmission_`, `volume_bounces` | 4, 4, 12, 0 | limits per kind |
 | `transparent_max_bounces` | 8 | layers of alpha cards |

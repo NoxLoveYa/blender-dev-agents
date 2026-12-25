@@ -10,7 +10,7 @@ metadata:
 
 Target: render may keep constraints, drivers, live physics and any fps; game bakes onto deform bones and keys, loops each clip and fixes the fps.
 
-Rigs and weights: `blender-rigging`. Jiggle, cloth, rigid body and baking sims: `blender-simulation`. File formats and engine settings: `blender-export`. Rendering the animation, slow renders, noise, flicker: `blender-render`, then `blender-render/references/cycles.md`. Verified in Blender 5.3.1 headless unless marked `(unverified)`.
+Rigs and weights: `blender-rigging`. Jiggle, cloth, rigid body and baking sims: `blender-simulation`. File formats and engine settings: `blender-export`. Rendering the animation, slow renders, noise, flicker: `blender-render`, then `blender-render/references/cycles.md` and `flicker.md` there. Verified in Blender 5.3.1 headless unless marked `(unverified)`.
 
 ## Rules
 
