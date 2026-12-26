@@ -1,6 +1,6 @@
 ---
 name: blender-hub
-description: "Start here for any Blender question or task (teach, model, UV, texture, rig, animate, render, geometry nodes, terrain, props, buildings, bpy scripts, headless runs, export to Godot, Roblox, Unity or Unreal), whatever the look (low-poly, PS1 / PS2, anime, toon, hand-painted, cartoon, realistic, voxel, pixel). Maps the request to target (render or game), object, technique and task, and names the skills to load by ID."
+description: "Load this before any Blender work, even when it is a small part of another task or nobody says Blender: writing or fixing a bpy script, making, changing or judging a 3D model, UVs, textures, a rig, animation, a render, geometry nodes, terrain, props or buildings, headless runs, a model that arrives wrong in Godot, Roblox, Unity or Unreal, or a question about Blender. Any look: low-poly, PS1 / PS2, anime, toon, hand-painted, cartoon, realistic, voxel, pixel. Start here: it maps the request to target (render or game), object, technique and task, and names the hidden skills to load by ID."
 metadata:
   blender-dev-agents: true
 ---
