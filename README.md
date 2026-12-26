@@ -22,10 +22,8 @@ engine.
 ## Skills
 
 23 skills. The agent loads one small skill first, `blender-hub`, which maps the request to a target (render or game), an
-object, a technique and a task and names the few skills to load next. 21 skills set
-`metadata: opencode/autoinvoke: false` and load by ID, so they cost no context until loaded. The skill list shows 2:
-`blender-hub` and `blender-character-pipeline`, which other agents already used and keep seeing. Every skill of this repo carries
-`metadata: blender-dev-agents: true`, the marker the installer uses to tell its own folders from yours.
+object, a technique and a task and names the few skills to load next (see [Make sure it loads](#make-sure-it-loads)). Every skill of this
+repo carries `metadata: blender-dev-agents: true`, the marker the installer uses to tell its own folders from yours.
 
 Budgets are recommendations: triangle counts, texture sizes, texel density and bone counts are starting
 points. The agent states a gap in one line and goes on. Only a real engine limit (Roblox 20,000 triangles per mesh,
@@ -99,6 +97,20 @@ Blender work is not tied to one project. Run it again after a `git pull` (not ne
 - `-WhatIf` lists every step and changes nothing.
 
 Then pick `blender` in the agent list.
+
+### Make sure it loads
+
+In OpenCode only `blender-hub` shows in the skill list. It names the other 22, which stay hidden (`opencode/autoinvoke: false`) and cost
+no context until one is loaded. Tools that do not know this key list them all.
+
+So everything depends on `blender-hub` being loaded, and an agent that is busy with code may not notice that a crate lying on its side in
+Godot is Blender work. Its description says so, and a rule in your global `AGENTS.md` (OpenCode) or `CLAUDE.md` (Claude Code) says it
+again in every session:
+
+```markdown
+- Before any Blender question or task, load the `blender-hub` skill, then only the skills it names. This also holds when the Blender part is a
+  small part of another task, or when nobody says Blender (a bpy script, a model that arrives wrong in the engine).
+```
 
 ## Models
 

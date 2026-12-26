@@ -38,8 +38,6 @@ $agentFile = Join-Path $root "agents/blender.md"
 $skillsRoot = Join-Path $root "skills"
 $transcripts = Join-Path $root "transcripts"
 $hub = "blender-hub"
-# The hub, and the skill other agents already used before this repo existed: they stay advertised (no autoinvoke: false).
-$advertised = @($hub, "blender-character-pipeline")
 # Skills an older version of this repo shipped and no longer does: removed on install.
 $retired = @("character-to-godot", "character-to-roblox", "lowpoly-character", "blender-style-lexicon", "blender-style-retro",
     "blender-style-lowpoly", "blender-style-toon", "blender-style-stylized", "blender-style-realistic")
@@ -449,8 +447,8 @@ foreach ($dir in $skillDirs) {
     Test-DescriptionYaml $head "skills/${id}/SKILL.md" ([ref] $problems)
     if (-not (Test-Marker $head)) { $problems += "skills/${id}/SKILL.md: missing 'blender-dev-agents: true' under metadata (the installer's ownership marker)" }
     $hidden = $head -match $hiddenRx
-    if ($advertised -notcontains $id -and -not $hidden) { $problems += "skills/${id}/SKILL.md: missing 'opencode/autoinvoke: false' under metadata" }
-    if ($advertised -contains $id -and $hidden) { $problems += "skills/${id}/SKILL.md: must stay advertised (no autoinvoke: false): the hub and the skill other agents already use" }
+    if ($id -ne $hub -and -not $hidden) { $problems += "skills/${id}/SKILL.md: missing 'opencode/autoinvoke: false' under metadata" }
+    if ($id -eq $hub -and $hidden) { $problems += "skills/${id}/SKILL.md: must stay listed (no autoinvoke: false): agents find every other skill through it" }
     if ((Get-Item -LiteralPath $file).Length -gt 5120) { $warnings += "skills/${id}/SKILL.md is over 5 KB" }
     # references/<file>.md named in the text: <skill-id>/references/x.md resolves from skills/, a bare one from this skill.
     $seen = @{}
@@ -485,7 +483,7 @@ if (-not (Test-Path -LiteralPath $hubFile)) {
 }
 foreach ($w in $warnings) { Write-Warning $w }
 if ($problems) { throw ("Check failed:`n  " + ($problems -join "`n  ")) }
-"checked the agent and $($skillDirs.Count) skills ($($warnings.Count) warnings, advertised: $($advertised -join ', '))"
+"checked the agent and $($skillDirs.Count) skills ($($warnings.Count) warnings, listed: $hub)"
 if ($Check) { return }
 
 # 2. Agent: an agent named blender that is not ours is backed up first.

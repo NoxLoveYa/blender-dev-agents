@@ -7,8 +7,8 @@ How the agent, the 23 skills and the installer fit together, and why. The origin
 
 - One agent, `blender`, `mode: all`: the user picks it, or the Godot and Roblox modeller agents call it with a fixed
   engine spec. It has no subagents of its own.
-- Context economy through visibility: 23 skills; 21 set `metadata.opencode/autoinvoke: false` and load by ID when the
-  hub names them. The hub and `blender-character-pipeline` stay advertised, because other agents already use the latter.
+- Context economy through visibility: 23 skills; 22 set `metadata.opencode/autoinvoke: false` and load by ID when the
+  hub names them. Only the hub is advertised, and its description says when to load it.
 - Technique and art direction are separate. These skills hold what Blender does; what a style looks like lives outside,
   in the owner's references or a style pack (`art-style-skills`). See "Technique, not style".
 - Every skill carries `metadata: {blender-dev-agents: true}`, so the installer tells its own folders from others.
@@ -98,7 +98,7 @@ The executable is `$BLENDER_EXE`, else `blender` on PATH, else the OS default in
 
 ## Context economy
 
-1. The hub and `blender-character-pipeline` are advertised. The other 21 skills carry
+1. Only the hub is advertised. The other 22 skills carry
    `metadata: {opencode/autoinvoke: false}`. They load by ID through the skill tool.
 2. Load order (written in the hub): object skill, technique skill (`blender-retro-render`, `blender-npr`,
    `blender-lookdev`) when the look needs one, then task skills, `blender-scripting` before any build, `blender-export`
@@ -182,7 +182,7 @@ Windows PowerShell 5.1 and 7. Switches: `-Link`, `-Check`, `-Uninstall`, `-Targe
 
 1. Check (always): `agents/blender.md` has `description`, `mode`, `model`; every `skills/<id>/SKILL.md` has `name`
    equal to its folder, a `description` that is valid YAML (an unquoted one-line description may not hold `: `) and the
-   `blender-dev-agents: true` marker; the hub and `blender-character-pipeline` have no `autoinvoke: false`, every other
+   `blender-dev-agents: true` marker; the hub has no `autoinvoke: false`, every other
    skill has it; every skill of this repo is named in `blender-hub` (a hidden skill the hub does not name is unreachable), and
    every `blender-*` ID the hub names exists. IDs of other packs (`godot-asset-pipeline`, `blender-model-brief`) are
    not checked. These fail the check. Warnings: SKILL.md or agent over 5 KB, a `references/*.md` named in a SKILL.md
